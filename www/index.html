@@ -101,7 +101,7 @@ video{width:100%;border-radius:14px;background:#000}
 <div class="card"><h3>🗣️ <span data-t="voices"></span></h3><div id="voiceList"></div></div>
 <div class="card"><h3>🔑 API</h3><input id="gemKey" placeholder="Gemini API key (নিজের, অ্যাপেই থাকবে)"><input id="tgId" placeholder="Telegram api_id"><input id="tgHash" placeholder="Telegram api_hash">
 <button class="act" onclick="saveKeys()" data-t="save"></button><p class="small">key কখনো চ্যাটে দিও না, শুধু অ্যাপে বসাও।</p></div>
-<div class="card"><h3>ℹ️ My AI World v1.0</h3><button class="act" onclick="window.open('https://github.com/monnaf42mm/my-ai-world-apk/releases','_blank')" data-t="update"></button></div>
+<div class="card"><h3>ℹ️ My AI World v1.1</h3><button class="act" onclick="window.open('https://github.com/monnaf42mm/my-ai-world-apk/releases','_blank')" data-t="update"></button></div>
 </section>
 </main>
 <nav id="nav"></nav>
@@ -137,7 +137,12 @@ function setChar(){charIdx=+$('charSel').value;store.set('char',charIdx);renderC
 function saveCharName(){store.set('charName_'+charIdx,$('charName').value.trim());renderChar();}
 const VOICES=[];for(let i=1;i<=10;i++)VOICES.push(['মেয়ে ভয়েস '+i,1.1+i*0.07,0.9+i*0.02]);for(let i=1;i<=10;i++)VOICES.push(['ছেলে ভয়েস '+i,0.65+i*0.05,0.9+i*0.02]);
 let voiceIdx=store.get('voice',0);
-function speak(text){try{const u=new SpeechSynthesisUtterance(text);u.lang='bn-BD';u.pitch=VOICES[voiceIdx][1];u.rate=VOICES[voiceIdx][2];speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){}}
+async function speak(text){const pitch=VOICES[voiceIdx][1],rate=VOICES[voiceIdx][2];
+try{const T=window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.TextToSpeech;
+if(T){try{await T.stop();}catch(e){}
+await T.speak({text:text,lang:'bn-BD',rate:rate,pitch:pitch,volume:1.0,category:'ambient'});return;}}catch(e){}
+try{const u=new SpeechSynthesisUtterance(text);u.lang='bn-BD';u.pitch=pitch;u.rate=rate;speechSynthesis.cancel();speechSynthesis.speak(u);return;}catch(e){}
+const el=document.getElementById('charSay');if(el)el.textContent=text;}
 function greetChar(){const s=`আসসালামু আলাইকুম${userName()?', '+userName():''}, কেমন আছো? ${CHARS[charIdx][2]}`;$('charSay').textContent=s;speak(s);}
 function renderVoices(){$('voiceList').innerHTML=VOICES.map((v,i)=>`<div class="row"><span style="flex:1">${v[0]}</span><button class="ghost" onclick="voiceIdx=${i};store.set('voice',${i});speak('আসসালামু আলাইকুম, আমি ${v[0]}')">▶ শোনো / সেট</button></div>`).join('');}
 /* chat */
