@@ -8,12 +8,15 @@
   },
   "description": "My AI World - cloud, AI characters, Islamic, dolil, games (Capacitor Android)",
   "devDependencies": {
-    "@capacitor/cli": "^6.2.0"
+    "@capacitor/cli": "^6.2.0",
+    "@pixiv/three-vrm": "^3.6.1",
+    "esbuild": "^0.28.2",
+    "three": "^0.187.0"
   },
   "name": "my-ai-world-apk",
   "private": true,
   "scripts": {
     "sync": "cap sync android"
   },
-  "version": "2.1.0"
+  "version": "2.6.0"
 }
