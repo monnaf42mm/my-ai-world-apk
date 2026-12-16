@@ -1543,7 +1543,7 @@ body.lite .nhHero,body.lite .nhCard,body.lite .nhPray{box-shadow:none}
 <p class="small">হোম থেকে মাইকে বললেই সব হবে: "সূরা ফাতিহা পড়ো", "বুখারি ১ নম্বর হাদিস শোনাও", "সকালের দোয়া শোনাও", "আজানের সময় কত", "আবহাওয়া কেমন", "ভিডিও চালাও", "গান চালাও", "সাপ গেম খোলো", "ইসলামিক থিম করো", "প্রজাপতি এফেক্ট চালু করো", "জানাজা খোলো", "ক্যালেন্ডার খোলো", "জমি মাপা খোলো", "ফোল্ডার খোলো", "আপলোড খোলো", "প্রেমিকাকে ডাকো", "ক্যাপশন দাও", "গল্প শোনাও"। পড়া থামাতে লাল "পড়া বন্ধ করো" বাটন।</p></div>
 <div class="card"><h3>🔑 API</h3><input id="gemKey" type="password" autocomplete="off" placeholder="Gemini API key (নিজের, অ্যাপেই থাকবে)"><input id="tgId" type="password" autocomplete="off" placeholder="Telegram api_id"><input id="tgHash" type="password" autocomplete="off" placeholder="Telegram api_hash">
 <button class="act" onclick="saveKeys()" data-t="save"></button><p class="small">key কখনো চ্যাটে দিও না, শুধু অ্যাপে বসাও।</p><p class="small">🤖 <b>আসল AI উত্তর পেতে ফ্রি Gemini key:</b><br>১. ব্রাউজারে <b>aistudio.google.com/apikey</b> খোলো<br>২. Google অ্যাকাউন্টে লগইন করো<br>৩. <b>Create API key</b> চাপ দাও<br>৪. keyটা কপি করে ওপরের ঘরে বসিয়ে সেভ করো<br>key ছাড়াও অফলাইন উত্তর চলবে।</p><button class="ghost" onclick="window.open('https://aistudio.google.com/apikey','_blank')">🔑 ফ্রি Gemini key নাও</button></div>
-<div class="card"><h3>ℹ️ My AI World v9.1</h3><button class="act" onclick="window.open('https://github.com/monnaf42mm/my-ai-world-apk/releases','_blank')" data-t="update"></button></div>
+<div class="card"><h3>ℹ️ My AI World v9.2</h3><button class="act" onclick="window.open('https://github.com/monnaf42mm/my-ai-world-apk/releases','_blank')" data-t="update"></button></div>
 </section>
 </main>
 <div id="calModal"><div class="calHead"><b>📅 ক্যালেন্ডার</b><button class="ghost" onclick="closeCalendar()">✖ বন্ধ</button></div>
@@ -1581,7 +1581,8 @@ body.lite .nhHero,body.lite .nhCard,body.lite .nhPray{box-shadow:none}
 <div class="vpSubName">সাবটাইটেল আগে এলে <b>+ পরে</b> চাপ দাও, দেরি করে এলে <b>− আগে</b> চাপ দাও। এই ভিডিওর জন্য সেভ থাকবে।</div>
 <button onclick="vpCcNone()">🚫 সাবটাইটেল নেই (None)<small>সাবটাইটেল বন্ধ করে দেবে</small></button>
 <button onclick="vpSubBrowse()">📂 সাবটাইটেল ফাইল বেছে নাও (Select files)<small>File Manager থেকে .srt .vtt .ass .ssa .sub .sbv .ttml — সব ফরম্যাট চলবে</small></button>
-<button onclick="vpCcAiTranslate()">🤖 AI সাবটাইটেল অনুবাদ<small>Gemini key থাকলে সাবটাইটেল বাংলায় অনুবাদ হবে</small></button>
+<button onclick="vpCcAiTranslate()">🤖 AI সাবটাইটেল অনুবাদ<small>সাবটাইটেল ফাইল থাকলে বাংলায় অনুবাদ হবে; ফাইল না থাকলে ভিডিওর কথা শুনে বের করবে</small></button>
+<button onclick="vpCcAiExtract()">🎙️ কথা থেকে AI সাবটাইটেল বের করো<small>চীনা/ইংরেজি কথা শুনে বাংলা সাবটাইটেল বানাবে (Gemini key + ইন্টারনেট লাগবে)</small></button>
 <button onclick="vpCcOnline()">🌐 অনলাইন সাবটাইটেল<small>অনলাইন থেকে খুঁজে আনা</small></button>
 <div class="vpSubName" id="vpSubName">সাবটাইটেল যোগ করা হয়নি</div>
 </div>
@@ -2504,7 +2505,8 @@ function vpSize(b){if(!b)return '';return b>=1073741824?vpBn((b/1073741824).toFi
 let vpFiles=[],vpIdx=-1,vpScrub=false,vpSaveAt=0;
 let vpCcOn=store.get('vpCcOn',true),vpCuePx=store.get('vpCuePx',18),vpBrightV=store.get('vpBright',100),vpVolV=store.get('vpVol',100),vpSpeedV=store.get('vpSpeed',1);
 let vpHdr=store.get('vpHdr',false),vpAspectMode=store.get('vpAspect','contain'),vpLocked=false;
-let vpLibVideos=[],vpLibSongs=[],vpLibFolder='',vpScanned=false,vpPermGranted=false,vpCues=[],vpSubLabel='',vpSubOffset=0; /* v8.8: subtitle sync offset seconds, + = subtitle later */ /* v7.9 TDZ fix: declared before vpInit */
+let vpLibVideos=[],vpLibSongs=[],vpLibFolder='',vpScanned=false,vpPermGranted=false,vpCues=[],vpSubLabel='',vpSubOffset=0;
+let vpAiSubBusy=false,vpAiSubRun=0; /* v9.2 AI subtitle extract/translate */ /* v8.8: subtitle sync offset seconds, + = subtitle later */ /* v7.9 TDZ fix: declared before vpInit */
 let vpChromeTimer=0,vpTapTimer=0,vpLastTapAt=0,vpLastTapZone='',vpSheetMode='',vpPtr=null;
 let vpHold2x=false,vpHoldTimer=0,vpHoldWasPaused=false; /* v9.1 long-press 2x */ /* v6.0: was declared after vpInit -> TDZ error killed whole script (clock/nav/labels dead) */
 function vpEl(){return $('player');}
@@ -2565,10 +2567,10 @@ function vpSaveResume(){const v=vpEl(),x=vpFiles[vpIdx];if(!v||!x||!isFinite(v.d
 const all=store.get('vpResume',{});if(v.currentTime>5&&v.currentTime<v.duration-8)all[vpKey(x)]={t:v.currentTime,dur:v.duration,ts:Date.now()};else delete all[vpKey(x)];
 const keys=Object.keys(all);if(keys.length>60)keys.sort((a,b)=>(all[a].ts||0)-(all[b].ts||0)).slice(0,keys.length-60).forEach(k=>delete all[k]);
 store.set('vpResume',all);}
-function vpPlayAt(i,autoplay){if(i<0||i>=vpFiles.length)return;vpSaveResume();vpIdx=i;const x=vpFiles[i],v=vpEl();
+function vpPlayAt(i,autoplay){if(i<0||i>=vpFiles.length)return;const _prevIdx=vpIdx;vpSaveResume();vpIdx=i;const x=vpFiles[i],v=vpEl();
 if(!x.url)x.url=URL.createObjectURL(x.file);
 $('vpEmpty').style.display='none';$('vpTitle').textContent=x.name;const tt=$('vpTopTitle');if(tt)tt.textContent=x.name;if(typeof vpPushHistory==='function')vpPushHistory(x);$('vpMeta').textContent=vpBn(i+1)+' / '+vpBn(vpFiles.length)+' নম্বর ভিডিও · '+vpSize(x.size);
-vpSubSyncLoad();vpOpenPlayer();vpStatus('⏳ ভিডিও লোড হচ্ছে…');v.src=x.url;v.load();vpApplyPrefs();vpRenderList();
+vpSubSyncLoad();{const _aiCache=_prevIdx!==i?vpAiSubCacheLoad(x):null;if(_aiCache)vpSetSubtitle(_aiCache.cues,_aiCache.label+' ('+vpBn(_aiCache.cues.length)+' লাইন)');else if(_prevIdx!==i)vpSetSubtitle([],'সাবটাইটেল যোগ করা হয়নি');}vpOpenPlayer();vpStatus('⏳ ভিডিও লোড হচ্ছে…');v.src=x.url;v.load();vpApplyPrefs();vpRenderList();
 if(autoplay)v.play().catch(()=>vpStatus('▶ চালাতে মাঝের বাটনে চাপ দাও'));}
 function vpToggle(){const v=vpEl();if(vpIdx<0){if(vpFiles.length)vpPlayAt(0,true);else toast('আগে ভিডিও বেছে নাও, অথবা তালিকার ভিডিওতে চাপ দাও');return;}
 vpOpenPlayer();vpShowChrome();
@@ -2859,21 +2861,169 @@ function vpCcNone(){vpSetSubtitle([],'সাবটাইটেল নেই (Non
 vpApplyPrefs();$('vpCcMenu').style.display='none';toast('সাবটাইটেল বন্ধ');}
 function vpCcOnline(){$('vpCcMenu').style.display='none';
 toast('🌐 অনলাইন সাবটাইটেল এখনো যুক্ত হয়নি — ফাইল বেছে নাও (.srt/.ass সব চলবে), অথবা AI অনুবাদ ব্যবহার করো',9000);}
-async function vpCcAiTranslate(){$('vpCcMenu').style.display='none';
-if(!vpCues.length){toast('আগে একটা সাবটাইটেল ফাইল বেছে নাও, তারপর AI অনুবাদ');return;}
-const key=store.get('gemKey','')||store.get('geminiKey','');
-if(!key){toast('Gemini key সেভ নেই — Settings-এ key বসালে AI অনুবাদ চলবে',9000);return;}
-toast('🤖 সাবটাইটেল বাংলায় অনুবাদ হচ্ছে… একটু অপেক্ষা করো',12000);
-try{const out=vpCues.map(c=>({...c}));
-for(let i=0;i<out.length;i+=40){const chunk=out.slice(i,i+40);
-const prompt='Translate each numbered subtitle line to natural Bengali. Reply ONLY with the same numbers, one per line, format "1. text". Keep line breaks inside a subtitle as " / ".\n\n'
+/* v9.2: AI subtitle — (1) subtitle file থাকলে বাংলায় অনুবাদ,
+   (2) ফাইল না থাকলে ভিডিওর কথা (চীনা/ইংরেজি/যেকোনো) শুনে বাংলা
+   সাবটাইটেল বের করা: native audioChunk দিয়ে অংশে অংশে অডিও Gemini-তে। */
+function vpAiKey(){let k=(store.get('gemKey','')||'').trim();
+if(!k){k=(store.get('geminiKey','')||'').trim();if(k)store.set('gemKey',k);}return k;}
+function vpAiErrBn(e){const m=String((e&&e.message)||e||'');
+if(isQuotaError(e)){const r=quotaRetryText(e);return 'আজকের ফ্রি AI সীমা (কোটা) শেষ। '+(r?r+'।':'বাংলাদেশ সময় দুপুর প্রায় ২টায় নতুন কোটা আসবে।')+' যতটুকু হয়েছে সেভ আছে, পরে আবার চাপ দিলে বাকিটা হবে।';}
+if(/NO_AUDIO_TRACK/.test(m))return 'এই ভিডিওতে কোনো শব্দ/অডিও ট্র্যাক পাওয়া গেল না — কথা না থাকলে সাবটাইটেল বের হবে না।';
+if(/AUDIO_CODEC_UNSUPPORTED/.test(m))return 'এই ভিডিওর শব্দের ফরম্যাট ('+m.replace(/.*AUDIO_CODEC_UNSUPPORTED:?\s*/,'')+') ফোনে খোলা যায়নি — অন্য ভিডিওতে চেষ্টা করো, অথবা সাবটাইটেল ফাইল বেছে নাও।';
+if(/NO_SOURCE/.test(m))return 'ভিডিওর ফাইলটা অ্যাপ সরাসরি পাচ্ছে না — ফোনের ভিডিও তালিকা থেকে চালিয়ে আবার চেষ্টা করো।';
+if(e&&e.status===400&&/API key|api_key|invalid/i.test(m))return 'Gemini key ঠিক নেই — Settings → API ঘরে ঠিক key বসিয়ে সেভ করো।';
+if(e&&(e.status===401||e.status===403))return 'Gemini key দিয়ে অনুমতি মিলল না ('+e.status+') — Settings-এ key আবার বসিয়ে সেভ করো।';
+if(e&&e.status===404)return 'AI মডেল পাওয়া গেল না (404) — অ্যাপ আপডেট করে আবার চেষ্টা করো।';
+if(/timeout|সময় শেষ/i.test(m))return 'সময় শেষ হয়ে গেছে — ইন্টারনেট ধীর। আবার চাপ দিলে যেখান থেকে থেমেছিল সেখান থেকে হবে।';
+if(/ইন্টারনেট|নেটওয়ার্ক|Failed to fetch|NetworkError/i.test(m))return 'ইন্টারনেট পাওয়া যাচ্ছে না — নেট চালু করে আবার চেষ্টা করো।';
+return 'AI সাবটাইটেল হয়নি: '+m.slice(0,180);}
+function vpAiSubCacheSave(cues,label){const x=vpFiles[vpIdx];if(!x||!cues||!cues.length)return;
+try{const all=store.get('vpAiSubs',{});all[vpKey(x)]={cues:cues,label:label,ts:Date.now()};
+const keys=Object.keys(all);if(keys.length>6)keys.sort((a,b)=>(all[a].ts||0)-(all[b].ts||0)).slice(0,keys.length-6).forEach(k=>delete all[k]);
+store.set('vpAiSubs',all);}catch(e){}}
+function vpAiSubCacheLoad(x){if(!x)return null;
+try{const rec=store.get('vpAiSubs',{})[vpKey(x)];
+if(rec&&Array.isArray(rec.cues)&&rec.cues.length)return rec;}catch(e){}return null;}
+function vpAiStatus(m){vpStatus(m);const n=$('vpSubName');if(n)n.textContent=m;}
+async function vpGeminiAudioCues(b64,mime,clipSec){
+const key=vpAiKey();if(!key)throw new Error('Gemini key সেভ নেই (Settings → API ঘরে বসিয়ে সেভ করো)');
+const prompt='You are making Bengali subtitles from speech audio. The speech may be Chinese, English, Japanese, Korean, Hindi, Bengali or another language. '
++'Listen to the whole clip, transcribe what is spoken and translate each line into natural, simple Bengali. '
++'Return ONLY a JSON array, no markdown, no explanation. Each item: {"s": startSeconds, "e": endSeconds, "t": "Bengali subtitle"}. '
++'s and e are seconds from the START of this clip (clip length about '+Math.round(clipSec)+' seconds). '
++'Each cue should cover one short spoken sentence, about 1 to 6 seconds. Split long speech into several cues with correct timing. '
++'Do not invent lines during silence or music. If there is no speech at all, return [].';
+let lastErr=null;
+for(const model of GEM_CHAT_MODELS){
+try{const j=await gemFetch('https://generativelanguage.googleapis.com/v1beta/models/'+model+':generateContent',key,
+{contents:[{parts:[{text:prompt},{inlineData:{mimeType:mime||'audio/wav',data:b64}}]}],
+generationConfig:{temperature:0.2,responseMimeType:'application/json'}},120000);
+const cand=j&&j.candidates&&j.candidates[0];
+const a=cand&&cand.content&&cand.content.parts?cand.content.parts.map(p=>p.text||'').join('').trim():'';
+if(!a)throw new Error('খালি উত্তর'+(cand&&cand.finishReason?' (finishReason: '+cand.finishReason+')':''));
+let arr=null;const clean=a.replace(/```(?:json)?/gi,'').trim();
+try{arr=JSON.parse(clean);}catch(e1){const m=clean.match(/\[[\s\S]*\]/);if(m)try{arr=JSON.parse(m[0]);}catch(e2){}}
+if(!Array.isArray(arr))throw new Error('AI উত্তর বুঝতে পারিনি — আবার চেষ্টা করো');
+const cues=[];
+for(const it of arr){if(!it)continue;let s=+it.s,e=+it.e;const t=String(it.t||it.text||'').trim();
+if(!t||isNaN(s))continue;s=Math.max(0,Math.min(clipSec+2,s));
+if(isNaN(e)||e<=s)e=s+2.5;e=Math.min(clipSec+4,Math.max(e,s+0.8));
+cues.push({a:s,b:e,t:t});}
+return cues.sort((x,y)=>x.a-y.a);}
+catch(e){lastErr=e;if(e.status===400||e.status===401||e.status===403||isQuotaError(e))break;}}
+throw lastErr||new Error('Gemini চলল না');}
+function vpWavB64(samples,rate){const buf=new ArrayBuffer(44+samples.length*2),v=new DataView(buf);
+const wstr=(o,t)=>{for(let i=0;i<t.length;i++)v.setUint8(o+i,t.charCodeAt(i));};
+wstr(0,'RIFF');v.setUint32(4,36+samples.length*2,true);wstr(8,'WAVEfmt ');v.setUint32(16,16,true);
+v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,rate,true);v.setUint32(28,rate*2,true);
+v.setUint16(32,2,true);v.setUint16(34,16,true);wstr(36,'data');v.setUint32(40,samples.length*2,true);
+for(let i=0;i<samples.length;i++)v.setInt16(44+i*2,Math.max(-32768,Math.min(32767,Math.round(samples[i]*32767))),true);
+const bytes=new Uint8Array(buf);let bin='';const CH=32768;
+for(let i=0;i<bytes.length;i+=CH)bin+=String.fromCharCode.apply(null,bytes.subarray(i,i+CH));
+return btoa(bin);}
+async function vpAiDecodeFileAudio(file){
+const AC=window.AudioContext||window.webkitAudioContext;
+if(!AC)throw new Error('এই ফোনে অডিও খোলা যায়নি');
+const ctx=new AC();
+try{const buf=await file.arrayBuffer();const ab=await ctx.decodeAudioData(buf);
+const rate=ab.sampleRate,ch=ab.numberOfChannels,len=ab.length;
+const mono=new Float32Array(len);
+for(let c=0;c<ch;c++){const d=ab.getChannelData(c);for(let i=0;i<len;i++)mono[i]+=d[i]/ch;}
+return{mono:mono,rate:rate,dur:ab.duration};}
+finally{try{ctx.close();}catch(e){}}}
+function vpAiFileChunkB64(dec,start,dur){
+const rate=16000,outLen=Math.floor(dur*rate),out=new Float32Array(outLen);
+const startSample=Math.floor(start*dec.rate);
+for(let i=0;i<outLen;i++){const pos=startSample+i*dec.rate/rate;const i0=Math.floor(pos);
+if(i0>=dec.mono.length)break;const i1=Math.min(dec.mono.length-1,i0+1),f=pos-i0;
+out[i]=dec.mono[i0]+(dec.mono[i1]-dec.mono[i0])*f;}
+return vpWavB64(out,rate);}
+async function vpCcAiExtract(){
+$('vpCcMenu').style.display='none';
+if(vpAiSubBusy){vpAiSubRun++;vpAiSubBusy=false;toast('⏹ AI সাবটাইটেল বের করা বন্ধ করা হয়েছে — যতটুকু হয়েছে সেভ আছে');return;}
+const x=vpFiles[vpIdx],v=vpEl();
+if(!x||vpIdx<0){toast('আগে একটা ভিডিও চালাও, তারপর AI সাবটাইটেল বের করো',9000);return;}
+if(!vpAiKey()){toast('Gemini key সেভ নেই — Settings → API ঘরে key বসিয়ে সেভ করো, তারপর আবার চাপ দাও',10000);return;}
+const path=(x.lib&&x.lib.path)||'',uri=(x.lib&&x.lib.uri)||'';
+const MS=msPlugin();
+let dec=null;
+if(!path&&!uri){
+if(x.file&&x.file.size<=90*1048576){toast('🤖 ভিডিওর শব্দ খুলছি… একটু অপেক্ষা করো',12000);
+try{dec=await vpAiDecodeFileAudio(x.file);}
+catch(e){toast('এই ফাইলের শব্দ খোলা যায়নি — ফোনের ভিডিও তালিকা (অনুমতি দিয়ে) থেকে চালিয়ে আবার চেষ্টা করো, অথবা সাবটাইটেল ফাইল বেছে নাও',12000);return;}}
+else{toast('বড় ফাইল বেছে নেওয়া হয়েছে বলে সরাসরি শব্দ বের করা যাচ্ছে না — ফোনের ভিডিও তালিকা থেকে এই ভিডিওটা চালিয়ে আবার চাপ দাও (তাহলে হবে), অথবা সাবটাইটেল ফাইল বেছে নাও',12000);return;}}
+else if(!MS||!MS.audioChunk){toast('এই সংস্করণে কথা থেকে সাবটাইটেল বের করা নেই — অ্যাপ আপডেট করো',9000);return;}
+let duration=(v&&isFinite(v.duration)&&v.duration>0)?v.duration:(x.dur||(x.lib&&x.lib.dur)||(dec&&dec.dur)||0);
+if(!duration){toast('ভিডিওটা একটু চলতে দাও (সময় বোঝা গেলে) তারপর আবার চাপ দাও',9000);return;}
+let chunkSec=duration<=1800?60:duration<=5400?120:180;
+let total=Math.ceil(duration/chunkSec);
+if(total>60){chunkSec=Math.ceil(duration/60);total=Math.ceil(duration/chunkSec);}
+const run=++vpAiSubRun;vpAiSubBusy=true;
+const acc=[];let skipped=0,stopped='';
+toast('🤖 কথা শুনে বাংলা সাবটাইটেল বের হচ্ছে — মোট '+vpBn(total)+' অংশ। বন্ধ করতে আবার একই বাটনে চাপ দাও',10000);
+try{
+for(let i=0;i<total;i++){
+if(run!==vpAiSubRun){stopped='cancel';break;}
+const start=i*chunkSec,dur=Math.min(chunkSec,duration-start);
+vpAiStatus('🤖 AI সাবটাইটেল বের হচ্ছে… অংশ '+vpBn(i+1)+'/'+vpBn(total)+' ('+vpBn(Math.round(i/total*100))+'%) — বন্ধ করতে আবার বাটনে চাপ দাও');
+let b64='',base=start,clipSec=dur;
+try{
+if(dec){b64=vpAiFileChunkB64(dec,start,dur);}
+else{const r=await MS.audioChunk({path:path,uri:uri,start:start,dur:dur});
+if(r&&r.duration&&r.duration>duration+5&&i===0){/* আসল দৈর্ঘ্য বেশি হলে তালিকা বাড়াও */}
+if(!r||r.empty||!r.data){skipped++;continue;}
+b64=r.data;base=(typeof r.base==='number')?r.base:start;clipSec=r.seconds||dur;}
+let cuesRel=null,lastErr=null;
+for(let attempt=0;attempt<2&&!cuesRel;attempt++){
+try{cuesRel=await vpGeminiAudioCues(b64,'audio/wav',clipSec);}
+catch(e){lastErr=e;if(isQuotaError(e)||e.status===400||e.status===401||e.status===403)throw e;
+if(attempt===0)await new Promise(r2=>setTimeout(r2,1500));}}
+if(!cuesRel)throw lastErr||new Error('AI উত্তর আসেনি');
+cuesRel.forEach(c=>acc.push({a:base+c.a,b:base+c.b,t:c.t}));
+acc.sort((p,q)=>p.a-q.a);
+if(acc.length){vpSetSubtitle(acc.slice(),'✅ AI বাংলা সাবটাইটেল (কথা থেকে): '+vpBn(acc.length)+' লাইন · অংশ '+vpBn(i+1)+'/'+vpBn(total));
+vpAiSubCacheSave(acc,'✅ AI বাংলা সাবটাইটেল (কথা থেকে): '+x.name);}
+}
+catch(e){
+if(run!==vpAiSubRun){stopped='cancel';break;}
+if(isQuotaError(e)||e.status===400||e.status===401||e.status===403||/NO_AUDIO_TRACK|AUDIO_CODEC_UNSUPPORTED|NO_SOURCE/.test(String(e.message||e))){
+stopped=vpAiErrBn(e);break;}
+skipped++;console.warn('AI subtitle chunk',i,e);}
+}
+}
+finally{if(run===vpAiSubRun)vpAiSubBusy=false;}
+if(stopped==='cancel'){vpStatus('');return;}
+if(acc.length){vpSetSubtitle(acc.slice(),'✅ AI বাংলা সাবটাইটেল (কথা থেকে): '+x.name+' ('+vpBn(acc.length)+' লাইন)');
+vpAiSubCacheSave(acc,'✅ AI বাংলা সাবটাইটেল (কথা থেকে): '+x.name);
+vpStatus('');
+toast(stopped?('⚠️ '+stopped+' এখন পর্যন্ত '+vpBn(acc.length)+' লাইন সাবটাইটেল এসেছে'):('✅ কথা থেকে বাংলা সাবটাইটেল তৈরি — '+vpBn(acc.length)+' লাইন'+(skipped?' ('+vpBn(skipped)+' অংশ বাদ গেছে)':'')),12000);}
+else{vpStatus('');toast(stopped?('⚠️ '+stopped):'কথা পাওয়া গেল না — ভিডিওতে কথা আছে কি না দেখো, শব্দ খুব কম হলে AI ধরতে পারে না। সাবটাইটেল ফাইল থাকলে সেটা বেছে নাও',12000);}}
+async function vpCcAiTranslate(){
+$('vpCcMenu').style.display='none';
+if(vpAiSubBusy){vpAiSubRun++;vpAiSubBusy=false;toast('⏹ AI সাবটাইটেল বন্ধ করা হয়েছে — যতটুকু হয়েছে সেভ আছে');return;}
+if(!vpCues.length){return vpCcAiExtract();} /* ফাইল না থাকলে কথা থেকে বের করো */
+if(!vpAiKey()){toast('Gemini key সেভ নেই — Settings → API ঘরে key বসিয়ে সেভ করো, তারপর আবার চাপ দাও',10000);return;}
+const run=++vpAiSubRun;vpAiSubBusy=true;
+const srcLabel=vpSubLabel.replace(/^✅ (সাবটাইটেল|AI বাংলা অনুবাদ): /,'');
+toast('🤖 সাবটাইটেল বাংলায় অনুবাদ হচ্ছে… মোট '+vpBn(vpCues.length)+' লাইন। বন্ধ করতে আবার বাটনে চাপ দাও',10000);
+try{const out=vpCues.map(c=>({...c}));let changed=0;
+for(let i=0;i<out.length;i+=40){
+if(run!==vpAiSubRun){toast('⏹ অনুবাদ বন্ধ — আগের সাবটাইটেলই থাকল');return;}
+const chunk=out.slice(i,i+40);
+vpAiStatus('🤖 অনুবাদ হচ্ছে… '+vpBn(Math.min(i+40,out.length))+'/'+vpBn(out.length)+' লাইন');
+const prompt='Translate each numbered subtitle line to natural, simple Bengali. The lines may be Chinese, English or another language. Reply ONLY with the same numbers, one per line, format "1. text". Keep line breaks inside a subtitle as " / ". Do not skip any number.\n\n'
 +chunk.map((c,j)=>(j+1)+'. '+c.t.replace(/\n/g,' / ')).join('\n');
 const text=await geminiChatText(prompt);
-text.split('\n').forEach(line=>{const m=line.match(/^\s*(\d+)[.)]\s*(.+)$/);
-if(m&&chunk[+m[1]-1])chunk[+m[1]-1].t=m[2].replace(/\s*\/\s*/g,'\n');});}
-vpSetSubtitle(out,'✅ AI বাংলা অনুবাদ: '+vpSubLabel.replace(/^✅ সাবটাইটেল: /,''));
-toast('✅ সাবটাইটেল বাংলায় অনুবাদ হয়েছে');}
-catch(e){toast('AI অনুবাদ হয়নি ('+e.message+') — ইন্টারনেট/key দেখো',9000);}}
+text.split('\n').forEach(line=>{const m=line.match(/^\s*(\d+)\s*[.):\-]\s*(.+)$/);
+if(m&&chunk[+m[1]-1]&&m[2].trim()&&chunk[+m[1]-1].t!==m[2].trim()){chunk[+m[1]-1].t=m[2].replace(/\s*\/\s*/g,'\n');changed++;}});
+vpSetSubtitle(out.slice(),'🤖 অনুবাদ হচ্ছে… '+vpBn(Math.min(i+40,out.length))+'/'+vpBn(out.length)+' লাইন');}
+if(!changed){toast('অনুবাদে কোনো লাইন বদলায়নি — সাবটাইটেলটা আগেই বাংলায় হতে পারে, অথবা AI উত্তর ঠিকমতো আসেনি। আবার চেষ্টা করো',10000);return;}
+vpSetSubtitle(out,'✅ AI বাংলা অনুবাদ: '+srcLabel);
+vpAiSubCacheSave(out,'✅ AI বাংলা অনুবাদ: '+srcLabel);
+vpStatus('');toast('✅ সাবটাইটেল বাংলায় অনুবাদ হয়েছে ('+vpBn(changed)+' লাইন)');}
+catch(e){vpStatus('');toast('⚠️ '+vpAiErrBn(e),12000);}
+finally{if(run===vpAiSubRun)vpAiSubBusy=false;}}
+
 /* ---- music player ---- */
 let muFiles=[],muIdx=-1,muShuffle=false,muRepeat=false,muScrub=false;
 function muAll(){return [...vpLibSongs.map(x=>({name:x.name,size:x.size,url:vpSrcOf(x),dur:x.dur||0,artist:x.artist||'',folder:x.folder,lib:x})),...muFiles];}
