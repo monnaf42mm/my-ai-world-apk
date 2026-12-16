@@ -1,6 +1,8 @@
 package com.monnaf.myaiworld;
 
 import android.Manifest;
+import android.app.Activity;
+import android.content.Intent;
 import android.content.ContentUris;
 import android.content.pm.PackageManager;
 import android.database.Cursor;
@@ -9,9 +11,11 @@ import android.media.AudioFormat;
 import android.media.MediaCodec;
 import android.media.MediaExtractor;
 import android.media.MediaFormat;
+import android.media.MediaMetadataRetriever;
 import android.net.Uri;
 import android.os.Build;
 import android.provider.MediaStore;
+import android.provider.OpenableColumns;
 import android.util.Base64;
 import android.util.Size;
 
@@ -23,7 +27,10 @@ import com.getcapacitor.JSObject;
 import com.getcapacitor.Plugin;
 import com.getcapacitor.PluginCall;
 import com.getcapacitor.PluginMethod;
+import com.getcapacitor.annotation.ActivityCallback;
 import com.getcapacitor.annotation.CapacitorPlugin;
+
+import androidx.activity.result.ActivityResult;
 
 import java.io.ByteArrayOutputStream;
 import java.io.File;
@@ -375,6 +382,153 @@ public class MediaScanPlugin extends Plugin {
                 try { codec.release(); } catch (Exception ignored) {}
             }
             try { ex.release(); } catch (Exception ignored) {}
+        }
+    }
+
+    // v9.3: native document picker. A WebView <input type=file> only gives JS
+    // a Blob (no path/URI), so audioChunk/frameChunk cannot reach large picked
+    // files. ACTION_OPEN_DOCUMENT returns a content URI (persistable read
+    // grant) that MediaExtractor/MediaMetadataRetriever can open directly,
+    // however large the file is.
+    @PluginMethod
+    public void pickVideo(PluginCall call) {
+        Intent intent = new Intent(Intent.ACTION_OPEN_DOCUMENT);
+        intent.addCategory(Intent.CATEGORY_OPENABLE);
+        intent.setType("video/*");
+        intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION
+            | Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION);
+        startActivityForResult(call, intent, "pickVideoResult");
+    }
+
+    @ActivityCallback
+    private void pickVideoResult(PluginCall call, ActivityResult result) {
+        if (call == null) return;
+        if (result.getResultCode() != Activity.RESULT_OK
+                || result.getData() == null || result.getData().getData() == null) {
+            call.reject("PICK_CANCELLED");
+            return;
+        }
+        Uri uri = result.getData().getData();
+        try {
+            getContext().getContentResolver().takePersistableUriPermission(
+                uri, Intent.FLAG_GRANT_READ_URI_PERMISSION);
+        } catch (Exception ignored) {}
+        String name = "video";
+        long size = 0;
+        try (Cursor c = getContext().getContentResolver().query(
+                uri, null, null, null, null)) {
+            if (c != null && c.moveToFirst()) {
+                int ni = c.getColumnIndex(OpenableColumns.DISPLAY_NAME);
+                int si = c.getColumnIndex(OpenableColumns.SIZE);
+                if (ni >= 0 && !c.isNull(ni)) name = c.getString(ni);
+                if (si >= 0 && !c.isNull(si)) size = c.getLong(si);
+            }
+        } catch (Exception ignored) {}
+        double duration = 0;
+        MediaMetadataRetriever mmr = new MediaMetadataRetriever();
+        try {
+            mmr.setDataSource(getContext(), uri);
+            String d = mmr.extractMetadata(
+                MediaMetadataRetriever.METADATA_KEY_DURATION);
+            if (d != null) duration = Long.parseLong(d) / 1000.0;
+        } catch (Exception ignored) {
+        } finally {
+            try { mmr.release(); } catch (Exception ignored) {}
+        }
+        JSObject ret = new JSObject();
+        ret.put("uri", uri.toString());
+        ret.put("name", name);
+        ret.put("size", size);
+        ret.put("duration", duration);
+        call.resolve(ret);
+    }
+
+    // v9.3: OCR of burnt-in subtitles. Return bottom-half frames (JPEG b64)
+    // every `step` seconds inside [start, start+dur) so JS can send them to
+    // Gemini vision, which reads the on-screen subtitle text and translates
+    // it to Bengali. Works for library files and native-picked URIs alike.
+    @PluginMethod
+    public void frameChunk(PluginCall call) {
+        String path = call.getString("path", "");
+        String uri = call.getString("uri", "");
+        double start = call.getDouble("start", 0.0);
+        double dur = call.getDouble("dur", 60.0);
+        double step = call.getDouble("step", 3.0);
+        new Thread(() -> {
+            try {
+                call.resolve(extractFrames(path, uri, start, dur, step));
+            } catch (Exception e) {
+                String m = e.getMessage();
+                call.reject(m == null || m.isEmpty() ? "FRAME_EXTRACT_FAILED" : m);
+            }
+        }).start();
+    }
+
+    private JSObject extractFrames(String path, String uriS,
+            double start, double dur, double step) throws Exception {
+        if (dur <= 0) dur = 60;
+        if (dur > 180) dur = 180;
+        if (step < 1) step = 1;
+        if (start < 0) start = 0;
+        MediaMetadataRetriever mmr = new MediaMetadataRetriever();
+        try {
+            if (path != null && !path.isEmpty() && new File(path).exists()) {
+                mmr.setDataSource(path);
+            } else if (uriS != null && !uriS.isEmpty()) {
+                mmr.setDataSource(getContext(), Uri.parse(uriS));
+            } else {
+                throw new Exception("NO_SOURCE");
+            }
+            double duration = 0;
+            String d = mmr.extractMetadata(
+                MediaMetadataRetriever.METADATA_KEY_DURATION);
+            if (d != null) duration = Long.parseLong(d) / 1000.0;
+            JSArray frames = new JSArray();
+            for (double t = start; t < start + dur; t += step) {
+                if (duration > 0 && t >= duration) break;
+                Bitmap bmp = null;
+                try {
+                    bmp = mmr.getFrameAtTime((long) (t * 1000000.0),
+                        MediaMetadataRetriever.OPTION_CLOSEST);
+                } catch (Exception ignored) {}
+                if (bmp == null) {
+                    try {
+                        bmp = mmr.getFrameAtTime((long) (t * 1000000.0),
+                            MediaMetadataRetriever.OPTION_CLOSEST_SYNC);
+                    } catch (Exception ignored) {}
+                }
+                if (bmp == null) continue;
+                int w = bmp.getWidth(), h = bmp.getHeight();
+                // Burnt-in subtitles sit in the bottom half; crop to it so
+                // the text is larger for OCR and the JPEG stays small.
+                int cropY = (int) (h * 0.45);
+                Bitmap crop = Bitmap.createBitmap(bmp, 0, cropY, w, h - cropY);
+                if (crop != bmp) bmp.recycle();
+                int targetW = Math.min(960, crop.getWidth());
+                if (crop.getWidth() > targetW) {
+                    int targetH = Math.max(1,
+                        crop.getHeight() * targetW / crop.getWidth());
+                    Bitmap scaled = Bitmap.createScaledBitmap(
+                        crop, targetW, targetH, true);
+                    if (scaled != crop) crop.recycle();
+                    crop = scaled;
+                }
+                ByteArrayOutputStream out = new ByteArrayOutputStream();
+                crop.compress(Bitmap.CompressFormat.JPEG, 72, out);
+                crop.recycle();
+                JSObject fr = new JSObject();
+                fr.put("t", t);
+                fr.put("data", Base64.encodeToString(
+                    out.toByteArray(), Base64.NO_WRAP));
+                frames.put(fr);
+            }
+            JSObject ret = new JSObject();
+            ret.put("frames", frames);
+            ret.put("duration", duration);
+            ret.put("empty", frames.length() == 0);
+            return ret;
+        } finally {
+            try { mmr.release(); } catch (Exception ignored) {}
         }
     }
 
