@@ -103,7 +103,7 @@ img.gthumb{display:block}
  <div class="heroTop"><span class="online"><i></i>Online</span><span id="charFace"></span></div>
  <div class="bubble"><h3 id="charTitle"></h3><p id="charSay">আসসালামু আলাইকুম 💜 কেমন আছো?</p></div></div>
  <div class="wave"><span style="animation-delay:0.00s"></span><span style="animation-delay:0.07s"></span><span style="animation-delay:0.14s"></span><span style="animation-delay:0.21s"></span><span style="animation-delay:0.28s"></span><span style="animation-delay:0.35s"></span><span style="animation-delay:0.42s"></span><span style="animation-delay:0.49s"></span><span style="animation-delay:0.56s"></span><span style="animation-delay:0.63s"></span><span style="animation-delay:0.70s"></span><span style="animation-delay:0.77s"></span><span style="animation-delay:0.84s"></span><span style="animation-delay:0.91s"></span><span style="animation-delay:0.98s"></span><span style="animation-delay:1.05s"></span><span style="animation-delay:1.12s"></span><span style="animation-delay:1.19s"></span><span style="animation-delay:1.26s"></span><span style="animation-delay:1.33s"></span><span style="animation-delay:1.40s"></span><span style="animation-delay:1.47s"></span><span style="animation-delay:1.54s"></span><span style="animation-delay:1.61s"></span><span style="animation-delay:1.68s"></span><span style="animation-delay:1.75s"></span></div>
- <div class="heroBtns"><button class="ghost" onclick="show('chat')">💬 <span data-t="chat"></span></button><button class="act micBtn" onclick="greetChar()">🎤<br><span data-t="talk"></span></button><button class="ghost" onclick="show('settings')" data-t="charSel"></button></div></div>
+ <div class="heroBtns"><button class="ghost" onclick="show('chat')">💬 <span data-t="chat"></span></button><button class="act micBtn" onclick="voiceTalk()">🎤<br><span data-t="talk"></span></button><button class="ghost" onclick="show('settings')" data-t="charSel"></button></div></div>
  <div class="grid" id="homeGrid"></div>
  <div class="card"><h3 data-t="caption"></h3><p id="capText"></p><div class="row"><button class="act" onclick="newCaption()" data-t="another"></button><button class="ghost" onclick="copyCap()" data-t="copy"></button>
  <select id="capType" style="width:auto"><option value="sad">😔 দুঃখের</option><option value="mot">🔥 অনুপ্রেরণা</option><option value="isl">🌙 ইসলামিক</option></select></div></div>
@@ -190,7 +190,7 @@ img.gthumb{display:block}
 <section id="s-downloads" class="screen"><div class="card"><h3>⬇️ <span data-t="downloads"></span></h3><p class="small">ডাউনলোড করা ফাইল থাকবে: Internal Storage → My AI World → অফলাইন। Telegram থেকে ডাউনলোড: ফোল্ডার ট্যাব → Telegram-এর ফাইল।</p><div id="dlList"></div></div></section>
 
 <section id="s-chat" class="screen"><div class="card"><h3 id="chatTitle"></h3><div id="chatlog"></div>
-<div class="row"><input id="chatIn" style="flex:1" placeholder="লিখো..."><button class="act" onclick="sendChat()">➤</button></div>
+<div class="row"><button class="act" id="chatMic" onclick="startListening()" title="মাইক">🎤</button><input id="chatIn" style="flex:1" placeholder="লিখো বা মাইকে বলো..." onkeydown="if(event.key=='Enter')sendChat()"><button class="act" onclick="sendChat()">➤</button></div><p class="small" id="listenStatus"></p>
 <label class="small">⭐ ফেভারিট কথা</label><div class="row"><input id="favIn" style="flex:1" placeholder="পছন্দের কথা লিখো"><button class="ghost" onclick="addFav()" data-t="save"></button></div><div id="favList" class="small"></div></div></section>
 
 <section id="s-settings" class="screen">
@@ -204,8 +204,8 @@ img.gthumb{display:block}
 <div class="card"><h3>🔊 ভয়েস টেস্ট</h3><button class="act" onclick="voiceTest()">▶ ভয়েস টেস্ট করো</button><p class="small" id="voiceStatus">এখনো চেক হয়নি</p><p class="small">ℹ️ ফোনের বাংলা ভয়েস ছেলে কণ্ঠের হলে পিচ বাড়িয়ে মেয়ে-মতো করা হয়েছে। আসল সুন্দর মেয়ে ভয়েস Azure/Gemini key দিলে পাওয়া যাবে।</p></div>
 <div class="card"><h3>🗣️ <span data-t="voices"></span></h3><div id="voiceList"></div></div>
 <div class="card"><h3>🔑 API</h3><input id="gemKey" type="password" autocomplete="off" placeholder="Gemini API key (নিজের, অ্যাপেই থাকবে)"><input id="tgId" type="password" autocomplete="off" placeholder="Telegram api_id"><input id="tgHash" type="password" autocomplete="off" placeholder="Telegram api_hash">
-<button class="act" onclick="saveKeys()" data-t="save"></button><p class="small">key কখনো চ্যাটে দিও না, শুধু অ্যাপে বসাও।</p></div>
-<div class="card"><h3>ℹ️ My AI World v1.8</h3><button class="act" onclick="window.open('https://github.com/monnaf42mm/my-ai-world-apk/releases','_blank')" data-t="update"></button></div>
+<button class="act" onclick="saveKeys()" data-t="save"></button><p class="small">key কখনো চ্যাটে দিও না, শুধু অ্যাপে বসাও।</p><p class="small">🤖 <b>আসল AI উত্তর পেতে ফ্রি Gemini key:</b><br>১. ব্রাউজারে <b>aistudio.google.com/apikey</b> খোলো<br>২. Google অ্যাকাউন্টে লগইন করো<br>৩. <b>Create API key</b> চাপ দাও<br>৪. keyটা কপি করে ওপরের ঘরে বসিয়ে সেভ করো<br>key ছাড়াও অফলাইন উত্তর চলবে।</p><button class="ghost" onclick="window.open('https://aistudio.google.com/apikey','_blank')">🔑 ফ্রি Gemini key নাও</button></div>
+<div class="card"><h3>ℹ️ My AI World v1.9</h3><button class="act" onclick="window.open('https://github.com/monnaf42mm/my-ai-world-apk/releases','_blank')" data-t="update"></button></div>
 </section>
 </main>
 <div id="galModal"><div class="row" style="justify-content:space-between"><b id="galModalTitle" style="word-break:break-all"></b><button class="ghost" onclick="closeGalModal()">✖ বন্ধ</button></div><div id="galModalBody" style="display:flex;flex-direction:column;flex:1"></div><p class="small" id="galModalStatus"></p><div class="row"><button class="act" id="galModalDl">⬇️ ডাউনলোড</button></div></div>
@@ -299,12 +299,69 @@ const REPLIES=[['তুমি আমার কাছে অনেক প্র�
 ['আরে বন্ধু! বলো কি খবর?','চলো গেম খেলি বা গল্প করি!'],
 ['এক দেশে এক রাজা ছিল... আরেকটা গল্প শুনবে?'],
 ['দলিল নম্বর, দাগ, মৌজা — যা জানতে চাও বলো। জমি মাপতে দলিল ট্যাবে যাও।']];
-function addMsg(txt,me){$('chatlog').innerHTML+=`<div class="msg ${me?'me':''}">${txt}</div>`;$('chatlog').scrollTop=99999;}
-async function sendChat(){const q=$('chatIn').value.trim();if(!q)return;$('chatIn').value='';addMsg(q,1);
+function addMsg(txt,me){$('chatlog').innerHTML+=`<div class="msg ${me?'me':''}">${esc(txt).replace(/\n/g,'<br>')}</div>`;$('chatlog').scrollTop=99999;}
+function has(q,arr){return arr.some(w=>q.includes(w));}
+function nextPrayerText(){try{const adj=+($('pAdj')?$('pAdj').value:0)||0;const now=new Date();const cur=now.getHours()*60+now.getMinutes();const nxt=PRAY.find(p=>{const[h,m]=adjTime(p[1],adj).split(':').map(Number);return h*60+m>cur;})||PRAY[0];return 'পরের নামাজ '+nxt[0]+', সময় '+adjTime(nxt[1],adj)+'। সব সময়: '+PRAY.map(p=>p[0]+' '+adjTime(p[1],adj)).join(', ')+'।';}catch(e){return 'ইসলামিক ট্যাবে নামাজের সময় দেখো।';}}
+function offlineReply(qRaw){const q=qRaw.toLowerCase();const nm=userName();const dear=charIdx==0?'💗 ':'';
+/* actions: open screens by voice */
+const openWords=['খোলো','খুলো','যাও','দেখাও','open','চালু'];
+if(has(q,['থিম বদল','থিম পাল্ট','theme change'])){const cur=store.get('theme',0);const nx=(cur+1)%THEMES.length;setTheme(nx);return{text:'থিম বদলে দিলাম — এখন '+THEMES[nx][0]+' থিম। কেমন লাগছে?'};}
+const screens=[['games',['গেম','খেলা','game']],['islamic',['ইসলামিক','নামাজের পেজ','কোরআন']],['folders',['ফোল্ডার','গ্যালারি','সব আপলোড']],['upload',['আপলোড']],['settings',['সেটিংস','settings']],['dolil',['দলিল']],['home',['হোম','বাড়ি']],['health',['স্বাস্থ্য']],['profile',['প্রোফাইল']],['video',['আমার ভিডিও']]];
+for(const[scr,words]of screens){if(has(q,words)&&has(q,openWords.concat(['পেজ','ট্যাব']))){show(scr);return{text:'খুলে দিলাম, দেখো।'};}}
+if(has(q,['আসসালামু','সালাম','হাই','হ্যালো','hello','hi']))return{text:'ওয়ালাইকুমুস সালাম'+(nm?', '+nm:'')+'! '+CHARS[charIdx][2]+' বলো, কি করতে চাও?'};
+if(has(q,['কেমন আছো','কেমন আছ','how are']))return{text:'আলহামদুলিল্লাহ, আমি ভালো আছি '+dear+'তুমি কেমন আছো? খাওয়া-ঘুম ঠিক আছে তো?'};
+if(has(q,['তোমার নাম','নাম কি','নাম কী']))return{text:'আমার নাম '+charName()+'। সেটিংস থেকে আমার নাম বদলাতেও পারো।'};
+if(has(q,['আমার নাম']))return{text:nm?('তোমার নাম '+nm+', আমি মনে রেখেছি।'):'তুমি এখনো প্রোফাইলে নাম বসাওনি। প্রোফাইলে নাম বসালে আমি নাম ধরে ডাকব।'};
+if(has(q,['কয়টা বাজে','কয়টা বাজ','সময় কত','এখন সময়','time'])){const d=new Date();return{text:'এখন সময় '+d.toLocaleTimeString('bn-BD',{hour:'numeric',minute:'2-digit'})+'।'};}
+if(has(q,['আজ কি বার','তারিখ','কত তারিখ','date'])){const d=new Date();return{text:'আজ '+d.toLocaleDateString('bn-BD',{weekday:'long',day:'numeric',month:'long',year:'numeric'})+'।'};}
+if(has(q,['নামাজ','আজান','ওয়াক্ত','ফজর','যোহর','আসর','মাগরিব','এশা']))return{text:nextPrayerText()+' ইসলামিক ট্যাবে হিসাবও রাখতে পারো।'};
+if(has(q,['ক্যাপশন'])){const all=[].concat(CAPS.sad,CAPS.mot,CAPS.isl);return{text:'তোমার জন্য ক্যাপশন: '+all[Math.floor(Math.random()*all.length)]};}
+if(has(q,['গল্প']))return{text:'এক গ্রামে এক ছোট্ট ছেলে ছিল, সে প্রতিদিন সরিষা ক্ষেতের পাশ দিয়ে হাঁটত আর বড় স্বপ্ন দেখত। একদিন সে বুঝল, স্বপ্ন পূরণ হয় ধৈর্য আর পরিশ্রমে। সেদিন থেকে সে আর হাল ছাড়েনি। 💛 আরেকটা গল্প শুনবে?'};
+if(has(q,['ভালোবাস','ভালবাস','প্রেম','love']))return{text:charIdx==0?'আমিও তোমাকে অনেক ভালোবাসি 💗 সবসময় তোমার পাশে আছি।':'ভালোবাসা মানে যত্ন আর সম্মান। প্রিয় মানুষের পাশে থেকো।'};
+if(has(q,['ঘুম','ঘুমাবো','ঘুম পাচ্ছে']))return{text:'ঘুমানোর আগে ফোনটা রেখে দাও, ওজু করে আয়াতুল কুরসি পড়ে ঘুমাও। রাত ১টার মধ্যে ঘুমানোর চেষ্টা করো। শুভ রাত্রি 🌙'};
+if(has(q,['খাবার','খেয়েছি','খাইনি','ক্ষুধা','খেতে']))return{text:'সময়মতো খেয়ে নিও, পানি বেশি খাও। খালি পেটে থেকো না কিন্তু!'};
+if(has(q,['অসুখ','জ্বর','ব্যথা','মাথা','শরীর খারাপ']))return{text:'আল্লাহ তোমাকে সুস্থ করুন। পানি খাও, বিশ্রাম নাও। জ্বর বা ব্যথা বেশি হলে অবশ্যই ডাক্তার দেখাও — আমি শুধু সাধারণ পরামর্শ দিতে পারি।'};
+if(has(q,['দলিল','জমি','খতিয়ান','দাগ','মৌজা','শতাংশ','কাঠা','বিঘা']))return{text:'দলিল-জমির জন্য দলিল ট্যাব খুলে দিচ্ছি — ওখানে জমি মাপা আর ৩৫ ধরনের দলিলের তালিকা আছে।',action:'dolil'};
+if(has(q,['আপলোড','ফাইল রাখ','ছবি রাখ','ভিডিও রাখ']))return{text:'আপলোড ট্যাবে ফাইল বেছে ফোল্ডার দিয়ে তালিকায় যোগ করলেই Telegram-এ উঠে যাবে, আনলিমিটেড।',action:'upload'};
+if(has(q,['ধন্যবাদ','থ্যাংক']))return{text:'তোমাকেও ধন্যবাদ '+dear+'আর কিছু লাগলে বলো।'};
+if(has(q,['বিদায়','আল্লাহ হাফেজ','বাই']))return{text:'আল্লাহ হাফেজ! নিজের যত্ন নিও, আবার কথা হবে ইনশাআল্লাহ।'};
+if(has(q,['কে তুমি','তুমি কে']))return{text:CHARS[charIdx][2]};
+if(has(q,['কি করতে পারো','কী করতে পারো','কি পারো']))return{text:'আমি কথা বলতে পারি, নামাজের সময় বলতে পারি, গেম-ফোল্ডার-সেটিংস খুলতে পারি, থিম বদলাতে পারি, ক্যাপশন-গল্প দিতে পারি। বলো: "গেমস খোলো" বা "নামাজের সময় কত?"'};
+const arr=REPLIES[charIdx];return{text:arr[Math.floor(Math.random()*arr.length)]+' (আসল AI উত্তরের জন্য সেটিংসে ফ্রি Gemini key বসাও)'};}
+async function handleUserText(q){q=(q||'').trim();if(!q)return;addMsg(q,1);const cs=$('charSay');if(cs)cs.textContent='তুমি: '+q;
 const key=store.get('gemKey','');
-if(key){try{const r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key='+key,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({contents:[{parts:[{text:'তুমি '+charName()+'। বাংলায় উত্তর দাও: '+q}]}]})});
-const j=await r.json();const a=j.candidates[0].content.parts[0].text;addMsg(a);speak(a.slice(0,300));return;}catch(e){}}
-const arr=REPLIES[charIdx];const a=arr[Math.floor(Math.random()*arr.length)];addMsg(a);speak(a);}
+if(key){try{const r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key='+encodeURIComponent(key),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({contents:[{parts:[{text:'তুমি '+charName()+' ('+CHARS[charIdx][0]+')। বাংলায় ছোট করে, সালাম/ভদ্রভাবে উত্তর দাও। ব্যবহারকারীর নাম '+(userName()||'অজানা')+'। প্রশ্ন: '+q}]}]})});
+const j=await r.json();if(!r.ok||!j.candidates||!j.candidates[0])throw new Error((j.error&&j.error.message)||('HTTP '+r.status));
+const a=j.candidates[0].content.parts.map(p=>p.text||'').join('').trim();if(!a)throw new Error('খালি উত্তর');
+addMsg(a);if(cs)cs.textContent=a;speak(a.slice(0,400));return;}catch(e){toast('⚠️ Gemini চলল না: '+((e&&e.message)||e)+' — অফলাইন উত্তর দিচ্ছি');}}
+const rep=offlineReply(q);addMsg(rep.text);if(cs)cs.textContent=rep.text;speak(rep.text);if(rep.action)setTimeout(()=>show(rep.action),1200);}
+async function sendChat(){const q=$('chatIn').value.trim();if(!q)return;$('chatIn').value='';handleUserText(q);}
+/* voice input */
+let listening=false,greetedOnce=false;
+function setListenUI(txt){const e=$('listenStatus');if(e)e.textContent=txt;const b=$('chatMic');if(b)b.textContent=listening?'🔴':'🎤';}
+async function voiceTalk(){if(listening){const SR=window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.SpeechRecognition;if(SR)try{await SR.stop();}catch(e){}return;}
+if(!greetedOnce){greetedOnce=true;const s='আসসালামু আলাইকুম'+(userName()?', '+userName():'')+', কেমন আছো? বলো, আমি শুনছি।';$('charSay').textContent=s;await speak(s);}
+startListening();}
+async function startListening(){if(listening)return;
+const SR=window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.SpeechRecognition;
+if(!SR){toast('⚠️ মাইক প্লাগইন পাওয়া যায়নি — লিখে বলো');return;}
+try{const av=await SR.available();if(av&&av.available===false){toast('⚠️ এই ফোনে ভয়েস শোনার সুবিধা নেই');return;}}catch(e){}
+try{let perm=await SR.checkPermissions();if(!perm||perm.speechRecognition!=='granted'){perm=await SR.requestPermissions();}
+if(!perm||perm.speechRecognition!=='granted'){toast('🎤 মাইকের অনুমতি দাও, না হলে আমি শুনতে পারব না। ফোন সেটিংস > অ্যাপ > My AI World > অনুমতি > মাইক্রোফোন চালু করো।');setListenUI('মাইকের অনুমতি নেই');return;}}catch(e){toast('⚠️ অনুমতি চেক ব্যর্থ: '+((e&&e.message)||e));return;}
+listening=true;setListenUI('🎤 শুনছি... বলো');const cs=$('charSay');if(cs)cs.textContent='🎤 শুনছি... বলো';
+let partial='';
+try{await SR.removeAllListeners();}catch(e){}
+try{await SR.addListener('partialResults',d=>{if(d&&d.matches&&d.matches[0]){partial=d.matches[0];setListenUI('🎤 '+partial);if(cs)cs.textContent='🎤 '+partial;}});}catch(e){}
+const langs=['bn-BD','bn','en-US'];let finalText='',lastErr='';
+for(const lg of langs){try{const res=await SR.start({language:lg,maxResults:3,prompt:'বলো, আমি শুনছি',partialResults:true,popup:false});
+if(res&&res.matches&&res.matches[0]){finalText=res.matches[0];break;}
+if(partial){finalText=partial;break;}
+}catch(e){lastErr=(e&&e.message)||String(e);if(partial){finalText=partial;break;}
+if(/permission|denied/i.test(lastErr))break;}}
+listening=false;setListenUI('');
+try{await SR.removeAllListeners();}catch(e){}
+if(finalText){show('chat');handleUserText(finalText);}
+else{toast('🎤 কিছু শুনতে পাইনি'+(lastErr?(' ('+lastErr+')'):'')+' — আবার মাইকে চাপ দিয়ে স্পষ্ট করে বলো');if(cs)cs.textContent='কিছু শুনতে পাইনি, আবার বলো 🎤';}}
 function addFav(){const v=$('favIn').value.trim();if(!v)return;const f=store.get('favs',[]);f.push(v);store.set('favs',f);$('favIn').value='';renderFavs();}
 function renderFavs(){$('favList').innerHTML=store.get('favs',[]).map(f=>'⭐ '+f).join('<br>');}
 function askDolil(){charIdx=6;store.set('char',6);$('charSel').value=6;renderChar();show('chat');addMsg('আসসালামু আলাইকুম, দলিল-জমির কি জানতে চাও?');}
@@ -441,7 +498,7 @@ if(!id||!hash)throw new Error('API_ID_INVALID: api_id/api_hash সেভ নে�
 if(tgClient&&tgClient.apiId===id)return tgClient;
 const G=await loadGram();
 tgClient=new G.TelegramClient(new G.StringSession(store.get('tgSession','')||''),id,hash,
-{connectionRetries:3,requestRetries:3,useWSS:true,deviceModel:'My AI World',systemVersion:'Android',appVersion:'1.8',langCode:'bn',systemLangCode:'bn'});
+{connectionRetries:3,requestRetries:3,useWSS:true,deviceModel:'My AI World',systemVersion:'Android',appVersion:'1.9',langCode:'bn',systemLangCode:'bn'});
 return tgClient;}
 async function tgRefreshStatus(connect){try{
 if(!store.get('tgId','')||!store.get('tgHash','')){tgSetStatus('🔴 লগইন নেই — api_id/api_hash বসিয়ে লগইন করো');return;}
