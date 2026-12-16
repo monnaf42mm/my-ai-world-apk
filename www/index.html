@@ -1140,7 +1140,7 @@ body.focus .islCalToday{color:#064e3b}
 <button class="ghost" onclick="voiceTest()">▶ বর্তমান ক্যারেক্টার টেস্ট</button>
 <label class="row" style="gap:8px"><input type="checkbox" id="voiceLock" onchange="setVoiceLock(this.checked)" style="width:auto"> <span>🔒 একটা ভয়েস লক রাখো (বন্ধ থাকলে ক্যারেক্টার অনুযায়ী কণ্ঠ বদলাবে)</span></label>
 <p class="small" id="voiceStatus">এখনো চেক হয়নি</p>
-<p class="small">ℹ️ Gemini key থাকলে আসল Gemini কণ্ঠ চলবে। না চললে ঠিক কোন ভুল (HTTP নম্বরসহ) ওপরে বড় করে দেখাবে, তারপরই ফোনের ভয়েসে যাবে — চুপচাপ নয়।</p></div>
+<p class="small">ℹ️ Gemini key থাকলে আসল Gemini কণ্ঠ চলবে। না চললে ঠিক কোন ভুল ওপরে বড় করে দেখাবে (কোটা শেষ হলে সহজ বাংলায়) — চুপচাপ নয়। মেয়ে কণ্ঠ কখনো ছেলে কণ্ঠে বদলাবে না।</p><p class="small">💾 <b>ভয়েস ক্যাশ (কোটা বাঁচাতে):</b> ফ্রি Gemini কণ্ঠ দিনে সীমিত (প্রায় ১০ বার), তাই পরিচয়/টেস্ট/দোয়ার অডিও একবার শুনলে ক্যাশে থাকে — পরে একই কথা আবার বললে কোটা ছাড়াই ক্যাশ থেকে বাজে। নতুন কথা বলতে কোটা লাগবেই।</p><p class="small" id="ttsCacheStatus">ভয়েস ক্যাশ: চেক হচ্ছে…</p><button class="ghost" onclick="clearTtsCache()">🗑️ ভয়েস ক্যাশ মুছো</button></div>
 <div class="card"><h3>🗣️ <span data-t="voices"></span></h3><div id="voiceList"></div></div>
 <div class="card"><h3>🎤 মাইক ডায়াগনস্টিক</h3>
 <p class="small" id="micPermStatus">মাইকের অনুমতি: চেক হয়নি</p>
@@ -1151,7 +1151,7 @@ body.focus .islCalToday{color:#064e3b}
 <p class="small">হোম থেকে মাইকে বললেই সব হবে: "সূরা ফাতিহা পড়ো", "বুখারি ১ নম্বর হাদিস শোনাও", "সকালের দোয়া শোনাও", "আজানের সময় কত", "আবহাওয়া কেমন", "ভিডিও চালাও", "গান চালাও", "সাপ গেম খোলো", "ইসলামিক থিম করো", "প্রজাপতি এফেক্ট চালু করো", "জানাজা খোলো", "ক্যালেন্ডার খোলো", "জমি মাপা খোলো", "ফোল্ডার খোলো", "আপলোড খোলো", "প্রেমিকাকে ডাকো", "ক্যাপশন দাও", "গল্প শোনাও"। পড়া থামাতে লাল "পড়া বন্ধ করো" বাটন।</p></div>
 <div class="card"><h3>🔑 API</h3><input id="gemKey" type="password" autocomplete="off" placeholder="Gemini API key (নিজের, অ্যাপেই থাকবে)"><input id="tgId" type="password" autocomplete="off" placeholder="Telegram api_id"><input id="tgHash" type="password" autocomplete="off" placeholder="Telegram api_hash">
 <button class="act" onclick="saveKeys()" data-t="save"></button><p class="small">key কখনো চ্যাটে দিও না, শুধু অ্যাপে বসাও।</p><p class="small">🤖 <b>আসল AI উত্তর পেতে ফ্রি Gemini key:</b><br>১. ব্রাউজারে <b>aistudio.google.com/apikey</b> খোলো<br>২. Google অ্যাকাউন্টে লগইন করো<br>৩. <b>Create API key</b> চাপ দাও<br>৪. keyটা কপি করে ওপরের ঘরে বসিয়ে সেভ করো<br>key ছাড়াও অফলাইন উত্তর চলবে।</p><button class="ghost" onclick="window.open('https://aistudio.google.com/apikey','_blank')">🔑 ফ্রি Gemini key নাও</button></div>
-<div class="card"><h3>ℹ️ My AI World v6.8</h3><button class="act" onclick="window.open('https://github.com/monnaf42mm/my-ai-world-apk/releases','_blank')" data-t="update"></button></div>
+<div class="card"><h3>ℹ️ My AI World v6.9</h3><button class="act" onclick="window.open('https://github.com/monnaf42mm/my-ai-world-apk/releases','_blank')" data-t="update"></button></div>
 </section>
 </main>
 <div id="calModal"><div class="calHead"><b>📅 ক্যালেন্ডার</b><button class="ghost" onclick="closeCalendar()">✖ বন্ধ</button></div>
@@ -1193,7 +1193,7 @@ let tgChecked=false;
 let focusPref=store.get('focusMode',true);
 function setFocusPref(v){focusPref=!!v;store.set('focusMode',focusPref);applyFocus(cur);toast(focusPref?'🕌 কোরআন-হাদিস-দলিলে থিম বন্ধ থাকবে':'✨ সব পেজে থিম চলবে');}
 function applyFocus(s){const on=focusPref&&(s=='islamic'||s=='dolil');document.body.classList.toggle('focus',on);document.body.classList.toggle('focus-dolil',on&&s=='dolil');const c=$('focusMode');if(c)c.checked=focusPref;if(on){const fx=$('fx');if(fx)fx.innerHTML='';}else if(s=='home'){try{setFx();}catch(e){}}}
-function show(s){if(!backGuard&&s!==cur)pushHist();cur=s;applyFocus(s);document.body.classList.toggle('offHome',s!=='home');if((s=='upload'||s=='folders')&&!tgChecked){tgChecked=true;try{tgRefreshStatus(true);}catch(e){}}document.querySelectorAll('.screen').forEach(e=>e.classList.remove('on'));$('s-'+s).classList.add('on');renderNav();window.scrollTo(0,0);if(s=='folders')tgAllUploads(false);if(s=='islamic'){renderPrayer();loadQuran();renderHadithBooks();renderDuas();}if(s=='dolil'){closeSub('dolil');}if(s=='islamic'){closeSub('islamic');}if(char3dCtl)char3dCtl.setRunning(s=='home'&&char3dReady);if(s=='home')ensureChar3D();if(s=='settings'){try{updateMicDiag();}catch(e){}}if(s=='video'){try{vpCheckPermAndScan();}catch(e){}}try{updateTalkPill();}catch(e){}}
+function show(s){if(!backGuard&&s!==cur)pushHist();cur=s;applyFocus(s);document.body.classList.toggle('offHome',s!=='home');if((s=='upload'||s=='folders')&&!tgChecked){tgChecked=true;try{tgRefreshStatus(true);}catch(e){}}document.querySelectorAll('.screen').forEach(e=>e.classList.remove('on'));$('s-'+s).classList.add('on');renderNav();window.scrollTo(0,0);if(s=='folders')tgAllUploads(false);if(s=='islamic'){renderPrayer();loadQuran();renderHadithBooks();renderDuas();}if(s=='dolil'){closeSub('dolil');}if(s=='islamic'){closeSub('islamic');}if(char3dCtl)char3dCtl.setRunning(s=='home'&&char3dReady);if(s=='home')ensureChar3D();if(s=='settings'){try{updateMicDiag();}catch(e){}try{updateTtsCacheStatus();}catch(e){}}if(s=='video'){try{vpCheckPermAndScan();}catch(e){}}try{updateTalkPill();}catch(e){}}
 function charTap(){if(char3dCtl)charWave();else voiceTalk();}
 function renderHome(){const g=[['folders','📁'],['upload','⬆️'],['video','🎬','myVideo'],['downloads','⬇️']];
 $('homeGrid').innerHTML=g.map(x=>`<button class="gbtn" onclick="show('${x[0]}')"><span>${x[1]}</span>${t(x[2]||x[0])}</button>`).join('');}
@@ -1213,7 +1213,7 @@ function userName(){return store.get('profile',{}).name||'';}
 const CHAR_IMG=['character.webp','char-hujur.webp','char-doctor.webp','char-teacher.webp','char-friend.webp','char-storyteller.webp','char-dolil.webp','character.webp'];
 const CHAR_POS=['50% 12%','50% 10%','50% 12%','50% 12%','50% 12%','50% 14%','50% 12%','50% 12%']; /* v6.1: face framing per character, arch frame */ /* প্রেমিকার ছবি, লাইরা 3D আলাদা */
 function renderChar(){$('charFace').textContent=CHARS[charIdx][1];const ci=$('charImg');if(ci){ci.src=CHAR_IMG[charIdx];ci.style.objectPosition=CHAR_POS[charIdx]||'50% 14%';ci.style.display=char3dReady?'none':'block';}const pb=document.querySelector('.poseBtns');if(pb)pb.style.display=char3dReady?'flex':'none';const st=$('char3dStatus');if(st&&!char3dLoading)st.style.display='none';const c3=$('char3d');if(c3)c3.style.display=char3dReady?'block':'none';if(char3dCtl)char3dCtl.setRunning(char3dReady&&cur=='home');$('charTitle').textContent=charName();$('chatTitle').textContent=CHARS[charIdx][1]+' '+charName();try{ensureChar3D();updateVrmStatus();}catch(e){}$('greet').textContent='আসসালামু আলাইকুম'+(userName()?', '+userName():'')+' 💜';}
-const CHAR_VOICE=[0,11,1,2,12,9,10,3]; /* v6.8 সব আলাদা কণ্ঠ: Lyra Aoede(মেয়ে,সব পারে), Hujur Charon, Doctor Kore(মেয়ে), Teacher Leda(মেয়ে), Friend Puck(ছোট ছেলে,দুষ্টু-ফানি), Storyteller Sulafat(মেয়ে), Dolil Fenrir, Premika Callirrhoe(মেয়ে) */
+const CHAR_VOICE=[0,11,1,2,12,9,10,3]; /* v6.9 সব আলাদা কণ্ঠ: Lyra Aoede(মেয়ে,সব পারে), Hujur Charon, Doctor Kore(মেয়ে), Teacher Leda(মেয়ে), Friend Puck(ছোট ছেলে,দুষ্টু-ফানি), Storyteller Sulafat(মেয়ে), Dolil Fenrir, Premika Callirrhoe(মেয়ে) */
 const CHAR_GEM=['Aoede','Charon','Kore','Leda','Puck','Sulafat','Fenrir','Callirrhoe'];
 function voiceLocked(){return !!store.get('voiceLock',false);}
 function applyCharVoice(){if(!voiceLocked()){voiceIdx=CHAR_VOICE[charIdx]??0;store.set('voice',voiceIdx);}try{updateVoiceDiag();}catch(e){}}
@@ -1303,6 +1303,46 @@ return a;}
 catch(e){lastErr=e;if(e.status===400||e.status===401||e.status===403)break;}}
 throw lastErr||new Error('Gemini চলল না');}
 function b64ToBytes(b64){const bin=atob(b64);const b=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)b[i]=bin.charCodeAt(i);return b;}
+/* v6.9 Voice quota saver: ফ্রি Gemini TTS দিনে মাত্র ~১০ request (429 হলে retry ~১১ ঘণ্টা)।
+   একই লেখা + একই কণ্ঠের অডিও IndexedDB-তে ক্যাশ থাকে — আবার বললে Gemini-তে নতুন request
+   যাবে না, কোটা খরচ হবে না। ক্যাশ ব্যর্থ হলে স্বাভাবিক পথেই চলবে, কিছু ভাঙবে না। */
+const TTS_CACHE_MAX=60;
+const ttsBn=n=>String(n).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]);
+function ttsNormText(t){return String(t||'').replace(/\s+/g,' ').trim().toLowerCase();}
+function ttsHash(s){let h1=0xdeadbeef,h2=0x41c6ce57;for(let i=0;i<s.length;i++){const ch=s.charCodeAt(i);h1=Math.imul(h1^ch,2654435761);h2=Math.imul(h2^ch,1597334677);}h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);return (h2>>>0).toString(16).padStart(8,'0')+(h1>>>0).toString(16).padStart(8,'0');}
+function ttsCacheKey(vn,clean){const n=ttsNormText(clean);return vn+':'+ttsHash(n)+':'+n.length;}
+function isQuotaError(e){const m=String((e&&e.message)||e||'');return !!((e&&e.status===429)||/\b429\b|RESOURCE_EXHAUSTED|quota|rate[\s_-]?limit/i.test(m));}
+function ttsRetryable(e){return !isQuotaError(e)&&!(e&&[400,401,403].indexOf(e.status)>=0);}
+function quotaRetryText(e){const m=String((e&&e.message)||e||'');let sec=null;
+ const mm=m.match(/retry(?:\s+in|Delay"?\s*:\s*"?)\s*(?:(\d+(?:\.\d+)?)\s*h)?\s*(?:(\d+(?:\.\d+)?)\s*m(?:in(?:ute)?s?)?)?\s*(?:(\d+(?:\.\d+)?)\s*s(?:ec(?:ond)?s?)?)?/i);
+ if(mm&&(mm[1]||mm[2]||mm[3]))sec=(+mm[1]||0)*3600+(+mm[2]||0)*60+(+mm[3]||0);
+ if(sec===null){const tm=m.match(/try again in\s*(\d+(?:\.\d+)?)\s*(hour|minute|second)/i);if(tm)sec=+tm[1]*(tm[2].toLowerCase()==='hour'?3600:tm[2].toLowerCase()==='minute'?60:1);}
+ if(!sec||sec<=0)return null;
+ if(sec>=3600){const totalMin=Math.round(sec/60),h=Math.floor(totalMin/60),mi=totalMin%60;return 'প্রায় '+ttsBn(h)+' ঘণ্টা'+(mi?' '+ttsBn(mi)+' মিনিট':'')+' পর আবার চলবে';}
+ if(sec>=60)return 'প্রায় '+ttsBn(Math.ceil(sec/60))+' মিনিট পর আবার চলবে';
+ return 'প্রায় '+ttsBn(Math.ceil(sec))+' সেকেন্ড পর আবার চলবে';}
+function quotaMsgBn(e,female){const r=quotaRetryText(e);return 'আজকের ফ্রি '+(female?'মেয়ে':'ছেলে')+' কণ্ঠের সীমা শেষ (দিনে ১০ বার)। '+(r?r+'। ':'কিছুক্ষণ পর / কাল আবার চলবে। ')+'ক্যাশে থাকা পরিচয়/দোয়া এখনো শোনা যাবে।';}
+function ttsDb(){return new Promise((res,rej)=>{if(typeof indexedDB==='undefined')return rej(new Error('IndexedDB নেই'));const r=indexedDB.open('maw-tts-cache',1);r.onupgradeneeded=()=>{const db=r.result;if(!db.objectStoreNames.contains('audio'))db.createObjectStore('audio',{keyPath:'key'});};r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error);r.onblocked=()=>rej(new Error('IndexedDB blocked'));});}
+function ttsReq(req){return new Promise((res,rej)=>{req.onsuccess=()=>res(req.result);req.onerror=()=>rej(req.error);});}
+async function ttsCacheGet(vn,clean){try{const db=await ttsDb();const rec=await ttsReq(db.transaction('audio').objectStore('audio').get(ttsCacheKey(vn,clean)));
+ if(!rec||!rec.buf||rec.text!==ttsNormText(clean)){try{db.close();}catch(e){}return null;}
+ try{rec.ts=Date.now();await ttsReq(db.transaction('audio','readwrite').objectStore('audio').put(rec));}catch(e){} /* শেষ ব্যবহারের সময় — ঘন ঘন শোনা পরিচয় যেন আগে না মোছে */
+ try{db.close();}catch(e){}return rec;}catch(e){return null;}}
+async function ttsCachePut(vn,clean,blob,model){try{if(!blob||!blob.size||blob.size>3*1024*1024)return false;
+ const buf=await blob.arrayBuffer();const db=await ttsDb();
+ await ttsReq(db.transaction('audio','readwrite').objectStore('audio').put({key:ttsCacheKey(vn,clean),vn:vn,text:ttsNormText(clean),buf:buf,type:blob.type||'audio/wav',model:model||'',size:blob.size,ts:Date.now()}));
+ const n=await ttsReq(db.transaction('audio').objectStore('audio').count());
+ if(n>TTS_CACHE_MAX){const all=await ttsReq(db.transaction('audio').objectStore('audio').getAll());all.sort((a,b)=>(a.ts||0)-(b.ts||0));
+  const st=db.transaction('audio','readwrite').objectStore('audio');
+  await Promise.all(all.slice(0,all.length-TTS_CACHE_MAX).map(r=>ttsReq(st.delete(r.key)).catch(()=>null)));}
+ try{db.close();}catch(e){}return true;}catch(e){return false;}}
+async function clearTtsCache(){try{const db=await ttsDb();await ttsReq(db.transaction('audio','readwrite').objectStore('audio').clear());try{db.close();}catch(e){}
+ toast('🗑️ ভয়েস ক্যাশ মোছা হয়েছে — পরের বার পরিচয়/টেস্টে আবার কোটা লাগবে');updateTtsCacheStatus();}
+ catch(e){toast('⚠️ ভয়েস ক্যাশ মোছা যায়নি');}}
+async function updateTtsCacheStatus(){const el=$('ttsCacheStatus');if(!el)return;
+ try{const db=await ttsDb();const n=await ttsReq(db.transaction('audio').objectStore('audio').count());try{db.close();}catch(e){}
+ el.textContent='ভয়েস ক্যাশে এখন '+ttsBn(n)+'টি অডিও আছে (সর্বোচ্চ '+ttsBn(TTS_CACHE_MAX)+'টি, পুরনো নিজে মুছে যায়)';}
+ catch(e){el.textContent='ভয়েস ক্যাশ: এই ফোনে চলছে না (কণ্ঠ স্বাভাবিকভাবেই চলবে)';}}
 async function geminiTtsBlob(clean,vn,female){
 const key=(store.get('gemKey','')||'').trim();
 if(!key)throw new Error('Gemini key সেভ নেই (Settings → API ঘরে বসিয়ে সেভ করো)');
@@ -1336,23 +1376,30 @@ async function geminiSpeak(text,voiceName){
 const seq=++gemSeq;const clean=String(text||'').replace(/\s+/g,' ').trim().slice(0,1200);if(!clean)return true;
 const vn=voiceName||gemVoiceName();
 const female=['Aoede','Kore','Leda','Callirrhoe','Autonoe','Despina','Erinome','Laomedeia','Achernar','Sulafat'].includes(vn);
+const cached=await ttsCacheGet(vn,clean);
+let got,fromCache=false;
+if(cached){got={blob:new Blob([cached.buf],{type:cached.type||'audio/wav'}),model:'cache'};fromCache=true;talkStatus('🔊 ক্যাশ থেকে বলছি... (কোটা খরচ হয়নি)');}
+else{
+if(!(store.get('gemKey','')||'').trim())throw new Error('Gemini key সেভ নেই (Settings → API ঘরে বসিয়ে সেভ করো)');
 talkStatus('🔊 বলছি... ('+vn+' কণ্ঠ তৈরি হচ্ছে)');
-const got=await geminiTtsBlob(clean,vn,female);
+got=await geminiTtsBlob(clean,vn,female);
+await ttsCachePut(vn,clean,got.blob,got.model); /* কোটা খরচ হয়ে গেছে — মাঝপথে থামলেও ক্যাশে রাখো, পরের বার ফ্রি */
+}
 if(seq!==gemSeq)return true;
 const url=URL.createObjectURL(got.blob);
 if(!gemAudio)gemAudio=new Audio();
 try{gemAudio.pause();}catch(e){}
 gemAudio.src=url;
-talkStatus('🔊 বলছি...');
+talkStatus(fromCache?'🔊 ক্যাশ থেকে বলছি... (কোটা খরচ হয়নি)':'🔊 বলছি...');
 await new Promise((res,rej)=>{let done=false;const fin=f=>()=>{if(!done){done=true;f();}};
 gemAudio.onended=fin(res);gemAudio.onerror=fin(()=>rej(new Error('অডিও বাজল না (WebView playback)')));
 setTimeout(fin(res),Math.min(90000,got.blob.size/40+10000)); /* onended না এলে আটকে থাকবে না */
 const pr=gemAudio.play();if(pr&&pr.catch)pr.catch(e=>fin(()=>rej(new Error('অডিও চালু হলো না: '+((e&&e.message)||e))))());});
 URL.revokeObjectURL(url);
 setTtsError('');
-const vs=$('voiceStatus');if(vs)vs.textContent='✅ Gemini ভয়েস চলছে: '+vn+' ('+got.model+')';
+const vs=$('voiceStatus');if(vs)vs.textContent=fromCache?('✅ ক্যাশ থেকে বাজল: '+vn+' — কোটা খরচ হয়নি'):('✅ Gemini ভয়েস চলছে: '+vn+' ('+got.model+')');
 updateVoiceDiag();
-return true;
+return fromCache?'cache':true;
 }
 const FEMALE_VOICES=['Aoede','Kore','Leda','Callirrhoe','Autonoe','Despina','Erinome','Laomedeia','Achernar','Sulafat'];
 async function speak(text,voiceName){
@@ -1365,30 +1412,39 @@ async function speak(text,voiceName){
  const female=FEMALE_VOICES.includes(vn);
  let pitch=VOICES[voiceIdx][1],rate=VOICES[voiceIdx][2];if(charIdx==4&&vn==='Puck'){pitch=1.18;rate=1.04;} /* বন্ধু: ফোন ভয়েসেও ছোট ছেলের মতো */
  document.body.classList.add('speaking');if(char3dCtl)char3dCtl.setSpeaking(true);
+ const doneStatus=r=>talkStatus(r==='cache'?'✅ বলা শেষ (ক্যাশ থেকে — কোটা খরচ হয়নি)':'✅ বলা শেষ');
+ const fail=async e=>{
+  const quota=isQuotaError(e);
+  const msg=quota?quotaMsgBn(e,female):String((e&&e.message)||e);
+  setTtsError(quota?msg+' (HTTP 429)':msg);
+  const vs=$('voiceStatus');
+  if(female){
+   /* মেয়ে কণ্ঠ কখনো ছেলে কণ্ঠে বদলাবে না — কোটা শেষ হলেও নয় */
+   talkStatus(quota?'⚠️ '+msg+' ছেলে কণ্ঠে বলব না।':'⚠️ ভুল: Gemini মেয়ে কণ্ঠ চলল না — '+msg+' — ছেলে কণ্ঠে বলব না, আবার চেষ্টা করো');
+   toast(quota?'⚠️ '+msg:'⚠️ Gemini মেয়ে কণ্ঠ চলল না — '+msg+' — ছেলে কণ্ঠে বলছি না',12000);
+   if(vs)vs.textContent=quota?('⚠️ '+msg):('⚠️ Gemini মেয়ে কণ্ঠ ব্যর্থ: '+msg);
+   return false;
+  }
+  talkStatus(quota?'⚠️ '+msg+' ফোনের ভয়েসে বলছি।':'⚠️ ভুল: Gemini ভয়েস চলল না — '+msg+' — ফোনের ভয়েসে বলছি');
+  toast(quota?'⚠️ '+msg+' ফোনের ভয়েসে বলছি':'⚠️ Gemini ভয়েস চলল না — '+msg+' — তাই ফোনের ভয়েসে বলছি',12000);
+  if(vs)vs.textContent=quota?('⚠️ '+msg):('⚠️ Gemini ভয়েস ব্যর্থ: '+msg);
+  return await speakInner(text,pitch,rate);
+ };
  try{
   if(!(store.get('gemKey','')||'').trim()){
+   /* v6.9: key না থাকলেও ক্যাশে থাকা অডিও কোটা ছাড়াই বাজবে */
+   try{const r=await geminiSpeak(text,vn);doneStatus(r);return r;}catch(e0){}
    if(female){const m='Gemini key সেভ নেই — সুন্দর মেয়ে কণ্ঠের জন্য Settings-এ Gemini key বসাও';setTtsError(m);talkStatus('⚠️ ভুল: '+m);toast('⚠️ '+m,12000);return false;}
    talkStatus('🔊 ফোনের ভয়েসে বলছি (Gemini key নেই)');return await speakInner(text,pitch,rate);}
-  try{const r=await geminiSpeak(text,vn);talkStatus('✅ বলা শেষ');return r;}
+  try{const r=await geminiSpeak(text,vn);doneStatus(r);return r;}
   catch(e1){
-   /* একবার আবার চেষ্টা — সাময়িক নেটওয়ার্ক/quota ঝামেলায় মেয়ে কণ্ঠ যেন ছেলে কণ্ঠে না বদলায় */
-   talkStatus('🔄 মেয়ে কণ্ঠ আবার চেষ্টা করছি...');
+   /* v6.9: 429/quota হলে একই request আবার পাঠালে কোটা আরও নষ্ট হয় — retry নয়।
+      শুধু সাময়িক নেটওয়ার্ক/সার্ভার ভুলে একবার আবার চেষ্টা। */
+   if(!ttsRetryable(e1))return await fail(e1);
+   talkStatus('🔄 কণ্ঠ আবার চেষ্টা করছি...');
    await new Promise(r=>setTimeout(r,1200));
-   try{const r=await geminiSpeak(text,vn);talkStatus('✅ বলা শেষ');return r;}
-   catch(e){
-   const msg=String((e&&e.message)||e);
-   setTtsError(msg);
-   if(female){
-    talkStatus('⚠️ ভুল: Gemini মেয়ে কণ্ঠ চলল না — '+msg+' — ছেলে কণ্ঠে বলব না, আবার চেষ্টা করো');
-    toast('⚠️ Gemini মেয়ে কণ্ঠ চলল না — '+msg+' — ছেলে কণ্ঠে বলছি না',12000);
-    const vs=$('voiceStatus');if(vs)vs.textContent='⚠️ Gemini মেয়ে কণ্ঠ ব্যর্থ: '+msg;
-    return false;
-   }
-   talkStatus('⚠️ ভুল: Gemini ভয়েস চলল না — '+msg+' — ফোনের ভয়েসে বলছি');
-   toast('⚠️ Gemini ভয়েস চলল না — '+msg+' — তাই ফোনের ভয়েসে বলছি',12000);
-   const vs=$('voiceStatus');if(vs)vs.textContent='⚠️ Gemini ভয়েস ব্যর্থ: '+msg;
-   return await speakInner(text,pitch,rate);
-   }
+   try{const r=await geminiSpeak(text,vn);doneStatus(r);return r;}
+   catch(e){return await fail(e);}
   }
  }finally{document.body.classList.remove('speaking');if(char3dCtl)char3dCtl.setSpeaking(false);}
 }
