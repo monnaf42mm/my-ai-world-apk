@@ -730,6 +730,9 @@ body.lite #vpOverlay .vpCtlBar{background:linear-gradient(0deg,rgba(0,0,0,.94) 6
 #vpOverlay #vpPlay{width:46px;height:46px;border:2px solid #fff;background:transparent;box-shadow:none;font-size:19px}
 #vpOverlay .vpCtl.small{width:auto;height:44px;padding:0 4px;font-size:14px}
 .vpSpeedBtn{border:0;background:transparent;color:#fff;font-size:14.5px;font-weight:700;padding:10px 2px}
+/* v9.1: long-press 2x badge */
+#vpSpeedBadge{position:absolute;top:calc(14px + env(safe-area-inset-top));left:50%;transform:translateX(-50%) scale(.9);z-index:9;background:rgba(0,0,0,.72);color:#fff;font-size:17px;font-weight:900;padding:8px 20px;border-radius:999px;pointer-events:none;opacity:0;transition:opacity .15s,transform .15s;text-shadow:0 1px 4px #000}
+#vpSpeedBadge.on{opacity:1;transform:translateX(-50%) scale(1)}
 .vpSideBtns{position:absolute;left:12px;top:44%;transform:translateY(-50%);z-index:8;display:flex;flex-direction:column;gap:20px}
 .vpSideBtns button{border:0;background:transparent;color:#fff;font-size:21px;padding:4px;text-shadow:0 1px 6px #000}
 #vpOverlay .vpTopBar{background:linear-gradient(180deg,rgba(0,0,0,.66),transparent)}
@@ -893,6 +896,30 @@ body.lite .nhHero,body.lite .nhCard,body.lite .nhPray{box-shadow:none}
 .recBtn.mean{background:linear-gradient(135deg,#fff8e6,#f7e8bd);color:#6b5410}
 .recBtn.both{background:linear-gradient(135deg,#14532d,#0b6b45 55%,#c9a227)}
 .ayah.playing{outline:3px solid #c9a227;box-shadow:0 0 0 4px rgba(201,162,39,.25)}
+
+/* v9.0 health + digital wellbeing (own menu page) */
+.wbCard{background:linear-gradient(160deg,rgba(255,255,255,.96),rgba(240,246,255,.94));color:#152238;border-radius:22px;padding:18px;margin:12px;box-shadow:0 10px 28px rgba(0,0,0,.28)}
+.wbCard h3{color:#152238;margin:2px 0 8px;font-size:20px}
+.wbCard .small{color:#4a5a70}
+.wbRingWrap{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.wbLegend{flex:1;min-width:130px;font-size:14px;font-weight:700}
+.wbLegend div{display:flex;align-items:center;gap:7px;margin:5px 0}
+.wbDot{width:11px;height:11px;border-radius:50%;flex:none}
+.wbStats{display:flex;gap:12px;margin-top:12px}
+.wbStat{flex:1;text-align:center;background:rgba(21,34,56,.05);border-radius:16px;padding:12px 6px}
+.wbStat b{font-size:30px;display:block;color:#152238}
+.wbStat span{font-size:13px;color:#4a5a70;font-weight:700}
+.wbApp{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid rgba(21,34,56,.08)}
+.wbApp .nm{flex:1;min-width:0;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wbBar{height:8px;border-radius:99px;background:rgba(21,34,56,.10);overflow:hidden;margin-top:4px}
+.wbBar i{display:block;height:100%;border-radius:99px}
+.wbApp select{width:auto;padding:6px 8px;border-radius:10px}
+.wbOver{color:#d92d20!important}
+.wbPerm{background:#fff4e5;border:1px solid #f5c26b;border-radius:16px;padding:12px;margin:10px 0;color:#6b4a00}
+.wbRow{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:8px 0}
+.wbRow input[type=number],.wbRow input[type=time]{flex:1;min-width:110px}
+.wbHist{font-size:14px}
+.wbHist div{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid rgba(21,34,56,.07)}
 </style></head><body><div id="customBg"></div><div id="fx"></div><main>
 <header><div class="brand"><img class="logo" decoding="async" src="logo.webp" alt=""><div><h1>My AI World</h1><div class="sub" id="greet"></div></div></div><button onclick="toggleLang()" id="langbtn">BN | EN</button></header>
 
@@ -1350,9 +1377,49 @@ body.lite .nhHero,body.lite .nhCard,body.lite .nhPray{box-shadow:none}
 <input type="file" id="profPhoto" accept="image/*"><input id="profName" placeholder="তোমার নাম"><input id="profGmail" placeholder="Gmail">
 <button class="act" onclick="saveProfile()" data-t="save"></button><p class="small">Gmail সিঙ্ক পরের ভার্সনে — এখন তথ্য ফোনেই সেভ থাকে।</p></div></section>
 
-<section id="s-health" class="screen"><div class="card"><h3>❤️ <span data-t="health"></span></h3>
-<input id="hSteps" type="number" placeholder="আজকের কদম"><input id="hWeight" type="number" placeholder="ওজন (কেজি)"><input id="hSleep" type="number" placeholder="ঘুম (ঘণ্টা)">
-<button class="act" onclick="saveHealth()" data-t="save"></button><div id="healthBars"></div></div></section>
+<section id="s-health" class="screen">
+<div style="margin:12px"><button class="ghost" onclick="show('home')">← হোমে ফিরো</button> <b style="font-size:19px">❤️ স্বাস্থ্য ও ওয়েলবিয়িং</b></div>
+
+<div class="wbCard"><h3>📱 ডিজিটাল ওয়েলবিয়িং</h3>
+<p class="small">আজ ফোনে কতক্ষণ, কোন অ্যাপে কতক্ষণ — ফোনের নিজের হিসাব থেকে আসল সংখ্যা।</p>
+<div id="wbPermBox"></div>
+<div class="wbRingWrap"><div id="wbRing"></div><div class="wbLegend" id="wbLegend"><p class="small">হিসাব লোড হচ্ছে…</p></div></div>
+<div class="wbStats"><div class="wbStat"><b id="wbUnlocks">—</b><span>🔓 আনলক (আজ)</span></div><div class="wbStat"><b id="wbNotifs">—</b><span>🔔 নোটিফিকেশন (আজ)</span></div></div>
+<div id="wbApps" style="margin-top:10px"></div>
+<p class="small">⏱️ <b>অ্যাপ টাইমার:</b> প্রতিটা অ্যাপের পাশে দিনের লিমিট বেছে নাও। লিমিট পার হলে লাল দেখাবে আর এই পেজ খুললেই সতর্ক নোটিফিকেশন আসবে। সৎ কথা: অন্য অ্যাপ জোর করে বন্ধ/পজ করা এই অ্যাপের ক্ষমতায় নেই — সেটা ফোনের Digital Wellbeing-ই পারে।</p>
+<button class="ghost" onclick="renderWellbeing(true)">🔄 আবার হিসাব আনো</button></div>
+
+<div class="wbCard"><h3>🌙 বেডটাইম (ঘুমের সময়)</h3>
+<label class="row small" style="color:#152238"><input type="checkbox" id="wbBedOn" style="width:auto"> ঘুমের সময়ের রিমাইন্ডার চালু</label>
+<div class="wbRow"><span>🌙 ঘুমাতে যাবো</span><input type="time" id="wbBedTime" value="00:30"><span>☀️ উঠবো</span><input type="time" id="wbWakeTime" value="06:00"></div>
+<button class="act" onclick="saveBedtime()">সেভ করো</button> <span class="small" id="wbBedMsg"></span>
+<p class="small">রিমাইন্ডারটা লক স্ক্রিনেও আসবে। ফোনের স্ক্রিন সাদা-কালো করা বা অ্যাপ পজ করা এই অ্যাপ পারে না — ওটার জন্য ফোনের Settings → Digital Wellbeing → Bedtime mode চালু করো।</p></div>
+
+<div class="wbCard"><h3>❤️ হেলথ — আজকের হিসাব</h3>
+<div class="wbRingWrap"><div id="hlRings"></div><div class="wbLegend" id="hlLegend"></div></div>
+<div id="hlStepBox"></div>
+<div class="wbRow"><input id="hSteps" type="number" placeholder="আজকের কদম (হাতে বসালে)"><input id="hlWorkout" type="number" placeholder="ব্যায়াম (মিনিট)"></div>
+<div class="wbRow"><span class="small">লক্ষ্য — কদম</span><input id="hlGoalSteps" type="number" style="flex:1;min-width:80px"><span class="small">ক্যালরি</span><input id="hlGoalCal" type="number" style="flex:1;min-width:80px"><span class="small">ব্যায়াম মিনিট</span><input id="hlGoalWork" type="number" style="flex:1;min-width:80px"></div>
+<button class="act" onclick="saveHealth()">সেভ করো</button>
+<p class="small">🔥 ক্যালরি কদম থেকে আনুমানিক হিসাব (প্রতি কদমে প্রায় ০.০৪ kcal)। ফোনের Health অ্যাপের তথ্য সরাসরি পড়া যায় না — Health Connect অনুমতি ছাড়া কোনো অ্যাপই পারে না; তাই কদম ফোনের সেন্সর থেকে, বাকিটা হাতে বসানো।</p></div>
+
+<div class="wbCard"><h3>⚖️ ওজন</h3>
+<div class="wbRow"><input id="hWeight" type="number" step="0.1" placeholder="ওজন (কেজি)"><input id="hlHeight" type="number" placeholder="উচ্চতা (সেমি)"></div>
+<button class="act" onclick="saveHealth()">সেভ করো</button> <span class="small" id="hlBmi"></span>
+<div class="wbHist" id="hlWeightHist"></div></div>
+
+<div class="wbCard"><h3>😴 ঘুম</h3>
+<div class="wbRow"><input id="hSleep" type="number" step="0.5" placeholder="গতরাতে ঘুম (ঘণ্টা)"></div>
+<button class="act" onclick="saveHealth()">সেভ করো</button>
+<div id="healthBars"></div>
+<p class="small">লক্ষ্য: রাত ১টার মধ্যে ঘুম, ৭–৮ ঘণ্টা। ঘুমের হিসাব হাতে বসাতে হয় — ফোন নিজে ঘুম মাপে না, ঘড়ি/ব্যান্ড ছাড়া।</p></div>
+
+<div class="wbCard"><h3>💓 হার্ট রেট</h3>
+<div class="wbRow"><input id="hlHeart" type="number" placeholder="হার্ট রেট (bpm)"></div>
+<button class="act" onclick="saveHealth()">সেভ করো</button>
+<div class="wbHist" id="hlHeartHist"></div>
+<p class="small">হার্ট রেট হাতে বসাতে হয় (ঘড়ি/ব্যান্ড/মেশিন থেকে দেখে) — ফোনের ক্যামেরা দিয়ে নির্ভরযোগ্য মাপ এই অ্যাপ দেবে না, ভুল সংখ্যা দেওয়ার চেয়ে না দেওয়াই ভালো।</p></div>
+</section>
 
 <section id="s-downloads" class="screen">
 <div class="cloudHero"><div style="font-size:34px">⬇️</div><h2>ডাউনলোড ম্যানেজার</h2><div id="dlSummary"><p>আপলোড/ডাউনলোডের সব কাজ এখানে দেখাবে।</p></div>
@@ -1476,7 +1543,7 @@ body.lite .nhHero,body.lite .nhCard,body.lite .nhPray{box-shadow:none}
 <p class="small">হোম থেকে মাইকে বললেই সব হবে: "সূরা ফাতিহা পড়ো", "বুখারি ১ নম্বর হাদিস শোনাও", "সকালের দোয়া শোনাও", "আজানের সময় কত", "আবহাওয়া কেমন", "ভিডিও চালাও", "গান চালাও", "সাপ গেম খোলো", "ইসলামিক থিম করো", "প্রজাপতি এফেক্ট চালু করো", "জানাজা খোলো", "ক্যালেন্ডার খোলো", "জমি মাপা খোলো", "ফোল্ডার খোলো", "আপলোড খোলো", "প্রেমিকাকে ডাকো", "ক্যাপশন দাও", "গল্প শোনাও"। পড়া থামাতে লাল "পড়া বন্ধ করো" বাটন।</p></div>
 <div class="card"><h3>🔑 API</h3><input id="gemKey" type="password" autocomplete="off" placeholder="Gemini API key (নিজের, অ্যাপেই থাকবে)"><input id="tgId" type="password" autocomplete="off" placeholder="Telegram api_id"><input id="tgHash" type="password" autocomplete="off" placeholder="Telegram api_hash">
 <button class="act" onclick="saveKeys()" data-t="save"></button><p class="small">key কখনো চ্যাটে দিও না, শুধু অ্যাপে বসাও।</p><p class="small">🤖 <b>আসল AI উত্তর পেতে ফ্রি Gemini key:</b><br>১. ব্রাউজারে <b>aistudio.google.com/apikey</b> খোলো<br>২. Google অ্যাকাউন্টে লগইন করো<br>৩. <b>Create API key</b> চাপ দাও<br>৪. keyটা কপি করে ওপরের ঘরে বসিয়ে সেভ করো<br>key ছাড়াও অফলাইন উত্তর চলবে।</p><button class="ghost" onclick="window.open('https://aistudio.google.com/apikey','_blank')">🔑 ফ্রি Gemini key নাও</button></div>
-<div class="card"><h3>ℹ️ My AI World v8.9</h3><button class="act" onclick="window.open('https://github.com/monnaf42mm/my-ai-world-apk/releases','_blank')" data-t="update"></button></div>
+<div class="card"><h3>ℹ️ My AI World v9.1</h3><button class="act" onclick="window.open('https://github.com/monnaf42mm/my-ai-world-apk/releases','_blank')" data-t="update"></button></div>
 </section>
 </main>
 <div id="calModal"><div class="calHead"><b>📅 ক্যালেন্ডার</b><button class="ghost" onclick="closeCalendar()">✖ বন্ধ</button></div>
@@ -1493,7 +1560,7 @@ body.lite .nhHero,body.lite .nhCard,body.lite .nhPray{box-shadow:none}
 <div class="vpSideBtns vpChrome"><button id="vpMuteBtn" onclick="vpToggleMute()" aria-label="শব্দ চালু/বন্ধ">🔊</button><button onclick="vpLock(true)" aria-label="কন্ট্রোল লক">🔒</button></div>
 <div class="vpEmpty" id="vpEmpty"><div class="vpEmptyIcon">🎬</div><b>নিজের ভিডিও বেছে নাও</b><span>তালিকা থেকে ভিডিওতে চাপ দিলেই এখানে চলবে।</span></div>
 <button id="vpBigPlay" onclick="vpToggle()" aria-label="চালাও / থামাও">▶</button>
-<div id="vpStatus"></div><div id="vpCue" style="position:absolute;left:4%;right:4%;bottom:18px;text-align:center;pointer-events:none;z-index:5;display:none"><span id="vpCueTxt" style="display:inline-block;background:rgba(0,0,0,.72);color:#fff;font-weight:700;line-height:1.35;padding:4px 12px;border-radius:8px;text-shadow:0 1px 3px #000;white-space:pre-line"></span></div></div>
+<div id="vpSpeedBadge">⏩ ২x</div><div id="vpStatus"></div><div id="vpCue" style="position:absolute;left:4%;right:4%;bottom:18px;text-align:center;pointer-events:none;z-index:5;display:none"><span id="vpCueTxt" style="display:inline-block;background:rgba(0,0,0,.72);color:#fff;font-weight:700;line-height:1.35;padding:4px 12px;border-radius:8px;text-shadow:0 1px 3px #000;white-space:pre-line"></span></div></div>
 <div class="vpCtlBar vpChrome">
 <div id="vpTitle">কোনো ভিডিও বাছাই করা হয়নি</div><div id="vpMeta"></div>
 <div class="vpSeekRow"><span class="vpTime" id="vpCur">০:০০</span><input type="range" class="vpRange" id="vpSeek" min="0" max="1000" value="0" step="1" aria-label="ভিডিও আগ-পিছ করো"><span class="vpTime" id="vpDur">০:০০</span></div>
@@ -1503,7 +1570,7 @@ body.lite .nhHero,body.lite .nhCard,body.lite .nhPray{box-shadow:none}
 <div class="vpPanel"><h4>☀️ ব্রাইটনেস</h4><div class="vpSliderRow"><span>🌑</span><input type="range" class="vpRange" id="vpBright" min="40" max="160" value="100" step="1" aria-label="ব্রাইটনেস"><span>☀️</span></div>
 <h4 style="margin-top:12px">🔊 ভলিউম</h4><div class="vpSliderRow"><span>🔈</span><input type="range" class="vpRange" id="vpVol" min="0" max="100" value="100" step="1" aria-label="ভলিউম"><span>🔊</span></div></div>
 <div class="vpPanel"><h4>⏩ স্পিড (Speed)</h4><div class="vpSliderRow"><span>🐢</span><input type="range" class="vpRange" id="vpSpeedRange" min="0.25" max="3" step="0.05" value="1" oninput="vpSpeedSlide(this.value)" aria-label="স্পিড স্লাইডার"><span class="vpSpeedVal" id="vpSpeedVal">1x</span></div><div style="height:9px"></div><div class="vpChips" id="vpSpeeds"><button class="vpChip" data-speed="0.5" onclick="setSpeed(0.5)">0.5x</button><button class="vpChip" data-speed="0.75" onclick="setSpeed(0.75)">0.75x</button><button class="vpChip" data-speed="1" onclick="setSpeed(1)">1x</button><button class="vpChip" data-speed="1.25" onclick="setSpeed(1.25)">1.25x</button><button class="vpChip" data-speed="1.5" onclick="setSpeed(1.5)">1.5x</button><button class="vpChip" data-speed="2" onclick="setSpeed(2)">2x</button></div>
-<p class="vpGestureHint">👆 বাম দিকে ওপরে-নিচে টানলে ব্রাইটনেস, ডান দিকে টানলে ভলিউম। দুইবার চাপ দিলে বামে ১০ সেকেন্ড পেছনে, ডানে ১০ সেকেন্ড সামনে, মাঝে চালু/থামা। একবার চাপে কন্ট্রোল দেখা/লুকানো।</p></div>
+<p class="vpGestureHint">👆 বাম দিকে ওপরে-নিচে টানলে ব্রাইটনেস, ডান দিকে টানলে ভলিউম। দুইবার চাপ দিলে বামে ১০ সেকেন্ড পেছনে, ডানে ১০ সেকেন্ড সামনে, মাঝে চালু/থামা। একবার চাপে কন্ট্রোল দেখা/লুকানো। <b>চাপ দিয়ে ধরে রাখলে ২x স্পিডে চলবে, ছাড়লেই আগের স্পিড।</b></p></div>
 </div></div>
 <div id="vpSheetList"><div class="vpListHead"><b>🎵 প্লেলিস্ট · এরপর যা চলবে</b><button onclick="vpClearList()">তালিকা মুছো</button></div>
 <div id="vpPlayerList"></div></div>
@@ -1554,9 +1621,9 @@ let tgChecked=false;
 let focusPref=store.get('focusMode',true);
 function setFocusPref(v){focusPref=!!v;store.set('focusMode',focusPref);applyFocus(cur);toast(focusPref?'🕌 কোরআন-হাদিস-দলিলে থিম বন্ধ থাকবে':'✨ সব পেজে থিম চলবে');}
 function applyFocus(s){const on=focusPref&&(s=='islamic'||s=='dolil');document.body.classList.toggle('focus',on);document.body.classList.toggle('focus-dolil',on&&s=='dolil');const c=$('focusMode');if(c)c.checked=focusPref;if(on){const fx=$('fx');if(fx)fx.innerHTML='';}else if(s=='home'||s=='character'){try{setFx();}catch(e){}}}
-function show(s){if(s!=='video'){try{vpHidePlayer();}catch(e){}}if(!backGuard&&s!==cur)pushHist();cur=s;applyFocus(s);document.body.classList.toggle('offHome',s!=='home'&&s!=='character');if((s=='upload'||s=='folders')&&!tgChecked){tgChecked=true;try{tgRefreshStatus(true);}catch(e){}}document.querySelectorAll('.screen').forEach(e=>e.classList.remove('on'));$('s-'+s).classList.add('on');renderNav();window.scrollTo(0,0);if(s=='folders')tgAllUploads(false);if(s=='islamic'){renderPrayer();loadQuran();renderHadithBooks();renderDuas();}if(s=='dolil'){closeSub('dolil');}if(s=='islamic'){closeSub('islamic');}if(char3dCtl)char3dCtl.setRunning(s=='character'&&char3dReady);if(s=='character')ensureChar3D();if(s=='home')renderNewHome();if(s=='settings'){try{updateMicDiag();}catch(e){}try{updateTtsCacheStatus();}catch(e){}}if(s=='video'){try{vpCheckPermAndScan();}catch(e){}}try{updateTalkPill();}catch(e){}}
+function show(s){if(s!=='video'){try{vpHidePlayer();}catch(e){}}if(!backGuard&&s!==cur)pushHist();cur=s;applyFocus(s);document.body.classList.toggle('offHome',s!=='home'&&s!=='character');if((s=='upload'||s=='folders')&&!tgChecked){tgChecked=true;try{tgRefreshStatus(true);}catch(e){}}document.querySelectorAll('.screen').forEach(e=>e.classList.remove('on'));$('s-'+s).classList.add('on');renderNav();window.scrollTo(0,0);if(s=='folders')tgAllUploads(false);if(s=='islamic'){renderPrayer();loadQuran();renderHadithBooks();renderDuas();}if(s=='dolil'){closeSub('dolil');}if(s=='islamic'){closeSub('islamic');}if(char3dCtl)char3dCtl.setRunning(s=='character'&&char3dReady);if(s=='character')ensureChar3D();if(s=='home')renderNewHome();if(s=='settings'){try{updateMicDiag();}catch(e){}try{updateTtsCacheStatus();}catch(e){}}if(s=='video'){try{vpCheckPermAndScan();}catch(e){}}if(s=='health'){try{renderWellbeing(false);}catch(e){}}try{updateTalkPill();}catch(e){}}
 function charTap(){if(char3dCtl)charWave();else voiceTalk();}
-function renderHome(){const g=[['character','🤖'],['folders','📁'],['upload','⬆️'],['video','🎬','myVideo']];
+function renderHome(){const g=[['character','🤖'],['folders','📁'],['upload','⬆️'],['video','🎬','myVideo'],['health','❤️','health']];
 $('homeGrid').innerHTML=g.map(x=>`<button class="gbtn" onclick="show('${x[0]}')"><span>${x[1]}</span>${t(x[2]||x[0])}</button>`).join('');}
 /* themes */
 const THEMES=[['অরোরা','#120826','#c084fc','#38bdf8'],['ইসলামিক','#04231a','#34d399','#fbbf24'],['অ্যানিমে','#2a0a2e','#f472b6','#fda4af'],['গেমিং','#050510','#22d3ee','#e879f9'],['প্রকৃতি','#1a2a05','#facc15','#4ade80'],['মহাকাশ','#020617','#818cf8','#38bdf8'],['রয়্যাল','#0a0a0a','#f59e0b','#fde68a'],['সাকুরা','#33102b','#f9a8d4','#fbcfe8'],['সমুদ্র','#021a33','#38bdf8','#2dd4bf'],['সূর্যাস্ত','#2a1002','#fb923c','#f43f5e'],['বর্ষা','#0a1f2e','#60a5fa','#93c5fd'],['শরৎ','#2e1a05','#f59e0b','#ef4444'],['শীত','#0b1e3a','#bae6fd','#e0f2fe'],['বসন্ত','#122a12','#86efac','#f9a8d4'],['ঈদ','#052e22','#6ee7b7','#fbbf24'],['বিয়ে','#2e0a1a','#f43f5e','#fbbf24'],['গ্রাম','#1c2a0a','#a3e635','#facc15'],['শহর','#111827','#94a3b8','#38bdf8'],['পাহাড়','#0f2027','#5eead4','#a5b4fc'],['মরুভূমি','#2a1a05','#fbbf24','#fb923c'],['লাভ','#2e0518','#fb7185','#f472b6']];
@@ -1875,7 +1942,7 @@ const shortQ=q.trim().split(/\s+/).length<=4;
 for(const[sec,key,words,label]of subCmds){if(has(q,words)&&(has(q,openWords)||shortQ)){show(sec);setTimeout(()=>{try{openSub(sec,key);}catch(e){}},60);return{text:label+' খুলে দিলাম, দেখো।',cmd:true};}}
 const charCmds=[[0,['লাইরা','lyra']],[1,['হুজুর']],[2,['ডাক্তার']],[3,['শিক্ষক','স্যার']],[4,['বন্ধু']],[5,['গল্পকার','গল্প বল']],[6,['দলিল বিশেষজ্ঞ']],[7,['প্রেমিকা','বউ','premika']]];
 if(has(q,['ডাকো','ডাক','আসো','বদলাও','ক্যারেক্টার','সাথে কথা','এর সাথে'])){for(const[idx,words]of charCmds){if(has(q,words)){charIdx=idx;store.set('char',idx);const cs2=$('charSel');if(cs2)cs2.value=idx;applyCharVoice();renderChar();show('character');return{text:charIntro(),cmd:true};}}}
-const screens=[['games',['গেম','খেলা','game']],['islamic',['ইসলামিক','নামাজের পেজ']],['folders',['ফোল্ডার','গ্যালারি','সব আপলোড','আপলোড দেখ']],['upload',['আপলোড']],['settings',['সেটিংস','settings']],['dolil',['দলিল']],['home',['হোম','বাড়ি','home']],['health',['স্বাস্থ্য']],['profile',['প্রোফাইল']],['video',['আমার ভিডিও']],['chat',['চ্যাট','কথা বল']]];
+const screens=[['games',['গেম','খেলা','game']],['islamic',['ইসলামিক','নামাজের পেজ']],['folders',['ফোল্ডার','গ্যালারি','সব আপলোড','আপলোড দেখ']],['upload',['আপলোড']],['settings',['সেটিংস','settings']],['dolil',['দলিল']],['home',['হোম','বাড়ি','home']],['health',['স্বাস্থ্য','ওয়েলবিয়িং','wellbeing','স্ক্রিন টাইম','কদম','ঘুমের হিসাব']],['profile',['প্রোফাইল']],['video',['আমার ভিডিও']],['chat',['চ্যাট','কথা বল']]];
 for(const[scr,words]of screens){if(has(q,words)&&(has(q,openWords.concat(['পেজ','ট্যাব','দেখ']))||shortQ)){show(scr);return{text:'খুলে দিলাম, দেখো।',cmd:true};}}
 if(has(q,['আসসালামু','সালাম','হাই','হ্যালো','hello','hi']))return{text:charIdx==7?('আসসালামু আলাইকুম প্রিয়'+(nm?', '+nm:'')+' 💕 কেমন আছো? বলো, কি করতে চাও?'):('ওয়ালাইকুমুস সালাম'+(nm?', '+nm:'')+'! বলো, কি করতে চাও?')};
 if(has(q,['কেমন আছো','কেমন আছ','how are']))return{text:'আলহামদুলিল্লাহ, আমি ভালো আছি '+dear+'তুমি কেমন আছো? খাওয়া-ঘুম ঠিক আছে তো?'};
@@ -2438,11 +2505,12 @@ let vpFiles=[],vpIdx=-1,vpScrub=false,vpSaveAt=0;
 let vpCcOn=store.get('vpCcOn',true),vpCuePx=store.get('vpCuePx',18),vpBrightV=store.get('vpBright',100),vpVolV=store.get('vpVol',100),vpSpeedV=store.get('vpSpeed',1);
 let vpHdr=store.get('vpHdr',false),vpAspectMode=store.get('vpAspect','contain'),vpLocked=false;
 let vpLibVideos=[],vpLibSongs=[],vpLibFolder='',vpScanned=false,vpPermGranted=false,vpCues=[],vpSubLabel='',vpSubOffset=0; /* v8.8: subtitle sync offset seconds, + = subtitle later */ /* v7.9 TDZ fix: declared before vpInit */
-let vpChromeTimer=0,vpTapTimer=0,vpLastTapAt=0,vpLastTapZone='',vpSheetMode='',vpPtr=null; /* v6.0: was declared after vpInit -> TDZ error killed whole script (clock/nav/labels dead) */
+let vpChromeTimer=0,vpTapTimer=0,vpLastTapAt=0,vpLastTapZone='',vpSheetMode='',vpPtr=null;
+let vpHold2x=false,vpHoldTimer=0,vpHoldWasPaused=false; /* v9.1 long-press 2x */ /* v6.0: was declared after vpInit -> TDZ error killed whole script (clock/nav/labels dead) */
 function vpEl(){return $('player');}
 function vpStatus(m){const e=$('vpStatus');if(!e)return;e.textContent=m||'';e.style.display=m?'block':'none';}
 function vpFill(el){if(!el)return;const pc=(el.value-el.min)/(el.max-el.min)*100;el.style.setProperty('--fill',pc+'%');}
-function vpApplyPrefs(){const v=vpEl();if(!v)return;v.style.filter='brightness('+(vpBrightV/100)+')'+(vpHdr?' contrast(1.18) saturate(1.35)':'');v.style.objectFit=vpAspectMode||'contain';const hb=$('vpHdrBtn');if(hb)hb.classList.toggle('on',!!vpHdr);v.style.setProperty('--cueSize',vpCuePx+'px');v.volume=Math.max(0,Math.min(1,vpVolV/100));v.playbackRate=vpSpeedV;
+function vpApplyPrefs(){const v=vpEl();if(!v)return;v.style.filter='brightness('+(vpBrightV/100)+')'+(vpHdr?' contrast(1.18) saturate(1.35)':'');v.style.objectFit=vpAspectMode||'contain';const hb=$('vpHdrBtn');if(hb)hb.classList.toggle('on',!!vpHdr);v.style.setProperty('--cueSize',vpCuePx+'px');v.volume=Math.max(0,Math.min(1,vpVolV/100));v.playbackRate=vpHold2x?Math.max(2,vpSpeedV):vpSpeedV;
 const b=$('vpBright'),vo=$('vpVol');if(b){b.value=vpBrightV;vpFill(b);}if(vo){vo.value=vpVolV;vpFill(vo);}
 document.querySelectorAll('#vpSpeeds .vpChip').forEach(c=>c.classList.toggle('on',parseFloat(c.dataset.speed)===vpSpeedV));
 const sr=$('vpSpeedRange');if(sr){sr.value=vpSpeedV;vpFill(sr);}
@@ -2464,7 +2532,7 @@ if(wasClosed&&!document.fullscreenElement&&o.requestFullscreen){o.requestFullscr
 function vpHidePlayer(){const o=$('vpOverlay');if(o){o.style.display='none';o.classList.remove('hideChrome');}
 const m=$('vpCcMenu');if(m)m.style.display='none';const sh=$('vpSheet');if(sh)sh.classList.remove('on');vpSheetMode='';
 if(vpLocked)vpLock(false);clearTimeout(vpChromeTimer);}
-function vpClosePlayer(){const v=vpEl();vpSaveResume();if(v)v.pause();
+function vpClosePlayer(){if(typeof vpHoldEnd==='function')vpHoldEnd();const v=vpEl();vpSaveResume();if(v)v.pause();
 try{screen.orientation.unlock();}catch(e){}
 if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});
 vpHidePlayer();}
@@ -2552,6 +2620,18 @@ try{let rec=store.get('vpSubRecent',[]).filter(n=>n!==f.name);rec.unshift(f.name
 $('vpCcMenu').style.display='none';
 toast('সাবটাইটেল যোগ হয়েছে — CC চালু আছে');}
 catch(err){toast('সাবটাইটেল পড়া যায়নি ('+f.name+') — .srt .vtt .ass .ssa .sub .sbv .ttml ফাইল দাও',9000);}};
+/* v9.1: press-and-hold = 2x while held, release = back to chosen speed */
+function vpHoldStart(){const v=vpEl();if(!v||vpIdx<0||vpLocked||vpHold2x)return;
+vpHold2x=true;vpHoldWasPaused=v.paused;
+v.playbackRate=Math.max(2,vpSpeedV);
+const b=$('vpSpeedBadge');if(b){b.textContent='⏩ '+vpBn(Math.max(2,vpSpeedV))+'x';b.classList.add('on');}
+if(v.paused)v.play().catch(()=>{});
+try{if(navigator.vibrate)navigator.vibrate(25);}catch(e){}}
+function vpHoldEnd(){clearTimeout(vpHoldTimer);vpHoldTimer=0;
+if(!vpHold2x)return;vpHold2x=false;
+const b=$('vpSpeedBadge');if(b)b.classList.remove('on');
+const v=vpEl();if(v){v.playbackRate=vpSpeedV;if(vpHoldWasPaused)v.pause();}
+vpHoldWasPaused=false;}
 safeInit('ভিডিও প্লেয়ার',function vpInit(){const v=vpEl();if(!v)return;vpApplyPrefs();vpRenderList();vpRenderHomeLib();
 const sk=$('vpSeek');sk.addEventListener('pointerdown',()=>vpScrub=true);
 sk.addEventListener('input',()=>{vpFill(sk);if(isFinite(v.duration)&&v.duration>0)$('vpCur').textContent=vpFmt(sk.value/1000*v.duration);});
@@ -2561,10 +2641,15 @@ $('vpVol').addEventListener('input',e=>{vpVolV=+e.target.value;store.set('vpVol'
 const stage=$('vpStage');
 stage.addEventListener('pointerdown',e=>{if(vpLocked||vpIdx<0)return;
 if(e.target.closest('button,input,label,select,.vpTopBar'))return;
-vpPtr={id:e.pointerId,x:e.clientX,y:e.clientY,t:Date.now(),bright:vpBrightV,vol:vpVolV,moved:false};});
+if(vpPtr){vpHoldEnd();vpPtr=null;return;} /* second finger: cancel hold */
+vpPtr={id:e.pointerId,x:e.clientX,y:e.clientY,t:Date.now(),bright:vpBrightV,vol:vpVolV,moved:false,held:false};
+clearTimeout(vpHoldTimer);
+vpHoldTimer=setTimeout(()=>{if(vpPtr&&!vpPtr.moved&&!vpLocked){vpPtr.held=true;clearTimeout(vpTapTimer);vpLastTapAt=0;vpHoldStart();}},400);});
+stage.addEventListener('contextmenu',e=>e.preventDefault());
 stage.addEventListener('pointermove',e=>{if(!vpPtr||e.pointerId!==vpPtr.id||vpLocked)return;
 const dy=vpPtr.y-e.clientY,dx=e.clientX-vpPtr.x;
-if(Math.abs(dy)>24&&Math.abs(dy)>Math.abs(dx)){vpPtr.moved=true;
+if(Math.hypot(dx,dy)>14&&!vpPtr.held)clearTimeout(vpHoldTimer);
+if(Math.abs(dy)>24&&Math.abs(dy)>Math.abs(dx)){vpPtr.moved=true;vpHoldEnd();
 const r=stage.getBoundingClientRect();
 if(vpPtr.x<r.left+r.width/2){vpBrightV=Math.max(40,Math.min(160,Math.round(vpPtr.bright+dy/3)));
 store.set('vpBright',vpBrightV);vpApplyPrefs();vpStatus('☀️ ব্রাইটনেস '+vpBn(vpBrightV)+'%');}
@@ -2572,6 +2657,8 @@ else{vpVolV=Math.max(0,Math.min(100,Math.round(vpPtr.vol+dy/3)));store.set('vpVo
 v.muted=vpVolV===0;const mb=$('vpMuteBtn');if(mb)mb.textContent=v.muted?'🔇':'🔊';
 vpApplyPrefs();vpStatus('🔊 ভলিউম '+vpBn(vpVolV)+'%');}}});
 const vpPtrEnd=e=>{if(!vpPtr||e.pointerId!==vpPtr.id)return;const p=vpPtr;vpPtr=null;
+clearTimeout(vpHoldTimer);
+if(p.held){vpHoldEnd();return;}
 if(p.moved){setTimeout(()=>vpStatus(''),700);return;}
 if(Date.now()-p.t>600||Math.hypot(e.clientX-p.x,e.clientY-p.y)>14)return;
 const r=stage.getBoundingClientRect(),fx=(e.clientX-r.left)/r.width;
@@ -2584,7 +2671,8 @@ vpShowChrome();}
 else{vpLastTapAt=now;vpLastTapZone=zone;
 vpTapTimer=setTimeout(()=>{vpLastTapAt=0;vpToggleChrome();},330);}};
 stage.addEventListener('pointerup',vpPtrEnd);
-stage.addEventListener('pointercancel',()=>{vpPtr=null;});
+stage.addEventListener('pointercancel',()=>{vpPtr=null;vpHoldEnd();});
+stage.addEventListener('pointerleave',e=>{if(vpPtr&&e.pointerId===vpPtr.id){vpPtr=null;vpHoldEnd();}});
 v.addEventListener('loadedmetadata',()=>{const x=vpFiles[vpIdx];if(x){x.dur=v.duration;vpRenderList();}
 vpApplyPrefs();vpSyncSeek();vpStatus('');
 const saved=x?store.get('vpResume',{})[vpKey(x)]:null;
@@ -3417,9 +3505,53 @@ tttTurn=tttTurn=='❌'?'⭕':'❌';renderTTT();}
 /* profile/health/settings */
 $('profPhoto').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{$('profImg').src=r.result;const p=store.get('profile',{});p.img=r.result;store.set('profile',p);};r.readAsDataURL(f);};
 function saveProfile(){const p=store.get('profile',{});p.name=$('profName').value;p.gmail=$('profGmail').value;store.set('profile',p);renderChar();updateVoiceDiag();alert(gk?'সেভ হয়েছে ✅ Gemini key আছে':'সেভ হয়েছে (Gemini key ঘর খালি ছিল, আগের key থাকলে সেটাই আছে)');}
-function saveHealth(){const h=store.get('health',[]);h.push({d:new Date().toISOString().slice(0,10),s:+$('hSteps').value||0,w:+$('hWeight').value||0,sl:+$('hSleep').value||0});store.set('health',h);renderHealth();}
-function renderHealth(){const h=store.get('health',[]).slice(-7);const max=Math.max(1,...h.map(x=>x.s));
-$('healthBars').innerHTML=h.map(x=>`<p class="small">${x.d} · ${x.s} কদম · ${x.w}kg · ${x.sl}ঘণ্টা</p><div class="bar" style="width:${x.s/max*100}%"></div>`).join('');}
+/* v9.0 health: rings, weight/BMI, sleep, heart rate (manual + step sensor) */
+function hlGoals(){return Object.assign({steps:4000,cal:300,work:30},store.get('hlGoals',{}));}
+function hlToday(){const h=store.get('health',[]);const d=new Date().toISOString().slice(0,10);
+ return h.filter(x=>x.d===d).pop()||{d:d,s:0,w:0,sl:0,work:0,hr:0};}
+function saveHealth(){
+ const g=hlGoals();
+ const gs=+$('hlGoalSteps').value,gc=+$('hlGoalCal').value,gw=+$('hlGoalWork').value;
+ if(gs>0)g.steps=gs;if(gc>0)g.cal=gc;if(gw>0)g.work=gw;store.set('hlGoals',g);
+ const ht=+$('hlHeight').value;if(ht>0)store.set('hlHeight',ht);
+ const h=store.get('health',[]);const d=new Date().toISOString().slice(0,10);
+ const prev=h.filter(x=>x.d===d).pop()||{};
+ const rec={d:d,
+  s:+$('hSteps').value||prev.s||0,
+  w:+$('hWeight').value||prev.w||0,
+  sl:+$('hSleep').value||prev.sl||0,
+  work:+$('hlWorkout').value||prev.work||0,
+  hr:+$('hlHeart').value||prev.hr||0};
+ const rest=h.filter(x=>x.d!==d);rest.push(rec);store.set('health',rest.slice(-120));
+ renderHealth();toast('❤️ স্বাস্থ্যের হিসাব সেভ হয়েছে');}
+function hlRing(r,frac,color){const C=2*Math.PI*r;const len=Math.max(0,Math.min(1,frac))*C;
+ return '<circle cx="80" cy="80" r="'+r+'" fill="none" stroke="rgba(21,34,56,.10)" stroke-width="13"/>'
+ +'<circle cx="80" cy="80" r="'+r+'" fill="none" stroke="'+color+'" stroke-width="13" stroke-linecap="round" stroke-dasharray="'+len+' '+(C-len)+'" transform="rotate(-90 80 80)"/>';}
+function renderHealth(){
+ const g=hlGoals(),t=hlToday();
+ const steps=Math.max(t.s||0,(typeof wbSensorSteps!=='undefined'&&wbSensorSteps>0)?wbSensorSteps:0);
+ const cal=Math.round(steps*0.04),work=t.work||0;
+ const rings=$('hlRings'),leg=$('hlLegend');
+ if(rings)rings.innerHTML='<svg width="160" height="160" viewBox="0 0 160 160">'
+  +hlRing(66,cal/g.cal,'#f59f00')+hlRing(50,steps/g.steps,'#2f9e44')+hlRing(34,work/g.work,'#1971c2')+'</svg>';
+ if(leg)leg.innerHTML=
+  '<div><span class="wbDot" style="background:#f59f00"></span><span><b>'+bnNum(cal)+'</b> / '+bnNum(g.cal)+' kcal<br><span class="small">ক্যালরি (আনুমানিক)</span></span></div>'
+  +'<div><span class="wbDot" style="background:#2f9e44"></span><span><b>'+bnNum(steps)+'</b> / '+bnNum(g.steps)+' কদম<br><span class="small">কদম</span></span></div>'
+  +'<div><span class="wbDot" style="background:#1971c2"></span><span><b>'+bnNum(work)+'</b> / '+bnNum(g.work)+' মিনিট<br><span class="small">ব্যায়াম</span></span></div>';
+ const setV=(id,v)=>{const e=$(id);if(e&&document.activeElement!==e)e.value=v||'';};
+ setV('hlGoalSteps',g.steps);setV('hlGoalCal',g.cal);setV('hlGoalWork',g.work);
+ setV('hlHeight',store.get('hlHeight',0));
+ const h=store.get('health',[]);
+ const bmi=$('hlBmi'),ht=store.get('hlHeight',0);
+ if(bmi)bmi.textContent=(t.w&&ht)?'BMI '+bnNum((t.w/Math.pow(ht/100,2)).toFixed(1)):'';
+ const wh=$('hlWeightHist');
+ if(wh)wh.innerHTML=h.filter(x=>x.w).slice(-5).reverse().map(x=>'<div><span>'+bnNum(x.d)+'</span><b>'+bnNum(x.w)+' কেজি</b></div>').join('')||'<p class="small">ওজন বসালে এখানে হিসাব থাকবে।</p>';
+ const hh=$('hlHeartHist');
+ if(hh)hh.innerHTML=h.filter(x=>x.hr).slice(-5).reverse().map(x=>'<div><span>'+bnNum(x.d)+'</span><b>'+bnNum(x.hr)+' bpm</b></div>').join('')||'<p class="small">হার্ট রেট বসালে এখানে হিসাব থাকবে।</p>';
+ const last=h.slice(-7);const max=Math.max(8,...last.map(x=>x.sl||0));
+ const hb=$('healthBars');
+ if(hb)hb.innerHTML=last.length?last.map(x=>'<p class="small">'+bnNum(x.d)+' · 😴 '+bnNum(x.sl||0)+' ঘণ্টা · 👣 '+bnNum(x.s||0)+' কদম</p><div class="bar" style="width:'+((x.sl||0)/max*100)+'%"></div>').join(''):'<p class="small">ঘুমের হিসাব বসালে এখানে দেখাবে।</p>';
+}
 function saveKeys(){const gk=$('gemKey').value.trim();if(gk)store.set('gemKey',gk);store.set('tgId',$('tgId').value.trim());store.set('tgHash',$('tgHash').value.trim());$('tgId2').value=$('tgId').value.trim();$('tgHash2').value=$('tgHash').value.trim();alert('সেভ হয়েছে');}
 function saveSet(){store.set('autoTheme',$('autoTheme').checked);}
 function playMelody(){if(document.body.classList.contains('focus'))return;const v=+$('melSel').value;if(!v)return;const notes=[[523,659,784],[392,440,523],[659,587,523],[330,392,494]][v-1];
@@ -4673,4 +4805,88 @@ function rescueNav(){try{var nav=document.getElementById('nav');
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){tick();setTimeout(rescueNav,1200);});
 else setTimeout(rescueNav,1200);
 })();
+
+/* ===== v9.0 Health + Digital Wellbeing (separate menu page) ===== */
+const WB_COLORS=['#5b8def','#3b5bdb','#704264','#868e96','#20c997','#fab005','#fa5252','#9775fa'];
+let wbAppsCache=[],wbStatus=null,wbSensorSteps=-1;
+function wbPlugin(){return window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.Wellbeing;}
+function wbFmtMs(ms){const m=Math.round(ms/60000);if(m<60)return bnNum(m)+' মিনিট';return bnNum(Math.floor(m/60))+' ঘণ্টা'+(m%60?' '+bnNum(m%60)+' মিনিট':'');}
+function wbDonut(apps,total){
+ const R=64,C=2*Math.PI*R;let off=0,segs='';
+ const top=apps.slice(0,4);const restMs=Math.max(0,total-top.reduce((a,x)=>a+x.ms,0));
+ const parts=top.map((a,i)=>({label:a.label,ms:a.ms,color:WB_COLORS[i]}));
+ if(restMs>0)parts.push({label:'অন্যান্য',ms:restMs,color:WB_COLORS[4]});
+ if(!total||!parts.length)segs='<circle cx="80" cy="80" r="'+R+'" fill="none" stroke="rgba(21,34,56,.12)" stroke-width="17"/>';
+ else segs=parts.map(p=>{const frac=p.ms/total;const len=Math.max(0,frac*C-2);const el='<circle cx="80" cy="80" r="'+R+'" fill="none" stroke="'+p.color+'" stroke-width="17" stroke-dasharray="'+len+' '+(C-len)+'" stroke-dashoffset="'+(-off)+'" transform="rotate(-90 80 80)"/>';off+=frac*C;return el;}).join('');
+ const h=Math.floor(total/3600000),m=Math.round(total%3600000/60000);
+ const mid=total?(h?bnNum(h)+' ঘণ্টা, '+bnNum(m)+' মিনিট':bnNum(m)+' মিনিট'):'—';
+ return {svg:'<svg width="160" height="160" viewBox="0 0 160 160">'+segs+'<text x="80" y="72" text-anchor="middle" font-size="11" fill="#4a5a70" font-weight="700">আজ</text><text x="80" y="94" text-anchor="middle" font-size="16" fill="#152238" font-weight="800">'+mid+'</text></svg>',
+ legend:parts.length?parts.map(p=>'<div><span class="wbDot" style="background:'+p.color+'"></span>'+p.label+'<span style="margin-left:auto;color:#4a5a70">'+wbFmtMs(p.ms)+'</span></div>').join(''):'<p class="small">আজকের হিসাব এখনো আসেনি।</p>'};
+}
+function wbTimers(){return store.get('wbTimers',{});}
+function wbSetTimer(pkg,label,val){const t=wbTimers();const min=+val||0;
+ if(min>0)t[pkg]={min:min,label:label};else delete t[pkg];
+ store.set('wbTimers',t);toast(min>0?'⏱️ '+label+' — দিনে '+bnNum(min)+' মিনিটের টাইমার বসেছে':'⏱️ '+label+'-এর টাইমার বন্ধ');renderWbApps();}
+function renderWbApps(){
+ const box=$('wbApps');if(!box)return;const t=wbTimers();const max=Math.max(1,...wbAppsCache.map(a=>a.ms));
+ if(!wbAppsCache.length){box.innerHTML='';return;}
+ box.innerHTML='<b>আজ কোন অ্যাপে কতক্ষণ</b>'+wbAppsCache.map((a,i)=>{
+  const lim=t[a.pkg]?t[a.pkg].min:0;const over=lim>0&&a.ms>lim*60000;
+  const opts=[0,15,30,60,120,180].map(v=>'<option value="'+v+'"'+(v===lim?' selected':'')+'>'+(v?bnNum(v)+' মিনিট':'টাইমার বন্ধ')+'</option>').join('');
+  return '<div class="wbApp"><span class="wbDot" style="background:'+WB_COLORS[i%WB_COLORS.length]+'"></span><div class="nm">'+a.label+'<div class="wbBar"><i style="width:'+Math.max(2,a.ms/max*100)+'%;background:'+(over?'#d92d20':WB_COLORS[i%WB_COLORS.length])+'"></i></div></div><span class="'+(over?'wbOver':'')+'" style="font-weight:800;white-space:nowrap">'+wbFmtMs(a.ms)+(over?' ⚠️':'')+'</span><select onchange="wbSetTimer(\''+a.pkg+'\',\''+String(a.label).replace(/'/g,'')+'\',this.value)">'+opts+'</select></div>';
+ }).join('');
+ /* warn once a day per app when timer exceeded */
+ const today=new Date().toISOString().slice(0,10);const warned=store.get('wbWarned',{});
+ wbAppsCache.forEach(a=>{const lim=t[a.pkg]?t[a.pkg].min:0;
+  if(lim>0&&a.ms>lim*60000&&warned[a.pkg]!==today){warned[a.pkg]=today;store.set('wbWarned',warned);
+   try{notifyNow('⏱️ '+a.label+'-এর সময় শেষ','আজ '+wbFmtMs(a.ms)+' ব্যবহার হয়েছে — টাইমার ছিল '+bnNum(lim)+' মিনিট। একটু বিরতি নাও।');}catch(e){}}});
+}
+async function wbOpenUsage(){const p=wbPlugin();if(p)await p.openUsageSettings();toast('ফোনের Settings খুলল — My AI World বেছে Usage access চালু করে ফিরে এসো');}
+async function wbOpenNotif(){const p=wbPlugin();if(p)await p.openNotifSettings();toast('My AI World-এর Notification access চালু করে ফিরে এসো — শুধু সংখ্যা গোনা হবে, লেখা পড়া হবে না');}
+async function wbAskActivity(){const p=wbPlugin();if(!p)return;await p.requestActivity();setTimeout(()=>renderWellbeing(true),1200);}
+async function renderWellbeing(force){
+ renderHealth();loadBedtimeUI();
+ const p=wbPlugin();const perm=$('wbPermBox');
+ if(!p){if(perm)perm.innerHTML='<div class="wbPerm">📱 স্ক্রিন টাইমের হিসাব শুধু অ্যাপের ভিতরে আসবে (ব্রাউজারে নয়)।</div>';
+  const d=wbDonut([],0);$('wbRing').innerHTML=d.svg;$('wbLegend').innerHTML=d.legend;return;}
+ try{
+  wbStatus=await p.checkStatus();
+  const u=await p.getUsage();
+  wbAppsCache=u.apps||[];
+  const d=wbDonut(wbAppsCache,u.totalMs||0);
+  $('wbRing').innerHTML=d.svg;$('wbLegend').innerHTML=d.legend;
+  $('wbUnlocks').textContent=u.usageAccess?bnNum(u.unlocks||0):'—';
+  $('wbNotifs').textContent=wbStatus.notifAccess?bnNum(u.notifications||0):'—';
+  let ph='';
+  if(!wbStatus.usageAccess)ph+='<div class="wbPerm"><b>অনুমতি লাগবে:</b> স্ক্রিন টাইম আর আনলক দেখতে ফোনের <b>Usage access</b> অনুমতি দিতে হয়।<br><button class="act" style="margin-top:8px" onclick="wbOpenUsage()">অনুমতি দিতে Settings খোলো</button><br><span class="small">Settings → My AI World → Usage access চালু করে এই পেজে ফিরে 🔄 চাপ দাও।</span></div>';
+  if(!wbStatus.notifAccess)ph+='<div class="wbPerm"><b>নোটিফিকেশন গুনতে:</b> Notification access চালু করলে আজ কয়টা নোটিফিকেশন এলো শুধু সংখ্যাটা গোনা হবে — কোনো নোটিফিকেশনের লেখা পড়া বা সেভ করা হবে না।<br><button class="ghost" style="margin-top:8px" onclick="wbOpenNotif()">Notification access খোলো</button></div>';
+  if(perm)perm.innerHTML=ph;
+  renderWbApps();
+  /* steps from sensor */
+  const sb=$('hlStepBox');
+  if(!wbStatus.stepSensor){if(sb)sb.innerHTML='<p class="small">👣 এই ফোনে কদম গোনার সেন্সর পাওয়া যায়নি — কদম হাতে বসাও।</p>';}
+  else if(!wbStatus.activityPerm){if(sb)sb.innerHTML='<div class="wbPerm">👣 কদম নিজে নিজে গুনতে <b>Physical activity</b> অনুমতি লাগবে।<br><button class="act" style="margin-top:8px" onclick="wbAskActivity()">অনুমতি দাও</button></div>';}
+  else{
+   let st=await p.getSteps();
+   if(st.waiting){await new Promise(r=>setTimeout(r,1500));st=await p.getSteps();}
+   wbSensorSteps=(st&&st.steps>=0)?st.steps:-1;
+   if(sb)sb.innerHTML=wbSensorSteps>=0?'<p class="small">👣 সেন্সরে আজ <b>'+bnNum(wbSensorSteps)+'</b> কদম (ফোন সঙ্গে থাকলে গুনবে)।</p>':'<p class="small">👣 সেন্সর থেকে কদম আসছে… একটু হেঁটে 🔄 চাপ দাও, না এলে হাতে বসাও।</p>';
+   renderHealth();
+  }
+ }catch(e){if(perm)perm.innerHTML='<div class="wbPerm">হিসাব আনতে সমস্যা: '+(e&&e.message||e)+'</div>';}
+}
+/* bedtime */
+function loadBedtimeUI(){const b=store.get('bedtime',{on:false,bed:'00:30',wake:'06:00'});
+ const on=$('wbBedOn'),bt=$('wbBedTime'),wt=$('wbWakeTime');if(!on)return;
+ on.checked=!!b.on;bt.value=b.bed||'00:30';wt.value=b.wake||'06:00';}
+async function saveBedtime(){
+ const b={on:$('wbBedOn').checked,bed:$('wbBedTime').value||'00:30',wake:$('wbWakeTime').value||'06:00'};
+ store.set('bedtime',b);const msg=$('wbBedMsg');const LN=LNplugin();
+ if(LN){try{await LN.cancel({notifications:[{id:9010},{id:9011}]});
+  if(b.on&&await notifEnsurePerm(true)){const bh=b.bed.split(':').map(Number),wh=b.wake.split(':').map(Number);
+   await LN.schedule({notifications:[
+    {id:9010,title:'🌙 ঘুমের সময় হয়েছে',body:'ফোন রেখে ঘুমাও। রাত ১টার মধ্যে ঘুমানোর লক্ষ্য মনে আছে তো?',channelId:'dua',extra:{screen:'health'},schedule:{on:{hour:bh[0],minute:bh[1]},repeats:true,allowWhileIdle:true}},
+    {id:9011,title:'☀️ শুভ সকাল',body:'ঘুম থেকে ওঠার সময়। ফজরের নামাজ আর সকালের দোয়া দিয়ে দিন শুরু করো।',channelId:'dua',extra:{screen:'health'},schedule:{on:{hour:wh[0],minute:wh[1]},repeats:true,allowWhileIdle:true}}]});}}catch(e){}}
+ if(msg)msg.textContent=b.on?'✅ প্রতিদিন '+b.bed+'-এ ঘুমের আর '+b.wake+'-এ ওঠার রিমাইন্ডার আসবে':'রিমাইন্ডার বন্ধ';
+ toast(b.on?'🌙 বেডটাইম সেভ হয়েছে':'বেডটাইম বন্ধ');}
 </script><div id="duaPopup" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.72);z-index:9999;padding:18px;box-sizing:border-box;overflow:auto"><div class="card" style="max-width:520px;margin:8vh auto"><h3 id="duaPopupTitle">🤲 দোয়া</h3><div id="duaPopupBody"></div><button class="act" onclick="closeDuaPopup(true)">পড়েছি, বন্ধ করো</button> <button class="ghost" onclick="closeDuaPopup(false);show('islamic');openSub('islamic','dua')">সব দোয়া দেখো</button></div></div></body></html>
