@@ -199,6 +199,23 @@ body.lite #charTilt #charImg{animation:breathe 5.5s ease-in-out infinite;filter:
 body.focus #charGlowRing,body.focus #charShadow,body.focus #mouthGlow{display:none}
 @media (prefers-reduced-motion:reduce){#charTilt{transform:none!important}#charTilt #charImg{animation:none!important}}
 
+
+/* v3.2 GPS satellite map */
+#gpsMap{height:340px;border-radius:16px;overflow:hidden;border:1px solid rgba(255,255,255,.25);margin:10px 0;background:#1a2b1a;z-index:1}
+#gpsMap .leaflet-control-attribution{font-size:9px;background:rgba(255,255,255,.75)}
+.gpsPin{background:#e11d48;color:#fff;border:2px solid #fff;border-radius:50%;width:28px;height:28px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;box-shadow:0 2px 8px rgba(0,0,0,.55)}
+.gpsMe{background:#2563eb;border:3px solid #fff;border-radius:50%;width:18px;height:18px;box-shadow:0 0 0 6px rgba(37,99,235,.35),0 2px 8px rgba(0,0,0,.5)}
+body.focus #gpsMap{box-shadow:none}
+/* v3.3 land measure like Easy Area */
+#photoWrap{position:relative;border-radius:16px;overflow:hidden;border:1px solid rgba(255,255,255,.25);margin:10px 0;display:none;background:#111;touch-action:manipulation}
+#photoWrap img{width:100%;display:block}
+#photoSvg{position:absolute;inset:0;width:100%;height:100%}
+.photoPin{position:absolute;transform:translate(-50%,-50%);background:#e11d48;color:#fff;border:2px solid #fff;border-radius:50%;width:26px;height:26px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;box-shadow:0 2px 8px rgba(0,0,0,.55);pointer-events:none}
+.measItem{display:flex;align-items:center;gap:9px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.13);border-radius:16px;padding:11px 12px;margin:8px 0}
+.measDot{width:18px;height:18px;border-radius:50%;flex:none;border:2px solid #fff}
+.measItem .mi{flex:1;min-width:0}.measItem b{display:block;font-size:15px}.measItem small{opacity:.8}
+.sideGrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+body.focus #photoWrap{box-shadow:none}
 /* v3.1 islamic + dolil calm premium */
 .prayGrid{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin:10px 0}
 .prayItem{text-align:center;padding:12px 2px;border-radius:16px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14)}
@@ -337,9 +354,37 @@ body.focus-dolil .chip.on{background:#3a3f4d}
 <label class="small">দৈর্ঘ্য (ফুট)</label><input id="len" type="number" placeholder="যেমন ৬০">
 <label class="small">প্রস্থ (ফুট)</label><input id="wid" type="number" placeholder="যেমন ৪০">
 <button class="act" onclick="calcLand()" data-t="calc"></button><div id="landOut"></div></div>
-<div class="card"><h3>📍 GPS দিয়ে জমি মাপা</h3>
-<p class="small">জমির প্রতিটা কোণায় গিয়ে “পয়েন্ট যোগ” চাপ দাও (কমপক্ষে ৩টা), তারপর ক্ষেত্রফল হিসাব করো।</p>
-<div class="row"><button class="act" onclick="gpsPoint()">📍 পয়েন্ট যোগ</button><button class="ghost" onclick="gpsArea()">ক্ষেত্রফল হিসাব</button><button class="ghost" onclick="gpsPts=[];document.getElementById('gpsOut').innerHTML=''">মুছো</button></div><div id="gpsOut"></div></div>
+<div class="card"><h3>📍 GPS দিয়ে জমি মাপা — স্যাটেলাইট ম্যাপ</h3>
+<p class="small">জমির সীমানা ধরে হেঁটে প্রতিটা কোণায় দাঁড়িয়ে “পয়েন্ট যোগ” চাপ দাও (কমপক্ষে ৩টা)। ম্যাপে লাল নম্বর-পয়েন্ট আর সীমানার লাইন দেখাবে, ক্ষেত্রফল নিজে নিজে হিসাব হবে। ম্যাপে চাপ দিয়েও হাতে পয়েন্ট বসানো যায়।</p>
+<div id="gpsMap"></div>
+<div class="row"><button class="act" onclick="gpsPoint()">📍 পয়েন্ট যোগ</button><button class="ghost" onclick="gpsUndo()">↩ শেষটা বাদ</button><button class="ghost" onclick="gpsClear()">মুছো</button><button class="ghost" id="gpsLayerBtn" onclick="gpsToggleLayer()">🗺️ সাধারণ ম্যাপ</button></div>
+<div id="gpsOut"><p class="small">ম্যাপ লোড হচ্ছে… স্যাটেলাইট ছবির জন্য ইন্টারনেট লাগবে।</p></div>
+<label class="small">এই মাপটা সেভ করো — নাম আর রঙ দাও</label>
+<div class="row"><input id="measName" style="flex:1" placeholder="যেমন: বাড়ির পেছনের জমি">
+<select id="measColor" style="width:auto"><option value="#22ff88">🟢 সবুজ</option><option value="#38bdf8">🔵 নীল</option><option value="#f43f5e">🔴 লাল</option><option value="#facc15">🟡 হলুদ</option><option value="#c084fc">🟣 বেগুনি</option><option value="#fb923c">🟠 কমলা</option></select></div>
+<div class="row"><button class="act" onclick="saveGpsMeasure()">💾 মাপ সেভ করো</button><button class="ghost" onclick="exportKmlAll()">⬇️ সব KML</button></div></div>
+<div class="card"><h3>🗂️ একাধিক মাপ — সেভ করা জমি</h3>
+<p class="small">সেভ করা প্রতিটা জমি ম্যাপে নিজের রঙে দেখাবে। “ম্যাপে দেখাও” চাপ দিলে ওই জমির কাছে ম্যাপ যাবে, KML ফাইল Google Earth-এ খোলা যাবে।</p>
+<div id="measList"><p class="small">এখনো কোনো মাপ সেভ হয়নি।</p></div></div>
+<div class="card"><h3>🖼️ ছবির ওপর আঁকো — নকশা/ম্যাপের ছবি থেকে মাপ</h3>
+<p class="small">নকশা বা ম্যাপের ছবি দাও, তারপর ছবির ওপর জমির প্রতিটা কোণায় চাপ দিয়ে পয়েন্ট বসাও (কমপক্ষে ৩টা)। শেষে জানা একটা বাহুর আসল দৈর্ঘ্য ফুটে বসালেই ক্ষেত্রফল হিসাব হবে। ছবিটা ওপর থেকে তোলা/নকশা হলে হিসাব ঠিক হবে, বাঁকা ছবিতে ভুল হতে পারে।</p>
+<input type="file" id="photoFile" accept="image/*">
+<div id="photoWrap" onclick="photoTap(event)"><img id="photoImg" alt="নকশার ছবি"><svg id="photoSvg" preserveAspectRatio="none"></svg><div id="photoPins"></div></div>
+<div class="row"><button class="ghost" onclick="photoUndo()">↩ শেষটা বাদ</button><button class="ghost" onclick="photoClear()">মুছো</button></div>
+<label class="small">জানা বাহু কোনটা</label>
+<select id="photoSide" onchange="photoCalc()"><option value="0">১ নম্বর পয়েন্ট → ২ নম্বর পয়েন্ট</option></select>
+<label class="small">ওই বাহুর আসল দৈর্ঘ্য (ফুট)</label>
+<input id="photoSideFt" type="number" placeholder="যেমন ৬০" oninput="photoCalc()">
+<div id="photoOut"><p class="small">আগে ছবি দাও।</p></div>
+<button class="ghost" onclick="savePhotoMeasure()">💾 এই মাপ তালিকায় সেভ করো</button></div>
+<div class="card"><h3>📏 হাতে দূরত্ব — বাহু মেপে ক্ষেত্রফল</h3>
+<p class="small">জমি আঁকাবাঁকা হলে প্রতিটা বাহুর দৈর্ঘ্য ফিতা দিয়ে মেপে বসাও। ৪ কোণার বেশি হলে ১ নম্বর কোণা থেকে বাকি কোণাগুলোর কর্ণ (আড়াআড়ি দূরত্ব)ও মাপতে হবে — তাহলেই ঠিক হিসাব হবে।</p>
+<label class="small">কোণা কয়টা</label>
+<select id="manCorners" onchange="manRender()"><option value="3">৩ কোণা (ত্রিভুজ)</option><option value="4" selected>৪ কোণা</option><option value="5">৫ কোণা</option><option value="6">৬ কোণা</option></select>
+<div id="manInputs" class="sideGrid"></div>
+<button class="act" onclick="manCalc()">হিসাব করো</button>
+<div id="manOut"></div>
+<button class="ghost" onclick="saveManMeasure()">💾 এই মাপ তালিকায় সেভ করো</button></div>
 <div class="card"><button class="act" onclick="askDolil()">💬 দলিল বিশেষজ্ঞকে জিজ্ঞেস করো</button></div></section>
 <div id="deedModal"><div class="row" style="justify-content:space-between"><b id="deedModalTitle" style="font-size:19px"></b><button class="ghost" onclick="closeDeed()">✖ বন্ধ</button></div><div id="deedModalBody"></div></div>
 
@@ -385,7 +430,7 @@ body.focus-dolil .chip.on{background:#3a3f4d}
 <div class="card"><h3>🗣️ <span data-t="voices"></span></h3><div id="voiceList"></div></div>
 <div class="card"><h3>🔑 API</h3><input id="gemKey" type="password" autocomplete="off" placeholder="Gemini API key (নিজের, অ্যাপেই থাকবে)"><input id="tgId" type="password" autocomplete="off" placeholder="Telegram api_id"><input id="tgHash" type="password" autocomplete="off" placeholder="Telegram api_hash">
 <button class="act" onclick="saveKeys()" data-t="save"></button><p class="small">key কখনো চ্যাটে দিও না, শুধু অ্যাপে বসাও।</p><p class="small">🤖 <b>আসল AI উত্তর পেতে ফ্রি Gemini key:</b><br>১. ব্রাউজারে <b>aistudio.google.com/apikey</b> খোলো<br>২. Google অ্যাকাউন্টে লগইন করো<br>৩. <b>Create API key</b> চাপ দাও<br>৪. keyটা কপি করে ওপরের ঘরে বসিয়ে সেভ করো<br>key ছাড়াও অফলাইন উত্তর চলবে।</p><button class="ghost" onclick="window.open('https://aistudio.google.com/apikey','_blank')">🔑 ফ্রি Gemini key নাও</button></div>
-<div class="card"><h3>ℹ️ My AI World v3.1</h3><button class="act" onclick="window.open('https://github.com/monnaf42mm/my-ai-world-apk/releases','_blank')" data-t="update"></button></div>
+<div class="card"><h3>ℹ️ My AI World v3.3</h3><button class="act" onclick="window.open('https://github.com/monnaf42mm/my-ai-world-apk/releases','_blank')" data-t="update"></button></div>
 </section>
 </main>
 <div id="galModal"><div class="row" style="justify-content:space-between"><b id="galModalTitle" style="word-break:break-all"></b><button class="ghost" onclick="closeGalModal()">✖ বন্ধ</button></div><div id="galModalBody" style="display:flex;flex-direction:column;flex:1"></div><p class="small" id="galModalStatus"></p><div class="row"><button class="act" id="galModalDl">⬇️ ডাউনলোড</button></div></div>
@@ -411,7 +456,7 @@ let tgChecked=false;
 let focusPref=store.get('focusMode',true);
 function setFocusPref(v){focusPref=!!v;store.set('focusMode',focusPref);applyFocus(cur);toast(focusPref?'🕌 কোরআন-হাদিস-দলিলে থিম বন্ধ থাকবে':'✨ সব পেজে থিম চলবে');}
 function applyFocus(s){const on=focusPref&&(s=='islamic'||s=='dolil');document.body.classList.toggle('focus',on);document.body.classList.toggle('focus-dolil',on&&s=='dolil');const c=$('focusMode');if(c)c.checked=focusPref;if(on){const fx=$('fx');if(fx)fx.innerHTML='';}else if(s=='home'){try{setFx();}catch(e){}}}
-function show(s){cur=s;applyFocus(s);document.body.classList.toggle('offHome',s!=='home');if((s=='upload'||s=='folders')&&!tgChecked){tgChecked=true;try{tgRefreshStatus(true);}catch(e){}}document.querySelectorAll('.screen').forEach(e=>e.classList.remove('on'));$('s-'+s).classList.add('on');renderNav();window.scrollTo(0,0);if(s=='folders')tgAllUploads(false);if(s=='islamic'){renderPrayer();loadQuran();renderHadithBooks();}if(char3dCtl)char3dCtl.setRunning(s=='home'&&char3dReady);if(s=='home')ensureChar3D();}
+function show(s){cur=s;applyFocus(s);document.body.classList.toggle('offHome',s!=='home');if((s=='upload'||s=='folders')&&!tgChecked){tgChecked=true;try{tgRefreshStatus(true);}catch(e){}}document.querySelectorAll('.screen').forEach(e=>e.classList.remove('on'));$('s-'+s).classList.add('on');renderNav();window.scrollTo(0,0);if(s=='folders')tgAllUploads(false);if(s=='islamic'){renderPrayer();loadQuran();renderHadithBooks();}if(s=='dolil'){gpsInitMap();}if(char3dCtl)char3dCtl.setRunning(s=='home'&&char3dReady);if(s=='home')ensureChar3D();}
 function charTap(){if(char3dCtl)charWave();else voiceTalk();}
 function renderHome(){const g=[['folders','📁'],['upload','⬆️'],['video','🎬','myVideo'],['downloads','⬇️']];
 $('homeGrid').innerHTML=g.map(x=>`<button class="gbtn" onclick="show('${x[0]}')"><span>${x[1]}</span>${t(x[2]||x[0])}</button>`).join('');}
@@ -770,16 +815,137 @@ function landUnits(sqft){return `<div class="landGrid">
 <div><b>${bnNum((sqft/720).toFixed(2))}</b><span>কাঠা</span></div>
 <div><b>${bnNum((sqft/14400).toFixed(3))}</b><span>বিঘা</span></div>
 <div><b>${bnNum((sqft/43560).toFixed(3))}</b><span>একর</span></div>
+<div><b>${bnNum((sqft/107639).toFixed(3))}</b><span>হেক্টর</span></div>
 <div><b>${bnNum((sqft/10.7639).toFixed(1))}</b><span>বর্গমিটার</span></div></div>`;}
 function calcLand(){const a=(+$('len').value)*(+$('wid').value);
 if(!a){$('landOut').innerHTML='<p class="small">দৈর্ঘ্য আর প্রস্থ দুটোই বসাও।</p>';return;}
 $('landOut').innerHTML=landUnits(a);}
-let gpsPts=[];
-function gpsPoint(){navigator.geolocation?navigator.geolocation.getCurrentPosition(p=>{gpsPts.push([p.coords.latitude,p.coords.longitude]);$('gpsOut').innerHTML='<p class="small">📍 '+bnNum(gpsPts.length)+'টা পয়েন্ট যোগ হয়েছে'+(gpsPts.length<3?' — আরো '+(3-gpsPts.length)+'টা লাগবে':' — এখন ক্ষেত্রফল হিসাব করো')+'</p>';},()=>$('gpsOut').innerHTML='<p class="small">GPS পাওয়া যায়নি — ফোনের লোকেশন পারমিশন দাও</p>'):$('gpsOut').innerHTML='<p class="small">এই ফোনে GPS নেই</p>';}
-function gpsArea(){if(gpsPts.length<3){$('gpsOut').innerHTML='<p class="small">কমপক্ষে ৩টা পয়েন্ট লাগবে।</p>';return;}
-const R=6371000;let area=0;for(let i=0;i<gpsPts.length;i++){const a=gpsPts[i],b=gpsPts[(i+1)%gpsPts.length];area+=(b[1]-a[1])*Math.PI/180*(2+Math.sin(a[0]*Math.PI/180)+Math.sin(b[0]*Math.PI/180));}
+let gpsPts=[],gpsMap=null,gpsLayer=null,gpsSat=null,gpsOsm=null,gpsMarkers=[],gpsPoly=null,gpsMeMarker=null,gpsMeCircle=null,gpsWatch=null,gpsLeafletLoading=false;
+function gpsLoadLeaflet(cb){if(window.L){cb();return;}if(gpsLeafletLoading){setTimeout(()=>gpsLoadLeaflet(cb),200);return;}gpsLeafletLoading=true;
+const css=document.createElement('link');css.rel='stylesheet';css.href='leaflet.css';document.head.appendChild(css);
+const sc=document.createElement('script');sc.src='leaflet.js';sc.onload=()=>cb();sc.onerror=()=>{$('gpsOut').innerHTML='<p class="small">ম্যাপ লোড হয়নি — আবার দলিল পেজে এসে দেখো।</p>';};document.head.appendChild(sc);}
+function gpsInitMap(){gpsLoadLeaflet(()=>{if(gpsMap){setTimeout(()=>gpsMap.invalidateSize(),150);return;}
+gpsMap=L.map('gpsMap',{zoomControl:true}).setView([24.3873,89.4719],17);
+gpsSat=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,attribution:'Esri World Imagery'});
+gpsOsm=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'});
+gpsLayer=gpsSat;gpsSat.addTo(gpsMap);
+gpsMap.on('click',e=>{gpsAddPt(e.latlng.lat,e.latlng.lng,null,true);});
+setTimeout(()=>gpsMap.invalidateSize(),200);
+gpsLocate(false);drawSavedMeasures();renderMeasures();
+$('gpsOut').innerHTML='<p class="small">🛰️ স্যাটেলাইট ম্যাপ তৈরি। নীল বিন্দুটা তুমি। কোণায় গিয়ে “পয়েন্ট যোগ” চাপ দাও, বা ম্যাপে চাপ দিয়ে পয়েন্ট বসাও।</p>';});}
+function gpsToggleLayer(){if(!gpsMap)return;if(gpsLayer===gpsSat){gpsMap.removeLayer(gpsSat);gpsOsm.addTo(gpsMap);gpsLayer=gpsOsm;$('gpsLayerBtn').textContent='🛰️ স্যাটেলাইট';}else{gpsMap.removeLayer(gpsOsm);gpsSat.addTo(gpsMap);gpsLayer=gpsSat;$('gpsLayerBtn').textContent='🗺️ সাধারণ ম্যাপ';}}
+function gpsLocate(center){if(!navigator.geolocation)return;
+navigator.geolocation.getCurrentPosition(p=>{const la=p.coords.latitude,lo=p.coords.longitude,acc=p.coords.accuracy;
+if(gpsMap){if(!gpsMeMarker){gpsMeMarker=L.marker([la,lo],{icon:L.divIcon({className:'',html:'<div class="gpsMe"></div>',iconSize:[18,18],iconAnchor:[9,9]})}).addTo(gpsMap);
+gpsMeCircle=L.circle([la,lo],{radius:acc,color:'#2563eb',weight:1,fillOpacity:.12}).addTo(gpsMap);}
+else{gpsMeMarker.setLatLng([la,lo]);gpsMeCircle.setLatLng([la,lo]);gpsMeCircle.setRadius(acc);}
+if(center!==false||gpsPts.length===0)gpsMap.setView([la,lo],Math.max(gpsMap.getZoom(),18));}
+return p;},()=>{}, {enableHighAccuracy:true,timeout:10000});}
+function gpsAddPt(la,lo,acc,manual){gpsPts.push([la,lo]);gpsDraw();
+let msg='📍 '+bnNum(gpsPts.length)+' নম্বর পয়েন্ট যোগ হয়েছে'+(manual?' (ম্যাপে চাপ দিয়ে)':'')+(acc?' — GPS নির্ভুলতা ±'+bnNum(Math.round(acc))+' মিটার':'');
+if(gpsPts.length<3)msg+='। আরো '+(3-gpsPts.length)+'টা কোণায় পয়েন্ট দাও।';
+$('gpsOut').innerHTML='<p class="small">'+msg+'</p>'+(gpsPts.length>=3?gpsAreaHtml():'');}
+function gpsDraw(){if(!gpsMap)return;gpsMarkers.forEach(m=>gpsMap.removeLayer(m));gpsMarkers=[];
+gpsPts.forEach((pt,i)=>{const m=L.marker(pt,{icon:L.divIcon({className:'',html:'<div class="gpsPin">'+bnNum(i+1)+'</div>',iconSize:[28,28],iconAnchor:[14,14]})}).addTo(gpsMap);gpsMarkers.push(m);});
+if(gpsPoly){gpsMap.removeLayer(gpsPoly);gpsPoly=null;}
+if(gpsPts.length>=2){gpsPoly=(gpsPts.length>=3?L.polygon(gpsPts,{color:'#22ff88',weight:3,fillColor:'#22ff88',fillOpacity:.22}):L.polyline(gpsPts,{color:'#22ff88',weight:3})).addTo(gpsMap);}}
+function gpsPoint(){if(!navigator.geolocation){$('gpsOut').innerHTML='<p class="small">এই ফোনে GPS নেই — ম্যাপে চাপ দিয়ে পয়েন্ট বসাও।</p>';return;}
+$('gpsOut').innerHTML='<p class="small">📡 GPS খুঁজছে… একটু দাঁড়াও।</p>';
+navigator.geolocation.getCurrentPosition(p=>{gpsLocate(false);gpsAddPt(p.coords.latitude,p.coords.longitude,p.coords.accuracy,false);},
+()=>{$('gpsOut').innerHTML='<p class="small">GPS পাওয়া যায়নি — ফোনের লোকেশন চালু করে অ্যাপকে অনুমতি দাও, অথবা ম্যাপে চাপ দিয়ে পয়েন্ট বসাও।</p>';},
+{enableHighAccuracy:true,timeout:15000,maximumAge:0});}
+function gpsUndo(){gpsPts.pop();gpsDraw();$('gpsOut').innerHTML='<p class="small">'+(gpsPts.length?bnNum(gpsPts.length)+'টা পয়েন্ট আছে।':'সব পয়েন্ট মোছা হয়েছে।')+'</p>'+(gpsPts.length>=3?gpsAreaHtml():'');}
+function gpsClear(){gpsPts=[];gpsDraw();$('gpsOut').innerHTML='<p class="small">সব পয়েন্ট মোছা হয়েছে। নতুন করে কোণায় কোণায় পয়েন্ট দাও।</p>';}
+function gpsAreaHtml(){const R=6371000;let area=0;for(let i=0;i<gpsPts.length;i++){const a=gpsPts[i],b=gpsPts[(i+1)%gpsPts.length];area+=(b[1]-a[1])*Math.PI/180*(2+Math.sin(a[0]*Math.PI/180)+Math.sin(b[0]*Math.PI/180));}
 area=Math.abs(area*R*R/2);const sqft=area*10.7639;
-$('gpsOut').innerHTML='<p class="small">GPS হিসাব আনুমানিক — সীমানা ঠিকমতো মাপতে আমিন/সার্ভেয়ার লাগবে।</p>'+landUnits(sqft);}
+let per=0;for(let i=0;i<gpsPts.length;i++)per+=havFt(gpsPts[i],gpsPts[(i+1)%gpsPts.length]);
+return '<p class="small">✅ ক্ষেত্রফল (আনুমানিক — সীমানা ঠিকমতো মাপতে আমিন/সার্ভেয়ার লাগবে) · সীমানার মোট দৈর্ঘ্য '+bnNum(Math.round(per))+' ফুট:</p>'+landUnits(sqft);}
+function gpsArea(){if(gpsPts.length<3){$('gpsOut').innerHTML='<p class="small">কমপক্ষে ৩টা পয়েন্ট লাগবে।</p>';return;}$('gpsOut').innerHTML=gpsAreaHtml();}
+/* v3.3 land measure: saved measurements, photo draw, manual sides, KML */
+const escH=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function polySqft(pts){const R=6371000;let a=0;for(let i=0;i<pts.length;i++){const x=pts[i],y=pts[(i+1)%pts.length];a+=(y[1]-x[1])*Math.PI/180*(2+Math.sin(x[0]*Math.PI/180)+Math.sin(y[0]*Math.PI/180));}return Math.abs(a*R*R/2)*10.7639;}
+function havFt(a,b){const R=6371000,dLa=(b[0]-a[0])*Math.PI/180,dLo=(b[1]-a[1])*Math.PI/180;const h=Math.sin(dLa/2)**2+Math.cos(a[0]*Math.PI/180)*Math.cos(b[0]*Math.PI/180)*Math.sin(dLo/2)**2;return 2*R*Math.asin(Math.sqrt(h))*3.28084;}
+function getMeasures(){return store.get('landMeasures',[]);}
+function setMeasures(m){store.set('landMeasures',m);renderMeasures();drawSavedMeasures();}
+let savedLayers=[];
+function drawSavedMeasures(){if(!gpsMap||!window.L)return;savedLayers.forEach(l=>gpsMap.removeLayer(l));savedLayers=[];
+getMeasures().forEach(m=>{if(m.pts&&m.pts.length>=3){const pl=L.polygon(m.pts,{color:m.color,weight:3,fillColor:m.color,fillOpacity:.25}).addTo(gpsMap);pl.bindPopup('<b>'+escH(m.name)+'</b><br>'+bnNum((m.sqft/435.6).toFixed(2))+' শতাংশ');savedLayers.push(pl);}});}
+function renderMeasures(){const el=$('measList');if(!el)return;const ms=getMeasures();
+if(!ms.length){el.innerHTML='<p class="small">এখনো কোনো মাপ সেভ হয়নি।</p>';return;}
+el.innerHTML=ms.map(m=>'<div class="measItem"><span class="measDot" style="background:'+m.color+'"></span><span class="mi"><b>'+escH(m.name)+'</b><small>'+escH(m.type||'GPS ম্যাপ')+' · '+bnNum((m.sqft/435.6).toFixed(2))+' শতাংশ · '+bnNum((m.sqft/720).toFixed(2))+' কাঠা · '+new Date(m.ts).toLocaleDateString('bn-BD')+'</small></span>'
++(m.pts?'<button class="ghost" onclick="showMeasure('+m.id+')">🗺️ ম্যাপে দেখাও</button><button class="ghost" onclick="exportKmlOne('+m.id+')">KML</button>':'')
++'<button class="ghost" onclick="delMeasure('+m.id+')">🗑️</button></div>').join('');}
+function addMeasure(name,color,type,sqft,pts){const ms=getMeasures();ms.unshift({id:Date.now(),name:name||'জমি '+(ms.length+1),color:color||'#22ff88',type:type,sqft:sqft,pts:pts||null,ts:Date.now()});setMeasures(ms);}
+function saveGpsMeasure(){if(gpsPts.length<3){$('gpsOut').innerHTML='<p class="small">আগে ম্যাপে কমপক্ষে ৩টা পয়েন্ট বসাও, তারপর সেভ করো।</p>';return;}
+addMeasure($('measName').value.trim(),$('measColor').value,'GPS ম্যাপ',polySqft(gpsPts),gpsPts.slice());
+$('measName').value='';$('gpsOut').innerHTML='<p class="small">✅ মাপ সেভ হয়েছে — নিচের “একাধিক মাপ” তালিকায় দেখো।</p>'+gpsAreaHtml();}
+function showMeasure(id){const m=getMeasures().find(x=>x.id==id);if(!m||!m.pts)return;gpsInitMap();
+setTimeout(()=>{if(gpsMap){drawSavedMeasures();gpsMap.fitBounds(L.latLngBounds(m.pts).pad(0.25));$('gpsMap').scrollIntoView({behavior:'smooth',block:'center'});}},350);}
+function delMeasure(id){if(!confirm('এই মাপটা মুছে ফেলবে?'))return;setMeasures(getMeasures().filter(x=>x.id!=id));}
+function kmlFor(ms){const placemarks=ms.filter(m=>m.pts&&m.pts.length>=3).map(m=>{
+const coords=m.pts.concat([m.pts[0]]).map(p=>p[1]+','+p[0]+',0').join(' ');
+const hex=m.color.replace('#','');const kmlColor='7f'+hex.slice(4,6)+hex.slice(2,4)+hex.slice(0,2);
+return '<Placemark><name>'+escH(m.name)+'</name><description>'+(m.sqft/435.6).toFixed(2)+' shotangsho, '+(m.sqft/720).toFixed(2)+' katha</description>'
++'<Style><LineStyle><color>'+kmlColor+'</color><width>3</width></LineStyle><PolyStyle><color>'+kmlColor+'</color></PolyStyle></Style>'
++'<Polygon><outerBoundaryIs><LinearRing><coordinates>'+coords+'</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>';}).join('');
+return '<?xml version="1.0" encoding="UTF-8"?>\n<kml xmlns="http://www.opengis.net/kml/2.2"><Document><name>My AI World - jomi map</name>'+placemarks+'</Document></kml>';}
+async function shareKml(text,fname){const blob=new Blob([text],{type:'application/vnd.google-earth.kml+xml'});
+try{const f=new File([blob],fname,{type:blob.type});
+if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:fname});return;}}catch(e){if(e&&e.name=='AbortError')return;}
+const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=fname;document.body.appendChild(a);a.click();
+setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},800);}
+function exportKmlOne(id){const m=getMeasures().find(x=>x.id==id);if(!m||!m.pts)return;shareKml(kmlFor([m]),'jomi-'+id+'.kml');}
+function exportKmlAll(){const ms=getMeasures().filter(m=>m.pts);if(!ms.length){alert('KML বানাতে আগে GPS ম্যাপে একটা মাপ সেভ করো।');return;}shareKml(kmlFor(ms),'my-ai-world-jomi.kml');}
+/* photo draw */
+let photoPts=[],photoNat=[0,0],photoSqft=0;
+$('photoFile').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();
+r.onload=()=>{const img=$('photoImg');img.onload=()=>{photoNat=[img.naturalWidth,img.naturalHeight];$('photoWrap').style.display='block';photoPts=[];photoDraw();$('photoOut').innerHTML='<p class="small">এবার ছবির ওপর জমির কোণাগুলোতে একে একে চাপ দাও।</p>';};img.src=r.result;};r.readAsDataURL(f);});
+function photoTap(e){const rect=$('photoWrap').getBoundingClientRect();const x=(e.clientX-rect.left)/rect.width,y=(e.clientY-rect.top)/rect.height;
+if(x<0||x>1||y<0||y>1)return;photoPts.push([x,y]);photoDraw();photoCalc();}
+function photoDraw(){const svg=$('photoSvg');const W=1000,H=photoNat[0]?Math.round(1000*photoNat[1]/photoNat[0]):1000;
+svg.setAttribute('viewBox','0 0 '+W+' '+H);
+svg.innerHTML=photoPts.length>=2?'<polygon points="'+photoPts.map(p=>(p[0]*W)+','+(p[1]*H)).join(' ')+'" fill="rgba(34,255,136,.25)" stroke="#22ff88" stroke-width="4"/>':'';
+$('photoPins').innerHTML=photoPts.map((p,i)=>'<span class="photoPin" style="left:'+(p[0]*100)+'%;top:'+(p[1]*100)+'%">'+bnNum(i+1)+'</span>').join('');
+const sel=$('photoSide');const cur=sel.value;
+sel.innerHTML=photoPts.map((p,i)=>'<option value="'+i+'">'+bnNum(i+1)+' নম্বর পয়েন্ট → '+bnNum((i+1)%photoPts.length+1)+' নম্বর পয়েন্ট</option>').join('')||'<option value="0">১ নম্বর পয়েন্ট → ২ নম্বর পয়েন্ট</option>';
+if(+cur<photoPts.length)sel.value=cur;}
+function photoUndo(){photoPts.pop();photoDraw();photoCalc();}
+function photoClear(){photoPts=[];photoSqft=0;photoDraw();$('photoOut').innerHTML='<p class="small">পয়েন্ট মোছা হয়েছে। ছবির কোণাগুলোতে আবার চাপ দাও।</p>';}
+function photoCalc(){photoSqft=0;if(photoPts.length<3){$('photoOut').innerHTML='<p class="small">'+bnNum(photoPts.length)+'টা পয়েন্ট বসেছে — কমপক্ষে ৩টা লাগবে।</p>';return;}
+const ft=parseFloat($('photoSideFt').value);
+if(!ft||ft<=0){$('photoOut').innerHTML='<p class="small">'+bnNum(photoPts.length)+'টা পয়েন্ট বসেছে। এবার জানা বাহুর দৈর্ঘ্য ফুটে বসাও, ক্ষেত্রফল আসবে।</p>';return;}
+const px=photoPts.map(p=>[p[0]*photoNat[0],p[1]*photoNat[1]]);
+let a=0;for(let i=0;i<px.length;i++){const x=px[i],y=px[(i+1)%px.length];a+=x[0]*y[1]-y[0]*x[1];}a=Math.abs(a/2);
+const si=Math.min(+$('photoSide').value||0,px.length-1);const p1=px[si],p2=px[(si+1)%px.length];
+const sidePx=Math.hypot(p2[0]-p1[0],p2[1]-p1[1]);
+if(!sidePx){$('photoOut').innerHTML='<p class="small">জানা বাহুর দুই পয়েন্ট একই জায়গায় — অন্য বাহু বেছে নাও।</p>';return;}
+photoSqft=a*Math.pow(ft/sidePx,2);
+$('photoOut').innerHTML='<p class="small">✅ ক্ষেত্রফল (ছবি থেকে, আনুমানিক):</p>'+landUnits(photoSqft);}
+function savePhotoMeasure(){if(!photoSqft){alert('আগে ছবিতে পয়েন্ট বসিয়ে জানা বাহুর দৈর্ঘ্য দাও।');return;}
+const name=prompt('এই মাপের নাম দাও','নকশা থেকে মাপ');if(name===null)return;
+addMeasure(name.trim(),'#38bdf8','ছবির ওপর আঁকা',photoSqft,null);alert('✅ তালিকায় সেভ হয়েছে।');}
+/* manual sides + diagonals (triangulation from corner 1) */
+let manSqft=0;
+function manRender(){const n=+$('manCorners').value;let h='';
+for(let i=1;i<=n;i++)h+='<label class="small">'+bnNum(i)+' নম্বর বাহু ('+bnNum(i)+'→'+bnNum(i%n+1)+' কোণা, ফুট)<input id="manS'+i+'" type="number" placeholder="ফুট"></label>';
+for(let i=2;i<n;i++)h+='<label class="small">কর্ণ ১→'+bnNum(i+1)+' কোণা (ফুট)<input id="manD'+i+'" type="number" placeholder="ফুট"></label>';
+$('manInputs').innerHTML=h;$('manOut').innerHTML='';manSqft=0;}
+function heron(a,b,c){const s=(a+b+c)/2;const v=s*(s-a)*(s-b)*(s-c);return v>0?Math.sqrt(v):NaN;}
+function manCalc(){const n=+$('manCorners').value;const side=i=>parseFloat($('manS'+i).value);
+const diag=i=>i==1?side(1):(i==n-1?side(n):parseFloat($('manD'+i).value));
+let total=0;
+for(let i=1;i<=n;i++)if(!(side(i)>0)){$('manOut').innerHTML='<p class="small">'+bnNum(i)+' নম্বর বাহুর দৈর্ঘ্য বসাও।</p>';return;}
+for(let i=2;i<n;i++)if(!(parseFloat($('manD'+i).value)>0)){$('manOut').innerHTML='<p class="small">কর্ণ ১→'+bnNum(i+1)+' কোণার দূরত্ব বসাও।</p>';return;}
+for(let i=1;i<=n-2;i++){const t=heron(diag(i),side(i+1),diag(i+1));
+if(isNaN(t)){$('manOut').innerHTML='<p class="small">মাপগুলো মিলছে না — কোনো একটা বাহু/কর্ণ ভুল মাপা হয়েছে, আবার মেপে দেখো।</p>';manSqft=0;return;}
+total+=t;}
+manSqft=total;
+$('manOut').innerHTML='<p class="small">✅ ক্ষেত্রফল (বাহু মেপে):</p>'+landUnits(manSqft);}
+function saveManMeasure(){if(!manSqft){alert('আগে বাহুর মাপ বসিয়ে হিসাব করো।');return;}
+const name=prompt('এই মাপের নাম দাও','বাহু মেপে মাপ');if(name===null)return;
+addMeasure(name.trim(),'#facc15','হাতে দূরত্ব',manSqft,null);alert('✅ তালিকায় সেভ হয়েছে।');}
+manRender();renderMeasures();
+
 /* games */
 let snake,food,sdir,sTimer,sScore=0;
 function startSnake(){snake=[[7,7]];sdir=[1,0];food=[10,10];sScore=0;clearInterval(sTimer);sTimer=setInterval(stepSnake,160);}
