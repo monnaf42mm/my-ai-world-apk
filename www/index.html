@@ -503,6 +503,104 @@ body.lite:not(.focus) button.act,body.lite:not(.focus) .gbtn{box-shadow:0 4px 12
 #s-islamic .surahItem .num{box-shadow:0 0 0 3px #fbf3d9,0 0 0 4.5px #c9a227}
 #s-islamic .ayah .uch,#s-islamic .ayah .ortho,#s-islamic .janBn,#s-islamic .janMean{border:1px solid rgba(201,162,39,.35);border-radius:12px}
 body.lite #s-islamic .card,body.lite #s-islamic .ayah,body.lite #s-islamic .janStep,body.lite #s-islamic .hadithItem{box-shadow:none}
+
+/* v5.7 cinematic video player: dark pink neon like preview */
+#s-video .vpCard{padding:0;overflow:hidden;border:1.5px solid #ec489988;background:radial-gradient(520px 340px at 85% -10%,rgba(236,72,153,.42),transparent 62%),radial-gradient(420px 300px at -10% 55%,rgba(124,58,237,.4),transparent 65%),linear-gradient(165deg,#1b0530,#07021c 58%,#16041f);box-shadow:0 20px 52px rgba(0,0,0,.65),0 0 34px rgba(236,72,153,.35),inset 0 1px 0 rgba(255,255,255,.28)}
+.vpHead{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:15px 16px 10px}
+.vpHead h3{margin:0!important;font-size:19px}
+.vpBadge{flex:none;font-size:11.5px;font-weight:900;letter-spacing:.4px;color:#fbcfe8;border:1.5px solid #ec4899;border-radius:999px;padding:5px 11px;background:rgba(236,72,153,.16);box-shadow:0 0 14px rgba(236,72,153,.55)}
+#vpStage{position:relative;margin:2px 12px 0;border-radius:20px;overflow:hidden;background:#000;border:1.5px solid rgba(249,168,212,.55);box-shadow:0 14px 38px rgba(0,0,0,.65),0 0 26px rgba(236,72,153,.4);aspect-ratio:16/9}
+#vpStage:fullscreen{margin:0;border:0;border-radius:0;aspect-ratio:auto;width:100%;height:100%}
+#player{width:100%;height:100%;display:block;background:#000;object-fit:contain;--cueSize:18px}
+#player::cue{font-size:var(--cueSize);line-height:1.35;color:#fff;background:rgba(0,0,0,.72);text-shadow:0 1px 3px #000}
+.vpEmpty{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;padding:18px;background:radial-gradient(340px 220px at 50% 30%,rgba(236,72,153,.34),transparent 70%),linear-gradient(160deg,#2b0a3d,#0a0220 70%);color:#fde7f3}
+.vpEmpty .vpEmptyIcon{font-size:46px;filter:drop-shadow(0 0 16px rgba(236,72,153,.9))}
+.vpEmpty b{font-size:17px}.vpEmpty span{font-size:13px;opacity:.85;line-height:1.55}
+#vpBigPlay{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:78px;height:78px;border-radius:50%;border:2.5px solid #fbcfe8;background:radial-gradient(circle at 34% 28%,#fbcfe8,#ec4899 48%,#be185d 82%);color:#fff;font-size:30px;display:none;align-items:center;justify-content:center;box-shadow:0 0 30px rgba(236,72,153,.9),0 12px 28px rgba(0,0,0,.55);z-index:4}
+#vpBigPlay:active{transform:translate(-50%,-50%) scale(.93)}
+#vpStatus{position:absolute;left:10px;right:10px;bottom:10px;z-index:5;display:none;text-align:center;font-size:13.5px;font-weight:800;color:#fff;background:rgba(10,2,24,.82);border:1px solid rgba(249,168,212,.6);border-radius:13px;padding:9px 12px;backdrop-filter:blur(8px)}
+.vpBody{padding:12px 14px 16px}
+#vpTitle{font-size:16.5px;font-weight:900;line-height:1.45;word-break:break-all;color:#fff}
+#vpMeta{margin-top:3px;font-size:12.5px;font-weight:700;color:#f9a8d4}
+.vpSeekRow{display:flex;align-items:center;gap:9px;margin-top:12px}
+.vpTime{flex:none;min-width:44px;font-size:12.5px;font-weight:900;color:#fde7f3;text-align:center}
+input[type=range].vpRange{flex:1;width:auto;margin:0;padding:0;height:26px;-webkit-appearance:none;appearance:none;background:transparent;border:0;box-shadow:none}
+input[type=range].vpRange::-webkit-slider-runnable-track{height:6px;border-radius:4px;background:linear-gradient(90deg,#ec4899 var(--fill,0%),rgba(255,255,255,.2) var(--fill,0%));box-shadow:0 0 10px rgba(236,72,153,.55)}
+input[type=range].vpRange::-webkit-slider-thumb{-webkit-appearance:none;width:19px;height:19px;margin-top:-6.5px;border-radius:50%;background:#fff;border:3px solid #ec4899;box-shadow:0 0 14px rgba(236,72,153,.95)}
+input[type=range].vpRange::-moz-range-track{height:6px;border-radius:4px;background:rgba(255,255,255,.2)}
+input[type=range].vpRange::-moz-range-progress{height:6px;border-radius:4px;background:#ec4899}
+input[type=range].vpRange::-moz-range-thumb{width:13px;height:13px;border-radius:50%;background:#fff;border:3px solid #ec4899;box-shadow:0 0 14px rgba(236,72,153,.95)}
+.vpControls{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:6px}
+.vpCtl{width:48px;height:48px;flex:none;border-radius:50%;border:1.5px solid rgba(249,168,212,.65);background:rgba(255,255,255,.08);color:#fff;font-size:17px;font-weight:900;box-shadow:0 6px 18px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.3)}
+.vpCtl:active{transform:scale(.92)}
+.vpCtl.small{width:42px;height:42px;font-size:12px}
+#vpPlay{width:66px;height:66px;font-size:25px;border:2.5px solid #fbcfe8;background:radial-gradient(circle at 34% 28%,#fbcfe8,#ec4899 48%,#be185d 82%);box-shadow:0 0 28px rgba(236,72,153,.9),0 10px 24px rgba(0,0,0,.5)}
+.vpGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.vpPanel{border:1px solid rgba(255,255,255,.22);border-radius:17px;padding:11px 12px;background:linear-gradient(150deg,rgba(255,255,255,.11),rgba(255,255,255,.03) 60%,rgba(0,0,0,.22));box-shadow:inset 0 1px 0 rgba(255,255,255,.24)}
+.vpPanel h4{margin:0 0 8px;font-size:13.5px;color:#fbcfe8}
+.vpSliderRow{display:flex;align-items:center;gap:8px}
+.vpSliderRow span{flex:none;font-size:16px}
+.vpChips{display:flex;flex-wrap:wrap;gap:7px}
+.vpChip{border:1.5px solid rgba(249,168,212,.55);background:rgba(255,255,255,.07);color:#fde7f3;border-radius:999px;padding:8px 13px;font-size:13.5px;font-weight:900}
+.vpChip.on{background:linear-gradient(90deg,#ec4899,#a855f7);color:#fff;border-color:#fbcfe8;box-shadow:0 0 16px rgba(236,72,153,.75)}
+.vpChip:active{transform:scale(.94)}
+.vpPick{display:block;width:100%;text-align:center;margin-top:14px;padding:14px;border-radius:16px;border:1.5px dashed rgba(249,168,212,.75);background:linear-gradient(90deg,rgba(236,72,153,.3),rgba(168,85,247,.3));color:#fff;font-size:15.5px;font-weight:900;box-shadow:0 8px 24px rgba(236,72,153,.32)}
+.vpPick:active{transform:scale(.98)}
+.vpFileHidden{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.vpSubName{margin-top:8px;font-size:12.5px;font-weight:700;color:#d8b4fe;word-break:break-all;line-height:1.5}
+.vpListHead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:16px}
+.vpListHead b{font-size:15.5px}
+.vpListHead button{border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);color:#fde7f3;border-radius:999px;padding:7px 13px;font-size:12.5px;font-weight:900}
+.vpItem{display:flex;align-items:center;gap:11px;width:100%;text-align:left;margin-top:9px;padding:11px 12px;border-radius:16px;border:1px solid rgba(255,255,255,.18);background:linear-gradient(140deg,rgba(255,255,255,.1),rgba(255,255,255,.03));color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.2)}
+.vpItem.on{border-color:#f9a8d4;background:linear-gradient(120deg,rgba(236,72,153,.38),rgba(168,85,247,.3));box-shadow:0 0 20px rgba(236,72,153,.45)}
+.vpItem .vpThumb{flex:none;width:46px;height:46px;border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:21px;background:linear-gradient(140deg,#ec4899,#7c3aed);box-shadow:0 0 15px rgba(236,72,153,.6)}
+.vpItem .vpInfo{flex:1;min-width:0}
+.vpItem .vpName{display:block;font-size:14px;font-weight:800;line-height:1.45;word-break:break-all}
+.vpItem .vpSub{display:block;margin-top:2px;font-size:12px;font-weight:700;color:#f9a8d4}
+.vpItem .vpNow{flex:none;font-size:11px;font-weight:900;color:#fbcfe8}
+.vpNote{margin-top:12px;font-size:12.5px;line-height:1.65;color:#e9d5ff;opacity:.92}
+body.lite #s-video .vpCard,body.lite #vpStage,body.lite #vpPlay,body.lite #vpBigPlay{box-shadow:0 8px 22px rgba(0,0,0,.5)}
+body.lite #vpStatus{backdrop-filter:none}
+
+/* v5.8 PLAYit-style library (own design, no PLAYit branding) */
+.vpTabs{display:flex;gap:6px;padding:2px 12px 10px}
+.vpTab{flex:1;border:0;background:transparent;color:#d8b4fe;font-size:15px;font-weight:900;padding:9px 2px;border-bottom:3px solid transparent;border-radius:0}
+.vpTab.on{color:#34d399;border-bottom-color:#34d399}
+.vpPerm{margin:0 12px 10px;border:1.5px dashed rgba(52,211,153,.7);border-radius:16px;padding:12px;background:rgba(6,78,59,.35);color:#d1fae5;font-size:13.5px;line-height:1.65}
+.vpPerm b{font-size:15px;color:#fff}
+.vpPerm button{margin-top:9px;width:100%;padding:12px;border:0;border-radius:13px;background:linear-gradient(90deg,#059669,#34d399);color:#fff;font-size:15px;font-weight:900}
+.vpHistRow{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 10px}
+.vpHist{flex:none;width:148px;text-align:left;border:1px solid rgba(255,255,255,.2);border-radius:15px;overflow:hidden;background:rgba(255,255,255,.07);color:#fff;padding:0}
+.vpHist img,.vpHist .vpHistPh{width:100%;height:84px;object-fit:cover;display:flex;align-items:center;justify-content:center;font-size:32px;background:linear-gradient(140deg,#7c3aed,#ec4899)}
+.vpHist .vpHistName{display:block;padding:7px 9px 2px;font-size:12px;font-weight:800;line-height:1.4;word-break:break-all}
+.vpHist .vpHistSub{display:block;padding:0 9px 8px;font-size:11px;font-weight:800;color:#f9a8d4}
+.vpFolderGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.vpFolder{text-align:left;border:1px solid rgba(255,255,255,.2);border-radius:16px;padding:14px;background:linear-gradient(150deg,rgba(255,255,255,.11),rgba(255,255,255,.03));color:#fff}
+.vpFolder .ic{font-size:34px}.vpFolder b{display:block;margin-top:6px;font-size:15px;word-break:break-all}
+.vpFolder span{font-size:12px;font-weight:800;color:#f9a8d4}
+.vpLibItem{display:flex;align-items:center;gap:11px;width:100%;text-align:left;margin-top:9px;padding:9px 11px;border-radius:15px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);color:#fff}
+.vpLibItem.on{border-color:#34d399;background:rgba(6,78,59,.5)}
+.vpLibItem img,.vpLibItem .ph{flex:none;width:74px;height:48px;border-radius:10px;object-fit:cover;display:flex;align-items:center;justify-content:center;font-size:22px;background:linear-gradient(140deg,#ec4899,#7c3aed)}
+.vpLibItem .inf{flex:1;min-width:0}.vpLibItem .nm{display:block;font-size:13.5px;font-weight:800;line-height:1.4;word-break:break-all}
+.vpLibItem .sb{display:block;margin-top:2px;font-size:11.5px;font-weight:700;color:#d8b4fe}
+.vpSearch{width:100%;margin:2px 0 4px}
+.vpTopBar{position:absolute;top:0;left:0;right:0;z-index:6;display:flex;align-items:center;gap:6px;padding:8px;background:linear-gradient(180deg,rgba(0,0,0,.72),transparent)}
+.vpTopBar .ttl{flex:1;min-width:0;color:#fff;font-size:13px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vpTopBtn{flex:none;min-width:40px;height:36px;padding:0 8px;border-radius:10px;border:1px solid rgba(255,255,255,.45);background:rgba(0,0,0,.45);color:#fff;font-size:12.5px;font-weight:900}
+.vpTopBtn.on{border-color:#34d399;color:#6ee7b7}
+#vpLockOverlay{position:absolute;inset:0;z-index:7;display:none;align-items:flex-end;justify-content:flex-start;padding:14px;background:transparent}
+#vpLockOverlay button{width:48px;height:48px;border-radius:14px;border:1px solid rgba(255,255,255,.5);background:rgba(0,0,0,.55);color:#fff;font-size:20px}
+.vpCcMenu{display:none;margin-top:10px;border:1px solid rgba(255,255,255,.22);border-radius:16px;overflow:hidden;background:rgba(10,2,24,.92)}
+.vpCcMenu button{display:block;width:100%;text-align:left;padding:13px 15px;border:0;border-bottom:1px solid rgba(255,255,255,.12);background:transparent;color:#fff;font-size:14.5px;font-weight:800}
+.vpCcMenu button:last-child{border-bottom:0}
+.vpCcMenu button small{display:block;margin-top:2px;font-size:12px;color:#d8b4fe;font-weight:700}
+.muStage{margin:2px 12px 0;border-radius:20px;padding:20px 16px;text-align:center;background:radial-gradient(320px 200px at 50% 0%,rgba(52,211,153,.35),transparent 70%),linear-gradient(160deg,#052e22,#07021c 75%);border:1.5px solid rgba(52,211,153,.5)}
+.muDisc{width:104px;height:104px;margin:0 auto;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:46px;background:radial-gradient(circle at 35% 30%,#6ee7b7,#059669 55%,#064e3b);box-shadow:0 0 28px rgba(52,211,153,.6)}
+.muDisc.spin{animation:muSpin 7s linear infinite}
+@keyframes muSpin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.muDisc.spin{animation:none}}
+
+@media(max-width:380px){.vpGrid{grid-template-columns:1fr}.vpCtl{width:44px;height:44px}#vpPlay{width:60px;height:60px}}
 </style></head><body><div id="fx"></div><main>
 <header><div class="brand"><img class="logo" decoding="async" src="logo.webp" alt=""><div><h1>My AI World</h1><div class="sub" id="greet"></div></div></div><button onclick="toggleLang()" id="langbtn">BN | EN</button></header>
 
@@ -560,10 +658,70 @@ body.lite #s-islamic .card,body.lite #s-islamic .ayah,body.lite #s-islamic .janS
 <div id="upProgress"></div>
 <div id="queue"></div></div></section>
 
-<section id="s-video" class="screen"><div class="card"><h3>🎬 <span data-t="myVideo"></span></h3>
-<input type="file" id="vidFile" accept="video/*"><video id="player" controls playsinline></video>
-<label class="small">সাবটাইটেল (.srt/.vtt)</label><input type="file" id="subFile" accept=".srt,.vtt">
-<div class="row"><button class="ghost" onclick="setSpeed(0.5)">0.5x</button><button class="ghost" onclick="setSpeed(1)">1x</button><button class="ghost" onclick="setSpeed(1.5)">1.5x</button><button class="ghost" onclick="setSpeed(2)">2x</button></div></div></section>
+<section id="s-video" class="screen"><div class="card vpCard">
+<div class="vpHead"><h3>🎬 <span data-t="myVideo"></span></h3><span class="vpBadge">CC · বাংলা সাবটাইটেল</span></div>
+<div class="vpTabs"><button class="vpTab on" id="vpTabBtnVideo" onclick="vpTab('video')">🎬 ভিডিও</button><button class="vpTab" id="vpTabBtnFolder" onclick="vpTab('folder')">📁 ফোল্ডার</button><button class="vpTab" id="vpTabBtnPlaylist" onclick="vpTab('playlist')">🎵 প্লেলিস্ট</button><button class="vpTab" id="vpTabBtnMusic" onclick="vpTab('music')">🎧 গান</button></div>
+<div class="vpPerm" id="vpPerm"><b>📂 ফোনের সব ভিডিও ও গান এখানে দেখতে চাও?</b><br>স্টোরেজ অনুমতি দিলে ফোনের সব ভিডিও আর গান নিজে নিজেই এই পেজে সাজানো থাকবে — PLAYit-এর মতো, ফোল্ডার অনুযায়ী। অনুমতি না দিলেও নিচে ফাইল বেছে নিয়ে চালানো যাবে।<button onclick="vpAskPerm()">✅ অনুমতি দাও — সব ভিডিও/গান দেখাও</button><span id="vpPermStatus"></span></div>
+<div id="vpTabVideo">
+<div id="vpStage"><video id="player" playsinline preload="metadata"></video>
+<div class="vpTopBar"><span class="ttl" id="vpTopTitle">আমার ভিডিও</span><button class="vpTopBtn" id="vpHdrBtn" onclick="vpToggleHdr()">HDR</button><button class="vpTopBtn" onclick="vpCcMenuToggle()">CC</button><button class="vpTopBtn" id="vpMuteBtn" onclick="vpToggleMute()">🔊</button><button class="vpTopBtn" onclick="vpAspect()">↔️</button><button class="vpTopBtn" onclick="vpLock(true)">🔒</button></div>
+<div id="vpLockOverlay"><button onclick="vpLock(false)" aria-label="লক খোলো">🔓</button></div>
+<div class="vpEmpty" id="vpEmpty"><div class="vpEmptyIcon">🎬</div><b>নিজের ভিডিও বেছে নাও</b><span>ফোনের File Manager থেকে একটা বা অনেকগুলো ভিডিও একসাথে বেছে নেওয়া যাবে।<br>ভিডিও ফোনেই থাকবে, কোথাও আপলোড হবে না।</span></div>
+<button id="vpBigPlay" onclick="vpToggle()" aria-label="চালাও / থামাও">▶</button>
+<div id="vpStatus"></div></div>
+<div class="vpBody">
+<div id="vpTitle">কোনো ভিডিও বাছাই করা হয়নি</div><div id="vpMeta">নিচের বাটনে চাপ দিয়ে ভিডিও বেছে নাও</div>
+<div class="vpSeekRow"><span class="vpTime" id="vpCur">০:০০</span><input type="range" class="vpRange" id="vpSeek" min="0" max="1000" value="0" step="1" aria-label="ভিডিও আগ-পিছ করো"><span class="vpTime" id="vpDur">০:০০</span></div>
+<div class="vpControls"><button class="vpCtl small" onclick="vpStep(-1)" aria-label="আগের ভিডিও">⏮</button><button class="vpCtl" onclick="vpSkip(-10)" aria-label="১০ সেকেন্ড পেছনে">↺১০</button><button class="vpCtl" id="vpPlay" onclick="vpToggle()" aria-label="চালাও / থামাও">▶</button><button class="vpCtl" onclick="vpSkip(10)" aria-label="১০ সেকেন্ড সামনে">১০↻</button><button class="vpCtl small" onclick="vpStep(1)" aria-label="পরের ভিডিও">⏭</button><button class="vpCtl small" onclick="vpFullscreen()" aria-label="ফুলস্ক্রিন">⛶</button><button class="vpCtl small" onclick="vpPip()" aria-label="ছোট জানালা">🗔</button></div>
+<label class="vpPick" for="vidFile">📂 ভিডিও বেছে নাও (একসাথে অনেকগুলোও হবে)</label>
+<input type="file" id="vidFile" class="vpFileHidden" accept="video/*" multiple>
+<div class="vpGrid">
+<div class="vpPanel"><h4>☀️ ব্রাইটনেস</h4><div class="vpSliderRow"><span>🌑</span><input type="range" class="vpRange" id="vpBright" min="40" max="160" value="100" step="1" aria-label="ব্রাইটনেস"><span>☀️</span></div>
+<h4 style="margin-top:12px">🔊 ভলিউম</h4><div class="vpSliderRow"><span>🔈</span><input type="range" class="vpRange" id="vpVol" min="0" max="100" value="100" step="1" aria-label="ভলিউম"><span>🔊</span></div></div>
+<div class="vpPanel"><h4>⏩ স্পিড</h4><div class="vpChips" id="vpSpeeds"><button class="vpChip" data-speed="0.5" onclick="setSpeed(0.5)">0.5x</button><button class="vpChip" data-speed="0.75" onclick="setSpeed(0.75)">0.75x</button><button class="vpChip" data-speed="1" onclick="setSpeed(1)">1x</button><button class="vpChip" data-speed="1.25" onclick="setSpeed(1.25)">1.25x</button><button class="vpChip" data-speed="1.5" onclick="setSpeed(1.5)">1.5x</button><button class="vpChip" data-speed="2" onclick="setSpeed(2)">2x</button></div>
+<h4 style="margin-top:12px">CC সাবটাইটেল</h4><div class="vpChips"><button class="vpChip" id="vpCcBtn" onclick="vpToggleCc()">CC চালু</button><button class="vpChip" onclick="vpCcSize(-2)">A-</button><button class="vpChip" onclick="vpCcSize(2)">A+</button></div>
+<button class="vpPick" style="margin-top:11px;padding:11px;font-size:14px" onclick="vpCcMenuToggle()">💬 সাবটাইটেল মেনু (CC)</button>
+<div class="vpCcMenu" id="vpCcMenu">
+<button onclick="vpCcNone()">🚫 সাবটাইটেল নেই (None)<small>সাবটাইটেল বন্ধ করে দেবে</small></button>
+<label for="subFile" style="display:block;padding:13px 15px;border-bottom:1px solid rgba(255,255,255,.12);color:#fff;font-size:14.5px;font-weight:800;cursor:pointer">📂 ফাইল বেছে নাও (Select files)<small style="display:block;margin-top:2px;font-size:12px;color:#d8b4fe">.srt .vtt .ass .ssa .sub .sbv .ttml — সব ফরম্যাট চলবে</small></label>
+<button onclick="vpCcAiTranslate()">🤖 AI সাবটাইটেল অনুবাদ<small>Gemini key থাকলে সাবটাইটেল বাংলায় অনুবাদ হবে</small></button>
+<button onclick="vpCcOnline()">🌐 অনলাইন সাবটাইটেল<small>অনলাইন থেকে খুঁজে আনা</small></button>
+</div>
+<input type="file" id="subFile" class="vpFileHidden" accept=".srt,.vtt,.ass,.ssa,.sub,.sbv,.ttml,.xml">
+<div class="vpSubName" id="vpSubName">সাবটাইটেল যোগ করা হয়নি</div></div>
+</div>
+</div></div>
+<div id="vpTabFolder" style="display:none"><div class="vpBody">
+<input class="vpSearch" id="vpSearch" placeholder="🔍 ভিডিও বা গানের নাম খুঁজো" oninput="vpRenderLib()">
+<div class="vpListHead"><b>📁 ফোল্ডার</b><button onclick="vpScanAll(true)">🔄 আবার স্ক্যান করো</button></div>
+<div id="vpFolders"><p class="vpNote">স্টোরেজ অনুমতি দিলে ফোনের সব ফোল্ডার এখানে আসবে। অনুমতি না দিলে নিচের বাটনে ফোল্ডার বেছে নাও।</p></div>
+<label class="vpPick" for="vpDirFile">📂 ফোল্ডার বেছে নাও (অনুমতি ছাড়া)</label>
+<input type="file" id="vpDirFile" class="vpFileHidden" webkitdirectory multiple>
+<div class="vpListHead"><b id="vpLibHead">🎬 সব ভিডিও</b><span class="vpSubName" id="vpLibCount"></span></div>
+<div id="vpLib"></div>
+</div></div>
+<div id="vpTabPlaylist" style="display:none"><div class="vpBody">
+<div class="vpListHead"><b>🕘 হিস্ট্রি · আগে যা দেখেছো</b><button onclick="vpClearHistory()">হিস্ট্রি মুছো</button></div>
+<div class="vpHistRow" id="vpHistory"></div>
+<div class="vpListHead"><b>🎵 প্লেলিস্ট · এরপর যা চলবে</b><button onclick="vpClearList()">তালিকা মুছো</button></div>
+<div id="vpList"><p class="vpNote">তালিকা খালি। ভিডিও বেছে নিলে এখানে সাজানো থাকবে, একটা শেষ হলে পরেরটা নিজে নিজে চলবে।</p></div>
+<p class="vpNote">ℹ️ ভিডিও মাঝপথে বন্ধ করে আবার একই ফাইল বেছে নিলে যেখানে থেমেছিলে সেখান থেকেই চলবে। 🎧 ব্যাকগ্রাউন্ডে শুনতে চাইলে ভিডিও চালিয়ে ফুলস্ক্রিনের পাশের PiP/হোম বাটন ব্যবহার করো — কিছু ফোনে অ্যাপ বন্ধ করলে ভিডিও থেমে যেতে পারে, গান ট্যাবের অডিও চলতে থাকার কথা।</p>
+</div></div>
+<div id="vpTabMusic" style="display:none">
+<div class="muStage"><div class="muDisc" id="muDisc">🎵</div>
+<div id="muTitle" style="margin-top:12px;font-weight:900;color:#fff;word-break:break-all">কোনো গান বাছাই করা হয়নি</div>
+<div id="muMeta" style="margin-top:3px;font-size:12.5px;font-weight:700;color:#6ee7b7">স্টোরেজ অনুমতি দিলে সব গান নিজে নিজে আসবে</div>
+<audio id="muPlayer" preload="metadata"></audio>
+<div class="vpSeekRow"><span class="vpTime" id="muCur">০:০০</span><input type="range" class="vpRange" id="muSeek" min="0" max="1000" value="0" step="1" aria-label="গান আগ-পিছ করো"><span class="vpTime" id="muDur">০:০০</span></div>
+<div class="vpControls"><button class="vpCtl small" id="muShuffleBtn" onclick="muToggleShuffle()" aria-label="শাফল">🔀</button><button class="vpCtl" onclick="muStep(-1)">⏮</button><button class="vpCtl" id="muPlay" onclick="muToggle()">▶</button><button class="vpCtl" onclick="muStep(1)">⏭</button><button class="vpCtl small" id="muRepeatBtn" onclick="muToggleRepeat()" aria-label="রিপিট">🔁</button></div>
+<button class="vpPick" style="background:linear-gradient(90deg,#059669,#34d399)" onclick="muShuffleAll()">▶️ সব গান শাফল করে চালাও</button>
+<label class="vpPick" for="muFile">📂 গান বেছে নাও (অনুমতি ছাড়া)</label>
+<input type="file" id="muFile" class="vpFileHidden" accept="audio/*" multiple>
+</div>
+<div class="vpBody"><div class="vpListHead"><b>🎧 সব গান</b><span class="vpSubName" id="muCount"></span></div>
+<div id="muList"><p class="vpNote">গান এখনো আসেনি। ওপরে অনুমতি দাও, অথবা গান বেছে নাও।</p></div></div>
+</div>
+</div></section>
 
 <section id="s-games" class="screen"><div class="card"><h3>🐍 Snake <span class="small" id="snakeScore"></span></h3><canvas id="snake" class="game" width="300" height="300"></canvas>
 <div class="row"><button class="act" onclick="startSnake()">▶ Start</button><button class="ghost" onclick="dir(0,-1)">⬆</button><button class="ghost" onclick="dir(0,1)">⬇</button><button class="ghost" onclick="dir(-1,0)">⬅</button><button class="ghost" onclick="dir(1,0)">➡</button></div></div>
@@ -800,8 +958,8 @@ body.lite #s-islamic .card,body.lite #s-islamic .ayah,body.lite #s-islamic .janS
 <div class="card"><h3>🕌 <span data-t="prayer"></span> — উল্লাপাড়া, সিরাজগঞ্জ</h3><div class="bismillah" lang="ar" dir="rtl">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div>
 <div class="islHero"><div class="lab">আসসালামু আলাইকুম 🌙 · উল্লাপাড়া, সিরাজগঞ্জ</div><div class="lab" style="margin-top:10px">পরবর্তী আজান</div><div class="waqt" id="nextPrayer">—</div><div class="count" id="nextCountdown">--:--:--</div><div class="units"><span>ঘণ্টা</span><span>মিনিট</span><span>সেকেন্ড</span></div><button class="azanPlay" onclick="speak('আসসালামু আলাইকুম। পরের নামাজের সময় দেখো।')"><i>▶</i> আজান শুনুন</button><div id="prayerCount" style="font-weight:700;margin-top:10px"></div></div>
 <div style="font-weight:900;color:#0b4f35;margin-top:6px">আজকের ওয়াক্ত</div><div id="prayerTbl" class="waqtList"></div>
-<label class="small">সময় আগ-পিছ (মিনিট)</label><input id="pAdj" type="number" value="0" onchange="renderPrayer()">
-<label class="row small"><input type="checkbox" id="azanOn" style="width:auto"> আজান চালু (অ্যাপ খোলা থাকলে)</label>
+<label class="small">সময় আগ-পিছ (মিনিট)</label><input id="pAdj" type="number" value="0" onchange="renderPrayer();savePrayerAdj()">
+<label class="row small"><input type="checkbox" id="azanOn" style="width:auto"> আজান চালু (অ্যাপ খোলা থাকলে) — বাইরের নোটিফিকেশন সেটিংস → নোটিফিকেশনে</label>
 <p class="small" id="eidInfo"></p><p class="srcNote">সময় আনুমানিক — নিজের মসজিদের সময়ের সঙ্গে মিলিয়ে আগ-পিছ করে নাও।</p></div>
 <div class="card"><h3>✅ নামাজ ট্র্যাকার</h3><div class="bismillah" lang="ar" dir="rtl">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div><div id="trackerHero"></div><div id="weekCal"></div><div style="font-weight:900;color:#0b4f35">আজকের নামাজ</div><div id="tracker"></div><p id="trackPct" style="font-weight:700"></p></div>
 <div class="card"><h3>📿 তাসবিহ</h3><div class="bismillah" lang="ar" dir="rtl">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div>
@@ -881,6 +1039,16 @@ body.lite #s-islamic .card,body.lite #s-islamic .ayah,body.lite #s-islamic .janS
 
 <section id="s-settings" class="screen">
 <div class="card"><div class="row" style="justify-content:center"><button class="ghost" onclick="show('profile')">👤 <span data-t="profile"></span></button><button class="ghost" onclick="show('health')">❤️ <span data-t="health"></span></button><button class="ghost" onclick="show('chat')">💬 <span data-t="chat"></span></button><button class="ghost" onclick="show('video')">🎬 <span data-t="myVideo"></span></button><button class="ghost" onclick="show('downloads')">⬇️ <span data-t="downloads"></span></button></div></div>
+<div class="card"><h3>🔔 নোটিফিকেশন (ফোনের বাইরে / লক স্ক্রিনে)</h3>
+<p class="small">সব নোটিফিকেশন ফোনের বাইরে লক স্ক্রিনে দেখা যাবে। প্রথমবার অনুমতি চাইলে <b>Allow / অনুমতি দাও</b> চাপ দিও। অনুমতি বন্ধ থাকলে ফোনের Settings → Apps → My AI World → Notifications চালু করো। আজান ঠিক সময়ে আসতে exact alarm অনুমতিও লাগতে পারে।</p>
+<label class="row small"><input type="checkbox" id="notifAzan" style="width:auto" onchange="saveNotifCfg()"> 🕌 আজান — ৫ ওয়াক্তে (ফজর, যোহর, আসর, মাগরিব, এশা)</label>
+<label class="row small"><input type="checkbox" id="notifPrayerRem" style="width:auto" onchange="saveNotifCfg()"> ⏰ নামাজের ১০ মিনিট আগে মনে করিয়ে দাও</label>
+<label class="row small"><input type="checkbox" id="notifFiles" style="width:auto" onchange="saveNotifCfg()"> ⬆️⬇️ আপলোড / ডাউনলোড শেষ হলে</label>
+<label class="row small"><input type="checkbox" id="notifCaption" style="width:auto" onchange="saveNotifCfg()"> 💬 প্রতিদিনের ক্যাপশন</label>
+<label class="small">ক্যাপশনের সময়</label><input type="time" id="notifCaptionTime" value="08:00" onchange="saveNotifCfg()">
+<p class="small">🤲 সকাল-রাতের দোয়ার সময় ইসলামিক → দোয়া পেজ থেকে সেট করা যায়।</p>
+<div class="row"><button class="act" onclick="testNotification()">🔔 এখনই পরীক্ষা করো</button><button class="ghost" onclick="notifPermission()">অনুমতি দাও / চেক করো</button></div>
+<p class="small" id="notifStatus"></p></div>
 <div class="card"><h3>🎭 <span data-t="charSel"></span></h3><select id="charSel" onchange="setChar()"></select>
 <input id="charName" placeholder="ক্যারেক্টারের নাম (নিজে বসাও)"><button class="act" onclick="saveCharName()" data-t="save"></button>
 <p class="small">🧍 <b>3D ক্যারেক্টার:</b> লাইরার আসল 3D মডেল অ্যাপেই আছে। বাকি ক্যারেক্টারগুলোতে এখন 3D-ভাব (ফোন নাড়ালে/ছুঁলে ঘোরে, গ্লো রিং, ছায়া) দেওয়া হয়েছে — ওগুলোর আসল 3D মডেল অ্যাপে নেই। কোনো ক্যারেক্টারের আসল 3D চাইলে ওপরে সেই ক্যারেক্টার বেছে নিজের <b>.vrm</b> মডেল ফাইলটা নিচে বসাও, সেটা ফোনেই সেভ থাকবে আর হোমে আসল 3D হয়ে চলবে (বসা/দাঁড়ানো/সালামসহ)।</p>
@@ -920,7 +1088,7 @@ body.lite #s-islamic .card,body.lite #s-islamic .ayah,body.lite #s-islamic .janS
 <p class="small">বলতে পারো: "গেমস খোলো", "কোরআন খোলো", "হাদিস খোলো", "দলিল খোলো", "আপলোড খোলো", "থিম বদলাও", "আজানের সময় কত", "হুজুরকে ডাকো"।</p></div>
 <div class="card"><h3>🔑 API</h3><input id="gemKey" type="password" autocomplete="off" placeholder="Gemini API key (নিজের, অ্যাপেই থাকবে)"><input id="tgId" type="password" autocomplete="off" placeholder="Telegram api_id"><input id="tgHash" type="password" autocomplete="off" placeholder="Telegram api_hash">
 <button class="act" onclick="saveKeys()" data-t="save"></button><p class="small">key কখনো চ্যাটে দিও না, শুধু অ্যাপে বসাও।</p><p class="small">🤖 <b>আসল AI উত্তর পেতে ফ্রি Gemini key:</b><br>১. ব্রাউজারে <b>aistudio.google.com/apikey</b> খোলো<br>২. Google অ্যাকাউন্টে লগইন করো<br>৩. <b>Create API key</b> চাপ দাও<br>৪. keyটা কপি করে ওপরের ঘরে বসিয়ে সেভ করো<br>key ছাড়াও অফলাইন উত্তর চলবে।</p><button class="ghost" onclick="window.open('https://aistudio.google.com/apikey','_blank')">🔑 ফ্রি Gemini key নাও</button></div>
-<div class="card"><h3>ℹ️ My AI World v5.4</h3><button class="act" onclick="window.open('https://github.com/monnaf42mm/my-ai-world-apk/releases','_blank')" data-t="update"></button></div>
+<div class="card"><h3>ℹ️ My AI World v5.8</h3><button class="act" onclick="window.open('https://github.com/monnaf42mm/my-ai-world-apk/releases','_blank')" data-t="update"></button></div>
 </section>
 </main>
 <div id="calModal"><div class="calHead"><b>📅 ক্যালেন্ডার</b><button class="ghost" onclick="closeCalendar()">✖ বন্ধ</button></div>
@@ -953,7 +1121,7 @@ let tgChecked=false;
 let focusPref=store.get('focusMode',true);
 function setFocusPref(v){focusPref=!!v;store.set('focusMode',focusPref);applyFocus(cur);toast(focusPref?'🕌 কোরআন-হাদিস-দলিলে থিম বন্ধ থাকবে':'✨ সব পেজে থিম চলবে');}
 function applyFocus(s){const on=focusPref&&(s=='islamic'||s=='dolil');document.body.classList.toggle('focus',on);document.body.classList.toggle('focus-dolil',on&&s=='dolil');const c=$('focusMode');if(c)c.checked=focusPref;if(on){const fx=$('fx');if(fx)fx.innerHTML='';}else if(s=='home'){try{setFx();}catch(e){}}}
-function show(s){if(!backGuard&&s!==cur)pushHist();cur=s;applyFocus(s);document.body.classList.toggle('offHome',s!=='home');if((s=='upload'||s=='folders')&&!tgChecked){tgChecked=true;try{tgRefreshStatus(true);}catch(e){}}document.querySelectorAll('.screen').forEach(e=>e.classList.remove('on'));$('s-'+s).classList.add('on');renderNav();window.scrollTo(0,0);if(s=='folders')tgAllUploads(false);if(s=='islamic'){renderPrayer();loadQuran();renderHadithBooks();renderDuas();}if(s=='dolil'){closeSub('dolil');}if(s=='islamic'){closeSub('islamic');}if(char3dCtl)char3dCtl.setRunning(s=='home'&&char3dReady);if(s=='home')ensureChar3D();if(s=='settings'){try{updateMicDiag();}catch(e){}}try{updateTalkPill();}catch(e){}}
+function show(s){if(!backGuard&&s!==cur)pushHist();cur=s;applyFocus(s);document.body.classList.toggle('offHome',s!=='home');if((s=='upload'||s=='folders')&&!tgChecked){tgChecked=true;try{tgRefreshStatus(true);}catch(e){}}document.querySelectorAll('.screen').forEach(e=>e.classList.remove('on'));$('s-'+s).classList.add('on');renderNav();window.scrollTo(0,0);if(s=='folders')tgAllUploads(false);if(s=='islamic'){renderPrayer();loadQuran();renderHadithBooks();renderDuas();}if(s=='dolil'){closeSub('dolil');}if(s=='islamic'){closeSub('islamic');}if(char3dCtl)char3dCtl.setRunning(s=='home'&&char3dReady);if(s=='home')ensureChar3D();if(s=='settings'){try{updateMicDiag();}catch(e){}}if(s=='video'){try{vpCheckPermAndScan();}catch(e){}}try{updateTalkPill();}catch(e){}}
 function charTap(){if(char3dCtl)charWave();else voiceTalk();}
 function renderHome(){const g=[['folders','📁'],['upload','⬆️'],['video','🎬','myVideo'],['downloads','⬇️']];
 $('homeGrid').innerHTML=g.map(x=>`<button class="gbtn" onclick="show('${x[0]}')"><span>${x[1]}</span>${t(x[2]||x[0])}</button>`).join('');}
@@ -1336,18 +1504,320 @@ const onProg=p=>{const pc=Math.round(p*100);$('upProgress').innerHTML='<p class=
 if(f.size>19*1024*1024){const handle=await client.uploadFile({file:cf,workers:2,onProgress:onProg,maxBufferSize:f.size+1});
 await client.sendFile(ch,{file:handle,forceDocument:true,caption:f.name,workers:2});}
 else await client.sendFile(ch,{file:cf,forceDocument:true,caption:f.name,workers:2,progressCallback:onProg});
-q[qi].status='✅ Telegram-এ আপলোড হয়েছে ('+folder+' চ্যানেল)'+(dest=='Both'?' · Drive অংশ এখনো চালু হয়নি':'');
-}catch(e){q[qi].status='❌ ব্যর্থ: '+tgErrText(e);}
+q[qi].status='✅ Telegram-এ আপলোড হয়েছে ('+folder+' চ্যানেল)'+(dest=='Both'?' · Drive অংশ এখনো চালু হয়নি':'');notifyNow('✅ আপলোড শেষ',f.name+' → '+folder+' ফোল্ডারে Telegram-এ উঠেছে।');
+}catch(e){q[qi].status='❌ ব্যর্থ: '+tgErrText(e);notifyNow('❌ আপলোড ব্যর্থ',f.name+' — '+tgErrText(e));}
 store.set('queue',q);renderQueue();}
 $('upProgress').innerHTML='';toast('আপলোড শেষ — তালিকায় অবস্থা দেখো');}
 function renderQueue(){$('queue').innerHTML=store.get('queue',[]).map(x=>`<div class="msg">📄 ${esc(x.name)} (${(x.size/1048576).toFixed(1)} MB)<br><span class="small">${esc(x.folder)} → ${esc(x.dest)} · ${esc(x.status)}</span></div>`).join('')||'<p class="small">তালিকা খালি</p>';
 $('dlList').innerHTML=$('queue').innerHTML;}
-/* video */
-$('vidFile').onchange=e=>{const f=e.target.files[0];if(f)$('player').src=URL.createObjectURL(f);};
-$('subFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;let txt=await f.text();
-if(!txt.startsWith('WEBVTT'))txt='WEBVTT\n\n'+txt.replace(/\r/g,'').replace(/(\d{2}:\d{2}:\d{2}),(\d{3})/g,'$1.$2');
-const tr=document.createElement('track');tr.kind='subtitles';tr.label='বাংলা';tr.srclang='bn';tr.src=URL.createObjectURL(new Blob([txt],{type:'text/vtt'}));tr.default=true;$('player').appendChild(tr);};
-function setSpeed(s){$('player').playbackRate=s;}
+/* v5.7 cinematic video player (file picking + subtitle attach kept) */
+const vpBnD='০১২৩৪৫৬৭৮৯';const vpBn=n=>String(n).replace(/\d/g,d=>vpBnD[d]);
+function vpFmt(t){if(!isFinite(t)||t<0)t=0;t=Math.floor(t);const h=Math.floor(t/3600),m=Math.floor(t%3600/60),s=t%60;const mm=h?String(m).padStart(2,'0'):String(m);return vpBn((h?h+':':'')+mm+':'+String(s).padStart(2,'0'));}
+function vpSize(b){if(!b)return '';return b>=1073741824?vpBn((b/1073741824).toFixed(2))+' GB':vpBn((b/1048576).toFixed(1))+' MB';}
+let vpFiles=[],vpIdx=-1,vpScrub=false,vpSaveAt=0;
+let vpCcOn=store.get('vpCcOn',true),vpCuePx=store.get('vpCuePx',18),vpBrightV=store.get('vpBright',100),vpVolV=store.get('vpVol',100),vpSpeedV=store.get('vpSpeed',1);
+function vpEl(){return $('player');}
+function vpStatus(m){const e=$('vpStatus');if(!e)return;e.textContent=m||'';e.style.display=m?'block':'none';}
+function vpFill(el){if(!el)return;const pc=(el.value-el.min)/(el.max-el.min)*100;el.style.setProperty('--fill',pc+'%');}
+function vpApplyPrefs(){const v=vpEl();if(!v)return;v.style.filter='brightness('+(vpBrightV/100)+')'+(typeof vpHdr!=='undefined'&&vpHdr?' contrast(1.18) saturate(1.35)':'');v.style.objectFit=(typeof vpAspectMode!=='undefined'?vpAspectMode:'contain');const hb=$('vpHdrBtn');if(hb)hb.classList.toggle('on',typeof vpHdr!=='undefined'&&vpHdr);v.style.setProperty('--cueSize',vpCuePx+'px');v.volume=Math.max(0,Math.min(1,vpVolV/100));v.playbackRate=vpSpeedV;
+const b=$('vpBright'),vo=$('vpVol');if(b){b.value=vpBrightV;vpFill(b);}if(vo){vo.value=vpVolV;vpFill(vo);}
+document.querySelectorAll('#vpSpeeds .vpChip').forEach(c=>c.classList.toggle('on',parseFloat(c.dataset.speed)===vpSpeedV));
+const cc=$('vpCcBtn');if(cc){cc.textContent=vpCcOn?'CC চালু':'CC বন্ধ';cc.classList.toggle('on',!!vpCcOn);}
+for(let i=0;i<v.textTracks.length;i++)v.textTracks[i].mode=vpCcOn?'showing':'hidden';}
+function vpRenderList(){const box=$('vpList');if(!box)return;
+if(!vpFiles.length){box.innerHTML='<p class="vpNote">তালিকা খালি। ভিডিও বেছে নিলে এখানে সাজানো থাকবে, একটা শেষ হলে পরেরটা নিজে নিজে চলবে।</p>';return;}
+box.innerHTML=vpFiles.map((x,i)=>'<button class="vpItem'+(i===vpIdx?' on':'')+'" onclick="vpPlayAt('+i+',true)"><span class="vpThumb">'+(i===vpIdx?'▶':'🎬')+'</span><span class="vpInfo"><span class="vpName">'+esc(x.name)+'</span><span class="vpSub">'+vpBn(i+1)+' নম্বর · '+vpSize(x.size)+(x.dur?' · '+vpFmt(x.dur):'')+'</span></span>'+(i===vpIdx?'<span class="vpNow">এখন চলছে</span>':(i===vpIdx+1?'<span class="vpNow">এরপর</span>':''))+'</button>').join('');}
+function vpKey(x){return x.name+'|'+x.size;}
+function vpSaveResume(){const v=vpEl(),x=vpFiles[vpIdx];if(!v||!x||!isFinite(v.duration)||v.duration<=0)return;
+const all=store.get('vpResume',{});if(v.currentTime>5&&v.currentTime<v.duration-8)all[vpKey(x)]={t:v.currentTime,dur:v.duration,ts:Date.now()};else delete all[vpKey(x)];
+const keys=Object.keys(all);if(keys.length>60)keys.sort((a,b)=>(all[a].ts||0)-(all[b].ts||0)).slice(0,keys.length-60).forEach(k=>delete all[k]);
+store.set('vpResume',all);}
+function vpPlayAt(i,autoplay){if(i<0||i>=vpFiles.length)return;vpSaveResume();vpIdx=i;const x=vpFiles[i],v=vpEl();
+if(!x.url)x.url=URL.createObjectURL(x.file);
+$('vpEmpty').style.display='none';$('vpTitle').textContent=x.name;const tt=$('vpTopTitle');if(tt)tt.textContent=x.name;if(typeof vpPushHistory==='function')vpPushHistory(x);$('vpMeta').textContent=vpBn(i+1)+' / '+vpBn(vpFiles.length)+' নম্বর ভিডিও · '+vpSize(x.size);
+vpStatus('⏳ ভিডিও লোড হচ্ছে…');v.src=x.url;v.load();vpApplyPrefs();vpRenderList();
+if(autoplay)v.play().catch(()=>vpStatus('▶ চালাতে মাঝের বাটনে চাপ দাও'));}
+function vpToggle(){const v=vpEl();if(vpIdx<0){if(vpFiles.length)vpPlayAt(0,true);else toast('আগে নিচের বাটনে চাপ দিয়ে ভিডিও বেছে নাও');return;}
+if(v.paused)v.play().catch(()=>vpStatus('ভিডিও চালানো যায়নি — ফাইলটা আবার বেছে নাও'));else{v.pause();vpSaveResume();}}
+function vpSkip(sec){const v=vpEl();if(!isFinite(v.duration))return;v.currentTime=Math.max(0,Math.min(v.duration,v.currentTime+sec));vpSyncSeek();}
+function vpStep(d){if(!vpFiles.length){toast('তালিকা খালি — আগে ভিডিও বেছে নাও');return;}const n=vpIdx+d;if(n<0){toast('এটাই প্রথম ভিডিও');return;}if(n>=vpFiles.length){toast('এটাই শেষ ভিডিও');return;}vpPlayAt(n,true);}
+function vpClearList(){vpSaveResume();const v=vpEl();v.pause();v.removeAttribute('src');v.load();vpFiles.forEach(x=>{if(x.url)URL.revokeObjectURL(x.url);});vpFiles=[];vpIdx=-1;
+$('vpEmpty').style.display='flex';$('vpBigPlay').style.display='none';$('vpTitle').textContent='কোনো ভিডিও বাছাই করা হয়নি';$('vpMeta').textContent='নিচের বাটনে চাপ দিয়ে ভিডিও বেছে নাও';
+$('vpSeek').value=0;vpFill($('vpSeek'));$('vpCur').textContent=vpFmt(0);$('vpDur').textContent=vpFmt(0);vpStatus('');vpRenderList();}
+async function vpFullscreen(){const st=$('vpStage'),v=vpEl();
+try{if(document.fullscreenElement){await document.exitFullscreen();return;}
+if(st.requestFullscreen){await st.requestFullscreen();try{await screen.orientation.lock('landscape');}catch(e){}}
+else if(v.webkitEnterFullscreen)v.webkitEnterFullscreen();else toast('এই ফোনে ফুলস্ক্রিন চালু করা যায়নি');}
+catch(e){try{if(v.webkitEnterFullscreen)v.webkitEnterFullscreen();else toast('ফুলস্ক্রিন চালু করা যায়নি');}catch(e2){toast('ফুলস্ক্রিন চালু করা যায়নি');}}}
+function vpToggleCc(){vpCcOn=!vpCcOn;store.set('vpCcOn',vpCcOn);vpApplyPrefs();toast(vpCcOn?'CC সাবটাইটেল চালু':'CC সাবটাইটেল বন্ধ');}
+function vpCcSize(d){vpCuePx=Math.max(12,Math.min(34,vpCuePx+d));store.set('vpCuePx',vpCuePx);vpApplyPrefs();toast('সাবটাইটেলের আকার: '+vpBn(vpCuePx));}
+function setSpeed(sp){vpSpeedV=sp;store.set('vpSpeed',sp);vpApplyPrefs();toast('স্পিড: '+sp+'x');}
+function vpSyncSeek(){const v=vpEl(),sk=$('vpSeek');if(!v||!sk)return;
+if(!vpScrub&&isFinite(v.duration)&&v.duration>0){sk.value=Math.round(v.currentTime/v.duration*1000);vpFill(sk);}
+$('vpCur').textContent=vpFmt(v.currentTime);$('vpDur').textContent=vpFmt(v.duration);}
+$('vidFile').onchange=e=>{const fs=[...e.target.files];e.target.value='';if(!fs.length)return;
+const start=vpFiles.length;fs.forEach(f=>vpFiles.push({file:f,name:f.name,size:f.size,url:''}));vpRenderList();
+toast(vpBn(fs.length)+'টা ভিডিও তালিকায় যোগ হয়েছে');if(vpIdx<0)vpPlayAt(start,true);};
+$('subFile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
+try{const buf=await f.arrayBuffer();let txt;
+try{txt=new TextDecoder('utf-8',{fatal:true}).decode(buf);}
+catch(e2){txt=new TextDecoder('windows-1252').decode(buf);}
+const cues=parseSubtitles(txt,f.name);
+if(!cues.length)throw new Error('no cues');
+vpSetSubtitle(cues,'✅ সাবটাইটেল: '+f.name+' ('+vpBn(cues.length)+' লাইন)');
+$('vpCcMenu').style.display='none';
+toast('সাবটাইটেল যোগ হয়েছে — CC চালু আছে');}
+catch(err){toast('সাবটাইটেল পড়া যায়নি — .srt .vtt .ass .ssa .sub .sbv .ttml ফাইল দাও',9000);}};
+(function vpInit(){const v=vpEl();if(!v)return;vpApplyPrefs();vpRenderList();
+const sk=$('vpSeek');sk.addEventListener('pointerdown',()=>vpScrub=true);
+sk.addEventListener('input',()=>{vpFill(sk);if(isFinite(v.duration)&&v.duration>0)$('vpCur').textContent=vpFmt(sk.value/1000*v.duration);});
+sk.addEventListener('change',()=>{if(isFinite(v.duration)&&v.duration>0)v.currentTime=sk.value/1000*v.duration;vpScrub=false;vpSaveResume();});
+$('vpBright').addEventListener('input',e=>{vpBrightV=+e.target.value;store.set('vpBright',vpBrightV);vpApplyPrefs();});
+$('vpVol').addEventListener('input',e=>{vpVolV=+e.target.value;store.set('vpVol',vpVolV);vpApplyPrefs();});
+v.addEventListener('click',()=>{if(typeof vpLocked!=='undefined'&&vpLocked)return;if(vpIdx>=0)vpToggle();});
+v.addEventListener('loadedmetadata',()=>{const x=vpFiles[vpIdx];if(x){x.dur=v.duration;vpRenderList();}
+vpApplyPrefs();vpSyncSeek();vpStatus('');
+const saved=x?store.get('vpResume',{})[vpKey(x)]:null;
+if(saved&&saved.t>5&&saved.t<v.duration-8){v.currentTime=saved.t;toast('⏩ যেখানে থেমেছিলে সেখান থেকে চলছে: '+vpFmt(saved.t));}});
+v.addEventListener('canplay',()=>vpStatus(''));
+v.addEventListener('waiting',()=>vpStatus('⏳ লোড হচ্ছে…'));
+v.addEventListener('playing',()=>{vpStatus('');$('vpPlay').textContent='⏸';$('vpBigPlay').style.display='none';setTimeout(()=>{if(typeof vpCaptureThumb==='function')vpCaptureThumb();},1200);});
+v.addEventListener('pause',()=>{$('vpPlay').textContent='▶';if(vpIdx>=0)$('vpBigPlay').style.display='flex';vpSaveResume();});
+v.addEventListener('timeupdate',()=>{vpSyncSeek();const now=Date.now();if(now-vpSaveAt>5000){vpSaveAt=now;vpSaveResume();}});
+v.addEventListener('ended',()=>{vpSaveResume();$('vpPlay').textContent='▶';
+if(vpIdx+1<vpFiles.length){toast('⏭ পরের ভিডিও চলছে');vpPlayAt(vpIdx+1,true);}else{vpStatus('✅ তালিকার সব ভিডিও শেষ');$('vpBigPlay').style.display='flex';}});
+v.addEventListener('error',()=>{if(vpIdx>=0)vpStatus('❌ এই ভিডিওটা চালানো যায়নি — অন্য ফরম্যাটের ভিডিও বেছে নাও');});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)vpSaveResume();});
+window.addEventListener('pagehide',vpSaveResume);})();
+/* v5.8 PLAYit-style library: tabs, MediaStore scan, music, all subtitle formats */
+let vpLibVideos=[],vpLibSongs=[],vpLibFolder='',vpScanned=false,vpPermGranted=false;
+let vpHdr=store.get('vpHdr',false),vpAspectMode=store.get('vpAspect','contain'),vpLocked=false;
+let vpCues=[],vpSubLabel='';
+function msPlugin(){return window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.MediaScan;}
+function vpTab(t){['video','folder','playlist','music'].forEach(x=>{const el=$('vpTab'+x[0].toUpperCase()+x.slice(1));if(el)el.style.display=x===t?'block':'none';
+const b=$('vpTabBtn'+x[0].toUpperCase()+x.slice(1));if(b)b.classList.toggle('on',x===t);});
+if(t==='playlist')vpRenderHistory();if(t==='folder')vpRenderLib();if(t==='music')muRenderList();}
+async function vpAskPerm(){const MS=msPlugin();const st=$('vpPermStatus');
+if(!MS){toast('এই সংস্করণে স্ক্যান নেই — নিচে ফাইল/ফোল্ডার বেছে নাও');return;}
+try{const r=await MS.requestPermission();
+if(r.granted){vpPermGranted=true;await vpScanAll(true);return;}
+if(st)st.innerHTML='<br>⏳ অনুমতির বাক্স আসবে — <b>Allow / অনুমতি দাও</b> চাপ দাও। না এলে: ফোনের Settings → Apps → My AI World → Permissions → Photos and videos + Music and audio চালু করো, তারপর এখানে ফিরে আবার চাপ দাও।';
+let tries=0;const iv=setInterval(async()=>{tries++;try{const c=await MS.checkPermission();
+if(c.granted){clearInterval(iv);vpPermGranted=true;vpScanAll(true);}
+else if(tries>40)clearInterval(iv);}catch(e){clearInterval(iv);}},1500);
+}catch(e){toast('অনুমতি চাওয়া যায়নি — ফাইল বেছে নিয়ে চালাও');}}
+async function vpCheckPermAndScan(){const MS=msPlugin();if(!MS||vpScanned)return;
+try{const c=await MS.checkPermission();vpPermGranted=!!c.granted;
+if(vpPermGranted)await vpScanAll(false);}catch(e){}}
+async function vpScanAll(announce){const MS=msPlugin();if(!MS)return;
+try{if(announce)toast('⏳ ফোনের সব ভিডিও ও গান খুঁজছি…');
+const [v,a]=await Promise.all([MS.scan({kind:'video',limit:800}),MS.scan({kind:'audio',limit:800})]);
+vpLibVideos=v.items||[];vpLibSongs=a.items||[];vpScanned=true;vpPermGranted=true;
+const perm=$('vpPerm');if(perm)perm.style.display='none';
+vpRenderLib();muRenderList();
+if(announce)toast('✅ '+vpBn(vpLibVideos.length)+'টা ভিডিও আর '+vpBn(vpLibSongs.length)+'টা গান পাওয়া গেছে');
+}catch(e){if(announce)toast('স্ক্যান হয়নি — অনুমতি দিয়েছো তো? না হলে ফাইল বেছে নাও');}}
+function vpFolderGroups(){const g={};vpLibVideos.forEach(x=>{(g[x.folder]=g[x.folder]||[]).push(x);});
+vpLibSongs.forEach(x=>{(g[x.folder]=g[x.folder]||[]).push(x);});return g;}
+function vpRenderLib(){const fb=$('vpFolders'),lb=$('vpLib');if(!fb||!lb)return;
+const q=($('vpSearch')&&$('vpSearch').value||'').trim().toLowerCase();
+const g=vpFolderGroups(),names=Object.keys(g).sort((a,b)=>g[b].length-g[a].length);
+fb.innerHTML=names.length?'<div class="vpFolderGrid">'+names.map(n=>'<button class="vpFolder" onclick="vpOpenFolder(this.dataset.f)" data-f="'+esc(n)+'"><span class="ic">📁</span><b>'+esc(n)+'</b><span>'+vpBn(g[n].length)+'টা ফাইল</span></button>').join('')+'</div>'
+:'<p class="vpNote">স্টোরেজ অনুমতি দিলে ফোনের সব ফোল্ডার এখানে আসবে। অনুমতি না দিলে নিচের বাটনে ফোল্ডার বেছে নাও।</p>';
+let items=vpLibVideos.filter(x=>(!vpLibFolder||x.folder===vpLibFolder)&&(!q||x.name.toLowerCase().includes(q)));
+$('vpLibHead').textContent=vpLibFolder?'📁 '+vpLibFolder:'🎬 সব ভিডিও';
+$('vpLibCount').textContent=vpBn(items.length)+'টা';
+lb.innerHTML=items.length?items.slice(0,200).map(x=>{const i=vpLibVideos.indexOf(x);
+return '<button class="vpLibItem" onclick="vpPlayLib('+i+')"><span class="ph" id="vpTh'+x.id+'">🎬</span><span class="inf"><span class="nm">'+esc(x.name)+'</span><span class="sb">'+(x.dur?vpFmt(x.dur)+' · ':'')+vpSize(x.size)+' · 📁 '+esc(x.folder)+(x.width?' · '+vpBn(x.width)+'×'+vpBn(x.height):'')+'</span></span></button>';}).join('')
++(items.length>200?'<p class="vpNote">আরো '+vpBn(items.length-200)+'টা আছে — খুঁজে বের করো বা ফোল্ডার বেছে নাও।</p>':'')
+:'<p class="vpNote">কোনো ভিডিও পাওয়া যায়নি। অনুমতি দাও অথবা ফোল্ডার/ফাইল বেছে নাও।</p>';
+vpLoadThumbs(items.slice(0,40),'video');}
+function vpOpenFolder(n){vpLibFolder=vpLibFolder===n?'':n;vpRenderLib();}
+async function vpLoadThumbs(items,kind){const MS=msPlugin();if(!MS)return;
+for(const x of items){if(x.thumb===undefined){try{const r=await MS.thumb({id:x.id,kind});x.thumb=r.data||'';}catch(e){x.thumb='';}}
+if(x.thumb){const el=$(kind==='audio'?'muTh'+x.id:'vpTh'+x.id);
+if(el){const img=document.createElement('img');img.src=x.thumb;img.alt='';el.replaceWith(img);img.id=(kind==='audio'?'muTh':'vpTh')+x.id;}}}}
+function vpSrcOf(x){try{if(window.Capacitor&&Capacitor.convertFileSrc&&x.path)return Capacitor.convertFileSrc(x.path);}catch(e){}
+return x.uri||x.url||'';}
+function vpPlayLib(i){const x=vpLibVideos[i];if(!x)return;
+vpFiles=vpLibVideos.map(y=>({file:null,name:y.name,size:y.size,url:vpSrcOf(y),dur:y.dur||0,lib:y}));
+vpTab('video');vpPlayAt(i,true);vpRenderList();}
+$('vpDirFile').onchange=e=>{const fs=[...e.target.files];e.target.value='';if(!fs.length)return;
+const vids=fs.filter(f=>f.type.startsWith('video/')||/\.(mp4|mkv|webm|mov|avi|3gp)$/i.test(f.name));
+const auds=fs.filter(f=>f.type.startsWith('audio/')||/\.(mp3|m4a|aac|ogg|wav|flac)$/i.test(f.name));
+const fold=f=>{const p=(f.webkitRelativePath||'').split('/');return p.length>1?p[p.length-2]:'বাছাই করা ফোল্ডার';};
+vids.forEach(f=>vpLibVideos.unshift({id:'f'+Math.random(),name:f.name,size:f.size,dur:0,folder:fold(f),url:URL.createObjectURL(f),path:''}));
+auds.forEach(f=>muFiles.unshift({file:f,name:f.name,size:f.size,url:URL.createObjectURL(f),folder:fold(f)}));
+vpRenderLib();muRenderList();
+toast('✅ '+vpBn(vids.length)+'টা ভিডিও আর '+vpBn(auds.length)+'টা গান যোগ হয়েছে');};
+/* history with thumbnails */
+function vpPushHistory(x){if(!x)return;let h=store.get('vpHistory',[]);
+h=h.filter(y=>y.name!==x.name||y.size!==x.size);
+h.unshift({name:x.name,size:x.size,dur:x.dur||0,ts:Date.now(),thumb:x.thumb||''});
+store.set('vpHistory',h.slice(0,24));}
+function vpCaptureThumb(){const v=vpEl(),x=vpFiles[vpIdx];if(!v||!x||!v.videoWidth)return;
+try{const c=document.createElement('canvas');c.width=192;c.height=Math.max(60,Math.round(192*v.videoHeight/v.videoWidth));
+c.getContext('2d').drawImage(v,0,0,c.width,c.height);
+const d=c.toDataURL('image/jpeg',.62);if(d.length<42000){x.thumb=d;vpPushHistory(x);}}catch(e){}}
+function vpRenderHistory(){const box=$('vpHistory');if(!box)return;const h=store.get('vpHistory',[]);
+box.innerHTML=h.length?h.map((x,i)=>'<button class="vpHist" onclick="vpPlayHistory('+i+')">'+(x.thumb?'<img src="'+x.thumb+'" alt="">':'<span class="vpHistPh">🎬</span>')
++'<span class="vpHistName">'+esc(x.name)+'</span><span class="vpHistSub">'+(x.dur?vpFmt(x.dur)+' · ':'')+vpSize(x.size)+'</span></button>').join('')
+:'<p class="vpNote">হিস্ট্রি খালি — ভিডিও চালালেই এখানে ছবিসহ সাজানো থাকবে।</p>';}
+function vpPlayHistory(i){const h=store.get('vpHistory',[])[i];if(!h)return;
+let idx=vpFiles.findIndex(x=>x.name===h.name&&x.size===h.size);
+if(idx<0)idx=vpLibVideos.findIndex(x=>x.name===h.name&&x.size===h.size),idx>=0&&(vpPlayLib(idx),idx=-2);
+if(idx>=0){vpTab('video');vpPlayAt(idx,true);}
+else if(idx!==-2)toast('এই ফাইলটা এখন তালিকায় নেই — ভিডিও ট্যাব থেকে আবার বেছে নাও, থামার জায়গা মনে আছে');}
+function vpClearHistory(){store.set('vpHistory',[]);vpRenderHistory();toast('হিস্ট্রি মোছা হয়েছে');}
+/* player extras: HDR-look, mute, aspect, lock, PiP */
+function vpToggleHdr(){vpHdr=!vpHdr;store.set('vpHdr',vpHdr);vpApplyPrefs();
+toast(vpHdr?'HDR-এর মতো রং চালু (আসল HDR ফোন/ভিডিওর ওপর নির্ভর করে)':'HDR রং বন্ধ');}
+function vpToggleMute(){const v=vpEl();v.muted=!v.muted;$('vpMuteBtn').textContent=v.muted?'🔇':'🔊';
+toast(v.muted?'শব্দ বন্ধ':'শব্দ চালু');}
+function vpAspect(){const modes=['contain','cover','fill'];
+vpAspectMode=modes[(modes.indexOf(vpAspectMode)+1)%3];store.set('vpAspect',vpAspectMode);vpApplyPrefs();
+toast('ছবির আকার: '+(vpAspectMode==='contain'?'পুরোটা দেখাও':vpAspectMode==='cover'?'স্ক্রিন ভরো':'টেনে ভরো'));}
+function vpLock(on){vpLocked=on;$('vpLockOverlay').style.display=on?'flex':'none';
+toast(on?'🔒 কন্ট্রোল লক — খুলতে নিচের 🔓 চাপ দাও':'🔓 লক খোলা হয়েছে');}
+async function vpPip(){const v=vpEl();
+try{if(document.pictureInPictureElement){await document.exitPictureInPicture();return;}
+if(v.requestPictureInPicture){await v.requestPictureInPicture();toast('ছোট জানালায় চলছে — অন্য অ্যাপে গেলেও দেখা যাবে');}
+else toast('এই ফোনে ছোট জানালা (PiP) চালু করা যায়নি');}
+catch(e){toast('ছোট জানালা চালু করা যায়নি');}}
+/* ---- subtitle formats: srt vtt ass ssa sub sbv ttml -> cues -> VTT ---- */
+function subTime(t){if(t==null)return 0;t=String(t).trim();
+let m=t.match(/^(\d+(?:\.\d+)?)(ms|s|m|h)$/);if(m){const n=parseFloat(m[1]);
+return m[2]==='ms'?n/1000:m[2]==='s'?n:m[2]==='m'?n*60:n*3600;}
+t=t.replace(',','.');
+const parts=t.split(':').map(Number);
+if(parts.some(isNaN))return 0;
+return parts.length===3?parts[0]*3600+parts[1]*60+parts[2]
+:parts.length===2?parts[0]*60+parts[1]:parts[0];}
+function subClean(t){return String(t||'').replace(/\{[^}]*\}/g,'').replace(/<[^>]+>/g,'')
+.replace(/\\[Nnh]/g,'\n').replace(/&nbsp;/g,' ').replace(/&amp;/g,'&')
+.replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;/g,"'")
+.split('\n').map(x=>x.trim()).filter(Boolean).join('\n');}
+function parseSubtitles(raw,name){const txt=raw.replace(/^\uFEFF/,'').replace(/\r\n?/g,'\n');
+const cues=[];const push=(a,b,t)=>{t=subClean(t);if(t&&b>a)cues.push({a,b,t});};
+if(/^\s*WEBVTT/.test(txt)||/-->\s*\d/.test(txt)){ // VTT + SRT
+  txt.split(/\n\n+/).forEach(block=>{const lines=block.split('\n').filter(x=>x.trim()!=='');
+    const ti=lines.findIndex(l=>l.includes('-->'));if(ti<0)return;
+    const[a,b]=lines[ti].split('-->').map(x=>subTime(x.trim().split(/\s+/)[0]));
+    push(a,b,lines.slice(ti+1).join('\n'));});
+  if(cues.length)return cues;}
+if(/\[Events\]/i.test(txt)||/^Dialogue:/im.test(txt)){ // ASS / SSA
+  let fmt=null;
+  txt.split('\n').forEach(line=>{if(/^Format:/i.test(line))fmt=line.slice(7).split(',').map(x=>x.trim().toLowerCase());
+    else if(/^Dialogue:/i.test(line)){const rest=line.slice(9);
+      const n=(fmt?fmt.length:10)-1;const parts=[];let cur=rest;
+      for(let i=0;i<n;i++){const c=cur.indexOf(',');if(c<0)break;parts.push(cur.slice(0,c));cur=cur.slice(c+1);}
+      parts.push(cur);
+      const si=fmt?fmt.indexOf('start'):1,ei=fmt?fmt.indexOf('end'):2,ti=fmt?fmt.indexOf('text'):9;
+      push(subTime(parts[si]),subTime(parts[ei]),parts[ti]);}});
+  if(cues.length)return cues;}
+if(/<tt[\s>]/i.test(txt)||/<p[\s>]/i.test(txt)){ // TTML
+  try{const doc=new DOMParser().parseFromString(txt,'text/xml');
+  doc.querySelectorAll('p').forEach(el=>{const a=subTime(el.getAttribute('begin'));
+    let b=subTime(el.getAttribute('end'));
+    if(!b&&el.getAttribute('dur'))b=a+subTime(el.getAttribute('dur'));
+    push(a,b,el.textContent);});}catch(e){}
+  if(!cues.length){const re=/<p([^>]*)>([\s\S]*?)<\/p>/gi;let m;
+    while((m=re.exec(txt))){const at=m[1],bg=(at.match(/begin="([^"]+)"/)||[])[1];
+      if(!bg)continue;const en=(at.match(/end="([^"]+)"/)||[])[1],du=(at.match(/dur="([^"]+)"/)||[])[1];
+      const a=subTime(bg);push(a,en?subTime(en):a+subTime(du),m[2].replace(/<br\s*\/?>/gi,'\n'));}}}
+  if(cues.length)return cues;
+if(/^\d+:\d{2}:\d{2}[.,]\d+,\d+:\d{2}:\d{2}[.,]\d+/m.test(txt)){ // SBV
+  txt.split(/\n\n+/).forEach(block=>{const lines=block.split('\n');
+    const m=lines[0]&&lines[0].match(/^([\d:.,]+),([\d:.,]+)/);if(!m)return;
+    push(subTime(m[1]),subTime(m[2]),lines.slice(1).join('\n'));});
+  if(cues.length)return cues;}
+if(/^\{\d+\}\{\d+\}/m.test(txt)){ // MicroDVD .sub (frames, 25fps assumed)
+  txt.split('\n').forEach(line=>{const m=line.match(/^\{(\d+)\}\{(\d+)\}(.*)$/);if(!m)return;
+    push(+m[1]/25,+m[2]/25,m[3].replace(/\|/g,'\n'));});
+  if(cues.length)return cues;}
+if(/\[SUBTITLE\]/i.test(txt)||/^\d{2}:\d{2}:\d{2}[.,]\d+\s*,\s*\d{2}:\d{2}:\d{2}/m.test(txt)){ // SubViewer
+  txt.split(/\n\n+/).forEach(block=>{const lines=block.split('\n').filter(x=>x.trim());
+    const ti=lines.findIndex(l=>/^\d{2}:\d{2}:\d{2}/.test(l));if(ti<0)return;
+    const[a,b]=lines[ti].split(',').map(x=>subTime(x));
+    push(a,b,lines.slice(ti+1).join('\n').replace(/\[br\]/gi,'\n'));});
+  if(cues.length)return cues;}
+return cues;}
+function cuesToVtt(cues){const f=t=>{const h=Math.floor(t/3600),m=Math.floor(t%3600/60),
+s=Math.floor(t%60),ms=Math.round((t-Math.floor(t))*1000);
+return String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0')+'.'+String(ms).padStart(3,'0');};
+return 'WEBVTT\n\n'+cues.map(c=>f(c.a)+' --> '+f(c.b)+'\n'+c.t).join('\n\n')+'\n';}
+function vpSetSubtitle(cues,label){vpCues=cues;vpSubLabel=label;const v=vpEl();
+[...v.querySelectorAll('track')].forEach(t=>{if(t.src)URL.revokeObjectURL(t.src);t.remove();});
+if(cues.length){const tr=document.createElement('track');tr.kind='subtitles';tr.label='বাংলা';
+tr.srclang='bn';tr.src=URL.createObjectURL(new Blob([cuesToVtt(cues)],{type:'text/vtt'}));
+tr.default=true;v.appendChild(tr);vpCcOn=true;store.set('vpCcOn',true);}
+setTimeout(vpApplyPrefs,60);
+$('vpSubName').textContent=label;}
+function vpCcMenuToggle(){const m=$('vpCcMenu');m.style.display=m.style.display==='block'?'none':'block';}
+function vpCcNone(){vpSetSubtitle([],'সাবটাইটেল নেই (None)');vpCcOn=false;store.set('vpCcOn',false);
+vpApplyPrefs();$('vpCcMenu').style.display='none';toast('সাবটাইটেল বন্ধ');}
+function vpCcOnline(){$('vpCcMenu').style.display='none';
+toast('🌐 অনলাইন সাবটাইটেল এখনো যুক্ত হয়নি — ফাইল বেছে নাও (.srt/.ass সব চলবে), অথবা AI অনুবাদ ব্যবহার করো',9000);}
+async function vpCcAiTranslate(){$('vpCcMenu').style.display='none';
+if(!vpCues.length){toast('আগে একটা সাবটাইটেল ফাইল বেছে নাও, তারপর AI অনুবাদ');return;}
+const key=store.get('gemKey','')||store.get('geminiKey','');
+if(!key){toast('Gemini key সেভ নেই — Settings-এ key বসালে AI অনুবাদ চলবে',9000);return;}
+toast('🤖 সাবটাইটেল বাংলায় অনুবাদ হচ্ছে… একটু অপেক্ষা করো',12000);
+try{const out=vpCues.map(c=>({...c}));
+for(let i=0;i<out.length;i+=40){const chunk=out.slice(i,i+40);
+const prompt='Translate each numbered subtitle line to natural Bengali. Reply ONLY with the same numbers, one per line, format "1. text". Keep line breaks inside a subtitle as " / ".\n\n'
++chunk.map((c,j)=>(j+1)+'. '+c.t.replace(/\n/g,' / ')).join('\n');
+const r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key='+encodeURIComponent(key),
+{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({contents:[{parts:[{text:prompt}]}]})});
+if(!r.ok)throw new Error('HTTP '+r.status);
+const j=await r.json();
+const text=((((j.candidates||[])[0]||{}).content||{}).parts||[]).map(p=>p.text||'').join('');
+text.split('\n').forEach(line=>{const m=line.match(/^\s*(\d+)[.)]\s*(.+)$/);
+if(m&&chunk[+m[1]-1])chunk[+m[1]-1].t=m[2].replace(/\s*\/\s*/g,'\n');});}
+vpSetSubtitle(out,'✅ AI বাংলা অনুবাদ: '+vpSubLabel.replace(/^✅ সাবটাইটেল: /,''));
+toast('✅ সাবটাইটেল বাংলায় অনুবাদ হয়েছে');}
+catch(e){toast('AI অনুবাদ হয়নি ('+e.message+') — ইন্টারনেট/key দেখো',9000);}}
+/* ---- music player ---- */
+let muFiles=[],muIdx=-1,muShuffle=false,muRepeat=false,muScrub=false;
+function muAll(){return [...vpLibSongs.map(x=>({name:x.name,size:x.size,url:vpSrcOf(x),dur:x.dur||0,artist:x.artist||'',folder:x.folder,lib:x})),...muFiles];}
+function muRenderList(){const box=$('muList');if(!box)return;const all=muAll();
+$('muCount').textContent=vpBn(all.length)+'টা গান';
+box.innerHTML=all.length?all.slice(0,300).map((x,i)=>'<button class="vpLibItem'+(i===muIdx?' on':'')+'" onclick="muPlayAt('+i+')"><span class="ph" '+(x.lib?'id="muTh'+x.lib.id+'"':'')+'>🎵</span><span class="inf"><span class="nm">'+vpBn(i+1)+'. '+esc(x.name)+'</span><span class="sb">'+(x.artist&&x.artist!=='<unknown>'?esc(x.artist)+' · ':'')+(x.dur?vpFmt(x.dur)+' · ':'')+vpSize(x.size)+(x.folder?' · 📁 '+esc(x.folder):'')+'</span></span></button>').join('')
+:'<p class="vpNote">গান এখনো আসেনি। ওপরে অনুমতি দাও, অথবা গান বেছে নাও।</p>';
+vpLoadThumbs(vpLibSongs.slice(0,40),'audio');}
+function muPlayAt(i){const all=muAll();if(i<0||i>=all.length)return;muIdx=i;const x=all[i],a=$('muPlayer');
+if(!x.url&&x.file)x.url=URL.createObjectURL(x.file);
+a.src=x.url;$('muTitle').textContent=x.name;
+$('muMeta').textContent=(x.artist&&x.artist!=='<unknown>'?x.artist+' · ':'')+vpBn(i+1)+' / '+vpBn(all.length)+' নম্বর গান';
+a.play().catch(()=>toast('গান চালানো যায়নি — আবার চাপ দাও'));muRenderList();}
+function muToggle(){const a=$('muPlayer');
+if(muIdx<0){if(muAll().length)muPlayAt(0);else toast('আগে অনুমতি দাও অথবা গান বেছে নাও');return;}
+if(a.paused)a.play().catch(()=>{});else a.pause();}
+function muStep(d){const all=muAll();if(!all.length)return;
+if(muShuffle&&d>0){muPlayAt(Math.floor(Math.random()*all.length));return;}
+muPlayAt((muIdx+d+all.length)%all.length);}
+function muShuffleAll(){const all=muAll();if(!all.length){toast('গান নেই — অনুমতি দাও অথবা গান বেছে নাও');return;}
+muShuffle=true;$('muShuffleBtn').classList.add('vpChip','on');
+toast('🔀 '+vpBn(all.length)+'টা গান শাফল করে চলছে');muPlayAt(Math.floor(Math.random()*all.length));}
+function muToggleShuffle(){muShuffle=!muShuffle;$('muShuffleBtn').style.borderColor=muShuffle?'#34d399':'';
+toast(muShuffle?'🔀 শাফল চালু':'শাফল বন্ধ');}
+function muToggleRepeat(){muRepeat=!muRepeat;$('muRepeatBtn').style.borderColor=muRepeat?'#34d399':'';
+toast(muRepeat?'🔁 একই গান বারবার চলবে':'রিপিট বন্ধ');}
+$('muFile').onchange=e=>{const fs=[...e.target.files];e.target.value='';if(!fs.length)return;
+fs.forEach(f=>muFiles.push({file:f,name:f.name,size:f.size,url:'',folder:'বাছাই করা'}));
+muRenderList();toast(vpBn(fs.length)+'টা গান যোগ হয়েছে');if(muIdx<0)muPlayAt(vpLibSongs.length);};
+(function muInit(){const a=$('muPlayer');if(!a)return;const sk=$('muSeek');
+sk.addEventListener('pointerdown',()=>muScrub=true);
+sk.addEventListener('input',()=>{vpFill(sk);if(isFinite(a.duration)&&a.duration>0)$('muCur').textContent=vpFmt(sk.value/1000*a.duration);});
+sk.addEventListener('change',()=>{if(isFinite(a.duration)&&a.duration>0)a.currentTime=sk.value/1000*a.duration;muScrub=false;});
+a.addEventListener('timeupdate',()=>{if(!muScrub&&isFinite(a.duration)&&a.duration>0){sk.value=Math.round(a.currentTime/a.duration*1000);vpFill(sk);}
+$('muCur').textContent=vpFmt(a.currentTime);$('muDur').textContent=vpFmt(a.duration);});
+a.addEventListener('loadedmetadata',()=>{$('muDur').textContent=vpFmt(a.duration);});
+a.addEventListener('playing',()=>{$('muPlay').textContent='⏸';$('muDisc').classList.add('spin');});
+a.addEventListener('pause',()=>{$('muPlay').textContent='▶';$('muDisc').classList.remove('spin');});
+a.addEventListener('ended',()=>{if(muRepeat){a.currentTime=0;a.play().catch(()=>{});}else muStep(1);});
+a.addEventListener('error',()=>{if(muIdx>=0)toast('এই গানটা চালানো যায়নি');});})();
+
 /* islamic */
 const BN_D='০১২৩৪৫৬৭৮৯';const bnNum=n=>String(n).replace(/\d/g,d=>BN_D[d]);
 function fmt12(hm){let h,m;if(typeof hm=='number'){h=Math.floor(hm/60)%24;m=hm%60;}else{[h,m]=String(hm).split(':').map(Number);}if(isNaN(h))return hm;
@@ -1600,7 +2070,7 @@ function landUnits(sqft){return `<div class="landGrid">
 function calcLand(){const a=(+$('len').value)*(+$('wid').value);
 if(!a){$('landOut').innerHTML='<p class="small">দৈর্ঘ্য আর প্রস্থ দুটোই বসাও।</p>';return;}
 $('landOut').innerHTML=landUnits(a);}
-let gpsPts=[],gpsMap=null,gpsLayer=null,gpsSat=null,gpsOsm=null,gpsMarkers=[],gpsPoly=null,gpsMeMarker=null,gpsMeCircle=null,gpsWatch=null,gpsLeafletLoading=false,gpsManual=true,gpsInteracted=false;
+let gpsPts=[],gpsMap=null,gpsLayer=null,gpsSat=null,gpsOsm=null,gpsLabels=null,gpsMarkers=[],gpsPoly=null,gpsMeMarker=null,gpsMeCircle=null,gpsWatch=null,gpsLeafletLoading=false,gpsManual=true,gpsInteracted=false;
 /* v4.4 freehand: draw boundary with finger, auto-close + simplify */
 let gpsMode='draw',gpsDrawing=false,gpsStroke=[],gpsStrokeLine=null,gpsHist=[];const gpsPtrs=new Map();
 function simplifyPts(pts,eps,proj){if(pts.length<3)return pts.slice();const P=pts.map(proj);
@@ -1625,9 +2095,10 @@ if(raw.length<3){gpsShowOut('✏️ আরেকটু বড় করে জ�
 const lat0=raw[0][0],cos=Math.cos(lat0*Math.PI/180);
 const proj=p=>[p[1]*111320*cos,p[0]*110540];
 const mpp=156543.03392*cos/Math.pow(2,gpsMap?gpsMap.getZoom():17);
-let eps=Math.max(1,5*mpp),simp=simplifyPts(raw,eps,proj);
-while(simp.length>60&&eps<1e5){eps*=1.6;simp=simplifyPts(raw,eps,proj);}
-if(simp.length>=2&&havFt(simp[0],simp[simp.length-1])<Math.max(3,eps*3.3))simp.pop();
+let eps=Math.max(.4,1.2*mpp),simp=simplifyPts(raw,eps,proj);
+while(simp.length>80&&eps<1e5){eps*=1.6;simp=simplifyPts(raw,eps,proj);}
+/* v5.6: only drop a true closing duplicate (<2ft) - the old ~17m threshold deleted the 4th corner */
+if(simp.length>=2&&havFt(simp[0],simp[simp.length-1])<2)simp.pop();
 if(simp.length<3){gpsShowOut('✏️ আঁকাটা খুব ছোট হয়েছে — জমির চারপাশে বড় করে আবার আঁকো।');return;}
 gpsHist.push(gpsPts.slice());if(gpsHist.length>20)gpsHist.shift();
 gpsPts=simp;gpsDraw();
@@ -1652,15 +2123,17 @@ const sc=document.createElement('script');sc.src='leaflet.js';sc.onload=()=>cb()
 function gpsInitMap(){gpsLoadLeaflet(()=>{if(gpsMap){setTimeout(()=>gpsMap.invalidateSize({pan:false}),150);return;}
 gpsMap=L.map('gpsMap',{zoomControl:true,maxZoom:19,minZoom:5,zoomSnap:0,zoomDelta:.5,wheelPxPerZoomLevel:90,touchZoom:true,doubleClickZoom:true,bounceAtZoomLimits:false}).setView([24.3873,89.4719],17);
 gpsSat=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,maxNativeZoom:17,attribution:'Esri World Imagery'});
-gpsOsm=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,maxNativeZoom:19,attribution:'© OpenStreetMap'});
-gpsLayer=gpsSat;gpsOsm.addTo(gpsMap);gpsSat.addTo(gpsMap);
+/* v5.6: rural OSM tiles are blank/white past z17 - upscale z17 instead of requesting empty tiles */
+gpsOsm=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,maxNativeZoom:17,attribution:'© OpenStreetMap'});
+gpsLabels=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,maxNativeZoom:17,attribution:'Esri labels'});
+gpsLayer=gpsSat;gpsOsm.addTo(gpsMap);gpsSat.addTo(gpsMap);gpsLabels.addTo(gpsMap);
 gpsMap.on('dragstart zoomstart',()=>{gpsInteracted=true;});
 gpsMap.on('click',e=>{if(gpsMode=='corner'&&gpsManual)gpsAddPt(e.latlng.lat,e.latlng.lng,null,true);});
 gpsBindDraw();if(gpsMode=='draw')gpsMap.dragging.disable();
 setTimeout(()=>gpsMap.invalidateSize({pan:false}),200);
 gpsLocate(true,false);drawSavedMeasures();renderMeasures();
 $('gpsOut').innerHTML='<p class="small">🛰️ স্যাটেলাইট ম্যাপ তৈরি। দুই আঙুলে জুম করে, এক আঙুল দিয়ে জমির চারপাশে আঁকো — আঙুল তুললেই ক্ষেত্রফল আসবে।</p>';});}
-function gpsToggleLayer(){if(!gpsMap)return;if(gpsLayer===gpsSat){gpsMap.removeLayer(gpsSat);gpsLayer=gpsOsm;$('gpsLayerBtn').textContent='🛰️ স্যাটেলাইট';}else{gpsSat.addTo(gpsMap);gpsLayer=gpsSat;$('gpsLayerBtn').textContent='🗺️ সাধারণ ম্যাপ';}}
+function gpsToggleLayer(){if(!gpsMap)return;if(gpsLayer===gpsSat){gpsMap.removeLayer(gpsSat);if(gpsLabels)gpsMap.removeLayer(gpsLabels);gpsLayer=gpsOsm;$('gpsLayerBtn').textContent='🛰️ স্যাটেলাইট';}else{gpsSat.addTo(gpsMap);if(gpsLabels)gpsLabels.addTo(gpsMap);gpsLayer=gpsSat;$('gpsLayerBtn').textContent='🗺️ সাধারণ ম্যাপ';}}
 function gpsSetMe(la,lo,acc){if(!gpsMap)return;
 if(!gpsMeMarker){gpsMeMarker=L.marker([la,lo],{icon:L.divIcon({className:'',html:'<div class="gpsMe"></div>',iconSize:[18,18],iconAnchor:[9,9]})}).addTo(gpsMap);
 gpsMeCircle=L.circle([la,lo],{radius:acc||0,color:'#2563eb',weight:1,fillOpacity:.12}).addTo(gpsMap);}
@@ -1680,7 +2153,7 @@ gpsShowOut(msg);}
 function gpsDrawPoly(){if(!gpsMap)return;if(gpsPoly){gpsMap.removeLayer(gpsPoly);gpsPoly=null;}
 if(gpsPts.length>=2){gpsPoly=(gpsPts.length>=3?L.polygon(gpsPts,{color:'#22ff88',weight:2,fillColor:'#22ff88',fillOpacity:.18}):L.polyline(gpsPts,{color:'#22ff88',weight:2})).addTo(gpsMap);}}
 function gpsDraw(){if(!gpsMap)return;gpsMarkers.forEach(m=>gpsMap.removeLayer(m));gpsMarkers=[];
-if(gpsMode=='corner')gpsPts.forEach((pt,i)=>{const m=L.marker(pt,{draggable:true,autoPan:true,icon:L.divIcon({className:'',html:'<div class="gpsPinWrap"><div class="gpsPin">'+bnNum(i+1)+'</div></div>',iconSize:[44,44],iconAnchor:[22,22]})}).addTo(gpsMap);
+gpsPts.forEach((pt,i)=>{const m=L.marker(pt,{draggable:gpsMode=='corner',interactive:gpsMode=='corner',autoPan:true,icon:L.divIcon({className:'',html:'<div class="gpsPinWrap"><div class="gpsPin">'+bnNum(i+1)+'</div></div>',iconSize:[44,44],iconAnchor:[22,22]})}).addTo(gpsMap);
 m.on('drag',e=>{const ll=e.target.getLatLng();gpsPts[i]=[ll.lat,ll.lng];gpsDrawPoly();});
 m.on('dragend',e=>{const ll=e.target.getLatLng();gpsPts[i]=[ll.lat,ll.lng];gpsDrawPoly();gpsShowOut('📍 '+bnNum(i+1)+' নম্বর পয়েন্ট সরিয়ে ঠিক করা হয়েছে।');});
 gpsMarkers.push(m);});
@@ -1690,9 +2163,13 @@ $('gpsOut').innerHTML='<p class="small">📡 GPS খুঁজছে… একট
 navigator.geolocation.getCurrentPosition(p=>{gpsSetMe(p.coords.latitude,p.coords.longitude,p.coords.accuracy);gpsAddPt(p.coords.latitude,p.coords.longitude,p.coords.accuracy,false);},
 ()=>{$('gpsOut').innerHTML='<p class="small">GPS পাওয়া যায়নি — ফোনের লোকেশন চালু করে অ্যাপকে অনুমতি দাও, অথবা ম্যাপে চাপ দিয়ে পয়েন্ট বসাও।</p>';},
 {enableHighAccuracy:true,timeout:15000,maximumAge:0});}
-function gpsUndo(){if(gpsHist.length)gpsPts=gpsHist.pop();else gpsPts.pop();gpsDraw();
-$('gpsOut').innerHTML='<p class="small">'+(gpsPts.length>=3?'আগের সিলেক্ট ফিরে এসেছে।':gpsPts.length?bnNum(gpsPts.length)+'টা পয়েন্ট আছে।':'সব মোছা হয়েছে। নতুন করে আঁকো বা কোণায় পিন বসাও।')+'</p>'+(gpsPts.length>=3?gpsAreaHtml():'');}
-function gpsClear(){if(gpsPts.length){gpsHist.push(gpsPts.slice());if(gpsHist.length>20)gpsHist.shift();}gpsPts=[];gpsDraw();$('gpsOut').innerHTML='<p class="small">সব মোছা হয়েছে। নতুন করে জমির চারপাশে আঁকো, অথবা 📍 কোণা মোডে পিন বসাও।</p>';}
+function gpsUndo(){gpsStroke=[];gpsStrokeDraw();gpsDrawing=false;
+if(!gpsPts.length){$('gpsOut').innerHTML='<p class="small">মোছার মতো পয়েন্ট নেই। নতুন করে আঁকো বা কোণায় পিন বসাও।</p>';return;}
+const removed=gpsPts.length;gpsPts.pop();gpsHist=[];gpsDraw();
+$('gpsOut').innerHTML='<p class="small">↩ '+bnNum(removed)+' নম্বর পয়েন্ট বাদ হয়েছে। এখন '+bnNum(gpsPts.length)+'টা পয়েন্ট আছে — “শেষটা বাদ” চাপ দিলে একটা একটা করে মুছবে, সব মুছতে “মুছো” চাপ দাও।</p>'+(gpsPts.length>=3?gpsAreaHtml():'');}
+function gpsClear(){gpsPts=[];gpsHist=[];gpsStroke=[];gpsDrawing=false;gpsStrokeDraw();gpsDraw();
+if(gpsMap&&typeof savedLayers!=='undefined'){savedLayers.forEach(l=>gpsMap.removeLayer(l));savedLayers=[];}
+$('gpsOut').innerHTML='<p class="small">✅ সব দাগ মোছা হয়েছে। নতুন করে জমির চারপাশে আঁকো, অথবা 📍 কোণা মোডে পিন বসাও। (সেভ করা মাপ “একাধিক মাপ” তালিকায় আছে, ওখান থেকে “ম্যাপে দেখাও” চাপ দিলে আবার দেখাবে।)</p>';}
 function gpsAreaHtml(){const R=6371000;let area=0;for(let i=0;i<gpsPts.length;i++){const a=gpsPts[i],b=gpsPts[(i+1)%gpsPts.length];area+=(b[1]-a[1])*Math.PI/180*(2+Math.sin(a[0]*Math.PI/180)+Math.sin(b[0]*Math.PI/180));}
 area=Math.abs(area*R*R/2);const sqft=area*10.7639;
 let per=0;for(let i=0;i<gpsPts.length;i++)per+=havFt(gpsPts[i],gpsPts[(i+1)%gpsPts.length]);
@@ -1750,9 +2227,9 @@ $('photoOut').innerHTML='<p class="small">📏 এবার ছবিতে প�
 function photoFinishStroke(){photoDrawing=false;const raw=photoStroke;photoStroke=[];
 if(raw.length<3){photoDraw();$('photoOut').innerHTML='<p class="small">✏️ আরেকটু বড় করে জমির চারপাশে আঙুল টেনে আঁকো।</p>';return;}
 const asp=photoNat[0]?photoNat[0]/photoNat[1]:1,proj=p=>[p[0]*asp,p[1]];
-let eps=.012,simp=simplifyPts(raw,eps,proj);
-while(simp.length>40&&eps<1){eps*=1.5;simp=simplifyPts(raw,eps,proj);}
-if(simp.length>=2){const a=proj(simp[0]),b=proj(simp[simp.length-1]);if(Math.hypot(a[0]-b[0],a[1]-b[1])<eps*2.5)simp.pop();}
+let eps=.006,simp=simplifyPts(raw,eps,proj);
+while(simp.length>60&&eps<1){eps*=1.5;simp=simplifyPts(raw,eps,proj);}
+if(simp.length>=2){const a=proj(simp[0]),b=proj(simp[simp.length-1]);if(Math.hypot(a[0]-b[0],a[1]-b[1])<eps*1.2)simp.pop();}
 if(simp.length<3){photoDraw();$('photoOut').innerHTML='<p class="small">✏️ আঁকাটা খুব ছোট হয়েছে — জমির চারপাশে বড় করে আবার আঁকো।</p>';return;}
 photoHist.push(photoPts.slice());if(photoHist.length>20)photoHist.shift();
 photoPts=simp;photoDraw();photoCalc();
@@ -1775,14 +2252,18 @@ svg.setAttribute('viewBox','0 0 '+W+' '+H);
 if(photoDrawing&&photoStroke.length>=2)svg.innerHTML='<polyline points="'+photoStroke.map(p=>(p[0]*W)+','+(p[1]*H)).join(' ')+'" fill="none" stroke="#facc15" stroke-width="'+photoStrokeW()+'" stroke-linejoin="round" stroke-linecap="round"/>';
 else svg.innerHTML=photoPts.length>=2?'<polygon points="'+photoPts.map(p=>(p[0]*W)+','+(p[1]*H)).join(' ')+'" fill="rgba(34,255,136,.18)" stroke="#22ff88" stroke-width="'+photoStrokeW()+'" stroke-linejoin="round"/>':'';
 const z=(typeof pz!=='undefined'&&pz)?pz:1,ps=14/z,fs=8/z,bw=Math.max(.4,1/z);
-$('photoPins').innerHTML=(photoMode=='corner'&&!photoDrawing?photoPts.map((p,i)=>'<span class="photoPin" style="left:'+(p[0]*100)+'%;top:'+(p[1]*100)+'%;width:'+ps+'px;height:'+ps+'px;font-size:'+fs+'px;border-width:'+bw+'px">'+bnNum(i+1)+'</span>').join(''):'')
+$('photoPins').innerHTML=(!photoDrawing?photoPts.map((p,i)=>'<span class="photoPin" style="left:'+(p[0]*100)+'%;top:'+(p[1]*100)+'%;width:'+ps+'px;height:'+ps+'px;font-size:'+fs+'px;border-width:'+bw+'px">'+bnNum(i+1)+'</span>').join(''):'')
 +photoScalePts.map((p,i)=>'<span class="photoPin photoScalePin" style="left:'+(p[0]*100)+'%;top:'+(p[1]*100)+'%;width:'+(18/z)+'px;height:'+(18/z)+'px;font-size:'+(10/z)+'px;border-width:'+bw+'px">'+bnNum(i+1)+'</span>').join('');
 const sel=$('photoSide');const cur=sel.value;
 sel.innerHTML=photoPts.map((p,i)=>'<option value="'+i+'">'+bnNum(i+1)+' নম্বর বাহু ('+bnNum(i+1)+' → '+bnNum((i+1)%photoPts.length+1)+' পিন)</option>').join('')||'<option value="0">১ নম্বর বাহু</option>';
 if(+cur<photoPts.length)sel.value=cur;}
-function photoUndo(){if(photoHist.length)photoPts=photoHist.pop();else photoPts.pop();photoDraw();photoCalc();}
-function photoClear(){if(photoPts.length){photoHist.push(photoPts.slice());if(photoHist.length>20)photoHist.shift();}
-photoPts=[];photoScalePts=[];photoPickScale=false;photoSqft=0;photoDraw();$('photoOut').innerHTML='<p class="small">সব মোছা হয়েছে। নতুন করে জমির চারপাশে আঁকো, অথবা 📍 কোণা মোডে পিন বসাও।</p>';}
+function photoUndo(){photoStroke=[];photoDrawing=false;
+if(photoPickScale&&photoScalePts.length){photoScalePts.pop();photoDraw();$('photoOut').innerHTML='<p class="small">↩ জানা দূরত্বের পিন বাদ হয়েছে।</p>';return;}
+if(!photoPts.length){photoDraw();$('photoOut').innerHTML='<p class="small">মোছার মতো পয়েন্ট নেই।</p>';return;}
+photoPts.pop();photoHist=[];photoDraw();photoCalc();
+if(photoPts.length)$('photoOut').innerHTML='<p class="small">↩ শেষ পয়েন্ট বাদ হয়েছে। এখন '+bnNum(photoPts.length)+'টা পয়েন্ট আছে — একটা একটা করে মুছবে, সব মুছতে “মুছো” চাপ দাও।</p>'+(photoSqft?landUnits(photoSqft):'');}
+function photoClear(){photoPts=[];photoHist=[];photoStroke=[];photoDrawing=false;
+photoScalePts=[];photoPickScale=false;photoSqft=0;photoDraw();$('photoOut').innerHTML='<p class="small">সব মোছা হয়েছে। নতুন করে জমির চারপাশে আঁকো, অথবা 📍 কোণা মোডে পিন বসাও।</p>';}
 function photoCalc(){photoSqft=0;if(!photoNat[0])return;if(photoPts.length<3){$('photoOut').innerHTML='<p class="small">'+(photoMode=='draw'?'✏️ এক আঙুল দিয়ে জমির চারপাশে আঁকো — আঙুল তুললেই জমি সিলেক্ট হবে।':bnNum(photoPts.length)+'টা পিন বসেছে — কমপক্ষে ৩টা কোণায় পিন বসাও।')+'</p>';return;}
 if(photoMode=='draw'&&photoScalePts.length!=2){$('photoOut').innerHTML='<p class="small">✅ জমি সিলেক্ট হয়েছে। এবার “📏 জানা দূরত্বের ২ জায়গা বেছে নাও” বাটনে চাপ দিয়ে, যে দুই জায়গার আসল দূরত্ব জানো সেই দুই জায়গায় চাপ দাও, তারপর দূরত্বটা ফুটে বসাও — ক্ষেত্রফল আসবে।</p>';return;}
 const ft=parseFloat($('photoSideFt').value);
@@ -1958,7 +2439,7 @@ const buf=await client.downloadMedia(m,{progressCallback:(done,total)=>{if(st&&t
 if(!buf)throw new Error('ডাউনলোড খালি এসেছে');
 const blob=new Blob([buf]);const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=fi.name||'telegram-file';
 document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000);
-if(st)st.textContent='✅ ডাউনলোড হয়েছে';toast('✅ '+fi.name+' ডাউনলোড হয়েছে');
+if(st)st.textContent='✅ ডাউনলোড হয়েছে';toast('✅ '+fi.name+' ডাউনলোড হয়েছে');notifyNow('✅ ডাউনলোড শেষ',fi.name+' ডাউনলোড হয়েছে।');
 }catch(e){if(st)st.textContent='❌ '+tgErrText(e);toast('⚠️ '+tgErrText(e));}}
 
 /* ===== সব আপলোড গ্যালারি (v1.7) ===== */
@@ -2033,7 +2514,7 @@ try{if(st)st.textContent='⏳ নামছে...';
 const blob=await galFetchBlob(i,pc=>{if(st)st.textContent='⬇️ '+pc+'%';});
 const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=x.name||'telegram-file';
 document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000);
-if(st)st.textContent='✅ হয়েছে';toast('✅ '+x.name+' ডাউনলোড হয়েছে');
+if(st)st.textContent='✅ হয়েছে';toast('✅ '+x.name+' ডাউনলোড হয়েছে');notifyNow('✅ ডাউনলোড শেষ',x.name+' ডাউনলোড হয়েছে।');
 }catch(e){if(st)st.textContent='❌ '+tgErrText(e);toast('⚠️ '+tgErrText(e));}}
 async function galOpen(i){const x=allUploads[i];if(!x)return;galModalIdx=i;
 $('galModal').style.display='flex';$('galModalTitle').textContent=x.name;
@@ -2164,7 +2645,7 @@ async function scheduleDuaReminders(announce){const c=duaRemCfg();const LN=windo
  try{let perm=await LN.checkPermissions();if((c.morningOn||c.nightOn)&&perm.display!=='granted'){perm=await LN.requestPermissions();}
   if((c.morningOn||c.nightOn)&&perm.display!=='granted'){if(st)st.textContent='⚠️ নোটিফিকেশনের অনুমতি পাওয়া যায়নি। Settings → Apps → My AI World → Notifications চালু করে আবার চেষ্টা করো।';if(announce)toast('নোটিফিকেশনের অনুমতি দাও');return;}
   await LN.cancel({notifications:[{id:3901},{id:3902}]});
-  const notifs=[];const mk=(id,kind,time)=>{const t=duaNotifText(kind);const [h,m]=time.split(':').map(Number);return {id,title:t.title,body:t.body,extra:{duaKind:kind},schedule:{on:{hour:h,minute:m},repeats:true,allowWhileIdle:true}};};
+  const notifs=[];const mk=(id,kind,time)=>{const t=duaNotifText(kind);const [h,m]=time.split(':').map(Number);return {id,title:t.title,body:t.body,channelId:'dua',extra:{duaKind:kind,screen:'islamic',sub:'dua'},schedule:{on:{hour:h,minute:m},repeats:true,allowWhileIdle:true}};};
   if(c.morningOn)notifs.push(mk(3901,'morning',c.morningTime));
   if(c.nightOn)notifs.push(mk(3902,'night',c.nightTime));
   if(notifs.length)await LN.schedule({notifications:notifs});
@@ -2173,13 +2654,52 @@ async function scheduleDuaReminders(announce){const c=duaRemCfg();const LN=windo
  }catch(e){if(st)st.textContent='সমস্যা হয়েছে: '+(e&&e.message||e);}}
 async function testDuaReminder(){const LN=window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.LocalNotifications;const kind=new Date().getHours()<12?'morning':'night';if(!LN){showDuaPopup(kind);return;}
  try{let perm=await LN.checkPermissions();if(perm.display!=='granted')perm=await LN.requestPermissions();if(perm.display!=='granted'){toast('Settings থেকে Notifications অনুমতি দাও');return;}
- const t=duaNotifText(kind);await LN.schedule({notifications:[{id:3909,title:t.title,body:t.body,extra:{duaKind:kind},schedule:{at:new Date(Date.now()+3000)}}]});toast('৩ সেকেন্ডে নোটিফিকেশন আসবে 🔔');}catch(e){toast('সমস্যা: '+(e&&e.message||e));}}
+ const t=duaNotifText(kind);await LN.schedule({notifications:[{id:3909,title:t.title,body:t.body,channelId:'dua',extra:{duaKind:kind,screen:'islamic',sub:'dua'},schedule:{at:new Date(Date.now()+3000)}}]});toast('৩ সেকেন্ডে নোটিফিকেশন আসবে 🔔');}catch(e){toast('সমস্যা: '+(e&&e.message||e));}}
 function showDuaPopup(kind){const d=duaPick(kind);$('duaPopupTitle').textContent=kind=='morning'?'🌅 সকালের দোয়া':'🌙 রাতের দোয়া';$('duaPopupBody').innerHTML=`<div class="janStep"><h4>${d[1]}</h4><div class="janAr" lang="ar">${d[2]}</div><div class="janBn"><b>উচ্চারণ:</b> ${d[3]}</div><div class="janMean"><b>অর্থ:</b> ${d[4]}</div><p class="srcNote">উৎস: ${d[5]}</p></div>`;$('duaPopup').style.display='block';$('duaPopup').dataset.kind=kind;}
 function closeDuaPopup(mark){const kind=$('duaPopup').dataset.kind;$('duaPopup').style.display='none';if(mark&&kind)store.set('duaPopup_'+kind,new Date().toDateString());}
 function duaPopupCheck(){const h=new Date().getHours();const kind=h>=4&&h<12?'morning':(h>=18||h<4?'night':null);if(!kind)return;if(store.get('duaPopup_'+kind,'')===new Date().toDateString())return;setTimeout(()=>showDuaPopup(kind),1200);}
-(function(){loadDuaReminderUI();scheduleDuaReminders(false);duaPopupCheck();
+
+/* v5.5 notifications: azan, prayer reminder, files, caption — lock screen */
+function notifCfg(){return Object.assign({azan:true,prayerRem:true,files:true,caption:true,captionTime:'08:00'},store.get('notifCfg',{}));}
+function LNplugin(){return window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.LocalNotifications;}
+async function notifChannels(LN){if(!LN||!LN.createChannel)return;const chs=[['azan','আজান','৫ ওয়াক্তের আজান',5],['dua','দোয়া','সকাল-রাতের দোয়া',4],['files','আপলোড-ডাউনলোড','ফাইল আপলোড ও ডাউনলোড শেষ',3],['caption','দৈনিক ক্যাপশন','প্রতিদিনের ক্যাপশন',3]];
+ for(const c of chs){try{await LN.createChannel({id:c[0],name:c[1],description:c[2],importance:c[3],visibility:1,vibration:true});}catch(e){}}}
+async function notifEnsurePerm(ask){const LN=LNplugin();if(!LN)return false;await notifChannels(LN);let perm=await LN.checkPermissions();if(perm.display!=='granted'&&ask)perm=await LN.requestPermissions();return perm.display==='granted';}
+function savePrayerAdj(){store.set('pAdj',+$('pAdj').value||0);scheduleAllNotifs(false);}
+function loadNotifUI(){const c=notifCfg();const set=(id,v)=>{const e=$(id);if(e)e.checked=!!v;};set('notifAzan',c.azan);set('notifPrayerRem',c.prayerRem);set('notifFiles',c.files);set('notifCaption',c.caption);const t=$('notifCaptionTime');if(t)t.value=c.captionTime||'08:00';
+ const adj=store.get('pAdj',null);if(adj!==null&&$('pAdj'))$('pAdj').value=adj;}
+async function saveNotifCfg(){const cfg={azan:$('notifAzan').checked,prayerRem:$('notifPrayerRem').checked,files:$('notifFiles').checked,caption:$('notifCaption').checked,captionTime:$('notifCaptionTime').value||'08:00'};store.set('notifCfg',cfg);await scheduleAllNotifs(true);}
+async function scheduleAllNotifs(announce){const c=notifCfg();const LN=LNplugin();const st=$('notifStatus');
+ if(!LN){if(st)st.textContent='নোটিফিকেশন শুধু অ্যাপে কাজ করবে।';return;}
+ try{const any=c.azan||c.prayerRem||c.caption;const ok=await notifEnsurePerm(!!announce&&any);
+  const ids=[];for(let i=1;i<=5;i++){ids.push({id:5500+i});ids.push({id:5510+i});}ids.push({id:5521});
+  await LN.cancel({notifications:ids});
+  if(any&&!ok){if(st)st.textContent='⚠️ নোটিফিকেশনের অনুমতি পাওয়া যায়নি। Settings → Apps → My AI World → Notifications চালু করে আবার চেষ্টা করো।';if(announce)toast('নোটিফিকেশনের অনুমতি দাও');return;}
+  const adj=store.get('pAdj',+$('pAdj')?+$('pAdj').value||0:0);const notifs=[];
+  PRAY.forEach((p,i)=>{const[h,m]=adjTime(p[1],adj).split(':').map(Number);
+   if(c.azan)notifs.push({id:5501+i,title:'🕌 '+p[0]+'ের আজান — '+fmt12(adjTime(p[1],adj)),body:'আল্লাহু আকবার, আল্লাহু আকবার। '+p[0]+' নামাজের সময় হয়েছে। উল্লাপাড়া, সিরাজগঞ্জ। নামাজ পড়ে হিসাব রাখতে চাপ দাও।',channelId:'azan',extra:{screen:'islamic',sub:'prayer'},schedule:{on:{hour:h,minute:m},repeats:true,allowWhileIdle:true}});
+   if(c.prayerRem){let tot=h*60+m-10;tot=((tot%1440)+1440)%1440;notifs.push({id:5511+i,title:'⏰ '+p[0]+' নামাজ ১০ মিনিট পরে',body:p[0]+'ের আজান '+fmt12(adjTime(p[1],adj))+'-এ। ওযু করে প্রস্তুতি নাও।',channelId:'azan',extra:{screen:'islamic',sub:'prayer'},schedule:{on:{hour:Math.floor(tot/60),minute:tot%60},repeats:true,allowWhileIdle:true}});}});
+  if(c.caption){const all=[].concat(CAPS.sad,CAPS.mot,CAPS.isl);const cap=all[new Date().getDate()%all.length];const[h,m]=(c.captionTime||'08:00').split(':').map(Number);
+   notifs.push({id:5521,title:'💬 আজকের ক্যাপশন',body:cap,channelId:'caption',extra:{screen:'chat'},schedule:{on:{hour:h,minute:m},repeats:true,allowWhileIdle:true}});}
+  if(notifs.length)await LN.schedule({notifications:notifs});
+  if(st)st.textContent='✅ নোটিফিকেশন চালু: '+[c.azan?'আজান ৫ ওয়াক্ত':'',c.prayerRem?'১০ মিনিট আগে':'',c.files?'আপলোড/ডাউনলোড':'',c.caption?'ক্যাপশন '+(c.captionTime||'08:00'):''].filter(Boolean).join(' · ');
+  if(announce)toast('নোটিফিকেশন সেভ হয়েছে ✅');
+ }catch(e){if(st)st.textContent='সমস্যা হয়েছে: '+(e&&e.message||e);}}
+async function notifyNow(title,body){const c=notifCfg();if(!c.files)return;const LN=LNplugin();if(!LN)return;
+ try{if(!await notifEnsurePerm(false))return;await LN.schedule({notifications:[{id:5530+Math.floor(Math.random()*400),title,body,channelId:'files',extra:{screen:'folders'},schedule:{at:new Date(Date.now()+600),allowWhileIdle:true}}]});}catch(e){}}
+async function testNotification(){const LN=LNplugin();if(!LN){toast('নোটিফিকেশন শুধু অ্যাপে কাজ করবে');return;}
+ try{if(!await notifEnsurePerm(true)){toast('Settings থেকে Notifications অনুমতি দাও');return;}
+  await LN.schedule({notifications:[{id:5541,title:'🔔 My AI World — নোটিফিকেশন পরীক্ষা',body:'এই নোটিফিকেশনটা ফোনের বাইরে লক স্ক্রিনেও দেখা যাবে। আজান, দোয়া, আপলোড শেষ — সব এভাবেই আসবে।',channelId:'azan',extra:{screen:'home'},schedule:{at:new Date(Date.now()+3000),allowWhileIdle:true}}]});
+  toast('৩ সেকেন্ডে নোটিফিকেশন আসবে 🔔 ফোন লক করে দেখো');}catch(e){toast('সমস্যা: '+(e&&e.message||e));}}
+async function notifPermission(){const LN=LNplugin();const st=$('notifStatus');if(!LN){toast('নোটিফিকেশন শুধু অ্যাপে কাজ করবে');return;}
+ try{const ok=await notifEnsurePerm(true);let exact='';
+  if(LN.checkExactNotificationSetting){try{const r=await LN.checkExactNotificationSetting();exact=r&&r.exact_alarm==='granted'?' · Exact alarm ✅':' · Exact alarm বন্ধ — আজান দেরি হতে পারে';if(r&&r.exact_alarm!=='granted'&&LN.changeExactNotificationSetting)await LN.changeExactNotificationSetting();}catch(e){}}
+  if(st)st.textContent=(ok?'✅ নোটিফিকেশনের অনুমতি আছে':'⚠️ অনুমতি নেই — Settings → Apps → My AI World → Notifications চালু করো')+exact;
+  if(ok)scheduleAllNotifs(false);}catch(e){if(st)st.textContent='সমস্যা: '+(e&&e.message||e);}}
+
+(function(){loadDuaReminderUI();loadNotifUI();scheduleAllNotifs(false);scheduleDuaReminders(false);duaPopupCheck();
  const LN=window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.LocalNotifications;
- if(LN&&LN.addListener){LN.addListener('localNotificationActionPerformed',a=>{show('islamic');openSub('islamic','dua');});}
+ if(LN&&LN.addListener){LN.addListener('localNotificationActionPerformed',a=>{const ex=(a&&a.notification&&a.notification.extra)||{};show(ex.screen||'islamic');if(ex.sub)openSub(ex.screen||'islamic',ex.sub);});}
 })();
 
 /* v4.1 separate pages: islamic + dolil menus */

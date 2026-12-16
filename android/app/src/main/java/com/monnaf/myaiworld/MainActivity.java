@@ -12,6 +12,7 @@ public class MainActivity extends BridgeActivity {
     @Override
     public void onCreate(Bundle savedInstanceState) {
         registerPlugin(FloatingPlugin.class);
+        registerPlugin(MediaScanPlugin.class);
         super.onCreate(savedInstanceState);
         // v4.7: Gemini TTS audio arrives after async fetch, long after the tap.
         // Without this, WebView blocks play() and voice silently fell back to device TTS.
