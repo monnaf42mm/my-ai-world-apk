@@ -393,6 +393,11 @@ body.focus:not(.focus-dolil) .tbtn.jam.on{background:#c9a227;color:#fff}
 /* v4.4 freehand draw select */
 .modeBtns{display:flex;gap:8px;margin:10px 0}
 .modeBtns button{flex:1;min-height:56px;font-size:17px;font-weight:800;border-radius:16px}
+.walkBig{width:100%;min-height:64px;font-size:20px;font-weight:900;border-radius:18px;margin:10px 0 2px}
+#walkPanel{background:rgba(250,204,21,.08);border:1.5px solid rgba(250,204,21,.55);border-radius:16px;padding:12px;margin:10px 0}
+#walkPanel .row button{min-height:54px;font-size:16px;font-weight:800}
+#walkStats{font-size:15px;line-height:1.8}
+.walkStartPin{background:#facc15;color:#111;border:2px solid #fff;border-radius:50%;width:24px;height:24px;display:flex;align-items:center;justify-content:center;font-size:13px;box-shadow:0 2px 8px rgba(0,0,0,.55)}
 .modeBtns button.on{background:linear-gradient(90deg,#16a34a,#22ff88);color:#052e16;border:2px solid #bbf7d0;outline:2px solid #22ff88;box-shadow:0 4px 16px rgba(34,255,136,.45)}
 #gpsMap.drawing,#photoWrap.drawing{cursor:crosshair}
 .photoScalePin{background:#facc15!important;color:#111!important}
@@ -805,6 +810,11 @@ body.lite .melRow,body.lite .foldCard,body.lite .cloudHero{box-shadow:none}
 .nhTime{margin:12px 12px 0;padding:13px 10px;border-radius:999px;text-align:center;font-weight:900;color:#eaf6ff;font-size:clamp(15px,4.4vw,19px);line-height:1.35;background:linear-gradient(90deg,rgba(11,116,201,.85),rgba(56,163,232,.75));border:1px solid #9fd3f7;box-shadow:0 10px 26px rgba(20,90,160,.4);white-space:normal}
 body.lite .nhHero,body.lite .nhCard,body.lite .nhPray{box-shadow:none}
 @media(max-width:420px){.nhFoldRow{grid-template-columns:repeat(2,1fr)}.nhHero h2{font-size:26px}}
+.recRow{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.recBtn{flex:1;min-width:118px;padding:12px 10px;border-radius:14px;border:1.5px solid #c9a227;background:linear-gradient(135deg,#0b6b45,#12805c);color:#fff;font-weight:800;font-size:15px;box-shadow:0 6px 16px rgba(11,107,69,.35)}
+.recBtn.mean{background:linear-gradient(135deg,#fff8e6,#f7e8bd);color:#6b5410}
+.recBtn.both{background:linear-gradient(135deg,#14532d,#0b6b45 55%,#c9a227)}
+.ayah.playing{outline:3px solid #c9a227;box-shadow:0 0 0 4px rgba(201,162,39,.25)}
 </style></head><body><div id="customBg"></div><div id="fx"></div><main>
 <header><div class="brand"><img class="logo" decoding="async" src="logo.webp" alt=""><div><h1>My AI World</h1><div class="sub" id="greet"></div></div></div><button onclick="toggleLang()" id="langbtn">BN | EN</button></header>
 
@@ -1211,9 +1221,16 @@ body.lite .nhHero,body.lite .nhCard,body.lite .nhPray{box-shadow:none}
 <label class="small">প্রস্থ (ফুট)</label><input id="wid" type="number" placeholder="যেমন ৪০">
 <button class="act" onclick="calcLand()" data-t="calc"></button><div id="landOut"></div></div>
 <div class="card"><h3>📍 GPS দিয়ে জমি মাপা — স্যাটেলাইট ম্যাপ</h3>
-<div class="modeBtns"><button class="ghost on" id="gpsDrawBtn" onclick="gpsSetMode('draw')">✏️ আঁকো</button><button class="ghost" id="gpsCornerBtn" onclick="gpsSetMode('corner')">📍 কোণা</button></div>
+<button class="act walkBig" onclick="gpsSetMode('walk')">🚶 হেঁটে হেঁটে জমি মাপো</button>
+<div class="modeBtns"><button class="ghost on" id="gpsDrawBtn" onclick="gpsSetMode('draw')">✏️ আঁকো</button><button class="ghost" id="gpsCornerBtn" onclick="gpsSetMode('corner')">📍 কোণা</button><button class="ghost" id="gpsWalkBtn" onclick="gpsSetMode('walk')">🚶 হেঁটে মাপো</button></div>
 <div class="stepBox" id="gpsStepBox"><b>✏️ আঙুল দিয়ে জমির চারপাশে আঁকো:</b><ol><li>দুই আঙুলে ম্যাপ বড় (জুম) করে জমিটা সামনে আনো।</li><li>এক আঙুল দিয়ে জমির সীমানা ঘিরে আঁকো — যেমন ইচ্ছে, কোণা গুনতে হবে না।</li><li>আঙুল তুললেই দাগ নিজে নিজে বন্ধ হয়ে ক্ষেত্রফল আসবে। ভুল হলে “↩ শেষটা বাদ” চাপ দাও। ম্যাপ সরাতে হলে 📍 কোণা বাটনে যাও।</li></ol></div>
 <div id="gpsMap" class="drawing"></div>
+<div id="walkPanel" style="display:none">
+<div id="walkStats"><p class="small">🚶 জমির এক কোণায় দাঁড়িয়ে “হাঁটা শুরু” চাপ দাও, তারপর সীমানা ধরে হেঁটে শুরুর জায়গায় ফিরে এসে “শেষ করো” চাপ দাও।</p></div>
+<div class="row"><button class="act" id="walkStartBtn" onclick="walkStart()">▶️ হাঁটা শুরু</button><button class="ghost" id="walkPauseBtn" onclick="walkPause()" disabled>⏸️ বিরতি</button><button class="ghost" id="walkFinishBtn" onclick="walkFinish()" disabled>🏁 শেষ করো</button></div>
+<div class="row"><button class="act" id="walkSaveBtn" onclick="walkSave()" disabled>💾 জমি সেভ করো</button><button class="ghost" id="walkClearBtn" onclick="walkClear()">🗑️ ট্র্যাক মুছো</button></div>
+<div id="walkOut"></div>
+</div>
 <div class="row"><button class="act" onclick="gpsPoint()">📍 পয়েন্ট যোগ</button><button class="ghost" onclick="gpsLocate(true,true)">🎯 আমার জায়গা</button></div><div class="row"><button class="ghost" onclick="gpsUndo()">↩ শেষটা বাদ</button><button class="ghost" onclick="gpsClear()">মুছো</button><button class="ghost" id="gpsLayerBtn" onclick="gpsToggleLayer()">🗺️ সাধারণ ম্যাপ</button></div>
 <div id="gpsOut"><p class="small">ম্যাপ লোড হচ্ছে… স্যাটেলাইট ছবির জন্য ইন্টারনেট লাগবে।</p></div>
 <label class="small">এই মাপটা সেভ করো — নাম আর রঙ দাও</label>
@@ -1385,7 +1402,7 @@ body.lite .nhHero,body.lite .nhCard,body.lite .nhPray{box-shadow:none}
 <p class="small">হোম থেকে মাইকে বললেই সব হবে: "সূরা ফাতিহা পড়ো", "বুখারি ১ নম্বর হাদিস শোনাও", "সকালের দোয়া শোনাও", "আজানের সময় কত", "আবহাওয়া কেমন", "ভিডিও চালাও", "গান চালাও", "সাপ গেম খোলো", "ইসলামিক থিম করো", "প্রজাপতি এফেক্ট চালু করো", "জানাজা খোলো", "ক্যালেন্ডার খোলো", "জমি মাপা খোলো", "ফোল্ডার খোলো", "আপলোড খোলো", "প্রেমিকাকে ডাকো", "ক্যাপশন দাও", "গল্প শোনাও"। পড়া থামাতে লাল "পড়া বন্ধ করো" বাটন।</p></div>
 <div class="card"><h3>🔑 API</h3><input id="gemKey" type="password" autocomplete="off" placeholder="Gemini API key (নিজের, অ্যাপেই থাকবে)"><input id="tgId" type="password" autocomplete="off" placeholder="Telegram api_id"><input id="tgHash" type="password" autocomplete="off" placeholder="Telegram api_hash">
 <button class="act" onclick="saveKeys()" data-t="save"></button><p class="small">key কখনো চ্যাটে দিও না, শুধু অ্যাপে বসাও।</p><p class="small">🤖 <b>আসল AI উত্তর পেতে ফ্রি Gemini key:</b><br>১. ব্রাউজারে <b>aistudio.google.com/apikey</b> খোলো<br>২. Google অ্যাকাউন্টে লগইন করো<br>৩. <b>Create API key</b> চাপ দাও<br>৪. keyটা কপি করে ওপরের ঘরে বসিয়ে সেভ করো<br>key ছাড়াও অফলাইন উত্তর চলবে।</p><button class="ghost" onclick="window.open('https://aistudio.google.com/apikey','_blank')">🔑 ফ্রি Gemini key নাও</button></div>
-<div class="card"><h3>ℹ️ My AI World v7.7</h3><button class="act" onclick="window.open('https://github.com/monnaf42mm/my-ai-world-apk/releases','_blank')" data-t="update"></button></div>
+<div class="card"><h3>ℹ️ My AI World v8.2</h3><button class="act" onclick="window.open('https://github.com/monnaf42mm/my-ai-world-apk/releases','_blank')" data-t="update"></button></div>
 </section>
 </main>
 <div id="calModal"><div class="calHead"><b>📅 ক্যালেন্ডার</b><button class="ghost" onclick="closeCalendar()">✖ বন্ধ</button></div>
@@ -1401,7 +1418,7 @@ body.lite .nhHero,body.lite .nhCard,body.lite .nhPray{box-shadow:none}
 <div class="vpTopBar vpChrome"><button class="vpTopBtn" onclick="vpClosePlayer()" aria-label="প্লেয়ার বন্ধ করো">✕</button><span class="ttl" id="vpTopTitle">আমার ভিডিও</span><button class="vpTopBtn" id="vpHdrBtn" onclick="vpToggleHdr()">HDR</button><button class="vpTopBtn" onclick="vpCcMenuToggle()">CC</button><button class="vpTopBtn" id="vpMuteBtn" onclick="vpToggleMute()">🔊</button><button class="vpTopBtn" onclick="vpAspect()" aria-label="ছবির আকার">↔️</button><button class="vpTopBtn" onclick="vpLock(true)" aria-label="কন্ট্রোল লক">🔒</button></div>
 <div class="vpEmpty" id="vpEmpty"><div class="vpEmptyIcon">🎬</div><b>নিজের ভিডিও বেছে নাও</b><span>তালিকা থেকে ভিডিওতে চাপ দিলেই এখানে চলবে।</span></div>
 <button id="vpBigPlay" onclick="vpToggle()" aria-label="চালাও / থামাও">▶</button>
-<div id="vpStatus"></div></div>
+<div id="vpStatus"></div><div id="vpCue" style="position:absolute;left:4%;right:4%;bottom:18px;text-align:center;pointer-events:none;z-index:5;display:none"><span id="vpCueTxt" style="display:inline-block;background:rgba(0,0,0,.72);color:#fff;font-weight:700;line-height:1.35;padding:4px 12px;border-radius:8px;text-shadow:0 1px 3px #000;white-space:pre-line"></span></div></div>
 <div class="vpCtlBar vpChrome">
 <div id="vpTitle">কোনো ভিডিও বাছাই করা হয়নি</div><div id="vpMeta"></div>
 <div class="vpSeekRow"><span class="vpTime" id="vpCur">০:০০</span><input type="range" class="vpRange" id="vpSeek" min="0" max="1000" value="0" step="1" aria-label="ভিডিও আগ-পিছ করো"><span class="vpTime" id="vpDur">০:০০</span></div>
@@ -1419,12 +1436,12 @@ body.lite .nhHero,body.lite .nhCard,body.lite .nhPray{box-shadow:none}
 <div class="vpCcMenu" id="vpCcMenu">
 <div class="vpCcRow"><button class="vpChip" id="vpCcBtn" onclick="vpToggleCc()">CC চালু</button><button class="vpChip" onclick="vpCcSize(-2)">A-</button><button class="vpChip" onclick="vpCcSize(2)">A+</button></div>
 <button onclick="vpCcNone()">🚫 সাবটাইটেল নেই (None)<small>সাবটাইটেল বন্ধ করে দেবে</small></button>
-<label for="subFile" style="display:block;padding:13px 15px;border-bottom:1px solid rgba(255,255,255,.12);color:#fff;font-size:14.5px;font-weight:800;cursor:pointer">📂 সাবটাইটেল ফাইল বেছে নাও (Select files)<small style="display:block;margin-top:2px;font-size:12px;color:#d8b4fe">.srt .vtt .ass .ssa .sub .sbv .ttml — সব ফরম্যাট চলবে</small></label>
+<button onclick="vpPickSubtitle()">📂 সাবটাইটেল ফাইল বেছে নাও (Select files)<small>File Manager থেকে .srt .vtt .ass .ssa .sub .sbv .ttml — সব ফরম্যাট চলবে</small></button>
 <button onclick="vpCcAiTranslate()">🤖 AI সাবটাইটেল অনুবাদ<small>Gemini key থাকলে সাবটাইটেল বাংলায় অনুবাদ হবে</small></button>
 <button onclick="vpCcOnline()">🌐 অনলাইন সাবটাইটেল<small>অনলাইন থেকে খুঁজে আনা</small></button>
 <div class="vpSubName" id="vpSubName">সাবটাইটেল যোগ করা হয়নি</div>
 </div>
-<input type="file" id="subFile" class="vpFileHidden" accept=".srt,.vtt,.ass,.ssa,.sub,.sbv,.ttml,.xml">
+<input type="file" id="subFile" class="vpFileHidden" accept="*/*">
 </div>
 <div id="vpLockOverlay"><button onclick="vpLock(false)" aria-label="লক খোলো">🔓</button></div>
 </div>
@@ -1817,7 +1834,7 @@ let readSeq=0,reading=false;
 function bnToEnDigits(t){return String(t||'').replace(/[০-৯]/g,d=>'০১২৩৪৫৬৭৮৯'.indexOf(d));}
 function normName(t){return bnToEnDigits(t).toLowerCase().replace(/[\s\-_।.,!?'"()]/g,'').replace(/ী/g,'ি').replace(/ূ/g,'ু').replace(/য়/g,'য');}
 function setReadPill(on){const e=$('readStopPill');if(e)e.style.display=on?'block':'none';}
-function stopVoiceRead(silent){if(!reading)return false;readSeq++;reading=false;setReadPill(false);try{stopSpeechNow();}catch(e){}if(!silent){talkStatus('⏹ পড়া বন্ধ হলো');toast('⏹ পড়া বন্ধ হলো');}return true;}
+function stopVoiceRead(silent){if(!reading)return false;readSeq++;reading=false;setReadPill(false);try{stopRecAudio();}catch(e){}try{stopSpeechNow();}catch(e){}if(!silent){talkStatus('⏹ পড়া বন্ধ হলো');toast('⏹ পড়া বন্ধ হলো');}return true;}
 function chunkText(t,max){max=max||420;const out=[];let cur='';const parts=String(t||'').split(/(?<=[।.!?؟\n])\s+/);for(const part of parts){let x=part.trim();if(!x)continue;while(x.length>max){const cut=x.lastIndexOf(' ',max);const c=cut>80?cut:max;if(cur){out.push(cur);cur='';}out.push(x.slice(0,c).trim());x=x.slice(c).trim();}if((cur+' '+x).trim().length>max){if(cur)out.push(cur);cur=x;}else cur=(cur+' '+x).trim();}if(cur)out.push(cur);return out;}
 async function speakLong(t,seq){for(const c of chunkText(t)){if(seq!==undefined&&seq!==readSeq)return false;const ok=await speak(c);if(ok===false)return false;if(seq!==undefined&&seq!==readSeq)return false;}return true;}
 async function sayCmd(t){addMsg(t);const cs=$('charSay');if(cs)cs.textContent=t;talkStatus('🔊 '+t.slice(0,90));await speakLong(t);}
@@ -1832,6 +1849,108 @@ const BN_NUMWORDS={'এক':1,'দুই':2,'তিন':3,'চার':4,'পা�
 function findNumber(q,skip40){const m=q.match(/(\d{1,5})/g);if(m){for(const x of m){const n=+x;if(skip40&&n===40)continue;return n;}}
  for(const w in BN_NUMWORDS){if(q.includes(w+' নম্বর')||q.includes(w+'নম্বর'))return BN_NUMWORDS[w];}
  for(const w in BN_NUMWORDS){if(q.includes(w))return BN_NUMWORDS[w];}return 0;}
+
+/* ===== v8.0: সুন্দর তেলাওয়াত — আসল ক্বারির অডিও (Mishary Alafasy, AlQuran Cloud CDN),
+   না চললে ফোনের আরবি কণ্ঠ, তাও না হলে Gemini কণ্ঠ। কোটা লাগে না অডিওতে। ===== */
+let recAudio=null;
+function globalAyahNo(n,a){if(!QURAN)return a;let g=0;for(let i=0;i<n-1;i++)g+=QURAN.surahs[i].ayahs.length;return g+a;}
+function stopRecAudio(){try{if(recAudio){recAudio.pause();recAudio.removeAttribute('src');recAudio.load();}}catch(e){}}
+function playRecUrl(url,seq){return new Promise(res=>{
+ if(!recAudio)recAudio=new Audio();stopRecAudio();
+ let done=false;const fin=v=>{if(!done){done=true;res(v);}};
+ recAudio.onended=()=>fin(true);recAudio.onerror=()=>fin(false);
+ recAudio.src=url;
+ const pr=recAudio.play();if(pr&&pr.catch)pr.catch(()=>fin(false));
+ const iv=setInterval(()=>{if(seq!==undefined&&seq!==readSeq){clearInterval(iv);stopRecAudio();fin(false);}if(done)clearInterval(iv);},400);
+ setTimeout(()=>{clearInterval(iv);fin(true);},1000*60*45);});}
+async function speakArabic(text,seq){
+ const clean=String(text||'').replace(/[\u06D6-\u06ED]/g,'').replace(/\([^)]*\)/g,'').trim();if(!clean)return true;
+ const T=window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.TextToSpeech;
+ if(T){try{const langs=await T.getSupportedLanguages();const list=(langs&&(langs.languages||langs))||[];
+   const ar=list.find(l=>String(l).toLowerCase().startsWith('ar'));
+   if(ar){await T.stop();await Promise.race([T.speak({text:clean,lang:ar,rate:0.82,pitch:0.95,volume:1,category:'ambient',queueStrategy:0}),
+     new Promise(r=>setTimeout(r,Math.min(90000,6000+clean.length*260)))]);return true;}}catch(e){}}
+ if(seq!==undefined&&seq!==readSeq)return false;
+ return await speakLong(clean,seq);}
+async function reciteAyahAudio(n,a,seq){
+ const g=globalAyahNo(n,a);
+ const ok=await playRecUrl('https://cdn.islamic.network/quran/audio/128/ar.alafasy/'+g+'.mp3',seq);
+ if(ok)return true;
+ if(seq!==undefined&&seq!==readSeq)return false;
+ talkStatus('🎙️ অডিও আসেনি (ইন্টারনেট দেখো) — আরবি কণ্ঠে তেলাওয়াত করছি');
+ const x=QURAN&&QURAN.surahs[n-1];const ay=x&&x.ayahs[a-1];
+ return ay?await speakArabic(ay[1],seq):false;}
+async function reciteAyah(n,a,mode){
+ const seq=++readSeq;reading=true;setReadPill(true);
+ try{if(!await ensureQuran()){toast('⚠️ কোরআন লোড হয়নি');return;}
+  const x=QURAN.surahs[n-1],ay=x.ayahs[a-1];if(!ay)return;
+  document.querySelectorAll('.ayah.playing').forEach(e=>e.classList.remove('playing'));
+  const el=document.querySelector('.ayah[data-ayah="'+a+'"]');if(el){el.classList.add('playing');el.scrollIntoView({behavior:'smooth',block:'center'});}
+  if(mode!=='mean'){talkStatus('🎙️ তেলাওয়াত: সূরা '+x.bn+' · আয়াত '+bnNum(a));
+   if(!await reciteAyahAudio(n,a,seq))return;}
+  if(seq!==readSeq)return;
+  if(mode!=='ar'){talkStatus('📖 অর্থ: সূরা '+x.bn+' · আয়াত '+bnNum(a));
+   if(ay[3]&&!await speakLong('অর্থ: '+ay[3],seq))return;}
+  if(seq===readSeq)talkStatus('✅ শেষ হলো — সূরা '+x.bn+' · আয়াত '+bnNum(a));
+ }finally{if(seq===readSeq){reading=false;setReadPill(false);document.querySelectorAll('.ayah.playing').forEach(e=>e.classList.remove('playing'));}}}
+async function reciteSurahFull(n){
+ const seq=++readSeq;reading=true;setReadPill(true);
+ try{if(!await ensureQuran()){toast('⚠️ কোরআন লোড হয়নি');return;}
+  const x=QURAN.surahs[n-1];
+  talkStatus('🎙️ পুরো সূরা '+x.bn+' তেলাওয়াত চলছে — বন্ধ করতে লাল বাটন');
+  toast('🎙️ সূরা '+x.bn+' — পুরো তেলাওয়াত (মিশারি আলাফাসি)');
+  const ok=await playRecUrl('https://cdn.islamic.network/quran/audio-surah/128/ar.alafasy/'+n+'.mp3',seq);
+  if(!ok&&seq===readSeq){talkStatus('🎙️ অডিও আসেনি — আয়াত ধরে তেলাওয়াত করছি');
+   for(const ay of x.ayahs){if(seq!==readSeq)return;
+    talkStatus('🎙️ সূরা '+x.bn+' · আয়াত '+bnNum(ay[0])+'/'+bnNum(x.ayahs.length));
+    if(!await speakArabic(ay[1],seq))return;}}
+  if(seq===readSeq)talkStatus('✅ সূরা '+x.bn+' তেলাওয়াত শেষ হলো। আলহামদুলিল্লাহ।');
+ }finally{if(seq===readSeq){reading=false;setReadPill(false);}}}
+async function reciteDuaIdx(i,mode){
+ const d=DUAS[i];if(!d)return;
+ const seq=++readSeq;reading=true;setReadPill(true);
+ try{talkStatus('🤲 '+d[1]);
+  if(mode!=='mean'){talkStatus('🤲 তেলাওয়াত: '+d[1]);
+   if(!await speakArabic(d[2],seq))return;}
+  if(seq!==readSeq)return;
+  if(mode!=='ar'){talkStatus('🤲 অর্থ: '+d[1]);
+   if(!await speakLong('অর্থ: '+d[4],seq))return;}
+  if(seq===readSeq){talkStatus('✅ দোয়া শেষ — আমিন 🤲');}
+ }finally{if(seq===readSeq){reading=false;setReadPill(false);}}}
+async function reciteBlock(btn,mode){
+ const step=btn.closest('.janStep')||btn.parentElement;
+ const arEl=step.querySelector('.janAr'),meanEl=step.querySelector('.janMean');
+ const ar=arEl?arEl.textContent.trim():'';
+ const mean=meanEl?meanEl.textContent.replace(/^\s*অর্থ:\s*/,'').trim():'';
+ const seq=++readSeq;reading=true;setReadPill(true);
+ try{if(mode!=='mean'&&ar){talkStatus('🤲 তেলাওয়াত চলছে...');
+   if(!await speakArabic(ar,seq))return;}
+  if(seq!==readSeq)return;
+  if(mode!=='ar'&&mean){talkStatus('🤲 অর্থ শোনাচ্ছি...');
+   if(!await speakLong('অর্থ: '+mean,seq))return;}
+  if(seq===readSeq)talkStatus('✅ শেষ হলো — আমিন 🤲');
+ }finally{if(seq===readSeq){reading=false;setReadPill(false);}}}
+function recBtnsHtml(onclickAr,onclickMean,onclickBoth){
+ return '<div class="recRow"><button class="recBtn" onclick="'+onclickAr+'">🎙️ তেলাওয়াত শোনো</button>'+
+ '<button class="recBtn mean" onclick="'+onclickMean+'">🔊 অর্থ শোনো</button>'+
+ '<button class="recBtn both" onclick="'+onclickBoth+'">▶️ তেলাওয়াত + অর্থ</button></div>';}
+/* জানাজা/ঈদ/নামাজ শিক্ষার সব আরবি ব্লকে তেলাওয়াত বাটন বসাও */
+setTimeout(()=>{try{decorateRecitation();}catch(e){}},600);
+function decorateRecitation(){
+ document.querySelectorAll('.janAr').forEach(arEl=>{
+  const step=arEl.closest('.janStep');if(!step||step.dataset.recDone)return;
+  /* এক ধাপে একাধিক আরবি থাকলে প্রতিটার নিজের বাটন */
+  if(step.querySelectorAll('.janAr').length>1){
+   if(arEl.dataset.recDone)return;arEl.dataset.recDone='1';
+   const wrap=document.createElement('div');wrap.className='janStep';wrap.style.cssText='padding:0;border:none;box-shadow:none;background:none';
+   arEl.parentNode.insertBefore(wrap,arEl);wrap.appendChild(arEl);
+   let nx=wrap.nextSibling;
+   while(nx&&!(nx.classList&&nx.classList.contains('janAr'))){const cur=nx;nx=nx.nextSibling;wrap.appendChild(cur);if(cur.classList&&cur.classList.contains('janMean'))break;}
+   wrap.insertAdjacentHTML('beforeend',recBtnsHtml("reciteBlock(this,'ar')","reciteBlock(this,'mean')","reciteBlock(this,'both')"));
+   return;}
+  step.dataset.recDone='1';
+  step.insertAdjacentHTML('beforeend',recBtnsHtml("reciteBlock(this,'ar')","reciteBlock(this,'mean')","reciteBlock(this,'both')"));});}
+
 async function readSurahVoice(n,onlyAyah){const seq=++readSeq;reading=true;setReadPill(true);
  try{show('islamic');openSub('islamic','quran');talkStatus('📖 কোরআন লোড হচ্ছে...');
   if(!await ensureQuran()){await sayCmd('দুঃখিত, কোরআনের তথ্য লোড হয়নি। আবার চেষ্টা করো।');return;}
@@ -1843,9 +1962,8 @@ async function readSurahVoice(n,onlyAyah){const seq=++readSeq;reading=true;setRe
   if(!await speakLong(intro,seq))return;
   for(const a of ayahs){if(seq!==readSeq)return;
    const pg=Math.ceil(a[0]/AYAH_PER);if(pg!==surahPage)openSurah(n,pg);
-   talkStatus('📖 সূরা '+x.bn+' · আয়াত '+bnNum(a[0])+'/'+bnNum(x.ayahs.length)+' — আরবি পড়ছি');
-   const ar=String(a[1]||'').replace(/[\u06D6-\u06ED]/g,'').trim();
-   if(ar&&!await speakLong(ar,seq))return;
+   talkStatus('🎙️ তেলাওয়াত: সূরা '+x.bn+' · আয়াত '+bnNum(a[0])+'/'+bnNum(x.ayahs.length));
+   if(!await reciteAyahAudio(n,a[0],seq))return;
    if(seq!==readSeq)return;
    talkStatus('📖 সূরা '+x.bn+' · আয়াত '+bnNum(a[0])+'/'+bnNum(x.ayahs.length)+' — বাংলা অর্থ');
    if(a[3]&&!await speakLong('অর্থ: '+a[3],seq))return;}
@@ -1885,7 +2003,7 @@ async function readDuaVoice(q){const seq=++readSeq;reading=true;setReadPill(true
   const intro=d[1]+' শোনাচ্ছি। আগে আরবি, তারপর বাংলা অর্থ।';
   addMsg(intro+'\n'+d[3]+'\nঅর্থ: '+d[4]+'\n('+d[5]+')');const cs=$('charSay');if(cs)cs.textContent=intro;
   if(!await speakLong(intro,seq))return;
-  if(!await speakLong(String(d[2]).replace(/\([^)]*\)/g,''),seq))return;
+  if(!await speakArabic(d[2],seq))return;
   if(!await speakLong('অর্থ: '+d[4],seq))return;
   if(seq===readSeq){talkStatus('✅ দোয়া শেষ');await speakLong('আমিন।',seq);}}
  finally{if(seq===readSeq){reading=false;setReadPill(false);}}}
@@ -2031,6 +2149,7 @@ function setTalkUI(status){
  try{notifyFloatTalkState();}catch(e){}
 }
 async function stopSpeechNow(){
+ try{stopRecAudio();}catch(e){}
  try{gemSeq++;if(gemAudio){gemAudio.pause();if(gemAudio.onended)gemAudio.onended();}}catch(e){}
  try{const T=window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.TextToSpeech;if(T)await T.stop();}catch(e){}
  try{speechSynthesis.cancel();}catch(e){}
@@ -2228,6 +2347,7 @@ function vpSize(b){if(!b)return '';return b>=1073741824?vpBn((b/1073741824).toFi
 let vpFiles=[],vpIdx=-1,vpScrub=false,vpSaveAt=0;
 let vpCcOn=store.get('vpCcOn',true),vpCuePx=store.get('vpCuePx',18),vpBrightV=store.get('vpBright',100),vpVolV=store.get('vpVol',100),vpSpeedV=store.get('vpSpeed',1);
 let vpHdr=store.get('vpHdr',false),vpAspectMode=store.get('vpAspect','contain'),vpLocked=false;
+let vpLibVideos=[],vpLibSongs=[],vpLibFolder='',vpScanned=false,vpPermGranted=false,vpCues=[],vpSubLabel=''; /* v7.9 TDZ fix: declared before vpInit */
 let vpChromeTimer=0,vpTapTimer=0,vpLastTapAt=0,vpLastTapZone='',vpSheetMode='',vpPtr=null; /* v6.0: was declared after vpInit -> TDZ error killed whole script (clock/nav/labels dead) */
 function vpEl(){return $('player');}
 function vpStatus(m){const e=$('vpStatus');if(!e)return;e.textContent=m||'';e.style.display=m?'block':'none';}
@@ -2292,11 +2412,16 @@ function vpCcSize(d){vpCuePx=Math.max(12,Math.min(34,vpCuePx+d));store.set('vpCu
 function setSpeed(sp){vpSpeedV=sp;store.set('vpSpeed',sp);vpApplyPrefs();toast('স্পিড: '+sp+'x');}
 function vpSyncSeek(){const v=vpEl(),sk=$('vpSeek');if(!v||!sk)return;
 if(!vpScrub&&isFinite(v.duration)&&v.duration>0){sk.value=Math.round(v.currentTime/v.duration*1000);vpFill(sk);}
-$('vpCur').textContent=vpFmt(v.currentTime);$('vpDur').textContent=vpFmt(v.duration);}
+$('vpCur').textContent=vpFmt(v.currentTime);$('vpDur').textContent=vpFmt(v.duration);vpCueTick();}
+function vpCueTick(){const box=$('vpCue'),txt=$('vpCueTxt'),v=vpEl();if(!box||!txt||!v)return;
+let cue=null;try{if(vpCcOn&&vpCues&&vpCues.length)cue=vpCues.find(c=>v.currentTime>=c.a&&v.currentTime<c.b);}catch(e){}
+if(cue){txt.textContent=cue.t;txt.style.fontSize=vpCuePx+'px';box.style.display='block';}else box.style.display='none';}
 $('vidFile').onchange=e=>{const fs=[...e.target.files];e.target.value='';if(!fs.length)return;
 const start=vpFiles.length;fs.forEach(f=>vpFiles.push({file:f,name:f.name,size:f.size,url:''}));vpRenderList();
 toast(vpBn(fs.length)+'টা ভিডিও তালিকায় যোগ হয়েছে');vpPlayAt(start,true);};
+function vpPickSubtitle(){const inp=$('subFile');if(!inp)return;inp.value='';vpShowChrome();try{inp.click();}catch(e){toast('ফাইল বাছাই খোলা যায়নি — আবার চাপ দাও');}}
 $('subFile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
+if(f.size>20*1048576){toast('সাবটাইটেল ফাইল অনেক বড় — ছোট .srt/.ass ফাইল দাও',9000);return;}
 try{const buf=await f.arrayBuffer();let txt;
 try{txt=new TextDecoder('utf-8',{fatal:true}).decode(buf);}
 catch(e2){txt=new TextDecoder('windows-1252').decode(buf);}
@@ -2305,7 +2430,7 @@ if(!cues.length)throw new Error('no cues');
 vpSetSubtitle(cues,'✅ সাবটাইটেল: '+f.name+' ('+vpBn(cues.length)+' লাইন)');
 $('vpCcMenu').style.display='none';
 toast('সাবটাইটেল যোগ হয়েছে — CC চালু আছে');}
-catch(err){toast('সাবটাইটেল পড়া যায়নি — .srt .vtt .ass .ssa .sub .sbv .ttml ফাইল দাও',9000);}};
+catch(err){toast('সাবটাইটেল পড়া যায়নি ('+f.name+') — .srt .vtt .ass .ssa .sub .sbv .ttml ফাইল দাও',9000);}};
 safeInit('ভিডিও প্লেয়ার',function vpInit(){const v=vpEl();if(!v)return;vpApplyPrefs();vpRenderList();vpRenderHomeLib();
 const sk=$('vpSeek');sk.addEventListener('pointerdown',()=>vpScrub=true);
 sk.addEventListener('input',()=>{vpFill(sk);if(isFinite(v.duration)&&v.duration>0)$('vpCur').textContent=vpFmt(sk.value/1000*v.duration);});
@@ -2354,8 +2479,6 @@ v.addEventListener('error',()=>{if(vpIdx>=0)vpStatus('❌ এই ভিডিও
 document.addEventListener('visibilitychange',()=>{if(document.hidden)vpSaveResume();});
 window.addEventListener('pagehide',vpSaveResume);});
 /* v5.8 PLAYit-style library: tabs, MediaStore scan, music, all subtitle formats */
-let vpLibVideos=[],vpLibSongs=[],vpLibFolder='',vpScanned=false,vpPermGranted=false;
-let vpCues=[],vpSubLabel='';
 function msPlugin(){return window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.MediaScan;}
 function vpTab(t){['video','folder','playlist','music'].forEach(x=>{const el=$('vpTab'+x[0].toUpperCase()+x.slice(1));if(el)el.style.display=x===t?'block':'none';
 const b=$('vpTabBtn'+x[0].toUpperCase()+x.slice(1));if(b)b.classList.toggle('on',x===t);});
@@ -2515,7 +2638,7 @@ function vpSetSubtitle(cues,label){vpCues=cues;vpSubLabel=label;const v=vpEl();
 if(cues.length){const tr=document.createElement('track');tr.kind='subtitles';tr.label='বাংলা';
 tr.srclang='bn';tr.src=URL.createObjectURL(new Blob([cuesToVtt(cues)],{type:'text/vtt'}));
 tr.default=true;v.appendChild(tr);vpCcOn=true;store.set('vpCcOn',true);}
-setTimeout(vpApplyPrefs,60);
+setTimeout(()=>{vpApplyPrefs();const v2=vpEl();if(v2&&v2.textTracks)for(let i=0;i<v2.textTracks.length;i++)v2.textTracks[i].mode=cues.length?'showing':'hidden';vpCueTick();},60);
 $('vpSubName').textContent=label;}
 function vpCcMenuToggle(){const m=$('vpCcMenu');const open=m.style.display!=='block';
 m.style.display=open?'block':'none';
@@ -2726,11 +2849,12 @@ $('quranHome').style.display='none';const rd=$('surahReader');rd.style.display='
 const pageAyahs=x.ayahs.slice((surahPage-1)*AYAH_PER,surahPage*AYAH_PER);
 rd.innerHTML=`<button class="ghost" onclick="closeSurah()">⬅ সব সূরা</button>
 <div class="surahHead"><div class="arTitle" lang="ar">${cleanAr(x.ar)}</div><b>সূরা ${x.bn}</b><div class="small">${x.rev} · ${bnNum(x.ayahs.length)} আয়াত</div>${(n!==1&&n!==9)?'<div class="bismillah" lang="ar" dir="rtl">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div>':''}</div>
+<div class="recRow"><button class="recBtn" onclick="reciteSurahFull(${n})">🎙️ পুরো সূরা তেলাওয়াত</button><button class="recBtn both" onclick="readSurahVoice(${n})">▶️ তেলাওয়াত + অর্থ (আয়াত ধরে)</button></div>
 <div class="row" style="justify-content:center"><input id="ayahJump" type="number" min="1" max="${x.ayahs.length}" placeholder="আয়াত নং" style="width:110px"><button class="ghost" onclick="surahJump()">আয়াতে যাও</button></div>`+
 surahPager(x,pages)+
-pageAyahs.map(a=>`<div class="ayah"><span class="ayahNo">${bnNum(a[0])}</span><div class="ar" lang="ar">${a[1]}</div><div class="ayahEnd" aria-hidden="true">✦◆✦</div>
+pageAyahs.map(a=>`<div class="ayah" data-ayah="${a[0]}"><span class="ayahNo">${bnNum(a[0])}</span><div class="ar" lang="ar">${a[1]}</div><div class="ayahEnd" aria-hidden="true">✦◆✦</div>
 <div class="uch"><b>${lang=='bn'?'উচ্চারণ (বাংলা হরফে):':'Pronunciation:'}</b> ${lang=='bn'?(a[4]||a[2]):a[2]}</div><div class="ortho"><b>বাংলা অর্থ:</b> ${a[3]}</div>
-<button class="ghost" onclick="speak(${JSON.stringify(a[3]).replace(/"/g,'&quot;')})">🔊 অর্থ শোনো</button></div>`).join('')+
+<div class="recRow"><button class="recBtn" onclick="reciteAyah(${n},${a[0]},'ar')">🎙️ তেলাওয়াত শোনো</button><button class="recBtn mean" onclick="reciteAyah(${n},${a[0]},'mean')">🔊 অর্থ শোনো</button><button class="recBtn both" onclick="reciteAyah(${n},${a[0]},'both')">▶️ তেলাওয়াত + অর্থ</button></div></div>`).join('')+
 surahPager(x,pages)+
 `<div class="row" style="justify-content:space-between;margin-top:10px">${n>1?`<button class="ghost" onclick="openSurah(${n-1})">⬅ আগের সূরা</button>`:'<span></span>'}${n<114?`<button class="ghost" onclick="openSurah(${n+1})">পরের সূরা ➡</button>`:''}</div>`;
 rd.scrollIntoView();}
@@ -2835,23 +2959,33 @@ function landUnits(sqft){return `<div class="landGrid">
 function calcLand(){const a=(+$('len').value)*(+$('wid').value);
 if(!a){$('landOut').innerHTML='<p class="small">দৈর্ঘ্য আর প্রস্থ দুটোই বসাও।</p>';return;}
 $('landOut').innerHTML=landUnits(a);}
-let gpsPts=[],gpsMap=null,gpsLayer=null,gpsSat=null,gpsOsm=null,gpsLabels=null,gpsMarkers=[],gpsPoly=null,gpsMeMarker=null,gpsMeCircle=null,gpsWatch=null,gpsLeafletLoading=false,gpsManual=true,gpsInteracted=false;
+/* v8.1: current dolil points survive page changes, zoom/rerender and app reopen */
+function gpsCleanPts(v){return Array.isArray(v)?v.filter(pt=>Array.isArray(pt)&&pt.length>=2&&Number.isFinite(+pt[0])&&Number.isFinite(+pt[1])&&Math.abs(+pt[0])<=90&&Math.abs(+pt[1])<=180).map(pt=>[+pt[0],+pt[1]]):[];}
+let gpsPts=gpsCleanPts(store.get('dolilGpsPts',[])),gpsMap=null,gpsLayer=null,gpsSat=null,gpsOsm=null,gpsLabels=null,gpsMarkers=[],gpsPoly=null,gpsMeMarker=null,gpsMeCircle=null,gpsWatch=null,gpsLeafletLoading=false,gpsManual=true,gpsInteracted=false;
 /* v4.4 freehand: draw boundary with finger, auto-close + simplify */
-let gpsMode='draw',gpsDrawing=false,gpsStroke=[],gpsStrokeLine=null,gpsHist=[];const gpsPtrs=new Map();
+let gpsMode=['corner','walk'].includes(store.get('dolilGpsMode','draw'))?store.get('dolilGpsMode','draw'):'draw',gpsDrawing=false,gpsStroke=[],gpsStrokeLine=null,gpsHist=[];const gpsPtrs=new Map();
+/* v8.2 walk measure: GPS track while walking the boundary */
+let walkPts=gpsCleanPts(store.get('dolilWalkPts',[])),walkState=walkPts.length?(store.get('dolilWalkState','paused')=='done'?'done':'paused'):'idle',walkWatch=null,walkAcc=null,walkLine=null,walkStartMarker=null,walkLastT=0;
 function simplifyPts(pts,eps,proj){if(pts.length<3)return pts.slice();const P=pts.map(proj);
 function perp(p,a,b){const dx=b[0]-a[0],dy=b[1]-a[1];const L=Math.hypot(dx,dy);if(!L)return Math.hypot(p[0]-a[0],p[1]-a[1]);return Math.abs(dy*p[0]-dx*p[1]+b[0]*a[1]-b[1]*a[0])/L;}
 const keep=new Array(pts.length).fill(false);keep[0]=keep[pts.length-1]=true;
 (function rdp(a,b){let dmax=0,idx=-1;for(let i=a+1;i<b;i++){const d=perp(P[i],P[a],P[b]);if(d>dmax){dmax=d;idx=i;}}if(idx>0&&dmax>eps){keep[idx]=true;rdp(a,idx);rdp(idx,b);}})(0,pts.length-1);
 return pts.filter((_,i)=>keep[i]);}
-function gpsSetMode(m){gpsMode=m;const d=$('gpsDrawBtn'),c=$('gpsCornerBtn');
-if(d)d.classList.toggle('on',m=='draw');if(c)c.classList.toggle('on',m=='corner');
+function gpsSavePts(){try{store.set('dolilGpsPts',gpsCleanPts(gpsPts));}catch(e){}}
+function gpsRestoreOut(){if(gpsPts.length)gpsShowOut('📍 আগের '+bnNum(gpsPts.length)+'টা পয়েন্ট ফিরিয়ে আনা হয়েছে — পয়েন্টগুলো সেভ আছে, “শেষটা বাদ” চাপ দিলে শুধু শেষটা মুছবে।');}
+function gpsSetMode(m){gpsMode=m;try{store.set('dolilGpsMode',m);}catch(e){}const d=$('gpsDrawBtn'),c=$('gpsCornerBtn'),w=$('gpsWalkBtn');
+if(d)d.classList.toggle('on',m=='draw');if(c)c.classList.toggle('on',m=='corner');if(w)w.classList.toggle('on',m=='walk');
+const wp=$('walkPanel');if(wp)wp.style.display=m=='walk'?'':'none';
 const sb=$('gpsStepBox');if(sb)sb.innerHTML=m=='draw'
 ?'<b>✏️ আঙুল দিয়ে জমির চারপাশে আঁকো:</b><ol><li>দুই আঙুলে ম্যাপ বড় (জুম) করে জমিটা সামনে আনো।</li><li>এক আঙুল দিয়ে জমির সীমানা ঘিরে আঁকো — যেমন ইচ্ছে, কোণা গুনতে হবে না।</li><li>আঙুল তুললেই দাগ নিজে নিজে বন্ধ হয়ে ক্ষেত্রফল আসবে। ভুল হলে “↩ শেষটা বাদ” চাপ দাও। ম্যাপ সরাতে হলে 📍 কোণা বাটনে যাও।</li></ol>'
+:m=='walk'
+?'<b>🚶 হেঁটে হেঁটে জমি মাপো:</b><ol><li>ফোনের লোকেশন (GPS) চালু করে জমির এক কোণায় দাঁড়াও।</li><li>নিচে “▶️ হাঁটা শুরু” চাপ দিয়ে সীমানা ধরে ধীরে হাঁটো — ম্যাপে হলুদ দাগ পড়বে, ক্ষেত্রফল লাইভ দেখাবে।</li><li>শুরুর কোণায় ফিরে “🏁 শেষ করো” চাপ দাও, তারপর নাম দিয়ে “💾 জমি সেভ করো”। মাঝে থামতে “⏸️ বিরতি”।</li></ol>'
 :'<b>📍 কোণায় কোণায় পিন বসাও:</b><ol><li>এক আঙুলে টেনে ম্যাপ সরাও, দুই আঙুলে জুম করো।</li><li>জমির প্রতিটা কোণায় চাপ দাও, ছোট পিন বসবে (কমপক্ষে ৩টা)। অথবা কোণায় দাঁড়িয়ে “পয়েন্ট যোগ” চাপ দাও।</li><li>পিন সরে গেলে টেনে ঠিক কোণায় বসাও। ক্ষেত্রফল নিজে নিজে আসবে।</li></ol>';
 const el=$('gpsMap');if(el)el.classList.toggle('drawing',m=='draw');
 if(gpsMap){if(m=='draw')gpsMap.dragging.disable();else gpsMap.dragging.enable();}
-gpsDraw();
-gpsShowOut(m=='draw'?'✏️ আঁকো মোড — এক আঙুল দিয়ে জমির চারপাশে দাগ দাও, আঙুল তুললেই হিসাব আসবে।':'📍 কোণা মোড — ম্যাপ টেনে সরাও, কোণায় চাপ দিলে পিন বসবে।');}
+gpsDraw();walkRender();
+gpsShowOut(m=='draw'?'✏️ আঁকো মোড — এক আঙুল দিয়ে জমির চারপাশে দাগ দাও, আঙুল তুললেই হিসাব আসবে।':m=='walk'?'🚶 হেঁটে মাপো মোড — জমির এক কোণায় দাঁড়িয়ে নিচে “▶️ হাঁটা শুরু” চাপ দাও।':'📍 কোণা মোড — ম্যাপ টেনে সরাও, কোণায় চাপ দিলে পিন বসবে।');}
+function openWalkMeasure(){show('dolil');openSub('dolil','gps');setTimeout(()=>{gpsSetMode('walk');const wp=$('walkPanel');if(wp)wp.scrollIntoView({behavior:'smooth',block:'center'});},300);}
 function gpsLatLngFromEvent(e){const r=$('gpsMap').getBoundingClientRect();return gpsMap.containerPointToLatLng([e.clientX-r.left,e.clientY-r.top]);}
 function gpsStrokeDraw(){if(!gpsMap)return;if(gpsStrokeLine){gpsMap.removeLayer(gpsStrokeLine);gpsStrokeLine=null;}
 if(gpsStroke.length>=2)gpsStrokeLine=L.polyline(gpsStroke,{color:'#facc15',weight:2}).addTo(gpsMap);}
@@ -2866,7 +3000,7 @@ while(simp.length>80&&eps<1e5){eps*=1.6;simp=simplifyPts(raw,eps,proj);}
 if(simp.length>=2&&havFt(simp[0],simp[simp.length-1])<2)simp.pop();
 if(simp.length<3){gpsShowOut('✏️ আঁকাটা খুব ছোট হয়েছে — জমির চারপাশে বড় করে আবার আঁকো।');return;}
 gpsHist.push(gpsPts.slice());if(gpsHist.length>20)gpsHist.shift();
-gpsPts=simp;gpsDraw();
+gpsPts=simp;gpsSavePts();gpsDraw();
 gpsShowOut('✅ আঁকা শেষ! জমি সিলেক্ট হয়েছে, দাগ নিজে নিজে বন্ধ হয়েছে। আবার আঁকলে নতুন জমি সিলেক্ট হবে, ভুল হলে “↩ শেষটা বাদ” চাপ দাও।');}
 function gpsBindDraw(){const el=$('gpsMap');if(!el||el._drawBound)return;el._drawBound=true;
 el.addEventListener('pointerdown',e=>{if(gpsMode!='draw'||!gpsMap)return;
@@ -2885,7 +3019,7 @@ el.addEventListener('pointercancel',e=>{gpsPtrs.delete(e.pointerId);if(gpsPtrs.s
 function gpsLoadLeaflet(cb){if(window.L){cb();return;}if(gpsLeafletLoading){setTimeout(()=>gpsLoadLeaflet(cb),200);return;}gpsLeafletLoading=true;
 const css=document.createElement('link');css.rel='stylesheet';css.href='leaflet.css';document.head.appendChild(css);
 const sc=document.createElement('script');sc.src='leaflet.js';sc.onload=()=>cb();sc.onerror=()=>{$('gpsOut').innerHTML='<p class="small">ম্যাপ লোড হয়নি — আবার দলিল পেজে এসে দেখো।</p>';};document.head.appendChild(sc);}
-function gpsInitMap(){gpsLoadLeaflet(()=>{if(gpsMap){setTimeout(()=>gpsMap.invalidateSize({pan:false}),150);return;}
+function gpsInitMap(){gpsPts=gpsCleanPts(store.get('dolilGpsPts',gpsPts));gpsLoadLeaflet(()=>{if(gpsMap){setTimeout(()=>{gpsMap.invalidateSize({pan:false});gpsDraw();drawSavedMeasures();gpsRestoreOut();},150);return;}
 gpsMap=L.map('gpsMap',{zoomControl:true,maxZoom:19,minZoom:5,zoomSnap:0,zoomDelta:.5,wheelPxPerZoomLevel:90,touchZoom:true,doubleClickZoom:true,bounceAtZoomLimits:false}).setView([24.3873,89.4719],17);
 gpsSat=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,maxNativeZoom:17,attribution:'Esri World Imagery'});
 /* v5.6: rural OSM tiles are blank/white past z17 - upscale z17 instead of requesting empty tiles */
@@ -2893,11 +3027,16 @@ gpsOsm=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,
 gpsLabels=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,maxNativeZoom:17,attribution:'Esri labels'});
 gpsLayer=gpsSat;gpsOsm.addTo(gpsMap);gpsSat.addTo(gpsMap);gpsLabels.addTo(gpsMap);
 gpsMap.on('dragstart zoomstart',()=>{gpsInteracted=true;});
+gpsMap.on('zoomend',()=>{gpsDraw();drawSavedMeasures();});
 gpsMap.on('click',e=>{if(gpsMode=='corner'&&gpsManual)gpsAddPt(e.latlng.lat,e.latlng.lng,null,true);});
 gpsBindDraw();if(gpsMode=='draw')gpsMap.dragging.disable();
-setTimeout(()=>gpsMap.invalidateSize({pan:false}),200);
-gpsLocate(true,false);drawSavedMeasures();renderMeasures();
-$('gpsOut').innerHTML='<p class="small">🛰️ স্যাটেলাইট ম্যাপ তৈরি। দুই আঙুলে জুম করে, এক আঙুল দিয়ে জমির চারপাশে আঁকো — আঙুল তুললেই ক্ষেত্রফল আসবে।</p>';});}
+if(gpsPts.length)gpsInteracted=true;
+setTimeout(()=>{gpsMap.invalidateSize({pan:false});gpsDraw();drawSavedMeasures();
+ if(gpsPts.length>=2)gpsMap.fitBounds(L.latLngBounds(gpsPts).pad(0.25),{animate:false});
+ else if(gpsPts.length==1)gpsMap.setView(gpsPts[0],Math.max(gpsMap.getZoom(),17),{animate:false});},200);
+gpsLocate(!gpsPts.length,false);gpsDraw();drawSavedMeasures();renderMeasures();
+if(gpsPts.length)gpsRestoreOut();
+else $('gpsOut').innerHTML='<p class="small">🛰️ স্যাটেলাইট ম্যাপ তৈরি। দুই আঙুলে জুম করে, এক আঙুল দিয়ে জমির চারপাশে আঁকো — আঙুল তুললেই ক্ষেত্রফল আসবে।</p>';});}
 function gpsToggleLayer(){if(!gpsMap)return;if(gpsLayer===gpsSat){gpsMap.removeLayer(gpsSat);if(gpsLabels)gpsMap.removeLayer(gpsLabels);gpsLayer=gpsOsm;$('gpsLayerBtn').textContent='🛰️ স্যাটেলাইট';}else{gpsSat.addTo(gpsMap);if(gpsLabels)gpsLabels.addTo(gpsMap);gpsLayer=gpsSat;$('gpsLayerBtn').textContent='🗺️ সাধারণ ম্যাপ';}}
 function gpsSetMe(la,lo,acc){if(!gpsMap)return;
 if(!gpsMeMarker){gpsMeMarker=L.marker([la,lo],{icon:L.divIcon({className:'',html:'<div class="gpsMe"></div>',iconSize:[18,18],iconAnchor:[9,9]})}).addTo(gpsMap);
@@ -2910,7 +3049,7 @@ gpsSetMe(la,lo,acc);
 if(gpsMap&&center&&(force||!gpsInteracted))gpsMap.setView([la,lo],Math.max(gpsMap.getZoom(),17),{animate:false});
 return p;},()=>{}, {enableHighAccuracy:true,timeout:10000});}
 function gpsShowOut(msg){$('gpsOut').innerHTML='<p class="small">'+msg+'</p>'+(gpsPts.length>=3?gpsAreaHtml():'');}
-function gpsAddPt(la,lo,acc,manual){gpsHist.push(gpsPts.slice());if(gpsHist.length>20)gpsHist.shift();gpsPts.push([la,lo]);gpsDraw();
+function gpsAddPt(la,lo,acc,manual){gpsHist.push(gpsPts.slice());if(gpsHist.length>20)gpsHist.shift();gpsPts.push([la,lo]);gpsSavePts();gpsDraw();
 let msg='📍 '+bnNum(gpsPts.length)+' নম্বর পয়েন্ট যোগ হয়েছে'+(manual?' (ম্যাপে চাপ দিয়ে)':'')+(acc?' — GPS নির্ভুলতা ±'+bnNum(Math.round(acc))+' মিটার':'');
 if(gpsPts.length<3)msg+='। আরো '+(3-gpsPts.length)+'টা কোণায় পয়েন্ট দাও।';
 else msg+='। পিন টেনে কোণা ঠিক করা যায়।';
@@ -2919,10 +3058,10 @@ function gpsDrawPoly(){if(!gpsMap)return;if(gpsPoly){gpsMap.removeLayer(gpsPoly)
 if(gpsPts.length>=2){gpsPoly=(gpsPts.length>=3?L.polygon(gpsPts,{color:'#22ff88',weight:2,fillColor:'#22ff88',fillOpacity:.18}):L.polyline(gpsPts,{color:'#22ff88',weight:2})).addTo(gpsMap);}}
 function gpsDraw(){if(!gpsMap)return;gpsMarkers.forEach(m=>gpsMap.removeLayer(m));gpsMarkers=[];
 gpsPts.forEach((pt,i)=>{const m=L.marker(pt,{draggable:gpsMode=='corner',interactive:gpsMode=='corner',autoPan:true,icon:L.divIcon({className:'',html:'<div class="gpsPinWrap"><div class="gpsPin">'+bnNum(i+1)+'</div></div>',iconSize:[44,44],iconAnchor:[22,22]})}).addTo(gpsMap);
-m.on('drag',e=>{const ll=e.target.getLatLng();gpsPts[i]=[ll.lat,ll.lng];gpsDrawPoly();});
-m.on('dragend',e=>{const ll=e.target.getLatLng();gpsPts[i]=[ll.lat,ll.lng];gpsDrawPoly();gpsShowOut('📍 '+bnNum(i+1)+' নম্বর পয়েন্ট সরিয়ে ঠিক করা হয়েছে।');});
+m.on('drag',e=>{const ll=e.target.getLatLng();gpsPts[i]=[ll.lat,ll.lng];gpsSavePts();gpsDrawPoly();});
+m.on('dragend',e=>{const ll=e.target.getLatLng();gpsPts[i]=[ll.lat,ll.lng];gpsSavePts();gpsDrawPoly();gpsShowOut('📍 '+bnNum(i+1)+' নম্বর পয়েন্ট সরিয়ে ঠিক করা হয়েছে।');});
 gpsMarkers.push(m);});
-gpsDrawPoly();}
+gpsDrawPoly();walkDrawLine();}
 function gpsPoint(){if(gpsMode!='corner')gpsSetMode('corner');if(!navigator.geolocation){$('gpsOut').innerHTML='<p class="small">এই ফোনে GPS নেই — ম্যাপে চাপ দিয়ে পয়েন্ট বসাও।</p>';return;}
 $('gpsOut').innerHTML='<p class="small">📡 GPS খুঁজছে… একটু দাঁড়াও।</p>';
 navigator.geolocation.getCurrentPosition(p=>{gpsSetMe(p.coords.latitude,p.coords.longitude,p.coords.accuracy);gpsAddPt(p.coords.latitude,p.coords.longitude,p.coords.accuracy,false);},
@@ -2930,16 +3069,79 @@ navigator.geolocation.getCurrentPosition(p=>{gpsSetMe(p.coords.latitude,p.coords
 {enableHighAccuracy:true,timeout:15000,maximumAge:0});}
 function gpsUndo(){gpsStroke=[];gpsStrokeDraw();gpsDrawing=false;
 if(!gpsPts.length){$('gpsOut').innerHTML='<p class="small">মোছার মতো পয়েন্ট নেই। নতুন করে আঁকো বা কোণায় পিন বসাও।</p>';return;}
-const removed=gpsPts.length;gpsPts.pop();gpsHist=[];gpsDraw();
+const removed=gpsPts.length;gpsPts.pop();gpsHist=[];gpsSavePts();gpsDraw();
 $('gpsOut').innerHTML='<p class="small">↩ '+bnNum(removed)+' নম্বর পয়েন্ট বাদ হয়েছে। এখন '+bnNum(gpsPts.length)+'টা পয়েন্ট আছে — “শেষটা বাদ” চাপ দিলে একটা একটা করে মুছবে, সব মুছতে “মুছো” চাপ দাও।</p>'+(gpsPts.length>=3?gpsAreaHtml():'');}
-function gpsClear(){gpsPts=[];gpsHist=[];gpsStroke=[];gpsDrawing=false;gpsStrokeDraw();gpsDraw();
-if(gpsMap&&typeof savedLayers!=='undefined'){savedLayers.forEach(l=>gpsMap.removeLayer(l));savedLayers=[];}
+function gpsClear(){gpsPts=[];gpsHist=[];gpsStroke=[];gpsDrawing=false;gpsSavePts();gpsStrokeDraw();gpsDraw();drawSavedMeasures();
 $('gpsOut').innerHTML='<p class="small">✅ সব দাগ মোছা হয়েছে। নতুন করে জমির চারপাশে আঁকো, অথবা 📍 কোণা মোডে পিন বসাও। (সেভ করা মাপ “একাধিক মাপ” তালিকায় আছে, ওখান থেকে “ম্যাপে দেখাও” চাপ দিলে আবার দেখাবে।)</p>';}
 function gpsAreaHtml(){const R=6371000;let area=0;for(let i=0;i<gpsPts.length;i++){const a=gpsPts[i],b=gpsPts[(i+1)%gpsPts.length];area+=(b[1]-a[1])*Math.PI/180*(2+Math.sin(a[0]*Math.PI/180)+Math.sin(b[0]*Math.PI/180));}
 area=Math.abs(area*R*R/2);const sqft=area*10.7639;
 let per=0;for(let i=0;i<gpsPts.length;i++)per+=havFt(gpsPts[i],gpsPts[(i+1)%gpsPts.length]);
 return '<p class="small">✅ ক্ষেত্রফল (আনুমানিক — সীমানা ঠিকমতো মাপতে আমিন/সার্ভেয়ার লাগবে) · সীমানার মোট দৈর্ঘ্য '+bnNum(Math.round(per))+' ফুট:</p>'+landUnits(sqft);}
 function gpsArea(){if(gpsPts.length<3){$('gpsOut').innerHTML='<p class="small">কমপক্ষে ৩টা পয়েন্ট লাগবে।</p>';return;}$('gpsOut').innerHTML=gpsAreaHtml();}
+/* v8.2 walk measure */
+function walkSaveState(){try{store.set('dolilWalkPts',gpsCleanPts(walkPts));store.set('dolilWalkState',walkState=='walking'?'paused':walkState);}catch(e){}}
+function walkDistFt(closed){let d=0;for(let i=1;i<walkPts.length;i++)d+=havFt(walkPts[i-1],walkPts[i]);if(closed&&walkPts.length>=3)d+=havFt(walkPts[walkPts.length-1],walkPts[0]);return d;}
+function walkDrawLine(){if(!gpsMap||!window.L)return;
+if(walkLine){gpsMap.removeLayer(walkLine);walkLine=null;}
+if(walkStartMarker){gpsMap.removeLayer(walkStartMarker);walkStartMarker=null;}
+if(walkPts.length>=2)walkLine=(walkPts.length>=3?L.polygon(walkPts,{color:'#facc15',weight:3,fillColor:'#facc15',fillOpacity:.16}):L.polyline(walkPts,{color:'#facc15',weight:3})).addTo(gpsMap);
+if(walkPts.length)walkStartMarker=L.marker(walkPts[0],{interactive:false,icon:L.divIcon({className:'',html:'<div class="walkStartPin">🚩</div>',iconSize:[24,24],iconAnchor:[12,12]})}).addTo(gpsMap);}
+function walkRender(){walkDrawLine();const st=$('walkStats');if(!st)return;
+const stateTxt={idle:'⚪ এখনো শুরু হয়নি',walking:'🟢 হাঁটা চলছে… সীমানা ধরে হাঁটো',paused:'⏸️ বিরতি — “আবার শুরু” চাপ দিলে ওখান থেকেই চলবে',done:'🏁 শেষ হয়েছে — সেভ করতে পারো'}[walkState]||'';
+let html='<p class="small" style="margin:2px 0"><b>'+stateTxt+'</b></p>';
+html+='<p class="small" style="margin:2px 0">📍 পয়েন্ট: <b>'+bnNum(walkPts.length)+'</b> · 🚶 হাঁটা দূরত্ব: <b>'+bnNum(Math.round(walkDistFt(false)))+' ফুট</b>'+(walkAcc?' · GPS নির্ভুলতা ±'+bnNum(Math.round(walkAcc))+' মিটার':'')+'</p>';
+if(walkPts.length>=3){const sqft=polySqft(walkPts);
+html+='<p class="small" style="margin:2px 0">✅ লাইভ ক্ষেত্রফল (আনুমানিক): <b>'+bnNum((sqft/435.6).toFixed(2))+' শতাংশ</b> · '+bnNum((sqft/720).toFixed(2))+' কাঠা · সীমানা '+bnNum(Math.round(walkDistFt(true)))+' ফুট</p>'+landUnits(sqft);}
+else if(walkPts.length)html+='<p class="small" style="margin:2px 0">আরো হাঁটো — কমপক্ষে ৩টা পয়েন্ট হলেই লাইভ ক্ষেত্রফল আসবে।</p>';
+st.innerHTML=html;
+const sb=$('walkStartBtn'),pb=$('walkPauseBtn'),fb=$('walkFinishBtn'),vb=$('walkSaveBtn');
+if(sb){sb.disabled=walkState=='walking';sb.textContent=walkState=='paused'?'▶️ আবার শুরু':walkState=='done'?'▶️ নতুন করে হাঁটো':'▶️ হাঁটা শুরু';}
+if(pb)pb.disabled=walkState!='walking';
+if(fb)fb.disabled=!(walkPts.length>=3&&(walkState=='walking'||walkState=='paused'));
+if(vb)vb.disabled=walkPts.length<3;}
+function walkOnPos(p){const la=p.coords.latitude,lo=p.coords.longitude,acc=p.coords.accuracy||null;walkAcc=acc;
+gpsSetMe(la,lo,acc);
+if(acc&&acc>40){walkRender();const o=$('walkOut');if(o)o.innerHTML='<p class="small">📡 GPS দুর্বল (±'+bnNum(Math.round(acc))+' মিটার) — খোলা জায়গায় একটু দাঁড়াও, ঠিক হলেই পয়েন্ট পড়বে।</p>';return;}
+const last=walkPts[walkPts.length-1];
+if(last&&havFt(last,[la,lo])<10){walkRender();return;}
+walkPts.push([la,lo]);walkLastT=Date.now();walkSaveState();
+if(gpsMap)gpsMap.panTo([la,lo],{animate:true});
+walkRender();}
+function walkStart(){if(!navigator.geolocation){$('walkOut').innerHTML='<p class="small">এই ফোনে GPS নেই — হেঁটে মাপা যাবে না। ম্যাপে আঁকো বা কোণা বসাও।</p>';return;}
+if(walkState=='done'){walkPts=[];walkAcc=null;}
+walkState='walking';walkSaveState();walkRender();
+$('walkOut').innerHTML='<p class="small">📡 GPS খুঁজছে… সীমানা ধরে ধীরে হাঁটো, হলুদ দাগ পড়বে।</p>';
+if(walkWatch!=null)navigator.geolocation.clearWatch(walkWatch);
+walkWatch=navigator.geolocation.watchPosition(walkOnPos,e=>{
+$('walkOut').innerHTML='<p class="small">GPS পাওয়া যাচ্ছে না — ফোনের লোকেশন চালু করে অ্যাপকে অনুমতি দাও, তারপর আবার “হাঁটা শুরু” চাপ দাও।</p>';
+if(walkWatch!=null){navigator.geolocation.clearWatch(walkWatch);walkWatch=null;}
+walkState=walkPts.length?'paused':'idle';walkSaveState();walkRender();},
+{enableHighAccuracy:true,timeout:20000,maximumAge:1000});}
+function walkPause(){if(walkWatch!=null&&navigator.geolocation)navigator.geolocation.clearWatch(walkWatch);walkWatch=null;
+walkState='paused';walkSaveState();walkRender();
+$('walkOut').innerHTML='<p class="small">⏸️ বিরতি। আবার হাঁটতে “▶️ আবার শুরু” চাপ দাও — পয়েন্ট সেভ আছে।</p>';}
+function walkFinish(){if(walkWatch!=null&&navigator.geolocation)navigator.geolocation.clearWatch(walkWatch);walkWatch=null;
+if(walkPts.length<3){walkState=walkPts.length?'paused':'idle';walkSaveState();walkRender();
+$('walkOut').innerHTML='<p class="small">কমপক্ষে ৩টা পয়েন্ট লাগবে — আরেকটু হেঁটে তারপর শেষ করো।</p>';return;}
+const lat0=walkPts[0][0],cos=Math.cos(lat0*Math.PI/180),proj=q=>[q[1]*111320*cos,q[0]*110540];
+let simp=simplifyPts(walkPts,1.5,proj);
+if(simp.length>=2&&havFt(simp[0],simp[simp.length-1])<10)simp.pop();
+if(simp.length<3)simp=walkPts.slice();
+walkPts=simp;walkState='done';walkSaveState();
+gpsHist.push(gpsPts.slice());if(gpsHist.length>20)gpsHist.shift();
+gpsPts=simp.slice();gpsSavePts();gpsDraw();walkRender();
+if(gpsMap&&window.L)gpsMap.fitBounds(L.latLngBounds(gpsPts).pad(0.25));
+$('walkOut').innerHTML='<p class="small">🏁 হাঁটা শেষ! জমি সিলেক্ট হয়েছে — নিচে নাম দিয়ে “💾 জমি সেভ করো” চাপ দাও।</p>';
+gpsShowOut('🚶 হেঁটে মাপা শেষ — ক্ষেত্রফল নিচে।');}
+function walkSave(){if(walkPts.length<3){$('walkOut').innerHTML='<p class="small">আগে হেঁটে জমিটা মাপো (কমপক্ষে ৩টা পয়েন্ট), তারপর সেভ করো।</p>';return;}
+if(walkState=='walking')walkFinish();
+const nm=($('measName')&&$('measName').value.trim())||'হেঁটে মাপা জমি';
+addMeasure(nm,$('measColor')?$('measColor').value:'#facc15','🚶 হেঁটে মাপা',polySqft(walkPts),walkPts.slice());
+if($('measName'))$('measName').value='';
+$('walkOut').innerHTML='<p class="small">✅ “'+escH(nm)+'” সেভ হয়েছে — “একাধিক মাপ” তালিকায় দেখো, KML-ও বানানো যাবে।</p>';}
+function walkClear(){if(walkWatch!=null&&navigator.geolocation)navigator.geolocation.clearWatch(walkWatch);walkWatch=null;
+walkPts=[];walkState='idle';walkAcc=null;walkSaveState();walkRender();
+$('walkOut').innerHTML='<p class="small">🗑️ ট্র্যাক মোছা হয়েছে। নতুন করে হাঁটতে “▶️ হাঁটা শুরু” চাপ দাও।</p>';}
 /* v3.3 land measure: saved measurements, photo draw, manual sides, KML */
 const escH=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function polySqft(pts){const R=6371000;let a=0;for(let i=0;i<pts.length;i++){const x=pts[i],y=pts[(i+1)%pts.length];a+=(y[1]-x[1])*Math.PI/180*(2+Math.sin(x[0]*Math.PI/180)+Math.sin(y[0]*Math.PI/180));}return Math.abs(a*R*R/2)*10.7639;}
@@ -3401,7 +3603,7 @@ function renderDuas(){try{loadDuaReminderUI();}catch(e){}const cats=['সব',..
 $('duaChips').innerHTML=cats.map(c=>`<button class="${c===duaCat?'act':'ghost'}" style="flex:none;min-width:0;padding:8px 14px" onclick="duaCat='${c}';renderDuas()">${c}</button>`).join('');
 const q=($('duaSearch').value||'').trim();
 const list=DUAS.filter(d=>(duaCat==='সব'||d[0]===duaCat)&&(!q||(d[0]+d[1]+d[3]+d[4]).includes(q)));
-$('duaList').innerHTML=list.length?list.map(d=>`<div class="janStep"><h4>${d[1]} <span class="small">· ${d[0]}</span></h4><div class="janAr" lang="ar">${d[2]}</div><div class="janBn"><b>উচ্চারণ:</b> ${d[3]}</div><div class="janMean"><b>অর্থ:</b> ${d[4]}</div><p class="srcNote">উৎস: ${d[5]}</p></div>`).join(''):'<p class="small">কিছু পাওয়া যায়নি — অন্য কথা দিয়ে খুঁজো।</p>';}
+$('duaList').innerHTML=list.length?list.map(d=>{const i=DUAS.indexOf(d);return `<div class="janStep" data-rec-done="1"><h4>${d[1]} <span class="small">· ${d[0]}</span></h4><div class="janAr" lang="ar">${d[2]}</div><div class="janBn"><b>উচ্চারণ:</b> ${d[3]}</div><div class="janMean"><b>অর্থ:</b> ${d[4]}</div><p class="srcNote">উৎস: ${d[5]}</p><div class="recRow"><button class="recBtn" onclick="reciteDuaIdx(${i},'ar')">🎙️ তেলাওয়াত শোনো</button><button class="recBtn mean" onclick="reciteDuaIdx(${i},'mean')">🔊 অর্থ শোনো</button><button class="recBtn both" onclick="reciteDuaIdx(${i},'both')">▶️ তেলাওয়াত + অর্থ</button></div></div>`;}).join(''):'<p class="small">কিছু পাওয়া যায়নি — অন্য কথা দিয়ে খুঁজো।</p>';}
 function namazShow(w){['rakat','surah','steps','dua'].forEach(k=>{const el=$('nam'+k.charAt(0).toUpperCase()+k.slice(1));if(el)el.style.display=k===w?'block':'none';const b=$('namTab'+k.charAt(0).toUpperCase()+k.slice(1));if(b)b.className=k===w?'act':'ghost';});}
 function janShow(w){['adult','child','info'].forEach(k=>{const el=$('jan'+k.charAt(0).toUpperCase()+k.slice(1));if(el)el.style.display=k===w?'block':'none';const b=$('janTab'+k.charAt(0).toUpperCase()+k.slice(1));if(b)b.className=k===w?'act':'ghost';});}
 
@@ -3520,7 +3722,7 @@ dolil:{cardKeys:['deeds','land','gps','saved','photo','manual'],head:'📜 দ�
 ['manual','📏','হাতে দূরত্ব','বাহু মেপে ক্ষেত্রফল'],
 ['photo','🖼️','ছবির ওপর আঁকো','নকশা/ম্যাপের ছবি থেকে মাপ'],
 ['saved','🗂️','একাধিক মাপ','সেভ করা জমি'],
-['gps','📍','GPS দিয়ে জমি মাপা','স্যাটেলাইট ম্যাপে পয়েন্ট বসিয়ে মাপ']]}
+['gps','📍','GPS দিয়ে জমি মাপা','হেঁটে মাপো · আঁকো · কোণা বসাও — স্যাটেলাইট ম্যাপে']]}
 };
 function buildSubPages(sec){
  const root=$('s-'+sec);if(!root||root.dataset.subBuilt)return;root.dataset.subBuilt='1';
@@ -3529,7 +3731,7 @@ function buildSubPages(sec){
  const menu=document.createElement('div');menu.className='menuList';menu.id=sec+'Menu';
  menu.innerHTML='<div class="menuHead">'+cfg.head+'</div><div class="menuSub">'+cfg.sub+'</div>'+
   cfg.pages.map(pg=>'<button class="menuRow" onclick="openSub(\''+sec+'\',\''+pg[0]+'\')"><span class="mi">'+pg[1]+'</span><span class="mt"><b>'+pg[2]+'</b><span>'+pg[3]+'</span></span><span class="chev">›</span></button>').join('')+
-  (sec=='dolil'?'<button class="menuRow" onclick="askDolil()"><span class="mi">💬</span><span class="mt"><b>দলিল বিশেষজ্ঞকে জিজ্ঞেস করো</b><span>দলিল-জমির প্রশ্নের উত্তর</span></span><span class="chev">›</span></button>':'');
+  (sec=='dolil'?'<button class="menuRow" onclick="openWalkMeasure()"><span class="mi">🚶</span><span class="mt"><b>হেঁটে হেঁটে জমি মাপো</b><span>সীমানা ধরে হাঁটলেই GPS-এ ক্ষেত্রফল আসবে</span></span><span class="chev">›</span></button><button class="menuRow" onclick="askDolil()"><span class="mi">💬</span><span class="mt"><b>দলিল বিশেষজ্ঞকে জিজ্ঞেস করো</b><span>দলিল-জমির প্রশ্নের উত্তর</span></span><span class="chev">›</span></button>':'');
  root.insertBefore(menu,root.firstChild);
  cards.forEach((card,i)=>{
    const pg=cfg.cardKeys?cfg.pages.find(x=>x[0]==cfg.cardKeys[i]):cfg.pages[i];
@@ -3540,13 +3742,13 @@ function buildSubPages(sec){
    root.insertBefore(wrap,card);wrap.appendChild(bar);wrap.appendChild(card);
  });
 }
-function openSub(sec,key){
+function openSub(sec,key){try{decorateRecitation();}catch(e){}
  if(!backGuard)pushHist();
  const menu=$(sec+'Menu');if(menu)menu.style.display='none';
  document.querySelectorAll('#s-'+sec+' .subPage').forEach(e=>e.classList.remove('on'));
  const el=$('sub-'+sec+'-'+key);if(el)el.classList.add('on');
  window.scrollTo(0,0);
- if(sec=='dolil'&&(key=='gps'||key=='saved')){gpsInitMap();setTimeout(()=>{if(gpsMap){gpsMap.invalidateSize({pan:false});drawSavedMeasures();renderMeasures();}},250);}
+ if(sec=='dolil'&&(key=='gps'||key=='saved')){gpsInitMap();setTimeout(()=>{if(gpsMap){gpsMap.invalidateSize({pan:false});gpsDraw();drawSavedMeasures();renderMeasures();walkRender();if(key=='gps'&&gpsMode=='walk')gpsSetMode('walk');else if(key=='gps')gpsRestoreOut();}},250);}
  if(sec=='islamic'&&key=='quran')loadQuran();
  if(sec=='islamic'&&key=='hadith')renderHadithBooks();
  if(sec=='islamic'&&key=='dua')renderDuas();
