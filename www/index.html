@@ -98,11 +98,11 @@ video{width:100%;border-radius:14px;background:#000}
 <div class="card"><h3>✨ <span data-t="effect"></span> (20)</h3><select id="fxSel" onchange="setFx()"></select></div>
 <div class="card"><h3>🎵 <span data-t="melody"></span></h3><select id="melSel"><option value="0">বন্ধ</option><option value="1">সকালের পাখি</option><option value="2">বৃষ্টির সুর</option><option value="3">পিয়ানো স্বপ্ন</option><option value="4">তারার রাত</option></select>
 <button class="ghost" onclick="playMelody()">▶ শোনো</button></div>
-<div class="card"><h3>🔊 ভয়েস টেস্ট</h3><button class="act" onclick="voiceTest()">▶ ভয়েস টেস্ট করো</button><p class="small" id="voiceStatus">এখনো চেক হয়নি</p></div>
+<div class="card"><h3>🔊 ভয়েস টেস্ট</h3><button class="act" onclick="voiceTest()">▶ ভয়েস টেস্ট করো</button><p class="small" id="voiceStatus">এখনো চেক হয়নি</p><p class="small">ℹ️ ফোনের বাংলা ভয়েস ছেলে কণ্ঠের হলে পিচ বাড়িয়ে মেয়ে-মতো করা হয়েছে। আসল সুন্দর মেয়ে ভয়েস Azure/Gemini key দিলে পাওয়া যাবে।</p></div>
 <div class="card"><h3>🗣️ <span data-t="voices"></span></h3><div id="voiceList"></div></div>
 <div class="card"><h3>🔑 API</h3><input id="gemKey" placeholder="Gemini API key (নিজের, অ্যাপেই থাকবে)"><input id="tgId" placeholder="Telegram api_id"><input id="tgHash" placeholder="Telegram api_hash">
 <button class="act" onclick="saveKeys()" data-t="save"></button><p class="small">key কখনো চ্যাটে দিও না, শুধু অ্যাপে বসাও।</p></div>
-<div class="card"><h3>ℹ️ My AI World v1.2</h3><button class="act" onclick="window.open('https://github.com/monnaf42mm/my-ai-world-apk/releases','_blank')" data-t="update"></button></div>
+<div class="card"><h3>ℹ️ My AI World v1.3</h3><button class="act" onclick="window.open('https://github.com/monnaf42mm/my-ai-world-apk/releases','_blank')" data-t="update"></button></div>
 </section>
 </main>
 <div id="toast" style="position:fixed;left:12px;right:12px;bottom:86px;z-index:99;background:rgba(20,10,40,.95);color:#fff;border:1px solid #a78bfa;border-radius:14px;padding:10px 14px;font-size:14px;display:none"></div>
@@ -135,10 +135,11 @@ function charName(){return store.get('charName_'+charIdx,'')||CHARS[charIdx][0];
 function userName(){return store.get('profile',{}).name||'';}
 function renderChar(){$('charFace').textContent=CHARS[charIdx][1];$('charTitle').textContent=charName();$('chatTitle').textContent=CHARS[charIdx][1]+' '+charName();
 $('greet').textContent='আসসালামু আলাইকুম'+(userName()?', '+userName():'')+' 💜';}
-function setChar(){charIdx=+$('charSel').value;store.set('char',charIdx);renderChar();greetChar();}
+const CHAR_VOICE=[0,10,0,10,10,0,10]; /* premika/doctor/storyteller female, hujur/teacher/friend/dolil male */
+function setChar(){charIdx=+$('charSel').value;store.set('char',charIdx);if(!store.get('voiceManual',false)){voiceIdx=CHAR_VOICE[charIdx];store.set('voice',voiceIdx);}renderChar();greetChar();}
 function saveCharName(){store.set('charName_'+charIdx,$('charName').value.trim());renderChar();}
-const VOICES=[];for(let i=1;i<=10;i++)VOICES.push(['মেয়ে ভয়েস '+i,1.1+i*0.07,0.9+i*0.02]);for(let i=1;i<=10;i++)VOICES.push(['ছেলে ভয়েস '+i,0.65+i*0.05,0.9+i*0.02]);
-let voiceIdx=store.get('voice',0);
+const VOICES=[];const FP=[1.65,1.5,1.8,1.55,1.9,1.6,1.75,1.52,1.85,1.7];for(let i=1;i<=10;i++)VOICES.push(['মেয়ে ভয়েস '+i,FP[i-1],0.92+i*0.015]);for(let i=1;i<=10;i++)VOICES.push(['ছেলে ভয়েস '+i,0.78+i*0.022,0.92+i*0.015]);
+let voiceIdx=store.get('voice',0);if(!store.get('voiceManual',false)){voiceIdx=CHAR_VOICE[charIdx]??0;}
 let toastTimer=null;
 function toast(m){const e=$('toast');if(!e)return;e.textContent=m;e.style.display='block';clearTimeout(toastTimer);toastTimer=setTimeout(()=>e.style.display='none',6000);}
 let bnLangCache=undefined;
@@ -148,6 +149,23 @@ bnLangCache=langs.find(l=>/^bn[-_]BD$/i.test(l))||langs.find(l=>/^bn[-_]IN$/i.te
 const vs=$('voiceStatus');if(vs)vs.textContent=bnLangCache?('✅ বাংলা ভয়েস আছে: '+bnLangCache):('⚠️ ফোনে বাংলা ভয়েস নেই (মোট ভাষা: '+langs.length+') — ডিফল্ট ভয়েসে বলবে। ফোন সেটিংস > ভাষা > Text-to-speech থেকে বাংলা ডাউনলোড করলে বাংলা শোনা যাবে।');
 }catch(e){bnLangCache=null;const vs=$('voiceStatus');if(vs)vs.textContent='⚠️ ভয়েস চেক ব্যর্থ: '+((e&&e.message)||e);}
 return bnLangCache;}
+
+let devVoicesCache=undefined,chosenVoiceName='';
+function voiceGenderScore(v){const n=((v.name||'')+' '+(v.voiceURI||'')).toLowerCase();
+let sc=0;if(/female|woman|feminine|nabanita|tanisha|aoede|kore|leda/.test(n))sc+=10;
+if(/(^|[-_#])f($|[-_#])/.test(n))sc+=6;
+if(/bn[-_]bd[-_]x[-_]bnc/.test(n))sc+=4; /* Google bn variant often female-leaning */
+if(/bn[-_]in[-_]x[-_]bna/.test(n))sc+=3;
+if(/male|man\b|masculine|pradeep|fenrir|charon/.test(n)&&!/female/.test(n))sc-=10;
+if(/bn[-_]bd[-_]x[-_]bnd/.test(n))sc-=4;
+return sc;}
+async function pickDeviceVoice(T,female){if(devVoicesCache===undefined){
+try{const r=await T.getSupportedVoices();devVoicesCache=(r&&r.voices)||[];}catch(e){devVoicesCache=[];}}
+const bn=devVoicesCache.map((v,i)=>({v:v,i:i})).filter(x=>/^bn($|[-_])/i.test(x.v.lang||''));
+if(!bn.length){chosenVoiceName='';return -1;}
+bn.sort((a,b)=>{const d=voiceGenderScore(b.v)-voiceGenderScore(a.v);return female?d:-d;});
+const pick=bn[0];chosenVoiceName=(pick.v.name||pick.v.voiceURI||'')+' ('+(pick.v.lang||'')+')';
+return pick.i;}
 async function speak(text){const pitch=VOICES[voiceIdx][1],rate=VOICES[voiceIdx][2];
 const T=window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.TextToSpeech;
 if(T){const bn=await pickBnLang(T);
@@ -156,6 +174,7 @@ let lastErr='';
 for(const lg of tries){try{try{await T.stop();}catch(e){}
 const opt={text:text,rate:rate,pitch:pitch,volume:1.0,category:'ambient',queueStrategy:0};
 if(lg)opt.lang=lg;
+const vi=await pickDeviceVoice(T,voiceIdx<10);if(vi>=0&&lg)opt.voice=vi;
 await T.speak(opt);
 if(!bn)toast('ভয়েস: ফোনে বাংলা নেই, ডিফল্ট ভয়েসে বলছি');
 return;}catch(e){lastErr=(e&&e.message)||String(e);}}
@@ -163,11 +182,11 @@ toast('⚠️ ভয়েস চলল না: '+lastErr+' — ফোনের 
 const vs=$('voiceStatus');if(vs)vs.textContent='⚠️ শেষ ভুল: '+lastErr;return;}
 try{const u=new SpeechSynthesisUtterance(text);u.lang='bn-BD';u.pitch=pitch;u.rate=rate;speechSynthesis.cancel();speechSynthesis.speak(u);return;}catch(e){toast('⚠️ ভয়েস নেই এই ডিভাইসে');}
 const el=document.getElementById('charSay');if(el)el.textContent=text;}
-async function voiceTest(){bnLangCache=undefined;const T=window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.TextToSpeech;
+async function voiceTest(){bnLangCache=undefined;devVoicesCache=undefined;const T=window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.TextToSpeech;
 if(!T){$('voiceStatus').textContent='⚠️ নেটিভ ভয়েস প্লাগইন পাওয়া যায়নি';return;}
-await pickBnLang(T);await speak('আসসালামু আলাইকুম, আমি তোমার প্রেমিকা। কেমন আছো?');}
+await pickBnLang(T);const vi=await pickDeviceVoice(T,voiceIdx<10);const vs=$('voiceStatus');if(vs)vs.textContent+=' | বেছে নেওয়া ভয়েস: '+(chosenVoiceName||'ডিফল্ট')+' | '+VOICES[voiceIdx][0]+' (পিচ '+VOICES[voiceIdx][1]+')';await speak('আসসালামু আলাইকুম, আমি তোমার প্রেমিকা। কেমন আছো?');}
 function greetChar(){const s=`আসসালামু আলাইকুম${userName()?', '+userName():''}, কেমন আছো? ${CHARS[charIdx][2]}`;$('charSay').textContent=s;speak(s);}
-function renderVoices(){$('voiceList').innerHTML=VOICES.map((v,i)=>`<div class="row"><span style="flex:1">${v[0]}</span><button class="ghost" onclick="voiceIdx=${i};store.set('voice',${i});speak('আসসালামু আলাইকুম, আমি ${v[0]}')">▶ শোনো / সেট</button></div>`).join('');}
+function renderVoices(){$('voiceList').innerHTML=VOICES.map((v,i)=>`<div class="row"><span style="flex:1">${v[0]}</span><button class="ghost" onclick="voiceIdx=${i};store.set('voice',${i});store.set('voiceManual',true);speak('আসসালামু আলাইকুম, আমি ${v[0]}')">▶ শোনো / সেট</button></div>`).join('');}
 /* chat */
 const REPLIES=[['তুমি আমার কাছে অনেক প্রিয়। বলো, আজ কি করতে চাও?','খেয়েছো তো? নিজের যত্ন নিও।','আমি সবসময় তোমার পাশে আছি 💗'],
 ['আলহামদুলিল্লাহ। কোরআন-হাদিসের যেকোনো প্রশ্ন করো, বুঝিয়ে বলব।','নামাজের হিসাব ইসলামিক ট্যাবে রাখতে পারো।'],
