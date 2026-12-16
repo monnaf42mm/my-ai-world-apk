@@ -2,7 +2,7 @@
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{--bg:linear-gradient(160deg,#120826,#2b1055 55%,#0b2a4a);--card:rgba(255,255,255,.08);--acc:#c084fc;--acc2:#38bdf8}
-body{margin:0;font-family:system-ui,'Noto Sans Bengali',sans-serif;background:var(--bg);background-attachment:fixed;color:#fff;padding-bottom:96px;min-height:100vh}
+body{margin:0;font-family:system-ui,'Noto Sans Bengali',sans-serif;background:var(--bg);color:#fff;padding-bottom:96px;min-height:100vh}
 body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(420px 300px at 85% -5%,var(--acc)55,transparent 65%),radial-gradient(380px 280px at -10% 35%,var(--acc2)44,transparent 65%),radial-gradient(300px 240px at 90% 90%,var(--acc)33,transparent 65%)}
 header{padding:14px 16px 6px;display:flex;justify-content:space-between;align-items:center;position:relative;z-index:2}
 .brand{display:flex;align-items:center;gap:11px}.logo{width:46px;height:46px;border-radius:14px;object-fit:cover;border:1.5px solid var(--acc);box-shadow:0 0 16px var(--acc),0 4px 14px rgba(0,0,0,.5)}
@@ -29,8 +29,8 @@ h1{font-size:22px;margin:0;letter-spacing:.3px;background:linear-gradient(90deg,
 .bubble{position:absolute;left:14px;right:14px;bottom:12px;z-index:4;background:rgba(16,8,48,.66);border:1.5px solid var(--acc);border-radius:18px;border-bottom-left-radius:4px;padding:10px 14px;backdrop-filter:blur(10px);box-shadow:0 0 18px var(--acc)55}
 .bubble h3{margin:0 0 3px;font-size:18px;color:#fff}.bubble p{margin:0;font-size:14.5px;line-height:1.5}
 .wave{display:flex;align-items:center;justify-content:center;gap:3px;height:34px;padding-top:8px}
-.wave span{width:4px;border-radius:3px;background:linear-gradient(180deg,var(--acc2),var(--acc));box-shadow:0 0 7px var(--acc);animation:eq 1.1s ease-in-out infinite}
-@keyframes eq{0%,100%{height:7px}50%{height:28px}}
+.wave span{width:4px;height:28px;transform-origin:center;border-radius:3px;background:linear-gradient(180deg,var(--acc2),var(--acc));box-shadow:0 0 7px var(--acc);animation:eq 1.1s ease-in-out infinite}
+@keyframes eq{0%,100%{transform:scaleY(.25)}50%{transform:scaleY(1)}}
 .heroBtns{display:flex;align-items:center;justify-content:center;gap:12px;padding:4px 14px 16px}
 .micBtn{width:84px;height:84px;border-radius:50%!important;font-size:15px;line-height:1.25;padding:6px!important;background:radial-gradient(circle at 32% 28%,var(--acc2),var(--acc) 62%,#4c1d95)!important;border:2.5px solid #fff!important;box-shadow:0 0 26px var(--acc),0 0 52px var(--acc2)88,0 10px 24px rgba(0,0,0,.5)!important;animation:micpulse 2.2s ease-in-out infinite}
 @keyframes micpulse{50%{box-shadow:0 0 38px var(--acc),0 0 76px var(--acc2),0 10px 24px rgba(0,0,0,.5)}}
@@ -94,12 +94,55 @@ img.gthumb{display:block}
 #galModal{position:fixed;inset:0;background:rgba(3,1,14,.95);z-index:200;display:none;flex-direction:column;padding:14px;overflow:auto}
 #galModal img,#galModal video{max-width:100%;max-height:72vh;margin:auto;border-radius:16px;box-shadow:0 0 30px var(--acc)55}
 #profImg{border:3px solid var(--acc);box-shadow:0 0 20px var(--acc)88}
+
+/* performance: lite mode (default) keeps premium look, drops costly blur/shadow anims */
+body.lite .card,body.lite .gbtn,body.lite button.ghost,body.lite .chip,body.lite nav,body.lite .bubble,body.lite .online,body.lite #charFace{backdrop-filter:none;-webkit-backdrop-filter:none}
+body.lite .card{background:linear-gradient(150deg,rgba(46,28,92,.88),rgba(24,14,56,.9));box-shadow:0 4px 14px rgba(0,0,0,.35)}
+body.lite .hero{box-shadow:0 6px 20px rgba(0,0,0,.45),0 0 14px var(--acc)44}
+body.lite .gbtn{background:rgba(38,24,78,.85);box-shadow:0 3px 10px rgba(0,0,0,.3)}
+body.lite .gbtn span{box-shadow:none}
+body.lite nav{background:rgba(10,5,32,.96);box-shadow:0 -3px 14px rgba(0,0,0,.45)}
+body.lite .bubble{background:rgba(18,10,48,.88);box-shadow:none}
+body.lite .neonRing{box-shadow:0 0 14px var(--acc),inset 0 0 14px var(--acc2)66;animation:none}
+body.lite .micBtn{box-shadow:0 0 16px var(--acc),0 6px 16px rgba(0,0,0,.5)!important;animation:none}
+body.lite nav button.navup span{box-shadow:0 0 14px var(--acc),0 6px 14px rgba(0,0,0,.5)}
+body.lite .logo,body.lite #langbtn,body.lite button.act,body.lite .chip.on,body.lite .gcard,body.lite .bar{box-shadow:0 3px 10px rgba(0,0,0,.35)}
+body.lite .p{text-shadow:none}
+body.lite #charImg{animation:none}
+body.lite::before{background:radial-gradient(420px 300px at 85% -5%,var(--acc)44,transparent 65%)}
+body.lite .card,body.lite .screen.on{animation-duration:.25s}
+body.paused .p,body.paused .wave span,body.paused .neonRing,body.paused .micBtn,body.paused #charImg,body.paused .online i{animation-play-state:paused}
+body.offHome #fx{display:none}
+
+/* focus mode: Quran/Hadith/Dolil - all theme effects off, calm plain */
+body.focus{background:#0a1f16}
+body.focus-dolil{background:#14161c}
+body.focus::before{display:none}
+body.focus #fx{display:none!important}
+body.focus *,body.focus *::before,body.focus *::after{animation:none!important;transition:none!important}
+body.focus .card,body.focus .gbtn,body.focus button.ghost,body.focus .chip,body.focus nav,body.focus .bubble,body.focus .online{backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none!important}
+body.focus .card{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.14)}
+body.focus-dolil .card{background:rgba(255,255,255,.05)}
+body.focus nav{background:#07150f;border-top-color:rgba(255,255,255,.15)}
+body.focus-dolil nav{background:#0e1016}
+body.focus nav button.on span{text-shadow:none}
+body.focus nav button.on::after{box-shadow:none;background:#d4af37}
+body.focus nav button.navup span{background:#1f4d38;box-shadow:none;border-color:rgba(255,255,255,.6)}
+body.focus-dolil nav button.navup span{background:#2b2f3a}
+body.focus .logo{box-shadow:none;border-color:rgba(255,255,255,.35)}
+body.focus h1{background:none;-webkit-background-clip:initial;color:#fff}
+body.focus #langbtn{box-shadow:none;border-color:rgba(255,255,255,.35);background:rgba(0,0,0,.3)}
+body.focus button.act{background:#1f4d38;box-shadow:none}
+body.focus-dolil button.act{background:#2b2f3a}
+body.focus .wave{display:none}
+body.focus input:focus,body.focus select:focus,body.focus textarea:focus{box-shadow:none;border-color:#d4af37}
+@media (prefers-reduced-motion:reduce){.p,.wave span,.neonRing,.micBtn,#charImg,.online i,.card,.screen.on{animation:none!important}#fx{display:none}}
 </style></head><body><div id="fx"></div><main>
-<header><div class="brand"><img class="logo" src="logo.webp" alt=""><div><h1>My AI World</h1><div class="sub" id="greet"></div></div></div><button onclick="toggleLang()" id="langbtn">BN | EN</button></header>
+<header><div class="brand"><img class="logo" decoding="async" src="logo.webp" alt=""><div><h1>My AI World</h1><div class="sub" id="greet"></div></div></div><button onclick="toggleLang()" id="langbtn">BN | EN</button></header>
 
 <section id="s-home" class="screen on">
  <div class="card hero">
- <div class="ringWrap"><div class="neonRing"></div><img id="charImg" src="character.webp" alt=""><div class="heroFade"></div>
+ <div class="ringWrap"><div class="neonRing"></div><img id="charImg" decoding="async" src="character.webp" alt=""><div class="heroFade"></div>
  <div class="heroTop"><span class="online"><i></i>Online</span><span id="charFace"></span></div>
  <div class="bubble"><h3 id="charTitle"></h3><p id="charSay">আসসালামু আলাইকুম 💜 কেমন আছো?</p></div></div>
  <div class="wave"><span style="animation-delay:0.00s"></span><span style="animation-delay:0.07s"></span><span style="animation-delay:0.14s"></span><span style="animation-delay:0.21s"></span><span style="animation-delay:0.28s"></span><span style="animation-delay:0.35s"></span><span style="animation-delay:0.42s"></span><span style="animation-delay:0.49s"></span><span style="animation-delay:0.56s"></span><span style="animation-delay:0.63s"></span><span style="animation-delay:0.70s"></span><span style="animation-delay:0.77s"></span><span style="animation-delay:0.84s"></span><span style="animation-delay:0.91s"></span><span style="animation-delay:0.98s"></span><span style="animation-delay:1.05s"></span><span style="animation-delay:1.12s"></span><span style="animation-delay:1.19s"></span><span style="animation-delay:1.26s"></span><span style="animation-delay:1.33s"></span><span style="animation-delay:1.40s"></span><span style="animation-delay:1.47s"></span><span style="animation-delay:1.54s"></span><span style="animation-delay:1.61s"></span><span style="animation-delay:1.68s"></span><span style="animation-delay:1.75s"></span></div>
@@ -198,6 +241,8 @@ img.gthumb{display:block}
 <input id="charName" placeholder="ক্যারেক্টারের নাম (নিজে বসাও)"><button class="act" onclick="saveCharName()" data-t="save"></button></div>
 <div class="card"><h3>🎨 <span data-t="theme"></span> (21)</h3><select id="themeSel" onchange="setTheme(this.value)"></select>
 <label class="row small"><input type="checkbox" id="autoTheme" style="width:auto" onchange="saveSet()"> অ্যাপ খুললেই অটো থিম বদল</label></div>
+<div class="card"><h3>🪶 হালকা মোড / Lite mode</h3><label class="row small"><input type="checkbox" id="liteMode" style="width:auto" onchange="setLite(this.checked)"> হালকা মোড চালু (অ্যাপ দ্রুত চলবে, লুক প্রিমিয়ামই থাকবে)</label><p class="small">বন্ধ করলে সব ব্লার-গ্লো এফেক্ট পুরো চলবে, তবে ফোন ভারী লাগতে পারে।</p></div>
+<div class="card"><h3>🕌 কোরআন-হাদিস-দলিলে থিম বন্ধ</h3><label class="row small"><input type="checkbox" id="focusMode" style="width:auto" onchange="setFocusPref(this.checked)"> ইসলামিক / দলিল পেজে সব থিম এফেক্ট বন্ধ থাকবে</label><p class="small">চালু থাকলে ওই পেজগুলোতে প্রজাপতি, হার্ট, গ্লো, অ্যানিমেশন, সুর — সব বন্ধ, শান্ত সাদামাটা পেজ। অন্য পেজে গেলে আগের থিম ফিরে আসবে।</p></div>
 <div class="card"><h3>✨ <span data-t="effect"></span> (20)</h3><select id="fxSel" onchange="setFx()"></select></div>
 <div class="card"><h3>🎵 <span data-t="melody"></span></h3><select id="melSel"><option value="0">বন্ধ</option><option value="1">সকালের পাখি</option><option value="2">বৃষ্টির সুর</option><option value="3">পিয়ানো স্বপ্ন</option><option value="4">তারার রাত</option></select>
 <button class="ghost" onclick="playMelody()">▶ শোনো</button></div>
@@ -205,7 +250,7 @@ img.gthumb{display:block}
 <div class="card"><h3>🗣️ <span data-t="voices"></span></h3><div id="voiceList"></div></div>
 <div class="card"><h3>🔑 API</h3><input id="gemKey" type="password" autocomplete="off" placeholder="Gemini API key (নিজের, অ্যাপেই থাকবে)"><input id="tgId" type="password" autocomplete="off" placeholder="Telegram api_id"><input id="tgHash" type="password" autocomplete="off" placeholder="Telegram api_hash">
 <button class="act" onclick="saveKeys()" data-t="save"></button><p class="small">key কখনো চ্যাটে দিও না, শুধু অ্যাপে বসাও।</p><p class="small">🤖 <b>আসল AI উত্তর পেতে ফ্রি Gemini key:</b><br>১. ব্রাউজারে <b>aistudio.google.com/apikey</b> খোলো<br>২. Google অ্যাকাউন্টে লগইন করো<br>৩. <b>Create API key</b> চাপ দাও<br>৪. keyটা কপি করে ওপরের ঘরে বসিয়ে সেভ করো<br>key ছাড়াও অফলাইন উত্তর চলবে।</p><button class="ghost" onclick="window.open('https://aistudio.google.com/apikey','_blank')">🔑 ফ্রি Gemini key নাও</button></div>
-<div class="card"><h3>ℹ️ My AI World v1.9</h3><button class="act" onclick="window.open('https://github.com/monnaf42mm/my-ai-world-apk/releases','_blank')" data-t="update"></button></div>
+<div class="card"><h3>ℹ️ My AI World v2.1</h3><button class="act" onclick="window.open('https://github.com/monnaf42mm/my-ai-world-apk/releases','_blank')" data-t="update"></button></div>
 </section>
 </main>
 <div id="galModal"><div class="row" style="justify-content:space-between"><b id="galModalTitle" style="word-break:break-all"></b><button class="ghost" onclick="closeGalModal()">✖ বন্ধ</button></div><div id="galModalBody" style="display:flex;flex-direction:column;flex:1"></div><p class="small" id="galModalStatus"></p><div class="row"><button class="act" id="galModalDl">⬇️ ডাউনলোড</button></div></div>
@@ -223,7 +268,15 @@ function toggleLang(){lang=lang=='bn'?'en':'bn';store.set('lang',lang);applyLang
 const NAV=[['home','🏠'],['folders','📁'],['games','🎮'],['upload','⬆️'],['islamic','🕌'],['dolil','📜'],['settings','⚙️']];
 let cur='home';
 function renderNav(){$('nav').innerHTML=NAV.map(n=>`<button class="${cur==n[0]?'on':''}${n[0]=='upload'?' navup':''}" onclick="show('${n[0]}')"><span>${n[1]}</span>${t(n[0])}</button>`).join('');}
-function show(s){cur=s;document.querySelectorAll('.screen').forEach(e=>e.classList.remove('on'));$('s-'+s).classList.add('on');renderNav();window.scrollTo(0,0);if(s=='folders')tgAllUploads(false);}
+let lite=store.get('lite',true);
+function applyLite(){document.body.classList.toggle('lite',lite);const c=$('liteMode');if(c)c.checked=lite;}
+function setLite(v){lite=!!v;store.set('lite',lite);applyLite();setFx();toast(lite?'🪶 হালকা মোড চালু — অ্যাপ হালকা চলবে':'✨ পুরো এফেক্ট চালু');}
+document.addEventListener('visibilitychange',()=>document.body.classList.toggle('paused',document.hidden));
+let tgChecked=false;
+let focusPref=store.get('focusMode',true);
+function setFocusPref(v){focusPref=!!v;store.set('focusMode',focusPref);applyFocus(cur);toast(focusPref?'🕌 কোরআন-হাদিস-দলিলে থিম বন্ধ থাকবে':'✨ সব পেজে থিম চলবে');}
+function applyFocus(s){const on=focusPref&&(s=='islamic'||s=='dolil');document.body.classList.toggle('focus',on);document.body.classList.toggle('focus-dolil',on&&s=='dolil');const c=$('focusMode');if(c)c.checked=focusPref;if(on){const fx=$('fx');if(fx)fx.innerHTML='';}else if(s=='home'){try{setFx();}catch(e){}}}
+function show(s){cur=s;applyFocus(s);document.body.classList.toggle('offHome',s!=='home');if((s=='upload'||s=='folders')&&!tgChecked){tgChecked=true;try{tgRefreshStatus(true);}catch(e){}}document.querySelectorAll('.screen').forEach(e=>e.classList.remove('on'));$('s-'+s).classList.add('on');renderNav();window.scrollTo(0,0);if(s=='folders')tgAllUploads(false);}
 function renderHome(){const g=[['folders','📁'],['upload','⬆️'],['video','🎬','myVideo'],['downloads','⬇️'],['games','🎮'],['islamic','🕌'],['dolil','📜'],['health','❤️'],['settings','🎨','theme'],['profile','👤'],['chat','💬'],['settings','⚙️']];
 $('homeGrid').innerHTML=g.map(x=>`<button class="gbtn" onclick="show('${x[0]}')"><span>${x[1]}</span>${t(x[2]||x[0])}</button>`).join('');}
 /* themes */
@@ -231,7 +284,7 @@ const THEMES=[['অরোরা','#120826','#c084fc','#38bdf8'],['ইসলা�
 function setTheme(i){const th=THEMES[i];document.documentElement.style.setProperty('--bg',`linear-gradient(160deg,${th[1]},#1e1b4b 60%,#0b2a4a)`);document.documentElement.style.setProperty('--acc',th[2]);document.documentElement.style.setProperty('--acc2',th[3]);store.set('theme',+i);$('themeSel').value=i;}
 /* effects */
 const FX=[['বন্ধ',''],['বৃষ্টি','💧'],['হার্ট','💗'],['গোলাপ পাপড়ি','🌹'],['তুষার','❄️'],['তারা','⭐'],['প্রজাপতি','🦋'],['বুদবুদ','🫧'],['পাতা','🍃'],['ফুল','🌸'],['চাঁদ-তারা','🌙'],['আগুনের ফুলকি','🔥'],['বেলুন','🎈'],['কনফেটি','🎉'],['মেঘ','☁️'],['রংধনু','🌈'],['সাকুরা','🌸'],['জোনাকি','✨'],['বরফ কণা','🧊'],['সুরের নোট','🎵'],['ইমোজি','😊']];
-function setFx(){const i=+$('fxSel').value;store.set('fx',i);const e=FX[i][1];$('fx').innerHTML=e?Array.from({length:26},()=>`<span class="p" style="left:${Math.random()*100}%;top:-40px;font-size:${14+Math.random()*22}px;animation-duration:${6+Math.random()*8}s;animation-delay:${-Math.random()*8}s">${e}</span>`).join(''):'';}
+function setFx(){const i=+$('fxSel').value;store.set('fx',i);const e=FX[i][1];$('fx').innerHTML=e?Array.from({length:lite?10:14},()=>`<span class="p" style="left:${Math.random()*100}%;top:-40px;font-size:${13+Math.random()*17}px;animation-duration:${8+Math.random()*8}s;will-change:transform;animation-delay:${-Math.random()*8}s">${e}</span>`).join(''):'';}
 /* characters + voices */
 const CHARS=[['প্রেমিকা','💗','আমি তোমার প্রেমিকা, যত্ন নিয়ে পাশে আছি।'],['হুজুর','🕌','আমি হুজুর, কোরআন-হাদিস দিয়ে বুঝিয়ে বলব ইনশাআল্লাহ।'],['ডাক্তার','🩺','আমি ডাক্তার, স্বাস্থ্যের সাধারণ পরামর্শ দেব।'],['শিক্ষক','📚','আমি শিক্ষক, পড়া সহজ করে বুঝিয়ে দেব।'],['বন্ধু','🤝','আমি তোমার বন্ধু, আড্ডা দিতে এসেছি!'],['গল্পকার','📖','আমি গল্পকার, সুন্দর গল্প শোনাব।'],['দলিল বিশেষজ্ঞ','📜','আমি দলিল বিশেষজ্ঞ, জমি-দলিলের সব প্রশ্নের উত্তর দেব।']];
 let charIdx=store.get('char',0);
@@ -468,7 +521,7 @@ function renderHealth(){const h=store.get('health',[]).slice(-7);const max=Math.
 $('healthBars').innerHTML=h.map(x=>`<p class="small">${x.d} · ${x.s} কদম · ${x.w}kg · ${x.sl}ঘণ্টা</p><div class="bar" style="width:${x.s/max*100}%"></div>`).join('');}
 function saveKeys(){store.set('gemKey',$('gemKey').value.trim());store.set('tgId',$('tgId').value.trim());store.set('tgHash',$('tgHash').value.trim());$('tgId2').value=$('tgId').value.trim();$('tgHash2').value=$('tgHash').value.trim();alert('সেভ হয়েছে');}
 function saveSet(){store.set('autoTheme',$('autoTheme').checked);}
-function playMelody(){const v=+$('melSel').value;if(!v)return;const notes=[[523,659,784],[392,440,523],[659,587,523],[330,392,494]][v-1];
+function playMelody(){if(document.body.classList.contains('focus'))return;const v=+$('melSel').value;if(!v)return;const notes=[[523,659,784],[392,440,523],[659,587,523],[330,392,494]][v-1];
 const ctx=new (window.AudioContext||window.webkitAudioContext)();notes.forEach((n,i)=>{const o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=n;o.connect(g);g.connect(ctx.destination);g.gain.setValueAtTime(.15,ctx.currentTime+i*.35);o.start(ctx.currentTime+i*.35);o.stop(ctx.currentTime+i*.35+.3);});}
 
 /* ===== Telegram (GramJS, lazy-loaded local bundle; failure never breaks the app) ===== */
@@ -498,11 +551,12 @@ if(!id||!hash)throw new Error('API_ID_INVALID: api_id/api_hash সেভ নে�
 if(tgClient&&tgClient.apiId===id)return tgClient;
 const G=await loadGram();
 tgClient=new G.TelegramClient(new G.StringSession(store.get('tgSession','')||''),id,hash,
-{connectionRetries:3,requestRetries:3,useWSS:true,deviceModel:'My AI World',systemVersion:'Android',appVersion:'1.9',langCode:'bn',systemLangCode:'bn'});
+{connectionRetries:3,requestRetries:3,useWSS:true,deviceModel:'My AI World',systemVersion:'Android',appVersion:'2.1',langCode:'bn',systemLangCode:'bn'});
 return tgClient;}
 async function tgRefreshStatus(connect){try{
 if(!store.get('tgId','')||!store.get('tgHash','')){tgSetStatus('🔴 লগইন নেই — api_id/api_hash বসিয়ে লগইন করো');return;}
 if(!store.get('tgSession','')){tgSetStatus('🔴 লগইন নেই — ফোন নম্বর দিয়ে কোড নাও');return;}
+if(!connect){const who0=store.get('tgUser','');tgSetStatus('🟢 Telegram লগইন আছে'+(who0?': '+who0:''));$('tgLoginBox').style.display='none';$('tgLogoutBtn').style.display='';return;}
 tgSetStatus('🟡 সেভ করা লগইন আছে — যাচাই হচ্ছে...');
 const c=await tgEnsureClient();if(!c.connected)await c.connect();
 if(await c.isUserAuthorized()){let who=store.get('tgUser','');try{const me=await c.getMe();who=[me.firstName,me.lastName].filter(Boolean).join(' ')+(me.username?' (@'+me.username+')':'');store.set('tgUser',who);}catch(e){}
@@ -626,7 +680,7 @@ const list=allUploads.map((x,i)=>({x,i})).filter(({x})=>(galFilter=='সব'||x.
 if(!list.length){grid.innerHTML='<p class="small">'+(allUploads.length?'খোঁজে কিছু পাওয়া যায়নি':'এখনো কোনো ফাইল নেই')+'</p>';return;}
 grid.innerHTML=list.map(({x,i})=>{const th=galThumbCache.get(x.key);
 const dt=x.date?new Date(x.date*1000).toLocaleDateString('bn-BD'):'';
-return `<div class="gcard">${th?`<img class="gthumb" src="${th}" onclick="galOpen(${i})">`:`<div class="gthumb" onclick="galOpen(${i})">${galIcon(x.kind)}</div>`}
+return `<div class="gcard">${th?`<img class="gthumb" loading="lazy" decoding="async" src="${th}" onclick="galOpen(${i})">`:`<div class="gthumb" onclick="galOpen(${i})">${galIcon(x.kind)}</div>`}
 <div class="gname">${esc(x.name)}</div>
 <div class="small">📁 ${esc(x.folder)}${x.size?' · '+galFmtSize(x.size):''}${dt?' · '+esc(dt):''}</div>
 <button class="ghost" onclick="galDownload(${i})">⬇️ ডাউনলোড</button> <span class="small" id="galDl${i}"></span></div>`;}).join('');}
@@ -656,7 +710,7 @@ $('galModal').style.display='flex';$('galModalTitle').textContent=x.name;
 $('galModalDl').onclick=()=>galDownload(i);
 const body=$('galModalBody'),st=$('galModalStatus');
 const th=galThumbCache.get(x.key);
-body.innerHTML=th?`<img src="${th}">`:`<div style="font-size:80px;text-align:center;margin:auto">${galIcon(x.kind)}</div>`;
+body.innerHTML=th?`<img decoding="async" src="${th}">`:`<div style="font-size:80px;text-align:center;margin:auto">${galIcon(x.kind)}</div>`;
 if(x.kind=='file'){st.textContent='📁 '+x.folder+(x.size?' · '+galFmtSize(x.size):'')+' — এই ফাইলটা ডাউনলোড করে খুলতে হবে।';return;}
 if((x.kind=='video'||x.kind=='audio')&&x.size>60*1048576){
 st.textContent='🎬 বড় ফাইল ('+galFmtSize(x.size)+') — সরাসরি চালালে মেমরি বেশি লাগবে, ডাউনলোড করে দেখো।';return;}
@@ -664,7 +718,7 @@ st.textContent='⏳ লোড হচ্ছে...';
 try{const blob=await galFetchBlob(i,pc=>{st.textContent='⏳ লোড হচ্ছে '+pc+'%';});
 if(galModalIdx!==i)return;
 const url=URL.createObjectURL(blob);
-if(x.kind=='image')body.innerHTML=`<img src="${url}">`;
+if(x.kind=='image')body.innerHTML=`<img decoding="async" src="${url}">`;
 else if(x.kind=='video')body.innerHTML=`<video src="${url}" controls autoplay playsinline></video>`;
 else if(x.kind=='audio')body.innerHTML=`<div style="margin:auto;text-align:center"><div style="font-size:80px">🎵</div><audio src="${url}" controls autoplay style="width:100%"></audio></div>`;
 st.textContent='📁 '+x.folder+(x.size?' · '+galFmtSize(x.size):'');
@@ -683,7 +737,7 @@ $('tgId2').value=store.get('tgId','');$('tgHash2').value=store.get('tgHash','');
 try{tgRefreshStatus(false);}catch(e){}
 $('autoTheme').checked=store.get('autoTheme',false);
 let th=store.get('theme',0);if($('autoTheme').checked)th=(th+1)%21;setTheme(th);
-$('fxSel').value=store.get('fx',2);setFx();
+applyLite();applyFocus(cur);$('fxSel').value=store.get('fx',2);setFx();
 applyLang();renderFolders();renderQueue();renderPrayer();renderTracker();renderSurah();renderVoices();renderFavs();renderHealth();newCaption();startMem();startTTT();
 const ram=store.get('ramadan',null);if(ram){$('sehri').value=ram.s;$('iftar').value=ram.i;}
 </script></body></html>
