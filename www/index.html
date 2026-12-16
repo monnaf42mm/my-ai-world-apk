@@ -134,6 +134,7 @@ img.gthumb{display:block}
 .chip.on{background:linear-gradient(90deg,var(--acc),var(--acc2));font-weight:800;border-color:transparent;box-shadow:0 0 14px var(--acc)88}
 #galModal{position:fixed;inset:0;background:rgba(3,1,14,.95);z-index:200;display:none;flex-direction:column;padding:14px;overflow:auto}
 #galModal img,#galModal video{max-width:100%;max-height:72vh;margin:auto;border-radius:16px;box-shadow:0 0 30px var(--acc)55}
+#player::cue{display:none!important;color:transparent!important;background:transparent!important} /* v8.6 single subtitle overlay */
 #profImg{border:3px solid var(--acc);box-shadow:0 0 20px var(--acc)88}
 
 /* performance: lite mode (default) keeps premium look, drops costly blur/shadow anims */
@@ -862,7 +863,7 @@ body.lite .nhHero,body.lite .nhCard,body.lite .nhPray{box-shadow:none}
 <button class="act" onclick="tgListFiles()">🔄 ফাইলের তালিকা আনো</button>
 <p class="small">আপলোড করা ফাইল ফোল্ডারের প্রাইভেট চ্যানেলে থাকে। ডাউনলোডে চাপ দিলে ফাইল ফোনে নামবে। বড় ফাইলে মেমরি বেশি লাগতে পারে।</p>
 <div id="tgFiles"><p class="small">এখনো তালিকা আনা হয়নি</p></div></div>
-<div class="card"><h3>🔒 <span data-t="private"></span></h3><input id="pinIn" type="password" inputmode="numeric" placeholder="PIN"><div class="row"><button class="act" onclick="setPin()" data-t="setPin"></button><button class="ghost" onclick="checkPin()" data-t="open"></button></div><p class="small" id="pinMsg"></p></div></section>
+<div class="card" id="privCard"><h3>🔒 <span data-t="private"></span></h3><p class="small">PIN দিয়ে খুললেই প্রাইভেট ফাইলের তালিকা এখানেই আসবে — Telegram প্রাইভেট চ্যানেলের সব ফাইল (একই নামের চ্যানেল একাধিক থাকলেও সবগুলো থেকে) আর এই ফোনের আপলোড তালিকার প্রাইভেট ফাইল।</p><input id="pinIn" type="password" inputmode="numeric" placeholder="PIN"><div class="row"><button class="act" onclick="setPin()" data-t="setPin"></button><button class="ghost" onclick="checkPin()" data-t="open"></button></div><p class="small" id="pinMsg"></p><div id="privBox" style="display:none"><div class="row"><button class="act" onclick="privLoad(true)">🔄 রিফ্রেশ</button><button class="ghost" onclick="privLock()">🔒 আবার লক করো</button><span class="small" id="privStatus"></span></div><input id="privSearch" placeholder="🔍 প্রাইভেট ফাইল খুঁজো" oninput="renderPrivate()"><div id="privGrid" class="gal"></div></div></div></section>
 
 <section id="s-upload" class="screen">
 <div class="cloudHero"><div style="font-size:34px">☁️⬆️</div><h2>আনলিমিটেড স্টোরেজ</h2><p>Telegram + Google Drive — ফাইল বেছে গন্তব্য ঠিক করে আপলোড শুরু করো।</p>
@@ -1399,7 +1400,7 @@ body.lite .nhHero,body.lite .nhCard,body.lite .nhPray{box-shadow:none}
 <p class="small">হোম থেকে মাইকে বললেই সব হবে: "সূরা ফাতিহা পড়ো", "বুখারি ১ নম্বর হাদিস শোনাও", "সকালের দোয়া শোনাও", "আজানের সময় কত", "আবহাওয়া কেমন", "ভিডিও চালাও", "গান চালাও", "সাপ গেম খোলো", "ইসলামিক থিম করো", "প্রজাপতি এফেক্ট চালু করো", "জানাজা খোলো", "ক্যালেন্ডার খোলো", "জমি মাপা খোলো", "ফোল্ডার খোলো", "আপলোড খোলো", "প্রেমিকাকে ডাকো", "ক্যাপশন দাও", "গল্প শোনাও"। পড়া থামাতে লাল "পড়া বন্ধ করো" বাটন।</p></div>
 <div class="card"><h3>🔑 API</h3><input id="gemKey" type="password" autocomplete="off" placeholder="Gemini API key (নিজের, অ্যাপেই থাকবে)"><input id="tgId" type="password" autocomplete="off" placeholder="Telegram api_id"><input id="tgHash" type="password" autocomplete="off" placeholder="Telegram api_hash">
 <button class="act" onclick="saveKeys()" data-t="save"></button><p class="small">key কখনো চ্যাটে দিও না, শুধু অ্যাপে বসাও।</p><p class="small">🤖 <b>আসল AI উত্তর পেতে ফ্রি Gemini key:</b><br>১. ব্রাউজারে <b>aistudio.google.com/apikey</b> খোলো<br>২. Google অ্যাকাউন্টে লগইন করো<br>৩. <b>Create API key</b> চাপ দাও<br>৪. keyটা কপি করে ওপরের ঘরে বসিয়ে সেভ করো<br>key ছাড়াও অফলাইন উত্তর চলবে।</p><button class="ghost" onclick="window.open('https://aistudio.google.com/apikey','_blank')">🔑 ফ্রি Gemini key নাও</button></div>
-<div class="card"><h3>ℹ️ My AI World v8.5</h3><button class="act" onclick="window.open('https://github.com/monnaf42mm/my-ai-world-apk/releases','_blank')" data-t="update"></button></div>
+<div class="card"><h3>ℹ️ My AI World v8.6</h3><button class="act" onclick="window.open('https://github.com/monnaf42mm/my-ai-world-apk/releases','_blank')" data-t="update"></button></div>
 </section>
 </main>
 <div id="calModal"><div class="calHead"><b>📅 ক্যালেন্ডার</b><button class="ghost" onclick="closeCalendar()">✖ বন্ধ</button></div>
@@ -2359,7 +2360,7 @@ function vpApplyPrefs(){const v=vpEl();if(!v)return;v.style.filter='brightness('
 const b=$('vpBright'),vo=$('vpVol');if(b){b.value=vpBrightV;vpFill(b);}if(vo){vo.value=vpVolV;vpFill(vo);}
 document.querySelectorAll('#vpSpeeds .vpChip').forEach(c=>c.classList.toggle('on',parseFloat(c.dataset.speed)===vpSpeedV));
 const cc=$('vpCcBtn');if(cc){cc.textContent=vpCcOn?'CC চালু':'CC বন্ধ';cc.classList.toggle('on',!!vpCcOn);}
-if(v.textTracks)for(let i=0;i<v.textTracks.length;i++)v.textTracks[i].mode=vpCcOn?'showing':'hidden';}
+if(v.textTracks)for(let i=0;i<v.textTracks.length;i++)v.textTracks[i].mode='hidden'; /* v8.6: subtitle overlay only, native track hidden so it never shows twice */ vpCueTick();}
 function vpRenderList(){const html=!vpFiles.length?'<p class="vpNote">তালিকা খালি। ওপরে ভিডিও বেছে নাও, অথবা নিচে ফোনের ভিডিওতে চাপ দাও — প্লেয়ার খুলে চলবে, একটা শেষ হলে পরেরটা নিজে নিজে চলবে।</p>'
 :vpFiles.map((x,i)=>'<button class="vpItem'+(i===vpIdx?' on':'')+'" onclick="vpPlayAt('+i+',true)"><span class="vpThumb">'+(i===vpIdx?'▶':'🎬')+'</span><span class="vpInfo"><span class="vpName">'+esc(x.name)+'</span><span class="vpSub">'+vpBn(i+1)+' নম্বর · '+vpSize(x.size)+(x.dur?' · '+vpFmt(x.dur):'')+'</span></span>'+(i===vpIdx?'<span class="vpNow">এখন চলছে</span>':(i===vpIdx+1?'<span class="vpNow">এরপর</span>':''))+'</button>').join('');
 ['vpList','vpHomeList','vpPlayerList'].forEach(id=>{const b=$(id);if(b)b.innerHTML=html;});}
@@ -2637,11 +2638,13 @@ s=Math.floor(t%60),ms=Math.round((t-Math.floor(t))*1000);
 return String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0')+'.'+String(ms).padStart(3,'0');};
 return 'WEBVTT\n\n'+cues.map(c=>f(c.a)+' --> '+f(c.b)+'\n'+c.t).join('\n\n')+'\n';}
 function vpSetSubtitle(cues,label){vpCues=cues;vpSubLabel=label;const v=vpEl();
-[...v.querySelectorAll('track')].forEach(t=>{if(t.src)URL.revokeObjectURL(t.src);t.remove();});
-if(cues.length){const tr=document.createElement('track');tr.kind='subtitles';tr.label='বাংলা';
-tr.srclang='bn';tr.src=URL.createObjectURL(new Blob([cuesToVtt(cues)],{type:'text/vtt'}));
-tr.default=true;v.appendChild(tr);vpCcOn=true;store.set('vpCcOn',true);}
-setTimeout(()=>{vpApplyPrefs();const v2=vpEl();if(v2&&v2.textTracks)for(let i=0;i<v2.textTracks.length;i++)v2.textTracks[i].mode=cues.length?'showing':'hidden';vpCueTick();},60);
+/* v8.6: ONE subtitle only — the #vpCue overlay. No <track> element is added,
+   and any track already in the video is removed/hidden, so the same line
+   can never appear twice (track + overlay). */
+if(v){[...v.querySelectorAll('track')].forEach(t=>{if(t.src)URL.revokeObjectURL(t.src);t.remove();});
+if(v.textTracks)for(let i=0;i<v.textTracks.length;i++)v.textTracks[i].mode='hidden';}
+if(cues.length){vpCcOn=true;store.set('vpCcOn',true);}
+setTimeout(()=>{vpApplyPrefs();vpCueTick();},60);
 $('vpSubName').textContent=label;}
 function vpCcMenuToggle(){const m=$('vpCcMenu');const open=m.style.display!=='block';
 m.style.display=open?'block':'none';
@@ -4401,6 +4404,120 @@ function nhOpenFolder(n){show('folders');try{openFolderCard(n);}catch(e){}}
 function nhTick(){const el=$('nhTime');if(!el)return;const d=new Date(),h=d.getHours();
  el.textContent='🕐 '+dayPeriod(h)+' '+(h%12||12)+':'+String(d.getMinutes()).padStart(2,'0')+':'+String(d.getSeconds()).padStart(2,'0')+' · '+BN_WEEK[d.getDay()]+', '+bnNum(d.getDate())+' '+EN_MONTHS_BN[d.getMonth()]+' · 🌾 '+banglaDate(d)+' · 🌙 '+hijriDate(d);}
 safeInit('নতুন হোম v7.7',()=>{renderNewHome();nhTick();setInterval(()=>{if(cur=='home')nhTick();},1000);setInterval(()=>{if(cur=='home')renderNewHome();},30000);});
+
+
+/* ===== v8.6 private folder files =====
+   Bug: checkPin() only printed "✅ প্রাইভেট ফোল্ডার খুলল" and loaded nothing;
+   the private card had no file list at all. Also tgListFiles/tgAllUploads
+   read only the FIRST channel matching a folder title, so if duplicate
+   same-title private channels exist, files in the others never showed
+   (screenshot: only 1 jpeg). Now: unlock -> load every matching private
+   channel (all duplicates) + local queue private entries, thumbnails,
+   search, refresh, download/open. */
+let privUnlocked=false,privItems=[],privLoaded=false,privLoading=false;
+const privThumbCache=new Map();
+function privFolderNames(){const names=folders().filter(f=>/প্রাইভেট|private/i.test(f));
+ store.get('queue',[]).forEach(q=>{if(q.folder&&/প্রাইভেট|private/i.test(q.folder)&&!names.includes(q.folder))names.push(q.folder);});
+ if(!names.length)names.push('প্রাইভেট');return names;}
+function privLocalItems(){return store.get('queue',[])
+ .filter(q=>q.folder&&/প্রাইভেট|private/i.test(q.folder))
+ .map((q,i)=>({local:true,name:q.name||'ফাইল',size:q.size||0,folder:q.folder,status:q.status||'',dest:q.dest||'',kind:/\.(jpg|jpeg|png|webp|gif)$/i.test(q.name||'')?'image':/\.(mp4|mkv|webm|mov)$/i.test(q.name||'')?'video':/\.(mp3|m4a|wav|ogg)$/i.test(q.name||'')?'audio':'file',key:'local_'+i+'_'+(q.name||'')}));}
+function privLock(){privUnlocked=false;const b=$('privBox');if(b)b.style.display='none';
+ const m=$('pinMsg');if(m)m.textContent='🔒 প্রাইভেট ফোল্ডার লক করা হয়েছে';const pin=$('pinIn');if(pin)pin.value='';}
+/* override earlier checkPin (function declaration later wins for onclick) */
+function checkPin(){const saved=store.get('pin','');
+ if(!saved){$('pinMsg').textContent='আগে PIN সেট করো (কমপক্ষে ৪ সংখ্যা), তারপর খোলো';return;}
+ if($('pinIn').value!==saved){privUnlocked=false;$('pinMsg').textContent='❌ PIN ভুল';return;}
+ privUnlocked=true;$('pinMsg').textContent='✅ প্রাইভেট ফোল্ডার খুলল — ফাইল লোড হচ্ছে...';
+ const b=$('privBox');if(b)b.style.display='';privLoad(false);
+ const c=$('privCard');if(c)setTimeout(()=>c.scrollIntoView({behavior:'smooth',block:'start'}),80);}
+async function privLoad(force){if(!privUnlocked){toast('আগে PIN দিয়ে প্রাইভেট ফোল্ডার খোলো');return;}
+ const st=$('privStatus'),grid=$('privGrid');if(!grid)return;
+ if(privLoading)return;
+ if(privLoaded&&!force){renderPrivate();return;}
+ /* local entries show immediately, even offline / before Telegram answers */
+ const local=privLocalItems();
+ privItems=local.slice();renderPrivate();
+ if(!store.get('tgId','')||!store.get('tgHash','')||!store.get('tgSession','')){
+  if(st)st.textContent='🔴 Telegram লগইন নেই — শুধু এই ফোনের তালিকার প্রাইভেট ফাইল ('+bnNum(local.length)+'টা) দেখাচ্ছে। আপলোড ট্যাবে লগইন করে 🔄 রিফ্রেশ দাও।';
+  privLoaded=true;return;}
+ privLoading=true;if(st)st.textContent='⏳ Telegram প্রাইভেট চ্যানেল থেকে ফাইল আনা হচ্ছে...';
+ try{const client=await tgEnsureClient();if(!client.connected)await client.connect();
+  if(!(await client.isUserAuthorized()))throw new Error('NOT_LOGGED_IN');
+  const dialogs=await client.getDialogs({limit:200});
+  const names=privFolderNames();
+  /* ALL channels whose title is a private folder name — duplicates included */
+  const chans=dialogs.filter(d=>d.isChannel&&d.entity&&d.entity.broadcast&&!d.entity.megagroup&&d.entity.creator&&!d.entity.username&&names.includes(d.title));
+  if(!chans.length){if(st)st.textContent='এই নামে ('+names.join(', ')+') Telegram প্রাইভেট চ্যানেল পাওয়া যায়নি — আগে প্রাইভেট ফোল্ডারে একটা ফাইল আপলোড করো, তারপর 🔄 রিফ্রেশ দাও। ফোনের তালিকায় '+bnNum(local.length)+'টা আছে।';
+   privLoaded=true;renderPrivate();return;}
+  const items=[];let done=0;
+  for(const d of chans){if(st)st.textContent='⏳ লোড হচ্ছে: '+d.title+' ('+bnNum(done+1)+'/'+bnNum(chans.length)+' চ্যানেল)';
+   try{const msgs=await client.getMessages(d.entity,{limit:200});
+    msgs.filter(m=>m.media).forEach(m=>{const fi=tgFileInfo(m);
+     items.push({msg:m,folder:d.title,name:fi.name,size:fi.size,date:m.date||0,kind:galKind(m),
+      key:'priv_'+String(d.entity.id)+'_'+m.id});});}catch(e){/* one channel failing must not hide the rest */}
+   done++;}
+  items.sort((a,b)=>(b.date||0)-(a.date||0));
+  /* merge local queue entries that are not already in Telegram list (by name) */
+  const seen=new Set(items.map(x=>x.name));
+  local.forEach(x=>{if(!seen.has(x.name))items.push(x);});
+  privItems=items;privLoaded=true;
+  if(st)st.textContent='✅ প্রাইভেট ফাইল '+bnNum(items.length)+'টা ('+bnNum(chans.length)+'টা চ্যানেল থেকে)';
+  renderPrivate();privLoadThumbs(client);
+ }catch(e){if(st)st.textContent='⚠️ '+tgErrText(e)+' — ফোনের তালিকার '+bnNum(local.length)+'টা দেখাচ্ছে। 🔄 রিফ্রেশ দিয়ে আবার চেষ্টা করো।';renderPrivate();}
+ finally{privLoading=false;}}
+function renderPrivate(){const grid=$('privGrid');if(!grid)return;
+ if(!privUnlocked){grid.innerHTML='';return;}
+ const q=(($('privSearch')||{}).value||'').trim().toLowerCase();
+ const list=privItems.map((x,i)=>({x,i})).filter(({x})=>!q||x.name.toLowerCase().includes(q));
+ if(!list.length){grid.innerHTML='<p class="small">'+(privItems.length?'খোঁজে কিছু পাওয়া যায়নি':'এখানে কোনো প্রাইভেট ফাইল নেই — আপলোড ট্যাবে ফোল্ডার “প্রাইভেট” বেছে ফাইল আপলোড করো, তারপর 🔄 রিফ্রেশ দাও।')+'</p>';return;}
+ grid.innerHTML=list.map(({x,i})=>{const th=privThumbCache.get(x.key);
+  const dt=x.date?new Date(x.date*1000).toLocaleDateString('bn-BD'):'';
+  return '<div class="gcard">'+(th?'<img class="gthumb" loading="lazy" decoding="async" src="'+th+'" onclick="privOpen('+i+')">':'<div class="gthumb" onclick="privOpen('+i+')">'+galIcon(x.kind)+'</div>')
+  +'<div class="gname">'+esc(x.name)+'</div>'
+  +'<div class="small">🔒 '+esc(x.folder)+(x.size?' · '+galFmtSize(x.size):'')+(dt?' · '+esc(dt):'')+(x.local?'<br>📱 এই ফোনের তালিকা · '+esc(x.status):'')+'</div>'
+  +(x.local?'<p class="small">ফাইলটা Telegram-এ উঠলে এখান থেকে ডাউনলোড করা যাবে — 🔄 রিফ্রেশ দাও</p>'
+           :'<button class="ghost" onclick="privDownload('+i+')">⬇️ ডাউনলোড</button> <span class="small" id="privDl'+i+'"></span>')
+  +'</div>';}).join('');}
+async function privLoadThumbs(client){
+ const todo=privItems.filter(x=>!x.local&&(x.kind=='image'||x.kind=='video')&&!privThumbCache.has(x.key));
+ let idx=0;
+ async function worker(){while(idx<todo.length){const x=todo[idx++];
+  try{let buf=await client.downloadMedia(x.msg,{thumb:1});
+   if(!buf)buf=await client.downloadMedia(x.msg,{thumb:0});
+   if(buf){privThumbCache.set(x.key,URL.createObjectURL(new Blob([buf],{type:'image/jpeg'})));renderPrivate();}}catch(e){}}}
+ await Promise.all([worker(),worker(),worker()]);}
+async function privFetchBlob(i,onProg){const x=privItems[i];const client=await tgEnsureClient();
+ if(!client.connected)await client.connect();
+ const buf=await client.downloadMedia(x.msg,{progressCallback:(d,t)=>{if(onProg&&t)onProg(Math.round(Number(d)/Number(t)*100));}});
+ if(!buf)throw new Error('ডাউনলোড খালি এসেছে');
+ const mime=(x.msg.media&&x.msg.media.document&&x.msg.media.document.mimeType)||(x.kind=='image'?'image/jpeg':'');
+ return new Blob([buf],mime?{type:mime}:undefined);}
+async function privDownload(i){const x=privItems[i];if(!x||x.local)return;const st=$('privDl'+i);
+ try{if(st)st.textContent='⏳ নামছে...';
+  const blob=await privFetchBlob(i,pc=>{if(st)st.textContent='⬇️ '+pc+'%';});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=x.name||'private-file';
+  document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000);
+  if(st)st.textContent='✅ হয়েছে';toast('✅ '+x.name+' ডাউনলোড হয়েছে');notifyNow('✅ ডাউনলোড শেষ',x.name+' ডাউনলোড হয়েছে।');
+ }catch(e){if(st)st.textContent='❌ '+tgErrText(e);toast('⚠️ '+tgErrText(e));}}
+async function privOpen(i){const x=privItems[i];if(!x)return;
+ if(x.local){toast('📱 এটা এই ফোনের আপলোড তালিকার ফাইল — Telegram-এ উঠলে 🔄 রিফ্রেশ দিলে খোলা যাবে');return;}
+ $('galModal').style.display='flex';$('galModalTitle').textContent=x.name;
+ $('galModalDl').onclick=()=>privDownload(i);
+ const body=$('galModalBody'),st=$('galModalStatus');
+ const th=privThumbCache.get(x.key);
+ body.innerHTML=th?'<img decoding="async" src="'+th+'">':'<div style="font-size:80px;text-align:center;margin:auto">'+galIcon(x.kind)+'</div>';
+ if(x.kind=='file'){st.textContent='🔒 '+x.folder+(x.size?' · '+galFmtSize(x.size):'')+' — এই ফাইলটা ডাউনলোড করে খুলতে হবে।';return;}
+ if((x.kind=='video'||x.kind=='audio')&&x.size>60*1048576){
+  st.textContent='🎬 বড় ফাইল ('+galFmtSize(x.size)+') — সরাসরি চালালে মেমরি বেশি লাগবে, ডাউনলোড করে দেখো।';return;}
+ st.textContent='⏳ লোড হচ্ছে...';
+ try{const blob=await privFetchBlob(i,pc=>{st.textContent='⏳ লোড হচ্ছে '+pc+'%';});
+  const url=URL.createObjectURL(blob);
+  body.innerHTML=x.kind=='image'?'<img decoding="async" src="'+url+'">'
+   :x.kind=='video'?'<video controls autoplay playsinline src="'+url+'"></video>'
+   :'<audio controls autoplay src="'+url+'" style="width:100%;margin:auto"></audio>';
+  st.textContent='🔒 '+x.folder+(x.size?' · '+galFmtSize(x.size):'');
+ }catch(e){st.textContent='❌ '+tgErrText(e);}}
 
 </script>
 <script>

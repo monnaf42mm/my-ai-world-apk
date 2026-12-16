@@ -20,5 +20,5 @@
   "scripts": {
     "sync": "cap sync android"
   },
-  "version": "8.5.0"
+  "version": "8.6.0"
 }
