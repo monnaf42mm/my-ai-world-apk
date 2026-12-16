@@ -16,6 +16,31 @@ import com.getcapacitor.annotation.CapacitorPlugin;
 @CapacitorPlugin(name = "Floating")
 public class FloatingPlugin extends Plugin {
 
+    // v5.0: bubble tap/long-press asks the app to start continuous talk.
+    // MainActivity sets this from the intent extra; JS consumes it once.
+    private static volatile boolean pendingTalk = false;
+
+    public static void requestTalk() {
+        pendingTalk = true;
+    }
+
+    @PluginMethod
+    public void consumeTalkRequest(PluginCall call) {
+        JSObject ret = new JSObject();
+        ret.put("talk", pendingTalk);
+        pendingTalk = false;
+        call.resolve(ret);
+    }
+
+    @PluginMethod
+    public void setTalkState(PluginCall call) {
+        boolean talking = Boolean.TRUE.equals(call.getBoolean("talking", false));
+        FloatingService.setTalking(getContext(), talking);
+        JSObject ret = new JSObject();
+        ret.put("talking", talking);
+        call.resolve(ret);
+    }
+
     private boolean overlayGranted() {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.M) return true;
         return Settings.canDrawOverlays(getContext());

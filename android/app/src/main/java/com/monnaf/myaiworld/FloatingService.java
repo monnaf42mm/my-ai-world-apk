@@ -5,6 +5,7 @@ import android.app.NotificationChannel;
 import android.app.NotificationManager;
 import android.app.PendingIntent;
 import android.app.Service;
+import android.content.Context;
 import android.content.Intent;
 import android.content.pm.ServiceInfo;
 import android.graphics.Bitmap;
@@ -44,8 +45,23 @@ public class FloatingService extends Service {
         return running;
     }
 
+    // v5.0: talk state shown on the bubble (red mic badge + red ring while listening)
+    private static volatile boolean talking = false;
+    private static FloatingService instance = null;
+
+    public static void setTalking(Context context, boolean value) {
+        talking = value;
+        FloatingService svc = instance;
+        if (svc != null) {
+            svc.handler.post(svc::applyTalkState);
+        }
+    }
+
     private WindowManager windowManager;
     private FrameLayout bubble;
+    private ImageView bubbleImage;
+    private GradientDrawable bubbleRing;
+    private TextView micBadge;
     private WindowManager.LayoutParams params;
     private final Handler handler = new Handler(Looper.getMainLooper());
     private Runnable longPressRunnable;
@@ -57,6 +73,7 @@ public class FloatingService extends Service {
 
     @Override
     public int onStartCommand(Intent intent, int flags, int startId) {
+        instance = this;
         startAsForeground();
         if (bubble == null) {
             showBubble();
@@ -68,6 +85,8 @@ public class FloatingService extends Service {
     @Override
     public void onDestroy() {
         running = false;
+        talking = false;
+        if (instance == this) instance = null;
         if (longPressRunnable != null) handler.removeCallbacks(longPressRunnable);
         if (bubble != null && windowManager != null) {
             try {
@@ -90,6 +109,7 @@ public class FloatingService extends Service {
             if (nm != null) nm.createNotificationChannel(channel);
         }
         Intent open = new Intent(this, MainActivity.class);
+        open.putExtra("maw_talk", true);
         open.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_SINGLE_TOP);
         int piFlags = PendingIntent.FLAG_UPDATE_CURRENT;
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
@@ -98,7 +118,7 @@ public class FloatingService extends Service {
         PendingIntent pending = PendingIntent.getActivity(this, 0, open, piFlags);
         Notification notification = new NotificationCompat.Builder(this, channelId)
             .setContentTitle("My AI World")
-            .setContentText("ক্যারেক্টার ভাসছে — ট্যাপ করলে অ্যাপ খুলবে")
+            .setContentText("ক্যারেক্টার ভাসছে — ট্যাপ করলেই কথা শুনবে")
             .setSmallIcon(android.R.drawable.ic_dialog_info)
             .setContentIntent(pending)
             .setOngoing(true)
@@ -131,6 +151,35 @@ public class FloatingService extends Service {
         }
     }
 
+    private void applyTalkState() {
+        try {
+            float density = getResources().getDisplayMetrics().density;
+            if (bubbleRing != null) {
+                bubbleRing.setStroke((int) ((talking ? 4 : 3) * density),
+                    Color.parseColor(talking ? "#dc2626" : "#ec4899"));
+            }
+            if (micBadge != null) {
+                GradientDrawable bg = new GradientDrawable();
+                bg.setShape(GradientDrawable.OVAL);
+                bg.setColor(Color.parseColor(talking ? "#dc2626" : "#374151"));
+                micBadge.setBackground(bg);
+            }
+            if (bubbleImage != null) bubbleImage.invalidate();
+        } catch (Exception ignored) {}
+    }
+
+    // v5.0: tap or long-press -> open app and start continuous talk immediately.
+    // Honest limit: listening/replying happens inside the app (WebView + plugins);
+    // the bubble itself cannot hear while another app is in front.
+    private void openTalk() {
+        Toast.makeText(this, "🎤 কথা বলা চালু হচ্ছে — বলো", Toast.LENGTH_SHORT).show();
+        Intent open = new Intent(this, MainActivity.class);
+        open.putExtra("maw_talk", true);
+        open.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_SINGLE_TOP
+            | Intent.FLAG_ACTIVITY_CLEAR_TOP);
+        startActivity(open);
+    }
+
     private void showBubble() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M && !Settings.canDrawOverlays(this)) {
             stopSelf();
@@ -144,6 +193,7 @@ public class FloatingService extends Service {
         bubble = new FrameLayout(this);
 
         ImageView image = new ImageView(this);
+        bubbleImage = image;
         Bitmap round = loadRoundCharacter();
         if (round != null) {
             image.setImageBitmap(round);
@@ -152,6 +202,7 @@ public class FloatingService extends Service {
         }
         image.setScaleType(ImageView.ScaleType.CENTER_CROP);
         GradientDrawable ring = new GradientDrawable();
+        bubbleRing = ring;
         ring.setShape(GradientDrawable.OVAL);
         ring.setColor(Color.TRANSPARENT);
         ring.setStroke((int) (3 * density), Color.parseColor("#ec4899"));
@@ -175,6 +226,21 @@ public class FloatingService extends Service {
             Toast.makeText(this, "ভাসমান ক্যারেক্টার বন্ধ", Toast.LENGTH_SHORT).show();
             stopSelf();
         });
+
+        // v5.0 mic badge: grey mic = tap to talk, red mic = listening now
+        micBadge = new TextView(this);
+        micBadge.setText("🎤");
+        micBadge.setTextSize(12);
+        micBadge.setGravity(Gravity.CENTER);
+        GradientDrawable micBg = new GradientDrawable();
+        micBg.setShape(GradientDrawable.OVAL);
+        micBg.setColor(Color.parseColor("#374151"));
+        micBadge.setBackground(micBg);
+        int micSize = (int) (28 * density);
+        FrameLayout.LayoutParams micParams = new FrameLayout.LayoutParams(micSize, micSize);
+        micParams.gravity = Gravity.BOTTOM | Gravity.START;
+        bubble.addView(micBadge, micParams);
+        applyTalkState();
 
         int type = Build.VERSION.SDK_INT >= Build.VERSION_CODES.O
             ? WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY
@@ -207,15 +273,16 @@ public class FloatingService extends Service {
                         downTime = System.currentTimeMillis();
                         moved = false;
                         longPressRunnable = () -> {
-                            Toast.makeText(FloatingService.this, "ভাসমান ক্যারেক্টার বন্ধ", Toast.LENGTH_SHORT).show();
-                            stopSelf();
+                            // v5.0: long-press also starts talk; only red X closes the bubble
+                            openTalk();
                         };
-                        handler.postDelayed(longPressRunnable, 800);
+                        handler.postDelayed(longPressRunnable, 600);
                         return true;
                     case MotionEvent.ACTION_MOVE:
                         int dx = (int) (event.getRawX() - touchX);
                         int dy = (int) (event.getRawY() - touchY);
-                        if (Math.abs(dx) > 12 || Math.abs(dy) > 12) {
+                        float slop = 10 * getResources().getDisplayMetrics().density;
+                        if (Math.abs(dx) > slop || Math.abs(dy) > slop) {
                             moved = true;
                             if (longPressRunnable != null) handler.removeCallbacks(longPressRunnable);
                         }
@@ -228,10 +295,9 @@ public class FloatingService extends Service {
                     case MotionEvent.ACTION_UP:
                     case MotionEvent.ACTION_CANCEL:
                         if (longPressRunnable != null) handler.removeCallbacks(longPressRunnable);
-                        if (!moved && System.currentTimeMillis() - downTime < 800) {
-                            Intent open = new Intent(FloatingService.this, MainActivity.class);
-                            open.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_SINGLE_TOP);
-                            startActivity(open);
+                        if (!moved && event.getAction() == MotionEvent.ACTION_UP
+                                && System.currentTimeMillis() - downTime < 600) {
+                            openTalk();
                         }
                         return true;
                     default:
