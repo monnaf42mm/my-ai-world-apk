@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>My AI World</title>
+<!DOCTYPE html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>My AI World</title><link rel="preload" href="fonts/noto-naskh-arabic.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/amiri-quran.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{--bg:linear-gradient(160deg,#120826,#2b1055 55%,#0b2a4a);--card:rgba(255,255,255,.08);--acc:#c084fc;--acc2:#38bdf8}
@@ -253,9 +253,9 @@ body.focus .chip.on{background:#1f4d38;box-shadow:none;border-color:#d4af37}
 body.focus-dolil .chip.on{background:#3a3f4d}
 .srcNote{font-size:11.5px;opacity:.7;line-height:1.6}
 /* v3.4 arabic font + quran fix */
-@font-face{font-family:'Amiri Quran';src:url('fonts/amiri-quran.woff2') format('woff2');font-display:swap}
-@font-face{font-family:'Noto Naskh Arabic';src:url('fonts/noto-naskh-arabic.woff2') format('woff2');font-display:swap}
-.ayah .ar,.surahItem .arName,.arTitle{font-family:'Amiri Quran','Noto Naskh Arabic',serif;direction:rtl}
+@font-face{font-family:'Amiri Quran';src:url('./fonts/amiri-quran.woff2') format('woff2');font-display:swap;font-weight:400;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:'Noto Naskh Arabic';src:url('./fonts/noto-naskh-arabic.woff2') format('woff2');font-display:swap;font-weight:400 700;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+.ayah .ar,.surahItem .arName,.arTitle,.janAr,[dir=rtl],[lang=ar]{font-family:'Noto Naskh Arabic','Amiri Quran',serif;direction:rtl}
 .ayah .ar{text-align:right}
 .surahItem .arName{font-size:21px;line-height:1.9}
 .arTitle{font-size:26px;color:#f5d67b;line-height:2}
@@ -266,12 +266,116 @@ body.focus-dolil .chip.on{background:#3a3f4d}
 /* v3.5 janaza */
 .janStep{background:rgba(255,255,255,.05);border:1px solid rgba(212,175,55,.35);border-radius:16px;padding:13px;margin:10px 0}
 .janStep h4{margin:0 0 8px;color:#f5d67b;font-size:16px}
-.janAr{font-family:'Amiri Quran','Noto Naskh Arabic',serif;direction:rtl;text-align:right;font-size:25px;line-height:2.1;margin:8px 0}
+.janAr{font-family:'Noto Naskh Arabic','Amiri Quran',serif;direction:rtl;text-align:right;font-size:25px;line-height:2.1;margin:8px 0}
 .janBn{background:rgba(56,189,248,.10);border-left:4px solid #38bdf8;border-radius:10px;padding:9px 11px;margin:7px 0;line-height:1.75}
 .janMean{background:rgba(212,175,55,.10);border-left:4px solid #d4af37;border-radius:10px;padding:9px 11px;margin:7px 0;line-height:1.75}
 .janTabs{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
 .janTabs button{flex:1;min-width:100px}
 .janList{line-height:1.9;padding-left:20px;margin:8px 0}
+
+/* v4.1 separate pages + photo zoom */
+.menuList{margin:12px;display:flex;flex-direction:column;gap:0;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);border-radius:20px;overflow:hidden}
+.menuHead{padding:16px 16px 8px;font-size:19px;font-weight:800}
+.menuSub{padding:0 16px 12px;font-size:13px;opacity:.75}
+.menuRow{display:flex;align-items:center;gap:13px;width:100%;text-align:left;background:transparent;border:0;border-top:1px solid rgba(255,255,255,.12);color:inherit;padding:15px 16px;cursor:pointer;font:inherit}
+.menuRow:active{background:rgba(255,255,255,.10)}
+.menuRow .mi{font-size:26px;width:40px;height:40px;flex:0 0 40px;display:flex;align-items:center;justify-content:center;background:rgba(212,175,55,.14);border:1px solid rgba(212,175,55,.35);border-radius:13px}
+.menuRow .mt{flex:1;min-width:0}.menuRow .mt b{display:block;font-size:16.5px}.menuRow .mt span{display:block;font-size:12.5px;opacity:.72;margin-top:2px;line-height:1.45}
+.menuRow .chev{font-size:24px;opacity:.65}
+.subPage{display:none}.subPage.on{display:block;animation:rise .3s ease both}
+.backBar{margin:12px 12px 0}
+body.focus .menuList{box-shadow:none;background:rgba(255,255,255,.05)}
+#photoWrap{touch-action:none}
+#photoStage{position:relative;transform-origin:0 0;will-change:transform}
+#photoStage img{width:100%;display:block;pointer-events:none;-webkit-user-drag:none}
+.photoZoomBtns{display:flex;gap:8px;margin:8px 0;flex-wrap:wrap}
+.photoZoomBtns button{flex:1}
+.photoPin{width:calc(26px/var(--pz,1));height:calc(26px/var(--pz,1));font-size:calc(13px/var(--pz,1));border-width:calc(2px/var(--pz,1))}
+
+/* v4.2 Islamic preview match: emerald cream gold */
+body.focus:not(.focus-dolil){background:#f6f1e3;color:#173d2c}
+body.focus:not(.focus-dolil)::before{display:none}
+body.focus:not(.focus-dolil) header{color:#173d2c}
+body.focus:not(.focus-dolil) h1{color:#0b4f35}
+body.focus:not(.focus-dolil) .sub{color:#5c6b5f}
+body.focus:not(.focus-dolil) #langbtn{background:#fffdf6;color:#0b4f35;border-color:#d8c690}
+body.focus:not(.focus-dolil) .card{background:#fffdf6;border:1px solid #e4d8b8;color:#173d2c;border-radius:22px}
+body.focus:not(.focus-dolil) .card h3{color:#0b4f35}
+body.focus:not(.focus-dolil) .small,body.focus:not(.focus-dolil) .srcNote{color:#5c6b5f;opacity:1}
+body.focus:not(.focus-dolil) input,body.focus:not(.focus-dolil) select,body.focus:not(.focus-dolil) textarea{background:#fff;border:1px solid #ddd0aa;color:#173d2c}
+body.focus:not(.focus-dolil) button.ghost{background:#f1ead6;color:#0b4f35;border:1px solid #d8c690}
+body.focus:not(.focus-dolil) button.act{background:linear-gradient(135deg,#0b6b45,#073d2a);color:#fff;border:1px solid #c9a227}
+body.focus:not(.focus-dolil) .chip{background:#fff;color:#173d2c;border:1px solid #ddd0aa}
+body.focus:not(.focus-dolil) .chip.on{background:#0b6b45;color:#fff;border-color:#c9a227}
+body.focus:not(.focus-dolil) nav{background:#fffdf6;border-top:1px solid #e4d8b8;color:#5c6b5f}
+body.focus:not(.focus-dolil) nav button{color:#5c6b5f}
+body.focus:not(.focus-dolil) nav button.on{color:#0b6b45}
+body.focus:not(.focus-dolil) nav button.navup span{background:#0b6b45;border-color:#c9a227;color:#fff}
+body.focus:not(.focus-dolil) .menuList{background:#fffdf6;border-color:#e4d8b8}
+body.focus:not(.focus-dolil) .menuHead{color:#0b4f35}
+body.focus:not(.focus-dolil) .menuRow{border-top-color:#eee3c8;color:#173d2c}
+body.focus:not(.focus-dolil) .menuRow:active{background:#f1ead6}
+body.focus:not(.focus-dolil) .menuRow .mi{background:#e8f3ec;border-color:#c9a227}
+.islHero{background:linear-gradient(155deg,#0a6b45,#043d2a 72%);color:#fff;border:1px solid #c9a227;border-radius:22px;padding:18px;margin:10px 0;position:relative;overflow:hidden}
+.islHero::after{content:'🕌';position:absolute;right:10px;bottom:-18px;font-size:92px;opacity:.16}
+.islHero .lab{color:#f5d67b;font-size:13px;font-weight:700}
+.islHero .waqt{font-size:34px;font-weight:900;margin:2px 0}
+.islHero .count{font-size:44px;font-weight:900;letter-spacing:1px;line-height:1.15}
+.islHero .units{display:flex;gap:26px;font-size:12px;opacity:.9;margin-bottom:12px}
+.azanPlay{display:inline-flex;align-items:center;gap:10px;background:rgba(255,255,255,.12);border:1px solid #f5d67b;color:#fff;border-radius:999px;padding:8px 16px 8px 8px;font-weight:800;position:relative;z-index:1}
+.azanPlay i{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#f5d67b,#c9a227);color:#173d2c;display:flex;align-items:center;justify-content:center;font-style:normal}
+.waqtList{display:flex;flex-direction:column;gap:8px;margin:10px 0}
+.waqtRow{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid #e7dcbd;border-radius:16px;padding:11px 13px;color:#173d2c}
+.waqtRow .wi{width:40px;height:40px;border-radius:50%;background:#e8f3ec;border:1px solid #cfe3d5;display:flex;align-items:center;justify-content:center;font-size:19px;flex:none}
+.waqtRow b{display:block;font-size:16px}.waqtRow small{color:#71806f}
+.waqtRow .wt{margin-left:auto;font-weight:800;color:#0b4f35}
+.waqtRow .chk{width:24px;height:24px;border-radius:50%;border:1.5px solid #cbbd8f;display:flex;align-items:center;justify-content:center;color:#fff;font-size:14px;flex:none}
+.waqtRow.done .chk{background:#0b8a55;border-color:#0b8a55}
+.waqtRow.next{background:#fbf3d9;border:1.5px solid #c9a227}
+.nextTag{background:#f5d67b;color:#5c4300;border-radius:999px;padding:2px 9px;font-size:11px;font-weight:900}
+.offBanner{background:linear-gradient(150deg,#0a6b45,#043d2a);color:#fff;border:1px solid #c9a227;border-radius:20px;padding:16px;margin:10px 0;position:relative;overflow:hidden}
+.offBanner::after{content:'📖';position:absolute;right:12px;top:8px;font-size:54px;opacity:.25}
+.offBanner b{font-size:21px}.offBanner p{margin:4px 0 0;opacity:.92;font-size:13.5px}
+body.focus:not(.focus-dolil) .surahItem{background:#fff;border-color:#e7dcbd;color:#173d2c;border-radius:16px}
+body.focus:not(.focus-dolil) .surahItem .num{background:#0b6b45;color:#fff;border-color:#c9a227;border-radius:10px;transform:rotate(45deg);width:34px;height:34px}
+body.focus:not(.focus-dolil) .surahItem .num span{transform:rotate(-45deg)}
+body.focus:not(.focus-dolil) .surahItem .arName{color:#0b6b45}
+body.focus:not(.focus-dolil) .surahItem small{color:#71806f;opacity:1}
+.surahChk{width:24px;height:24px;border-radius:50%;background:#0b8a55;color:#fff;display:flex;align-items:center;justify-content:center;flex:none;font-size:14px}
+body.focus:not(.focus-dolil) .hadithItem{background:#fff;border-color:#e7dcbd;color:#173d2c}
+body.focus:not(.focus-dolil) .hadithItem b{color:#0b6b45!important}
+body.focus:not(.focus-dolil) .ayah{border-bottom-color:#e7dcbd}
+body.focus:not(.focus-dolil) .ayah .ar{color:#173d2c}
+body.focus:not(.focus-dolil) .ayah .uch{background:#e8f3ec;border-left-color:#0b8a55}
+body.focus:not(.focus-dolil) .ayah .ortho{background:#fbf3d9;border-left-color:#c9a227}
+body.focus:not(.focus-dolil) .janStep{background:#fff;border-color:#e7dcbd}
+body.focus:not(.focus-dolil) .janStep h4{color:#0b6b45}
+body.focus:not(.focus-dolil) .janBn{background:#e8f3ec;border-left-color:#0b8a55}
+body.focus:not(.focus-dolil) .janMean{background:#fbf3d9;border-left-color:#c9a227}
+.trackHero{background:linear-gradient(155deg,#0a6b45,#043d2a);color:#fff;border:1px solid #c9a227;border-radius:22px;padding:16px;margin:10px 0;display:flex;align-items:center;gap:14px}
+.trackHero .pct{font-size:46px;font-weight:900;line-height:1}
+.ringWrap2{margin-left:auto;position:relative;width:104px;height:104px;flex:none}
+.ringWrap2 svg{transform:rotate(-90deg)}
+.ringWrap2 .mosq{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:36px}
+.weekCal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:10px 0;text-align:center}
+.weekCal div{background:#fff;border:1px solid #e7dcbd;border-radius:13px;padding:8px 2px;color:#173d2c;font-size:12px}
+.weekCal b{display:block;font-size:16px;margin-top:2px}
+.weekCal .ok{background:#e8f3ec;border-color:#0b8a55}
+.weekCal .today{border:1.5px solid #c9a227;background:#fbf3d9}
+body.focus:not(.focus-dolil) .trackRow{border-bottom-color:#eee3c8;color:#173d2c}
+body.focus:not(.focus-dolil) .tbtn{color:#0b4f35;border-color:#cbbd8f;background:#fff}
+body.focus:not(.focus-dolil) .tbtn.on{background:#0b8a55;color:#fff;border-color:#0b8a55}
+body.focus:not(.focus-dolil) .tbtn.bad.on{background:#b84a5e;color:#fff}
+body.focus:not(.focus-dolil) .tbtn.jam.on{background:#c9a227;color:#fff}
+.ramHero{background:linear-gradient(160deg,#075c3d,#032e20);color:#fff;border:1px solid #c9a227;border-radius:22px;padding:20px 16px;margin:10px 0;text-align:center;position:relative;overflow:hidden}
+.ramHero::after{content:'🕌 🌙 🕌';display:block;font-size:30px;opacity:.55;margin-top:8px}
+.ramHero .ttl{font-size:30px;font-weight:900}.ramHero .sub2{color:#f5d67b;font-weight:800}
+.cdGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px;position:relative;z-index:1}
+.cdGrid div{background:rgba(255,255,255,.10);border:1px solid rgba(245,214,123,.55);border-radius:15px;padding:10px 2px}
+.cdGrid b{display:block;font-size:26px;color:#f5d67b}.cdGrid span{font-size:12px}
+.ramTiles{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0}
+.ramTiles div{background:#fff;border:1px solid #e7dcbd;border-radius:16px;padding:12px 4px;text-align:center;color:#173d2c;font-size:12px;font-weight:700}
+.ramTiles i{display:block;font-style:normal;font-size:26px;margin-bottom:5px}
 </style></head><body><div id="fx"></div><main>
 <header><div class="brand"><img class="logo" decoding="async" src="logo.webp" alt=""><div><h1>My AI World</h1><div class="sub" id="greet"></div></div></div><button onclick="toggleLang()" id="langbtn">BN | EN</button></header>
 
@@ -340,13 +444,13 @@ body.focus-dolil .chip.on{background:#3a3f4d}
 <div class="card"><h3 data-t="moreGames"></h3><p class="small">ট্রেন রানার, লুডো, কালার সর্ট, বাবল শুটার, টেট্রিস, ২০৪৮, ক্যারম, ক্রিকেট, ফুটবল পেনাল্টি, রেসিং, ফ্ল্যাপি পাখি, ফল কাটা, ম্যাচ-৩, সুডোকু, শব্দ খোঁজা, সাপ-মই, সলিটেয়ার, পুল, তীর ছোড়া, মাছ ধরা, রান্না, ইসলামিক কুইজ — আপডেটে আসবে ইনশাআল্লাহ।</p></div></section>
 
 <section id="s-islamic" class="screen">
-<div class="card"><h3>📖 পবিত্র কোরআন — ১১৪ সূরা</h3>
+<div class="card"><h3>📖 পবিত্র কোরআন — ১১৪ সূরা</h3><div class="offBanner"><b>ইন্টারনেট ছাড়াই</b><p>পড়ুন, শুনুন, আমল করুন — পুরো কোরআন অ্যাপেই সেভ আছে 🌙</p></div>
 <div id="quranHome"><input id="quranSearch" placeholder="🔍 সূরার নাম বা নম্বর খুঁজো" oninput="renderSurahList()">
 <div class="row"><span class="small">আরবি লেখার আকার:</span><button class="ghost" onclick="setArFs(-2)">A-</button><button class="ghost" onclick="setArFs(2)">A+</button></div>
 <div id="surahList"><p class="small">ইসলামিক পেজ খুললেই কোরআন লোড হবে…</p></div></div>
 <div id="surahReader" style="display:none"></div>
 <p class="srcNote">উৎস: AlQuran Cloud (api.alquran.cloud) — আরবি: quran-uthmani, বাংলা অর্থ: মুহিউদ্দীন খান, উচ্চারণ: বাংলা হরফে (ইংরেজি উচ্চারণ থেকে রূপান্তরিত)। অ্যাপেই সেভ আছে, ইন্টারনেট ছাড়াই পড়া যাবে।</p></div>
-<div class="card"><h3>📚 হাদিসের বই</h3><div id="hadithBooks"></div>
+<div class="card"><h3>📚 হাদিসের বই</h3><div class="offBanner"><b>অফলাইন লাইব্রেরি</b><p>বুখারি, মুসলিম ও নববীর ৪০ হাদিস ইন্টারনেট ছাড়াই চলবে 📚</p></div><div id="hadithBooks"></div>
 <input id="hadithSearch" placeholder="🔍 হাদিস নম্বর বা কথা দিয়ে খুঁজো" oninput="renderHadith()">
 <div id="hadithList"><p class="small">ওপরে বই বেছে নাও।</p></div>
 <p class="srcNote">উৎস: fawazahmed0/hadith-api (jsDelivr) বাংলা সংস্করণ। বুখারি, মুসলিম ও নববীর ৪০ হাদিস অ্যাপেই আছে (ইন্টারনেট ছাড়াই চলবে); বাকি বই প্রথমবার খুলতে ইন্টারনেট লাগবে। কোনো হাদিসের বাংলা অনুবাদ না থাকলে সেটা লিখে দেওয়া হবে — বানানো হাদিস দেওয়া হয় না।</p></div>
@@ -357,21 +461,21 @@ body.focus-dolil .chip.on{background:#3a3f4d}
 <div id="janAdult">
 <p class="small"><b>নিয়ত (মনে মনে):</b> আমি এই মৃতের জন্য জানাজার নামাজ পড়ছি, আল্লাহর সন্তুষ্টির জন্য, এই ইমামের পেছনে। মুখে নিয়ত বলা জরুরি নয়।</p>
 <div class="janStep"><h4>১ম তাকবির — আল্লাহু আকবার, তারপর সানা</h4>
-<div class="janAr">سُبْحَانَكَ اللَّهُمَّ وَبِحَمْدِكَ، وَتَبَارَكَ اسْمُكَ، وَتَعَالَى جَدُّكَ، وَجَلَّ ثَنَاؤُكَ، وَلَا إِلَهَ غَيْرُكَ</div>
+<div class="janAr" lang="ar">سُبْحَانَكَ اللَّهُمَّ وَبِحَمْدِكَ، وَتَبَارَكَ اسْمُكَ، وَتَعَالَى جَدُّكَ، وَجَلَّ ثَنَاؤُكَ، وَلَا إِلَهَ غَيْرُكَ</div>
 <div class="janBn"><b>উচ্চারণ:</b> সুবহানাকাল্লাহুম্মা ওয়া বিহামদিকা, ওয়া তাবারাকাসমুকা, ওয়া তাআলা জাদ্দুকা, ওয়া জাল্লা সানাউকা, ওয়া লা ইলাহা গাইরুক।</div>
 <div class="janMean"><b>অর্থ:</b> হে আল্লাহ! তুমি পবিত্র, তোমারই প্রশংসা। তোমার নাম বরকতময়, তোমার মর্যাদা সুউচ্চ, তোমার প্রশংসা মহান, তুমি ছাড়া কোনো উপাস্য নেই।</div>
 <p class="small">কেউ কেউ সানার বদলে/সাথে সূরা ফাতিহা পড়েন — এ বিষয়ে মাযহাবভেদে মতভেদ আছে, নিজের মসজিদের ইমামের অনুসরণ করো।</p></div>
 <div class="janStep"><h4>২য় তাকবির — আল্লাহু আকবার, তারপর দরূদ শরীফ</h4>
-<div class="janAr">اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ، كَمَا صَلَّيْتَ عَلَى إِبْرَاهِيمَ وَعَلَى آلِ إِبْرَاهِيمَ، إِنَّكَ حَمِيدٌ مَجِيدٌ. اللَّهُمَّ بَارِكْ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ، كَمَا بَارَكْتَ عَلَى إِبْرَাহِيمَ وَعَلَى آلِ إِبْرَاهِيمَ، إِنَّكَ حَمِيدٌ مَجِيدٌ</div>
+<div class="janAr" lang="ar">اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ، كَمَا صَلَّيْتَ عَلَى إِبْرَاهِيمَ وَعَلَى آلِ إِبْرَاهِيمَ، إِنَّكَ حَمِيدٌ مَجِيدٌ. اللَّهُمَّ بَارِكْ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ، كَمَا بَارَكْتَ عَلَى إِبْرَাহِيمَ وَعَلَى آلِ إِبْرَاهِيمَ، إِنَّكَ حَمِيدٌ مَجِيدٌ</div>
 <div class="janBn"><b>উচ্চারণ:</b> আল্লাহুম্মা সাল্লি আলা মুহাম্মাদিওঁ ওয়া আলা আলি মুহাম্মাদ, কামা সাল্লাইতা আলা ইবরাহিমা ওয়া আলা আলি ইবরাহিম, ইন্নাকা হামিদুম মাজিদ। আল্লাহুম্মা বারিক আলা মুহাম্মাদিওঁ ওয়া আলা আলি মুহাম্মাদ, কামা বারাকতা আলা ইবরাহিমা ওয়া আলা আলি ইবরাহিম, ইন্নাকা হামিদুম মাজিদ।</div>
 <div class="janMean"><b>অর্থ:</b> হে আল্লাহ! মুহাম্মাদ (সা.) ও তাঁর পরিবারের ওপর রহমত বর্ষণ করো, যেমন ইবরাহিম (আ.) ও তাঁর পরিবারের ওপর করেছ; তুমি প্রশংসিত, মহিমান্বিত। হে আল্লাহ! মুহাম্মাদ (সা.) ও তাঁর পরিবারকে বরকত দাও, যেমন ইবরাহিম (আ.) ও তাঁর পরিবারকে দিয়েছ; তুমি প্রশংসিত, মহিমান্বিত।</div></div>
 <div class="janStep"><h4>৩য় তাকবির — আল্লাহু আকবার, তারপর মৃতের জন্য দোয়া</h4>
 <p class="small"><b>প্রাপ্তবয়স্ক পুরুষের জন্য</b> (মহিলার ক্ষেত্রে “লাহু”-র জায়গায় “লাহা”, “হু”-র জায়গায় “হা” বলতে হয়):</p>
-<div class="janAr">اللَّهُمَّ اغْفِرْ لِحَيِّنَا وَمَيِّتِنَا، وَشَاهِدِنَا وَغَائِبِنَا، وَصَغِيرِنَا وَكَبِيرِنَا، وَذَكَرِنَا وَأُنْثَانَا. اللَّهُمَّ مَنْ أَحْيَيْتَهُ مِنَّا فَأَحْيِهِ عَلَى الْإِسْلَامِ، وَمَنْ تَوَفَّيْتَهُ مِنَّا فَتَوَفَّهُ عَلَى الْإِيمَانِ. اللَّهُمَّ لَا تَحْرِمْنَا أَجْرَهُ، وَلَا تُضِلَّنَا بَعْدَهُ</div>
+<div class="janAr" lang="ar">اللَّهُمَّ اغْفِرْ لِحَيِّنَا وَمَيِّتِنَا، وَشَاهِدِنَا وَغَائِبِنَا، وَصَغِيرِنَا وَكَبِيرِنَا، وَذَكَرِنَا وَأُنْثَانَا. اللَّهُمَّ مَنْ أَحْيَيْتَهُ مِنَّا فَأَحْيِهِ عَلَى الْإِسْلَامِ، وَمَنْ تَوَفَّيْتَهُ مِنَّا فَتَوَفَّهُ عَلَى الْإِيمَانِ. اللَّهُمَّ لَا تَحْرِمْنَا أَجْرَهُ، وَلَا تُضِلَّنَا بَعْدَهُ</div>
 <div class="janBn"><b>উচ্চারণ:</b> আল্লাহুম্মাগফির লিহাইয়্যিনা ওয়া মাইয়্যিতিনা, ওয়া শাহিদিনা ওয়া গায়িবিনা, ওয়া সাগিরিনা ওয়া কাবিরিনা, ওয়া যাকারিনা ওয়া উনসানা। আল্লাহুম্মা মান আহইয়াইতাহু মিন্না ফাআহয়িহি আলাল ইসলাম, ওয়া মান তাওয়াফফাইতাহু মিন্না ফাতাওয়াফফাহু আলাল ইমান। আল্লাহুম্মা লা তাহরিমনা আজরাহু, ওয়া লা তুদিল্লানা বা‘দাহু।</div>
 <div class="janMean"><b>অর্থ:</b> হে আল্লাহ! আমাদের জীবিত ও মৃত, উপস্থিত ও অনুপস্থিত, ছোট ও বড়, পুরুষ ও নারী — সবাইকে ক্ষমা করো। হে আল্লাহ! আমাদের যাকে জীবিত রাখো, ইসলামের ওপর জীবিত রাখো; আর যাকে মৃত্যু দাও, ঈমানের ওপর মৃত্যু দাও। হে আল্লাহ! তার (মৃতের) সওয়াব থেকে আমাদের বঞ্চিত করো না এবং তার পরে আমাদের পথভ্রষ্ট করো না।</div>
 <p class="small"><b>আরেকটি প্রসিদ্ধ দোয়া</b> (সহীহ মুসলিম ৯৬৩):</p>
-<div class="janAr">اللَّهُمَّ اغْفِرْ لَهُ وَارْحَمْهُ، وَعَافِهِ وَاعْفُ عَنْهُ، وَأَكْرِمْ نُزُلَهُ، وَوَسِّعْ مُدْخَلَهُ، وَاغْسِلْهُ بِالْمَاءِ وَالثَّلْجِ وَالْبَرَدِ، وَنَقِّهِ مِنَ الْخَطَايَا كَمَا نَقَّيْتَ الثَّوْبَ الْأَبْيَضَ مِنَ الدَّنَسِ، وَأَبْدِلْهُ دَارًا خَيْرًا مِنْ دَارِهِ، وَأَهْلًا خَيْرًا مِنْ أَهْلِهِ، وَزَوْجًا خَيْরًا مِنْ زَوْجِهِ، وَأَدْخِلْهُ الْجَنَّةَ، وَأَعِذْهُ مِنْ عَذَابِ الْقَبْرِ وَعَذَابِ النَّارِ</div>
+<div class="janAr" lang="ar">اللَّهُمَّ اغْفِرْ لَهُ وَارْحَمْهُ، وَعَافِهِ وَاعْفُ عَنْهُ، وَأَكْرِمْ نُزُلَهُ، وَوَسِّعْ مُدْخَلَهُ، وَاغْسِلْهُ بِالْمَاءِ وَالثَّلْجِ وَالْبَرَدِ، وَنَقِّهِ مِنَ الْخَطَايَا كَمَا نَقَّيْتَ الثَّوْبَ الْأَبْيَضَ مِنَ الدَّنَسِ، وَأَبْدِلْهُ دَارًا خَيْرًا مِنْ دَارِهِ، وَأَهْلًا خَيْرًا مِنْ أَهْلِهِ، وَزَوْجًا خَيْরًا مِنْ زَوْجِهِ، وَأَدْخِلْهُ الْجَنَّةَ، وَأَعِذْهُ مِنْ عَذَابِ الْقَبْرِ وَعَذَابِ النَّارِ</div>
 <div class="janBn"><b>উচ্চারণ:</b> আল্লাহুম্মাগফির লাহু ওয়ারহামহু, ওয়া আফিহি ওয়া‘ফু আনহু, ওয়া আকরিম নুযুলাহু, ওয়া ওয়াস্সি‘ মুদখালাহু, ওয়াগসিলহু বিল মায়ি ওয়াস সালজি ওয়াল বারাদ, ওয়া নাক্কিহি মিনাল খাতায়া কামা নাক্কাইতাস সাওবাল আবইয়াদা মিনাদ দানাস, ওয়া আবদিলহু দারান খাইরাম মিন দারিহি, ওয়া আহলান খাইরাম মিন আহলিহি, ওয়া যাওজান খাইরাম মিন যাওজিহি, ওয়া আদখিলহুল জান্নাতা, ওয়া আ‘ইযহু মিন আযাবিল কাবরি ওয়া আযাবিন নার।</div>
 <div class="janMean"><b>অর্থ:</b> হে আল্লাহ! তাকে ক্ষমা করো, তার প্রতি রহম করো, তাকে নিরাপত্তা দাও ও মাফ করো, তার আতিথেয়তা সম্মানজনক করো, তার প্রবেশস্থল প্রশস্ত করো, পানি, বরফ ও শিলা দিয়ে তাকে ধুয়ে দাও, গুনাহ থেকে তাকে এমনভাবে পবিত্র করো যেমন সাদা কাপড় ময়লা থেকে পবিত্র করা হয়, তার ঘরের চেয়ে উত্তম ঘর, পরিবারের চেয়ে উত্তম পরিবার ও স্ত্রীর চেয়ে উত্তম স্ত্রী দাও, তাকে জান্নাতে প্রবেশ করাও এবং কবরের আযাব ও জাহান্নামের আযাব থেকে রক্ষা করো।</div></div>
 <div class="janStep"><h4>৪র্থ তাকবির — আল্লাহু আকবার, তারপর সালাম</h4>
@@ -380,15 +484,15 @@ body.focus-dolil .chip.on{background:#3a3f4d}
 <div id="janChild" style="display:none">
 <p class="small">নাবালেগ শিশুর জানাজায় প্রথম দুই তাকবিরে সানা ও দরূদ একই, তৃতীয় তাকবিরে মাগফিরাতের বদলে শিশুর জন্য এই দোয়া পড়া হয়:</p>
 <div class="janStep"><h4>শিশু ছেলের দোয়া</h4>
-<div class="janAr">اللَّهُمَّ اجْعَلْهُ لَنَا فَرَطًا، وَاجْعَلْهُ لَنَا أَجْرًا وَذُخْرًا، وَاجْعَلْهُ لَنَا شَافِعًا مُشَفَّعًا</div>
+<div class="janAr" lang="ar">اللَّهُمَّ اجْعَلْهُ لَنَا فَرَطًا، وَاجْعَلْهُ لَنَا أَجْرًا وَذُخْرًا، وَاجْعَلْهُ لَنَا شَافِعًا مُشَفَّعًا</div>
 <div class="janBn"><b>উচ্চারণ:</b> আল্লাহুম্মাজআলহু লানা ফারাতান, ওয়াজআলহু লানা আজরান ওয়া যুখরান, ওয়াজআলহু লানা শাফিআম মুশাফ্ফাআ।</div>
 <div class="janMean"><b>অর্থ:</b> হে আল্লাহ! তাকে আমাদের জন্য অগ্রগামী (আখিরাতে পথ প্রস্তুতকারী) বানাও, আমাদের জন্য সওয়াব ও সঞ্চয় বানাও এবং আমাদের জন্য সুপারিশকারী বানাও যার সুপারিশ কবুল হয়।</div></div>
 <div class="janStep"><h4>শিশু মেয়ের দোয়া</h4>
-<div class="janAr">اللَّهُمَّ اجْعَلْهَا لَنَا فَرَطًا، وَاجْعَلْهَا لَنَا أَجْرًا وَذُخْرًا، وَاجْعَلْهَا لَنَا شَافِعَةً مُشَفَّعَةً</div>
+<div class="janAr" lang="ar">اللَّهُمَّ اجْعَلْهَا لَنَا فَرَطًا، وَاجْعَلْهَا لَنَا أَجْرًا وَذُخْرًا، وَاجْعَلْهَا لَنَا شَافِعَةً مُشَفَّعَةً</div>
 <div class="janBn"><b>উচ্চারণ:</b> আল্লাহুম্মাজআলহা লানা ফারাতান, ওয়াজআলহা লানা আজরান ওয়া যুখরান, ওয়াজআলহা লানা শাফিআতাম মুশাফ্ফাআহ।</div>
 <div class="janMean"><b>অর্থ:</b> হে আল্লাহ! তাকে আমাদের জন্য অগ্রগামী বানাও, আমাদের জন্য সওয়াব ও সঞ্চয় বানাও এবং আমাদের জন্য সুপারিশকারিণী বানাও যার সুপারিশ কবুল হয়।</div></div>
 <div class="janStep"><h4>সংক্ষিপ্ত দোয়া (হিসনুল মুসলিম ১৫৯)</h4>
-<div class="janAr">اللَّهُمَّ اجْعَلْهُ لَنَا فَرَطًا وَسَلَفًا وَأَجْرًا</div>
+<div class="janAr" lang="ar">اللَّهُمَّ اجْعَلْهُ لَنَا فَرَطًا وَسَلَفًا وَأَجْرًا</div>
 <div class="janBn"><b>উচ্চারণ:</b> আল্লাহুম্মাজআলহু লানা ফারাতান ওয়া সালাফান ওয়া আজরা।</div>
 <div class="janMean"><b>অর্থ:</b> হে আল্লাহ! তাকে আমাদের জন্য অগ্রগামী, পূর্বসূরি ও সওয়াবের কারণ বানাও।</div></div>
 </div>
@@ -425,7 +529,7 @@ body.focus-dolil .chip.on{background:#3a3f4d}
 <p class="small"><b>অন্য মাযহাবে:</b> শাফেয়ি মতে প্রথম রাকাতে ৭ ও দ্বিতীয় রাকাতে ৫টি অতিরিক্ত তাকবির (কিরাতের আগে); মালেকি ও হাম্বলি মতে প্রথম রাকাতে ৬ ও দ্বিতীয় রাকাতে ৫টি। ওই মাযহাবে প্রতিটি তাকবিরে হাত তোলা হয় এবং মাঝে যিকির পড়া হয়। যেখানে যে নিয়মে হয়, ইমামের অনুসরণ করলেই নামাজ হয়ে যাবে — তাকবিরের সংখ্যা নিয়ে ঝগড়া করো না।</p>
 <p class="small"><b>মাসবুক:</b> কেউ দেরিতে এসে এক রাকাত পেলে, ইমামের সালামের পর উঠে ছুটে যাওয়া রাকাত অতিরিক্ত তাকবিরসহ পড়ে নেবে। পুরো জামাত ছুটে গেলে একা ঈদের নামাজ পড়া যায় না (হানাফি মতে); চাইলে ৪ রাকাত নফল পড়া যায়।</p></div>
 <div class="janStep"><h4>ঈদের শুভেচ্ছা ও দোয়া</h4>
-<div class="janAr">تَقَبَّلَ اللهُ مِنَّا وَمِنْكُمْ</div>
+<div class="janAr" lang="ar">تَقَبَّلَ اللهُ مِنَّا وَمِنْكُمْ</div>
 <div class="janBn"><b>উচ্চারণ:</b> তাকাব্বালাল্লাহু মিন্না ওয়া মিনকুম।</div>
 <div class="janMean"><b>অর্থ:</b> আল্লাহ আমাদের ও তোমাদের (ইবাদত) কবুল করুন। — সাহাবিরা ঈদের দিন একে অপরকে এভাবে শুভেচ্ছা জানাতেন (ফাতহুল বারি)। “ঈদ মোবারক” বলাও জায়েজ।</div>
 <p class="small">ঈদগাহে ঈদের নামাজের আগে-পরে নফল নামাজ পড়া হয় না (সহীহ বুখারি ৯৮৯)। মহিলাদের ঈদগাহে যাওয়ার অনুমতি হাদিসে আছে (সহীহ বুখারি ৩২৪), পর্দা ও নিরাপত্তার ব্যবস্থা থাকলে।</p></div>
@@ -449,7 +553,7 @@ body.focus-dolil .chip.on{background:#3a3f4d}
 <div id="eidAdha" style="display:none">
 <div class="janStep"><h4>তাকবিরে তাশরিক</h4>
 <p class="small">৯ জিলহজ ফজর থেকে ১৩ জিলহজ আসর পর্যন্ত প্রতিটি ফরজ নামাজের পর একবার তাকবিরে তাশরিক পড়া ওয়াজিব (হানাফি মতে পুরুষ-মহিলা সবার ওপর)।</p>
-<div class="janAr">اللهُ أَكْبَرُ، اللهُ أَكْبَرُ، لَا إِلَهَ إِلَّا اللهُ، وَاللهُ أَكْبَرُ، اللهُ أَكْبَرُ، وَلِلَّهِ الْحَمْدُ</div>
+<div class="janAr" lang="ar">اللهُ أَكْبَرُ، اللهُ أَكْبَرُ، لَا إِلَهَ إِلَّا اللهُ، وَاللهُ أَكْبَرُ، اللهُ أَكْبَرُ، وَلِلَّهِ الْحَمْدُ</div>
 <div class="janBn"><b>উচ্চারণ:</b> আল্লাহু আকবার, আল্লাহু আকবার, লা ইলাহা ইল্লাল্লাহু, ওয়াল্লাহু আকবার, আল্লাহু আকবার, ওয়া লিল্লাহিল হামদ।</div>
 <div class="janMean"><b>অর্থ:</b> আল্লাহ সবচেয়ে বড়, আল্লাহ সবচেয়ে বড়; আল্লাহ ছাড়া কোনো উপাস্য নেই; আল্লাহ সবচেয়ে বড়, আল্লাহ সবচেয়ে বড়; আর সব প্রশংসা আল্লাহরই।</div></div>
 <div class="janStep"><h4>ঈদুল আজহার দিন ও কোরবানি</h4>
@@ -478,47 +582,47 @@ body.focus-dolil .chip.on{background:#3a3f4d}
 <div id="namSurah" style="display:none">
 <p class="small">প্রতি রাকাতে সূরা ফাতিহা পড়তে হয়। ফরজ নামাজের প্রথম ২ রাকাতে এবং সুন্নত/নফলের সব রাকাতে ফাতিহার পর অন্য একটি সূরা বা কমপক্ষে ৩ আয়াত মেলাতে হয়। নিচের ছোট সূরাগুলো মুখস্থ থাকলেই নামাজ হয়ে যাবে।</p>
 <div class="janStep"><h4>সূরা ফাতিহা (7 আয়াত)</h4>
-<div class="janAr">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div><div class="janBn"><b>উচ্চারণ:</b> বিসমিল্লাহির রাহমানির রাহীম</div><div class="janMean"><b>অর্থ:</b> শুরু করছি আল্লাহর নামে যিনি পরম করুণাময়, অতি দয়ালু।</div>
-<div class="janAr">ٱلْحَمْدُ لِلَّهِ رَبِّ ٱلْعَٰلَمِينَ</div><div class="janBn"><b>উচ্চারণ:</b> আলহামদু লিল্লাহি রাব্বিল আলামীন</div><div class="janMean"><b>অর্থ:</b> যাবতীয় প্রশংসা আল্লাহ তাআলার যিনি সকল সৃষ্টি জগতের পালনকর্তা।</div>
-<div class="janAr">ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div><div class="janBn"><b>উচ্চারণ:</b> আর-রাহমানির-রাহীম</div><div class="janMean"><b>অর্থ:</b> যিনি নিতান্ত মেহেরবান ও দয়ালু।</div>
-<div class="janAr">مَٰلِكِ يَوْمِ ٱلدِّينِ</div><div class="janBn"><b>উচ্চারণ:</b> মালিকি ইয়াওমিদ-দীন</div><div class="janMean"><b>অর্থ:</b> যিনি বিচার দিনের মালিক।</div>
-<div class="janAr">إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ</div><div class="janBn"><b>উচ্চারণ:</b> ইয়্য়াকা নাবুদু ওয়া লয়্য়াকা নাস্তাঈন</div><div class="janMean"><b>অর্থ:</b> আমরা একমাত্র তোমারই ইবাদত করি এবং শুধুমাত্র তোমারই সাহায্য প্রার্থনা করি।</div>
-<div class="janAr">ٱهْدِنَا ٱلصِّرَٰطَ ٱلْمُسْتَقِيمَ</div><div class="janBn"><b>উচ্চারণ:</b> ইহদিনাস-সিরাতাল-মুস্তাকীম</div><div class="janMean"><b>অর্থ:</b> আমাদেরকে সরল পথ দেখাও,</div>
-<div class="janAr">صِرَٰطَ ٱلَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ ٱلْمَغْضُوبِ عَلَيْهِمْ وَلَا ٱلضَّآلِّينَ</div><div class="janBn"><b>উচ্চারণ:</b> সিরাতাল-লাজীনা আনআমতা আলাইহিম গাইরিল-মাগদূবি আলাইহিম ওয়া লাদ-দাল্লীন</div><div class="janMean"><b>অর্থ:</b> সে সমস্ত লোকের পথ, যাদেরকে তুমি নেয়ামত দান করেছ। তাদের পথ নয়, যাদের প্রতি তোমার গজব নাযিল হয়েছে এবং যারা পথভ্রষ্ট হয়েছে।</div>
+<div class="janAr" lang="ar">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div><div class="janBn"><b>উচ্চারণ:</b> বিসমিল্লাহির রাহমানির রাহীম</div><div class="janMean"><b>অর্থ:</b> শুরু করছি আল্লাহর নামে যিনি পরম করুণাময়, অতি দয়ালু।</div>
+<div class="janAr" lang="ar">ٱلْحَمْدُ لِلَّهِ رَبِّ ٱلْعَٰلَمِينَ</div><div class="janBn"><b>উচ্চারণ:</b> আলহামদু লিল্লাহি রাব্বিল আলামীন</div><div class="janMean"><b>অর্থ:</b> যাবতীয় প্রশংসা আল্লাহ তাআলার যিনি সকল সৃষ্টি জগতের পালনকর্তা।</div>
+<div class="janAr" lang="ar">ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div><div class="janBn"><b>উচ্চারণ:</b> আর-রাহমানির-রাহীম</div><div class="janMean"><b>অর্থ:</b> যিনি নিতান্ত মেহেরবান ও দয়ালু।</div>
+<div class="janAr" lang="ar">مَٰلِكِ يَوْمِ ٱلدِّينِ</div><div class="janBn"><b>উচ্চারণ:</b> মালিকি ইয়াওমিদ-দীন</div><div class="janMean"><b>অর্থ:</b> যিনি বিচার দিনের মালিক।</div>
+<div class="janAr" lang="ar">إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ</div><div class="janBn"><b>উচ্চারণ:</b> ইয়্য়াকা নাবুদু ওয়া লয়্য়াকা নাস্তাঈন</div><div class="janMean"><b>অর্থ:</b> আমরা একমাত্র তোমারই ইবাদত করি এবং শুধুমাত্র তোমারই সাহায্য প্রার্থনা করি।</div>
+<div class="janAr" lang="ar">ٱهْدِنَا ٱلصِّرَٰطَ ٱلْمُسْتَقِيمَ</div><div class="janBn"><b>উচ্চারণ:</b> ইহদিনাস-সিরাতাল-মুস্তাকীম</div><div class="janMean"><b>অর্থ:</b> আমাদেরকে সরল পথ দেখাও,</div>
+<div class="janAr" lang="ar">صِرَٰطَ ٱلَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ ٱلْمَغْضُوبِ عَلَيْهِمْ وَلَا ٱلضَّآلِّينَ</div><div class="janBn"><b>উচ্চারণ:</b> সিরাতাল-লাজীনা আনআমতা আলাইহিম গাইরিল-মাগদূবি আলাইহিম ওয়া লাদ-দাল্লীন</div><div class="janMean"><b>অর্থ:</b> সে সমস্ত লোকের পথ, যাদেরকে তুমি নেয়ামত দান করেছ। তাদের পথ নয়, যাদের প্রতি তোমার গজব নাযিল হয়েছে এবং যারা পথভ্রষ্ট হয়েছে।</div>
 </div>
 <div class="janStep"><h4>সূরা কাওসার (3 আয়াত)</h4>
-<div class="janAr">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ إِنَّآ أَعْطَيْنَٰكَ ٱلْكَوْثَرَ</div><div class="janBn"><b>উচ্চারণ:</b> ইন্না আতাইনা কাল কাউসার</div><div class="janMean"><b>অর্থ:</b> নিশ্চয় আমি আপনাকে কাওসার দান করেছি।</div>
-<div class="janAr">فَصَلِّ لِرَبِّكَ وَٱنْحَرْ</div><div class="janBn"><b>উচ্চারণ:</b> ফা সাল্লি লি রাব্বিকা ওয়ানহার</div><div class="janMean"><b>অর্থ:</b> অতএব আপনার পালনকর্তার উদ্দেশ্যে নামায পড়ুন এবং কোরবানী করুন।</div>
-<div class="janAr">إِنَّ شَانِئَكَ هُوَ ٱلْأَبْتَرُ</div><div class="janBn"><b>উচ্চারণ:</b> ইন্না শানি-আকা হুওয়াল আবতার</div><div class="janMean"><b>অর্থ:</b> যে আপনার শত্রু, সেই তো লেজকাটা, নির্বংশ।</div>
+<div class="janAr" lang="ar">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ إِنَّآ أَعْطَيْنَٰكَ ٱلْكَوْثَرَ</div><div class="janBn"><b>উচ্চারণ:</b> ইন্না আতাইনা কাল কাউসার</div><div class="janMean"><b>অর্থ:</b> নিশ্চয় আমি আপনাকে কাওসার দান করেছি।</div>
+<div class="janAr" lang="ar">فَصَلِّ لِرَبِّكَ وَٱنْحَرْ</div><div class="janBn"><b>উচ্চারণ:</b> ফা সাল্লি লি রাব্বিকা ওয়ানহার</div><div class="janMean"><b>অর্থ:</b> অতএব আপনার পালনকর্তার উদ্দেশ্যে নামায পড়ুন এবং কোরবানী করুন।</div>
+<div class="janAr" lang="ar">إِنَّ شَانِئَكَ هُوَ ٱلْأَبْتَرُ</div><div class="janBn"><b>উচ্চারণ:</b> ইন্না শানি-আকা হুওয়াল আবতার</div><div class="janMean"><b>অর্থ:</b> যে আপনার শত্রু, সেই তো লেজকাটা, নির্বংশ।</div>
 </div>
 <div class="janStep"><h4>সূরা আসর (3 আয়াত)</h4>
-<div class="janAr">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ وَٱلْعَصْرِ</div><div class="janBn"><b>উচ্চারণ:</b> ওয়াল আসর</div><div class="janMean"><b>অর্থ:</b> কসম যুগের (সময়ের),</div>
-<div class="janAr">إِنَّ ٱلْإِنسَٰنَ لَفِى خُسْرٍ</div><div class="janBn"><b>উচ্চারণ:</b> ইন্নাল ইনসানা লাফী খুসর</div><div class="janMean"><b>অর্থ:</b> নিশ্চয় মানুষ ক্ষতিগ্রস্ত;</div>
-<div class="janAr">إِلَّا ٱلَّذِينَ ءَامَنُوا۟ وَعَمِلُوا۟ ٱلصَّٰلِحَٰتِ وَتَوَاصَوْا۟ بِٱلْحَقِّ وَتَوَاصَوْا۟ بِٱلصَّبْرِ</div><div class="janBn"><b>উচ্চারণ:</b> ইল লাল লাজীনা আমানু ওয়া আমিলুস সালি হাতি ওয়া তাওআ সাও বিল হাক্কি ওয়া তাওআ সাও বিস সাবর</div><div class="janMean"><b>অর্থ:</b> কিন্তু তারা নয়, যারা বিশ্বাস স্থাপন করে ও সৎকর্ম করে এবং পরস্পরকে তাকীদ করে সত্যের এবং তাকীদ করে সবরের।</div>
+<div class="janAr" lang="ar">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ وَٱلْعَصْرِ</div><div class="janBn"><b>উচ্চারণ:</b> ওয়াল আসর</div><div class="janMean"><b>অর্থ:</b> কসম যুগের (সময়ের),</div>
+<div class="janAr" lang="ar">إِنَّ ٱلْإِنسَٰنَ لَفِى خُسْرٍ</div><div class="janBn"><b>উচ্চারণ:</b> ইন্নাল ইনসানা লাফী খুসর</div><div class="janMean"><b>অর্থ:</b> নিশ্চয় মানুষ ক্ষতিগ্রস্ত;</div>
+<div class="janAr" lang="ar">إِلَّا ٱلَّذِينَ ءَامَنُوا۟ وَعَمِلُوا۟ ٱلصَّٰلِحَٰتِ وَتَوَاصَوْا۟ بِٱلْحَقِّ وَتَوَاصَوْا۟ بِٱلصَّبْرِ</div><div class="janBn"><b>উচ্চারণ:</b> ইল লাল লাজীনা আমানু ওয়া আমিলুস সালি হাতি ওয়া তাওআ সাও বিল হাক্কি ওয়া তাওআ সাও বিস সাবর</div><div class="janMean"><b>অর্থ:</b> কিন্তু তারা নয়, যারা বিশ্বাস স্থাপন করে ও সৎকর্ম করে এবং পরস্পরকে তাকীদ করে সত্যের এবং তাকীদ করে সবরের।</div>
 </div>
 <div class="janStep"><h4>সূরা ইখলাস (4 আয়াত)</h4>
-<div class="janAr">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ قُلْ هُوَ ٱللَّهُ أَحَدٌ</div><div class="janBn"><b>উচ্চারণ:</b> কুল হুওয়াল লাহু আহাদ</div><div class="janMean"><b>অর্থ:</b> বলুন, তিনি আল্লাহ, এক,</div>
-<div class="janAr">ٱللَّهُ ٱلصَّمَدُ</div><div class="janBn"><b>উচ্চারণ:</b> আল্লাহ হুস-সামাদ</div><div class="janMean"><b>অর্থ:</b> আল্লাহ অমুখাপেক্ষী,</div>
-<div class="janAr">لَمْ يَلِدْ وَلَمْ يُولَدْ</div><div class="janBn"><b>উচ্চারণ:</b> লাম ইয়ালিদ ওয়া লাম ইয়ূলাদ</div><div class="janMean"><b>অর্থ:</b> তিনি কাউকে জন্ম দেননি এবং কেউ তাকে জন্ম দেয়নি</div>
-<div class="janAr">وَلَمْ يَكُن لَّهُۥ كُفُوًا أَحَدٌۢ</div><div class="janBn"><b>উচ্চারণ:</b> ওয়া লাম ইয়াকুল-লাহু কুফুওয়ান আহাদ</div><div class="janMean"><b>অর্থ:</b> এবং তার সমতুল্য কেউ নেই।</div>
+<div class="janAr" lang="ar">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ قُلْ هُوَ ٱللَّهُ أَحَدٌ</div><div class="janBn"><b>উচ্চারণ:</b> কুল হুওয়াল লাহু আহাদ</div><div class="janMean"><b>অর্থ:</b> বলুন, তিনি আল্লাহ, এক,</div>
+<div class="janAr" lang="ar">ٱللَّهُ ٱلصَّمَدُ</div><div class="janBn"><b>উচ্চারণ:</b> আল্লাহ হুস-সামাদ</div><div class="janMean"><b>অর্থ:</b> আল্লাহ অমুখাপেক্ষী,</div>
+<div class="janAr" lang="ar">لَمْ يَلِدْ وَلَمْ يُولَدْ</div><div class="janBn"><b>উচ্চারণ:</b> লাম ইয়ালিদ ওয়া লাম ইয়ূলাদ</div><div class="janMean"><b>অর্থ:</b> তিনি কাউকে জন্ম দেননি এবং কেউ তাকে জন্ম দেয়নি</div>
+<div class="janAr" lang="ar">وَلَمْ يَكُن لَّهُۥ كُفُوًا أَحَدٌۢ</div><div class="janBn"><b>উচ্চারণ:</b> ওয়া লাম ইয়াকুল-লাহু কুফুওয়ান আহাদ</div><div class="janMean"><b>অর্থ:</b> এবং তার সমতুল্য কেউ নেই।</div>
 </div>
 <div class="janStep"><h4>সূরা ফালাক (5 আয়াত)</h4>
-<div class="janAr">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ قُلْ أَعُوذُ بِرَبِّ ٱلْفَلَقِ</div><div class="janBn"><b>উচ্চারণ:</b> কুল আউজূ বি রাব্বিল-ফালাক</div><div class="janMean"><b>অর্থ:</b> বলুন, আমি আশ্রয় গ্রহণ করছি প্রভাতের পালনকর্তার,</div>
-<div class="janAr">مِن شَرِّ مَا خَلَقَ</div><div class="janBn"><b>উচ্চারণ:</b> মিন শার্রি মা খালাক</div><div class="janMean"><b>অর্থ:</b> তিনি যা সৃষ্টি করেছেন, তার অনিষ্ট থেকে,</div>
-<div class="janAr">وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ</div><div class="janBn"><b>উচ্চারণ:</b> ওয়া মিন শার্রি গাসিকিন ইজা ওয়াকাব</div><div class="janMean"><b>অর্থ:</b> অন্ধকার রাত্রির অনিষ্ট থেকে, যখন তা সমাগত হয়,</div>
-<div class="janAr">وَمِن شَرِّ ٱلنَّفَّٰثَٰتِ فِى ٱلْعُقَدِ</div><div class="janBn"><b>উচ্চারণ:</b> ওয়া মিন শার্রিন-নাফ্ফা-সাতি ফিল উকাদ</div><div class="janMean"><b>অর্থ:</b> গ্রন্থিতে ফুঁৎকার দিয়ে জাদুকারিনীদের অনিষ্ট থেকে</div>
-<div class="janAr">وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ</div><div class="janBn"><b>উচ্চারণ:</b> ওয়া মিন শার রি হাসিদিন ইজা হাসাদ</div><div class="janMean"><b>অর্থ:</b> এবং হিংসুকের অনিষ্ট থেকে যখন সে হিংসা করে।</div>
+<div class="janAr" lang="ar">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ قُلْ أَعُوذُ بِرَبِّ ٱلْفَلَقِ</div><div class="janBn"><b>উচ্চারণ:</b> কুল আউজূ বি রাব্বিল-ফালাক</div><div class="janMean"><b>অর্থ:</b> বলুন, আমি আশ্রয় গ্রহণ করছি প্রভাতের পালনকর্তার,</div>
+<div class="janAr" lang="ar">مِن شَرِّ مَا خَلَقَ</div><div class="janBn"><b>উচ্চারণ:</b> মিন শার্রি মা খালাক</div><div class="janMean"><b>অর্থ:</b> তিনি যা সৃষ্টি করেছেন, তার অনিষ্ট থেকে,</div>
+<div class="janAr" lang="ar">وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ</div><div class="janBn"><b>উচ্চারণ:</b> ওয়া মিন শার্রি গাসিকিন ইজা ওয়াকাব</div><div class="janMean"><b>অর্থ:</b> অন্ধকার রাত্রির অনিষ্ট থেকে, যখন তা সমাগত হয়,</div>
+<div class="janAr" lang="ar">وَمِن شَرِّ ٱلنَّفَّٰثَٰتِ فِى ٱلْعُقَدِ</div><div class="janBn"><b>উচ্চারণ:</b> ওয়া মিন শার্রিন-নাফ্ফা-সাতি ফিল উকাদ</div><div class="janMean"><b>অর্থ:</b> গ্রন্থিতে ফুঁৎকার দিয়ে জাদুকারিনীদের অনিষ্ট থেকে</div>
+<div class="janAr" lang="ar">وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ</div><div class="janBn"><b>উচ্চারণ:</b> ওয়া মিন শার রি হাসিদিন ইজা হাসাদ</div><div class="janMean"><b>অর্থ:</b> এবং হিংসুকের অনিষ্ট থেকে যখন সে হিংসা করে।</div>
 </div>
 <div class="janStep"><h4>সূরা নাস (6 আয়াত)</h4>
-<div class="janAr">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ قُلْ أَعُوذُ بِرَبِّ ٱلنَّاسِ</div><div class="janBn"><b>উচ্চারণ:</b> কুল আউজু বিরাব্বিন নাস</div><div class="janMean"><b>অর্থ:</b> বলুন, আমি আশ্রয় গ্রহণ করিতেছি মানুষের পালনকর্তার,</div>
-<div class="janAr">مَلِكِ ٱلنَّاسِ</div><div class="janBn"><b>উচ্চারণ:</b> মালিকিন নাস</div><div class="janMean"><b>অর্থ:</b> মানুষের অধিপতির,</div>
-<div class="janAr">إِلَٰهِ ٱلنَّاسِ</div><div class="janBn"><b>উচ্চারণ:</b> ইলাহিন নাস</div><div class="janMean"><b>অর্থ:</b> মানুষের মা’বুদের</div>
-<div class="janAr">مِن شَرِّ ٱلْوَسْوَاسِ ٱلْخَنَّاسِ</div><div class="janBn"><b>উচ্চারণ:</b> মিন শার্রিল ওয়াস ওয়াসিল খান্নাস</div><div class="janMean"><b>অর্থ:</b> তার অনিষ্ট থেকে, যে কুমন্ত্রণা দেয় ও আত্নগোপন করে,</div>
-<div class="janAr">ٱلَّذِى يُوَسْوِسُ فِى صُدُورِ ٱلنَّاسِ</div><div class="janBn"><b>উচ্চারণ:</b> আল লাজী ইয়ুওয়াস ওয়িসু ফী সুদূরিন নাস</div><div class="janMean"><b>অর্থ:</b> যে কুমন্ত্রণা দেয় মানুষের অন্তরে</div>
-<div class="janAr">مِنَ ٱلْجِنَّةِ وَٱلنَّاسِ</div><div class="janBn"><b>উচ্চারণ:</b> মিনাল জিন্নাতি ওয়ান নাস</div><div class="janMean"><b>অর্থ:</b> জ্বিনের মধ্য থেকে অথবা মানুষের মধ্য থেকে।</div>
+<div class="janAr" lang="ar">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ قُلْ أَعُوذُ بِرَبِّ ٱلنَّاسِ</div><div class="janBn"><b>উচ্চারণ:</b> কুল আউজু বিরাব্বিন নাস</div><div class="janMean"><b>অর্থ:</b> বলুন, আমি আশ্রয় গ্রহণ করিতেছি মানুষের পালনকর্তার,</div>
+<div class="janAr" lang="ar">مَلِكِ ٱلنَّاسِ</div><div class="janBn"><b>উচ্চারণ:</b> মালিকিন নাস</div><div class="janMean"><b>অর্থ:</b> মানুষের অধিপতির,</div>
+<div class="janAr" lang="ar">إِلَٰهِ ٱلنَّاسِ</div><div class="janBn"><b>উচ্চারণ:</b> ইলাহিন নাস</div><div class="janMean"><b>অর্থ:</b> মানুষের মা’বুদের</div>
+<div class="janAr" lang="ar">مِن شَرِّ ٱلْوَسْوَاسِ ٱلْخَنَّاسِ</div><div class="janBn"><b>উচ্চারণ:</b> মিন শার্রিল ওয়াস ওয়াসিল খান্নাস</div><div class="janMean"><b>অর্থ:</b> তার অনিষ্ট থেকে, যে কুমন্ত্রণা দেয় ও আত্নগোপন করে,</div>
+<div class="janAr" lang="ar">ٱلَّذِى يُوَسْوِسُ فِى صُدُورِ ٱلنَّاسِ</div><div class="janBn"><b>উচ্চারণ:</b> আল লাজী ইয়ুওয়াস ওয়িসু ফী সুদূরিন নাস</div><div class="janMean"><b>অর্থ:</b> যে কুমন্ত্রণা দেয় মানুষের অন্তরে</div>
+<div class="janAr" lang="ar">مِنَ ٱلْجِنَّةِ وَٱلنَّاسِ</div><div class="janBn"><b>উচ্চারণ:</b> মিনাল জিন্নাতি ওয়ান নাস</div><div class="janMean"><b>অর্থ:</b> জ্বিনের মধ্য থেকে অথবা মানুষের মধ্য থেকে।</div>
 </div>
 <div class="janStep"><h4>আয়াতুল কুরসি (সূরা বাকারা, আয়াত ২৫৫) (1 আয়াত)</h4>
-<div class="janAr">ٱللَّهُ لَآ إِلَٰهَ إِلَّا هُوَ ٱلْحَىُّ ٱلْقَيُّومُ ۚ لَا تَأْخُذُهُۥ سِنَةٌۭ وَلَا نَوْمٌۭ ۚ لَّهُۥ مَا فِى ٱلسَّمَٰوَٰتِ وَمَا فِى ٱلْأَرْضِ ۗ مَن ذَا ٱلَّذِى يَشْفَعُ عِندَهُۥٓ إِلَّا بِإِذْنِهِۦ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَىْءٍۢ مِّنْ عِلْمِهِۦٓ إِلَّا بِمَا شَآءَ ۚ وَسِعَ كُرْسِيُّهُ ٱلسَّمَٰوَٰتِ وَٱلْأَرْضَ ۖ وَلَا يَـُٔودُهُۥ حِفْظُهُمَا ۚ وَهُوَ ٱلْعَلِىُّ ٱلْعَظِيمُ</div><div class="janBn"><b>উচ্চারণ:</b> আল্লাহু লা ইলাহা ইল্লা হুওয়াল হাইয়ুল কাইয়ূম; লা তাখুজুহূ সিনাতুনও ওয়া লা নাওম; লাহূ মা ফিস্সামাওয়াতি ওয়া মা ফিল আরদ; মান জাল লাজী ইয়াশফাউ ইনদাহূ ইল্লা বি-ইজনিহ; ইয়ালামু মা বাইনা আইদীহিম ওয়া মওও খালফাহুম ওয়া লা ইয়ুহীতূনা বিশাইইম মিন ইলমিহী ইল্লা বিমা শা; ওয়াসিআ কুরসিয়্য়ুহুস সামাওয়াতি ওয়াল আরদা ওয়া লা ইয়াউদুহো হিফজুহুমা; ওয়া হুওয়াল আলিয়্য়ুল আজীম</div><div class="janMean"><b>অর্থ:</b> আল্লাহ ছাড়া অন্য কোন উপাস্য নেই, তিনি জীবিত, সবকিছুর ধারক। তাঁকে তন্দ্রাও স্পর্শ করতে পারে না এবং নিদ্রাও নয়। আসমান ও যমীনে যা কিছু রয়েছে, সবই তাঁর। কে আছ এমন, যে সুপারিশ করবে তাঁর কাছে তাঁর অনুমতি ছাড়া? দৃষ্টির সামনে কিংবা পিছনে যা কিছু রয়েছে সে সবই তিনি জানেন। তাঁর জ্ঞানসীমা থেকে তারা কোন কিছুকেই পরিবেষ্টিত করতে পারে না, কিন্তু যতটুকু তিনি ইচ্ছা করেন। তাঁর সিংহাসন সমস্ত আসমান ও যমীনকে পরিবেষ্টিত করে আছে। আর সেগুলোকে ধারণ করা তাঁর পক্ষে কঠিন নয়। তিনিই সর্বোচ্চ এবং সর্বাপেক্ষা মহান।</div>
+<div class="janAr" lang="ar">ٱللَّهُ لَآ إِلَٰهَ إِلَّا هُوَ ٱلْحَىُّ ٱلْقَيُّومُ ۚ لَا تَأْخُذُهُۥ سِنَةٌۭ وَلَا نَوْمٌۭ ۚ لَّهُۥ مَا فِى ٱلسَّمَٰوَٰتِ وَمَا فِى ٱلْأَرْضِ ۗ مَن ذَا ٱلَّذِى يَشْفَعُ عِندَهُۥٓ إِلَّا بِإِذْنِهِۦ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَىْءٍۢ مِّنْ عِلْمِهِۦٓ إِلَّا بِمَا شَآءَ ۚ وَسِعَ كُرْسِيُّهُ ٱلسَّمَٰوَٰتِ وَٱلْأَرْضَ ۖ وَلَا يَـُٔودُهُۥ حِفْظُهُمَا ۚ وَهُوَ ٱلْعَلِىُّ ٱلْعَظِيمُ</div><div class="janBn"><b>উচ্চারণ:</b> আল্লাহু লা ইলাহা ইল্লা হুওয়াল হাইয়ুল কাইয়ূম; লা তাখুজুহূ সিনাতুনও ওয়া লা নাওম; লাহূ মা ফিস্সামাওয়াতি ওয়া মা ফিল আরদ; মান জাল লাজী ইয়াশফাউ ইনদাহূ ইল্লা বি-ইজনিহ; ইয়ালামু মা বাইনা আইদীহিম ওয়া মওও খালফাহুম ওয়া লা ইয়ুহীতূনা বিশাইইম মিন ইলমিহী ইল্লা বিমা শা; ওয়াসিআ কুরসিয়্য়ুহুস সামাওয়াতি ওয়াল আরদা ওয়া লা ইয়াউদুহো হিফজুহুমা; ওয়া হুওয়াল আলিয়্য়ুল আজীম</div><div class="janMean"><b>অর্থ:</b> আল্লাহ ছাড়া অন্য কোন উপাস্য নেই, তিনি জীবিত, সবকিছুর ধারক। তাঁকে তন্দ্রাও স্পর্শ করতে পারে না এবং নিদ্রাও নয়। আসমান ও যমীনে যা কিছু রয়েছে, সবই তাঁর। কে আছ এমন, যে সুপারিশ করবে তাঁর কাছে তাঁর অনুমতি ছাড়া? দৃষ্টির সামনে কিংবা পিছনে যা কিছু রয়েছে সে সবই তিনি জানেন। তাঁর জ্ঞানসীমা থেকে তারা কোন কিছুকেই পরিবেষ্টিত করতে পারে না, কিন্তু যতটুকু তিনি ইচ্ছা করেন। তাঁর সিংহাসন সমস্ত আসমান ও যমীনকে পরিবেষ্টিত করে আছে। আর সেগুলোকে ধারণ করা তাঁর পক্ষে কঠিন নয়। তিনিই সর্বোচ্চ এবং সর্বাপেক্ষা মহান।</div>
 </div>
 </div>
 <div id="namSteps" style="display:none">
@@ -539,16 +643,16 @@ body.focus-dolil .chip.on{background:#3a3f4d}
 </div>
 <div id="namDua" style="display:none">
 <p class="small">নামাজের ভিতরে যেসব দোয়া পড়তে হয় — সানা থেকে সালাম পর্যন্ত সব এক জায়গায়, আরবি, বাংলা উচ্চারণ ও অর্থসহ।</p>
-<div class="janStep"><h4>১. সানা (নামাজ শুরুর দোয়া)</h4><p class="small">তাকবিরে তাহরিমার পর হাত বেঁধে পড়তে হয়।</p><div class="janAr">سُبْحَانَكَ اللَّهُمَّ وَبِحَمْدِكَ، وَتَبَارَكَ اسْمُكَ، وَتَعَالَى جَدُّكَ، وَجَلَّ ثَنَاؤُكَ، وَلَا إِلَهَ غَيْرُكَ</div><div class="janBn"><b>উচ্চারণ:</b> সুবহানাকাল্লাহুম্মা ওয়া বিহামদিকা, ওয়া তাবারাকাসমুকা, ওয়া তাআলা জাদ্দুকা, ওয়া জাল্লা সানাউকা, ওয়া লা ইলাহা গাইরুকা</div><div class="janMean"><b>অর্থ:</b> হে আল্লাহ! আমি আপনার পবিত্রতা ও প্রশংসা বর্ণনা করছি। আপনার নাম বরকতময়, আপনার মর্যাদা সুউচ্চ, আপনার প্রশংসা মহান। আপনি ছাড়া কোনো উপাস্য নেই।</div><p class="srcNote">উৎস: সহীহ মুসলিম ৩৯৯; আবু দাউদ ৭৭৫; তিরমিজি ২৪২ (জাল্লা সানাউকা অংশটি প্রচলিত হানাফি পাঠে পড়া হয়)</p></div>
-<div class="janStep"><h4>২. রুকুর দোয়া</h4><p class="small">রুকুতে ঝুঁকে কমপক্ষে ৩ বার পড়তে হয়।</p><div class="janAr">سُبْحَانَ رَبِّيَ الْعَظِيمِ</div><div class="janBn"><b>উচ্চারণ:</b> সুবহানা রাব্বিয়াল আজীম</div><div class="janMean"><b>অর্থ:</b> আমার মহান রবের পবিত্রতা বর্ণনা করছি।</div><p class="srcNote">উৎস: সহীহ মুসলিম ৭৭২; আবু দাউদ ৮৭১</p></div>
-<div class="janStep"><h4>৩. কওমার দোয়া (রুকু থেকে উঠে)</h4><p class="small">রুকু থেকে সোজা হয়ে দাঁড়ানোর সময় ও দাঁড়িয়ে পড়তে হয়।</p><div class="janAr">سَمِعَ اللهُ لِمَنْ حَمِدَهُ ۞ رَبَّنَا لَكَ الْحَمْدُ</div><div class="janBn"><b>উচ্চারণ:</b> সামিআল্লাহু লিমান হামিদাহ। রাব্বানা লাকাল হামদ</div><div class="janMean"><b>অর্থ:</b> আল্লাহ তার কথা শুনেছেন, যে তার প্রশংসা করেছে। হে আমাদের রব! সব প্রশংসা আপনারই জন্য।</div><p class="srcNote">উৎস: সহীহ বুখারি ৭৮৯; সহীহ মুসলিম ৩৯২</p></div>
-<div class="janStep"><h4>৪. সিজদার দোয়া</h4><p class="small">সিজদায় গিয়ে কমপক্ষে ৩ বার পড়তে হয়।</p><div class="janAr">سُبْحَانَ رَبِّيَ الْأَعْلَى</div><div class="janBn"><b>উচ্চারণ:</b> সুবহানা রাব্বিয়াল আ‘লা</div><div class="janMean"><b>অর্থ:</b> আমার সর্বোচ্চ রবের পবিত্রতা বর্ণনা করছি।</div><p class="srcNote">উৎস: সহীহ মুসলিম ৭৭২; আবু দাউদ ৮৭১</p></div>
-<div class="janStep"><h4>৫. দুই সিজদার মাঝে বসার দোয়া</h4><p class="small">প্রথম সিজদা থেকে উঠে বসে পড়তে হয়।</p><div class="janAr">اللَّهُمَّ اغْفِرْ لِي، وَارْحَمْنِي، وَاهْدِنِي، وَعَافِنِي، وَارْزُقْنِي</div><div class="janBn"><b>উচ্চারণ:</b> আল্লাহুম্মাগফির লী, ওয়ারহামনী, ওয়াহদিনী, ওয়া আফিনী, ওয়ারযুকনী</div><div class="janMean"><b>অর্থ:</b> হে আল্লাহ! আমাকে ক্ষমা করুন, আমার প্রতি দয়া করুন, আমাকে হেদায়াত দিন, আমাকে সুস্থতা দিন এবং আমাকে রিজিক দিন।</div><p class="srcNote">উৎস: আবু দাউদ ৮৫০; তিরমিজি ২৮৪; ইবনে মাজাহ ৮৯৮</p></div>
-<div class="janStep"><h4>৬. আত্তাহিয়্যাতু (তাশাহহুদ)</h4><p class="small">২ রাকাত শেষে বসে এবং নামাজের শেষ বৈঠকে পড়তে হয়।</p><div class="janAr">التَّحِيَّاتُ لِلَّهِ وَالصَّلَوَاتُ وَالطَّيِّبَاتُ، السَّلَامُ عَلَيْكَ أَيُّهَا النَّبِيُّ وَرَحْمَةُ اللهِ وَبَرَكَاتُهُ، السَّلَامُ عَلَيْنَا وَعَلَى عِبَادِ اللهِ الصَّالِحِينَ، أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا اللهُ، وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ</div><div class="janBn"><b>উচ্চারণ:</b> আত্তাহিয়্যাতু লিল্লাহি ওয়াস-সালাওয়াতু ওয়াত-তাইয়্যিবাত। আসসালামু আলাইকা আইয়্যুহান নাবিয়্যু ওয়া রাহমাতুল্লাহি ওয়া বারাকাতুহ। আসসালামু আলাইনা ওয়া আলা ইবাদিল্লাহিস সালিহীন। আশহাদু আল লা ইলাহা ইল্লাল্লাহু, ওয়া আশহাদু আন্না মুহাম্মাদান আবদুহু ওয়া রাসূলুহ</div><div class="janMean"><b>অর্থ:</b> সব সম্মান, সব নামাজ ও সব পবিত্র বস্তু আল্লাহরই জন্য। হে নবী! আপনার প্রতি শান্তি, আল্লাহর রহমত ও বরকত বর্ষিত হোক। আমাদের প্রতি এবং আল্লাহর নেক বান্দাদের প্রতি শান্তি বর্ষিত হোক। আমি সাক্ষ্য দিচ্ছি, আল্লাহ ছাড়া কোনো উপাস্য নেই এবং মুহাম্মাদ (সা.) তার বান্দা ও রাসূল।</div><p class="srcNote">উৎস: সহীহ বুখারি ৮৩১; সহীহ মুসলিম ৪০২</p></div>
-<div class="janStep"><h4>৭. দরূদ শরীফ</h4><p class="small">শেষ বৈঠকে আত্তাহিয়্যাতুর পর পড়তে হয়।</p><div class="janAr">اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ، كَمَا صَلَّيْتَ عَلَى إِبْرَاهِيمَ وَعَلَى آلِ إِبْرَاهِيمَ، إِنَّكَ حَمِيدٌ مَجِيدٌ. اللَّهُمَّ بَارِكْ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ، كَمَا بَارَكْتَ عَلَى إِبْرَاهِيمَ وَعَلَى آلِ إِبْرَاهِيمَ، إِنَّكَ حَمِيدٌ مَجِيدٌ</div><div class="janBn"><b>উচ্চারণ:</b> আল্লাহুম্মা সাল্লি আলা মুহাম্মাদিন ওয়া আলা আলি মুহাম্মাদ, কামা সাল্লাইতা আলা ইবরাহীমা ওয়া আলা আলি ইবরাহীম, ইন্নাকা হামীদুম মাজীদ। আল্লাহুম্মা বারিক আলা মুহাম্মাদিন ওয়া আলা আলি মুহাম্মাদ, কামা বারাকতা আলা ইবরাহীমা ওয়া আলা আলি ইবরাহীম, ইন্নাকা হামীদুম মাজীদ</div><div class="janMean"><b>অর্থ:</b> হে আল্লাহ! মুহাম্মাদ (সা.) ও তার পরিবারের প্রতি রহমত বর্ষণ করুন, যেমন আপনি ইবরাহীম (আ.) ও তার পরিবারের প্রতি রহমত বর্ষণ করেছেন। নিশ্চয়ই আপনি প্রশংসিত, মহিমান্বিত। হে আল্লাহ! মুহাম্মাদ (সা.) ও তার পরিবারের প্রতি বরকত দান করুন, যেমন আপনি ইবরাহীম (আ.) ও তার পরিবারের প্রতি বরকত দান করেছেন। নিশ্চয়ই আপনি প্রশংসিত, মহিমান্বিত।</div><p class="srcNote">উৎস: সহীহ বুখারি ৩৩৭০; সহীহ মুসলিম ৪০৬</p></div>
-<div class="janStep"><h4>৮. দোয়া মাসুরা</h4><p class="small">দরূদ শরীফের পর, সালাম ফেরানোর আগে পড়তে হয়।</p><div class="janAr">اللَّهُمَّ إِنِّي ظَلَمْتُ نَفْسِي ظُلْمًا كَثِيرًا، وَلَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ، فَاغْفِرْ لِي مَغْفِرَةً مِنْ عِنْدِكَ، وَارْحَمْنِي، إِنَّكَ أَنْتَ الْغَفُورُ الرَّحِيمُ</div><div class="janBn"><b>উচ্চারণ:</b> আল্লাহুম্মা ইন্নী জালামতু নাফসী জুলমান কাসীরান, ওয়া লা ইয়াগফিরুজ-জুনূবা ইল্লা আনতা, ফাগফির লী মাগফিরাতাম মিন ইনদিকা, ওয়ারহামনী, ইন্নাকা আনতাল গাফূরুর রাহীম</div><div class="janMean"><b>অর্থ:</b> হে আল্লাহ! আমি নিজের ওপর অনেক জুলুম করেছি। আপনি ছাড়া গুনাহ ক্ষমা করার কেউ নেই। সুতরাং আপনার পক্ষ থেকে আমাকে ক্ষমা করুন এবং আমার প্রতি দয়া করুন। নিশ্চয়ই আপনি ক্ষমাশীল, দয়ালু।</div><p class="srcNote">উৎস: সহীহ বুখারি ৮৩৪; সহীহ মুসলিম ২৭০৫</p></div>
-<div class="janStep"><h4>৯. সালাম (নামাজ শেষে)</h4><p class="small">ডান দিকে ও বাম দিকে মুখ ফিরিয়ে বলতে হয়।</p><div class="janAr">السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللهِ</div><div class="janBn"><b>উচ্চারণ:</b> আসসালামু আলাইকুম ওয়া রাহমাতুল্লাহ</div><div class="janMean"><b>অর্থ:</b> আপনাদের প্রতি শান্তি ও আল্লাহর রহমত বর্ষিত হোক।</div><p class="srcNote">উৎস: সহীহ মুসলিম ৫৮২; আবু দাউদ ৯৯৬</p></div>
-<div class="janStep"><h4>১০. দোয়া কুনুত (বিতর নামাজে)</h4><p class="small">বিতরের তৃতীয় রাকাতে সূরা পড়ার পর তাকবির বলে হাত বেঁধে পড়তে হয়, তারপর রুকুতে যেতে হয়।</p><div class="janAr">اللَّهُمَّ إِنَّا نَسْتَعِينُكَ وَنَسْتَغْفِرُكَ وَنُؤْمِنُ بِكَ وَنَتَوَكَّلُ عَلَيْكَ وَنُثْنِي عَلَيْكَ الْخَيْرَ، وَنَشْكُرُكَ وَلَا نَكْفُرُكَ، وَنَخْلَعُ وَنَتْرُكُ مَنْ يَفْجُرُكَ. اللَّهُمَّ إِيَّاكَ نَعْبُدُ، وَلَكَ نُصَلِّي وَنَسْجُدُ، وَإِلَيْكَ نَسْعَى وَنَحْفِدُ، وَنَرْجُو رَحْمَتَكَ، وَنَخْشَى عَذَابَكَ، إِنَّ عَذَابَكَ بِالْكُفَّارِ مُلْحِقٌ</div><div class="janBn"><b>উচ্চারণ:</b> আল্লাহুম্মা ইন্না নাস্তাঈনুকা ওয়া নাস্তাগফিরুকা ওয়া নুমিনু বিকা ওয়া নাতাওয়াক্কালু আলাইকা ওয়া নুসনী আলাইকাল খাইরা, ওয়া নাশকুরুকা ওয়া লা নাকফুরুকা, ওয়া নাখলাউ ওয়া নাতরুকু মাইঁ ইয়াফজুরুক। আল্লাহুম্মা ইয়্যাকা নাবুদু, ওয়া লাকা নুসাল্লী ওয়া নাসজুদু, ওয়া ইলাইকা নাসআ ওয়া নাহফিদু, ওয়া নারজু রাহমাতাকা, ওয়া নাখশা আজাবাকা, ইন্না আজাবাকা বিল-কুফফারি মুলহিক</div><div class="janMean"><b>অর্থ:</b> হে আল্লাহ! আমরা আপনারই সাহায্য চাই, আপনারই কাছে ক্ষমা চাই, আপনার প্রতি ঈমান আনি, আপনার ওপরই ভরসা করি, আপনার উত্তম প্রশংসা করি। আমরা আপনার শুকরিয়া আদায় করি, আপনার অকৃতজ্ঞতা করি না। যে আপনার অবাধ্যতা করে, তাকে আমরা ত্যাগ করি ও তার থেকে আলাদা হয়ে যাই। হে আল্লাহ! আমরা আপনারই ইবাদত করি, আপনার জন্যই নামাজ পড়ি ও সিজদা করি, আপনার দিকেই দৌড়ে যাই ও তৎপর হই, আপনার রহমতের আশা করি এবং আপনার শাস্তিকে ভয় করি। নিশ্চয়ই আপনার শাস্তি কাফেরদের ওপর পতিত হবে।</div><p class="srcNote">উৎস: প্রচলিত হানাফি দোয়া কুনুত; বায়হাকি, সুনানুল কুবরা ৩১৪৩; আবু দাউদ, মারাসিল ৮৯</p></div>
+<div class="janStep"><h4>১. সানা (নামাজ শুরুর দোয়া)</h4><p class="small">তাকবিরে তাহরিমার পর হাত বেঁধে পড়তে হয়।</p><div class="janAr" lang="ar">سُبْحَانَكَ اللَّهُمَّ وَبِحَمْدِكَ، وَتَبَارَكَ اسْمُكَ، وَتَعَالَى جَدُّكَ، وَجَلَّ ثَنَاؤُكَ، وَلَا إِلَهَ غَيْرُكَ</div><div class="janBn"><b>উচ্চারণ:</b> সুবহানাকাল্লাহুম্মা ওয়া বিহামদিকা, ওয়া তাবারাকাসমুকা, ওয়া তাআলা জাদ্দুকা, ওয়া জাল্লা সানাউকা, ওয়া লা ইলাহা গাইরুকা</div><div class="janMean"><b>অর্থ:</b> হে আল্লাহ! আমি আপনার পবিত্রতা ও প্রশংসা বর্ণনা করছি। আপনার নাম বরকতময়, আপনার মর্যাদা সুউচ্চ, আপনার প্রশংসা মহান। আপনি ছাড়া কোনো উপাস্য নেই।</div><p class="srcNote">উৎস: সহীহ মুসলিম ৩৯৯; আবু দাউদ ৭৭৫; তিরমিজি ২৪২ (জাল্লা সানাউকা অংশটি প্রচলিত হানাফি পাঠে পড়া হয়)</p></div>
+<div class="janStep"><h4>২. রুকুর দোয়া</h4><p class="small">রুকুতে ঝুঁকে কমপক্ষে ৩ বার পড়তে হয়।</p><div class="janAr" lang="ar">سُبْحَانَ رَبِّيَ الْعَظِيمِ</div><div class="janBn"><b>উচ্চারণ:</b> সুবহানা রাব্বিয়াল আজীম</div><div class="janMean"><b>অর্থ:</b> আমার মহান রবের পবিত্রতা বর্ণনা করছি।</div><p class="srcNote">উৎস: সহীহ মুসলিম ৭৭২; আবু দাউদ ৮৭১</p></div>
+<div class="janStep"><h4>৩. কওমার দোয়া (রুকু থেকে উঠে)</h4><p class="small">রুকু থেকে সোজা হয়ে দাঁড়ানোর সময় ও দাঁড়িয়ে পড়তে হয়।</p><div class="janAr" lang="ar">سَمِعَ اللهُ لِمَنْ حَمِدَهُ ۞ رَبَّنَا لَكَ الْحَمْدُ</div><div class="janBn"><b>উচ্চারণ:</b> সামিআল্লাহু লিমান হামিদাহ। রাব্বানা লাকাল হামদ</div><div class="janMean"><b>অর্থ:</b> আল্লাহ তার কথা শুনেছেন, যে তার প্রশংসা করেছে। হে আমাদের রব! সব প্রশংসা আপনারই জন্য।</div><p class="srcNote">উৎস: সহীহ বুখারি ৭৮৯; সহীহ মুসলিম ৩৯২</p></div>
+<div class="janStep"><h4>৪. সিজদার দোয়া</h4><p class="small">সিজদায় গিয়ে কমপক্ষে ৩ বার পড়তে হয়।</p><div class="janAr" lang="ar">سُبْحَانَ رَبِّيَ الْأَعْلَى</div><div class="janBn"><b>উচ্চারণ:</b> সুবহানা রাব্বিয়াল আ‘লা</div><div class="janMean"><b>অর্থ:</b> আমার সর্বোচ্চ রবের পবিত্রতা বর্ণনা করছি।</div><p class="srcNote">উৎস: সহীহ মুসলিম ৭৭২; আবু দাউদ ৮৭১</p></div>
+<div class="janStep"><h4>৫. দুই সিজদার মাঝে বসার দোয়া</h4><p class="small">প্রথম সিজদা থেকে উঠে বসে পড়তে হয়।</p><div class="janAr" lang="ar">اللَّهُمَّ اغْفِرْ لِي، وَارْحَمْنِي، وَاهْدِنِي، وَعَافِنِي، وَارْزُقْنِي</div><div class="janBn"><b>উচ্চারণ:</b> আল্লাহুম্মাগফির লী, ওয়ারহামনী, ওয়াহদিনী, ওয়া আফিনী, ওয়ারযুকনী</div><div class="janMean"><b>অর্থ:</b> হে আল্লাহ! আমাকে ক্ষমা করুন, আমার প্রতি দয়া করুন, আমাকে হেদায়াত দিন, আমাকে সুস্থতা দিন এবং আমাকে রিজিক দিন।</div><p class="srcNote">উৎস: আবু দাউদ ৮৫০; তিরমিজি ২৮৪; ইবনে মাজাহ ৮৯৮</p></div>
+<div class="janStep"><h4>৬. আত্তাহিয়্যাতু (তাশাহহুদ)</h4><p class="small">২ রাকাত শেষে বসে এবং নামাজের শেষ বৈঠকে পড়তে হয়।</p><div class="janAr" lang="ar">التَّحِيَّاتُ لِلَّهِ وَالصَّلَوَاتُ وَالطَّيِّبَاتُ، السَّلَامُ عَلَيْكَ أَيُّهَا النَّبِيُّ وَرَحْمَةُ اللهِ وَبَرَكَاتُهُ، السَّلَامُ عَلَيْنَا وَعَلَى عِبَادِ اللهِ الصَّالِحِينَ، أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا اللهُ، وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ</div><div class="janBn"><b>উচ্চারণ:</b> আত্তাহিয়্যাতু লিল্লাহি ওয়াস-সালাওয়াতু ওয়াত-তাইয়্যিবাত। আসসালামু আলাইকা আইয়্যুহান নাবিয়্যু ওয়া রাহমাতুল্লাহি ওয়া বারাকাতুহ। আসসালামু আলাইনা ওয়া আলা ইবাদিল্লাহিস সালিহীন। আশহাদু আল লা ইলাহা ইল্লাল্লাহু, ওয়া আশহাদু আন্না মুহাম্মাদান আবদুহু ওয়া রাসূলুহ</div><div class="janMean"><b>অর্থ:</b> সব সম্মান, সব নামাজ ও সব পবিত্র বস্তু আল্লাহরই জন্য। হে নবী! আপনার প্রতি শান্তি, আল্লাহর রহমত ও বরকত বর্ষিত হোক। আমাদের প্রতি এবং আল্লাহর নেক বান্দাদের প্রতি শান্তি বর্ষিত হোক। আমি সাক্ষ্য দিচ্ছি, আল্লাহ ছাড়া কোনো উপাস্য নেই এবং মুহাম্মাদ (সা.) তার বান্দা ও রাসূল।</div><p class="srcNote">উৎস: সহীহ বুখারি ৮৩১; সহীহ মুসলিম ৪০২</p></div>
+<div class="janStep"><h4>৭. দরূদ শরীফ</h4><p class="small">শেষ বৈঠকে আত্তাহিয়্যাতুর পর পড়তে হয়।</p><div class="janAr" lang="ar">اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ، كَمَا صَلَّيْتَ عَلَى إِبْرَاهِيمَ وَعَلَى آلِ إِبْرَاهِيمَ، إِنَّكَ حَمِيدٌ مَجِيدٌ. اللَّهُمَّ بَارِكْ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ، كَمَا بَارَكْتَ عَلَى إِبْرَاهِيمَ وَعَلَى آلِ إِبْرَاهِيمَ، إِنَّكَ حَمِيدٌ مَجِيدٌ</div><div class="janBn"><b>উচ্চারণ:</b> আল্লাহুম্মা সাল্লি আলা মুহাম্মাদিন ওয়া আলা আলি মুহাম্মাদ, কামা সাল্লাইতা আলা ইবরাহীমা ওয়া আলা আলি ইবরাহীম, ইন্নাকা হামীদুম মাজীদ। আল্লাহুম্মা বারিক আলা মুহাম্মাদিন ওয়া আলা আলি মুহাম্মাদ, কামা বারাকতা আলা ইবরাহীমা ওয়া আলা আলি ইবরাহীম, ইন্নাকা হামীদুম মাজীদ</div><div class="janMean"><b>অর্থ:</b> হে আল্লাহ! মুহাম্মাদ (সা.) ও তার পরিবারের প্রতি রহমত বর্ষণ করুন, যেমন আপনি ইবরাহীম (আ.) ও তার পরিবারের প্রতি রহমত বর্ষণ করেছেন। নিশ্চয়ই আপনি প্রশংসিত, মহিমান্বিত। হে আল্লাহ! মুহাম্মাদ (সা.) ও তার পরিবারের প্রতি বরকত দান করুন, যেমন আপনি ইবরাহীম (আ.) ও তার পরিবারের প্রতি বরকত দান করেছেন। নিশ্চয়ই আপনি প্রশংসিত, মহিমান্বিত।</div><p class="srcNote">উৎস: সহীহ বুখারি ৩৩৭০; সহীহ মুসলিম ৪০৬</p></div>
+<div class="janStep"><h4>৮. দোয়া মাসুরা</h4><p class="small">দরূদ শরীফের পর, সালাম ফেরানোর আগে পড়তে হয়।</p><div class="janAr" lang="ar">اللَّهُمَّ إِنِّي ظَلَمْتُ نَفْسِي ظُلْمًا كَثِيرًا، وَلَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ، فَاغْفِرْ لِي مَغْفِرَةً مِنْ عِنْدِكَ، وَارْحَمْنِي، إِنَّكَ أَنْتَ الْغَفُورُ الرَّحِيمُ</div><div class="janBn"><b>উচ্চারণ:</b> আল্লাহুম্মা ইন্নী জালামতু নাফসী জুলমান কাসীরান, ওয়া লা ইয়াগফিরুজ-জুনূবা ইল্লা আনতা, ফাগফির লী মাগফিরাতাম মিন ইনদিকা, ওয়ারহামনী, ইন্নাকা আনতাল গাফূরুর রাহীম</div><div class="janMean"><b>অর্থ:</b> হে আল্লাহ! আমি নিজের ওপর অনেক জুলুম করেছি। আপনি ছাড়া গুনাহ ক্ষমা করার কেউ নেই। সুতরাং আপনার পক্ষ থেকে আমাকে ক্ষমা করুন এবং আমার প্রতি দয়া করুন। নিশ্চয়ই আপনি ক্ষমাশীল, দয়ালু।</div><p class="srcNote">উৎস: সহীহ বুখারি ৮৩৪; সহীহ মুসলিম ২৭০৫</p></div>
+<div class="janStep"><h4>৯. সালাম (নামাজ শেষে)</h4><p class="small">ডান দিকে ও বাম দিকে মুখ ফিরিয়ে বলতে হয়।</p><div class="janAr" lang="ar">السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللهِ</div><div class="janBn"><b>উচ্চারণ:</b> আসসালামু আলাইকুম ওয়া রাহমাতুল্লাহ</div><div class="janMean"><b>অর্থ:</b> আপনাদের প্রতি শান্তি ও আল্লাহর রহমত বর্ষিত হোক।</div><p class="srcNote">উৎস: সহীহ মুসলিম ৫৮২; আবু দাউদ ৯৯৬</p></div>
+<div class="janStep"><h4>১০. দোয়া কুনুত (বিতর নামাজে)</h4><p class="small">বিতরের তৃতীয় রাকাতে সূরা পড়ার পর তাকবির বলে হাত বেঁধে পড়তে হয়, তারপর রুকুতে যেতে হয়।</p><div class="janAr" lang="ar">اللَّهُمَّ إِنَّا نَسْتَعِينُكَ وَنَسْتَغْفِرُكَ وَنُؤْمِنُ بِكَ وَنَتَوَكَّلُ عَلَيْكَ وَنُثْنِي عَلَيْكَ الْخَيْرَ، وَنَشْكُرُكَ وَلَا نَكْفُرُكَ، وَنَخْلَعُ وَنَتْرُكُ مَنْ يَفْجُرُكَ. اللَّهُمَّ إِيَّاكَ نَعْبُدُ، وَلَكَ نُصَلِّي وَنَسْجُدُ، وَإِلَيْكَ نَسْعَى وَنَحْفِدُ، وَنَرْجُو رَحْمَتَكَ، وَنَخْشَى عَذَابَكَ، إِنَّ عَذَابَكَ بِالْكُفَّارِ مُلْحِقٌ</div><div class="janBn"><b>উচ্চারণ:</b> আল্লাহুম্মা ইন্না নাস্তাঈনুকা ওয়া নাস্তাগফিরুকা ওয়া নুমিনু বিকা ওয়া নাতাওয়াক্কালু আলাইকা ওয়া নুসনী আলাইকাল খাইরা, ওয়া নাশকুরুকা ওয়া লা নাকফুরুকা, ওয়া নাখলাউ ওয়া নাতরুকু মাইঁ ইয়াফজুরুক। আল্লাহুম্মা ইয়্যাকা নাবুদু, ওয়া লাকা নুসাল্লী ওয়া নাসজুদু, ওয়া ইলাইকা নাসআ ওয়া নাহফিদু, ওয়া নারজু রাহমাতাকা, ওয়া নাখশা আজাবাকা, ইন্না আজাবাকা বিল-কুফফারি মুলহিক</div><div class="janMean"><b>অর্থ:</b> হে আল্লাহ! আমরা আপনারই সাহায্য চাই, আপনারই কাছে ক্ষমা চাই, আপনার প্রতি ঈমান আনি, আপনার ওপরই ভরসা করি, আপনার উত্তম প্রশংসা করি। আমরা আপনার শুকরিয়া আদায় করি, আপনার অকৃতজ্ঞতা করি না। যে আপনার অবাধ্যতা করে, তাকে আমরা ত্যাগ করি ও তার থেকে আলাদা হয়ে যাই। হে আল্লাহ! আমরা আপনারই ইবাদত করি, আপনার জন্যই নামাজ পড়ি ও সিজদা করি, আপনার দিকেই দৌড়ে যাই ও তৎপর হই, আপনার রহমতের আশা করি এবং আপনার শাস্তিকে ভয় করি। নিশ্চয়ই আপনার শাস্তি কাফেরদের ওপর পতিত হবে।</div><p class="srcNote">উৎস: প্রচলিত হানাফি দোয়া কুনুত; বায়হাকি, সুনানুল কুবরা ৩১৪৩; আবু দাউদ, মারাসিল ৮৯</p></div>
 </div>
 <p class="srcNote">সূরার আরবি, উচ্চারণ ও বাংলা অর্থ অ্যাপের কোরআন ডেটা থেকে নেওয়া (AlQuran Cloud — আরবি quran-uthmani, বাংলা অর্থ মুহিউদ্দীন খান, উচ্চারণ বাংলা হরফে রূপান্তরিত)। নামাজের দোয়ার উৎস প্রতিটার নিচে দেওয়া আছে (সহীহ বুখারি, সহীহ মুসলিম, আবু দাউদ, তিরমিজি ইত্যাদি)। রাকাতের হিসাব প্রচলিত হানাফি নামাজ-শিক্ষা অনুযায়ী; মাযহাবভেদে কিছু পার্থক্য আছে — নিজের মসজিদের ইমামের অনুসরণ করো।</p></div>
 <div class="card"><h3>🤲 দোয়া — প্রতিদিনের দোয়া</h3>
@@ -566,17 +670,19 @@ body.focus-dolil .chip.on{background:#3a3f4d}
 <div id="duaList"></div>
 <p class="srcNote">উৎস: হিসনুল মুসলিম (দোয়ার বই) ও সহীহ বুখারি-মুসলিমসহ হাদিসের বই, প্রতিটা দোয়ার নিচে উৎস দেওয়া আছে। কোনো দোয়া বানানো হয়নি। বাংলা উচ্চারণ পড়ার সুবিধার জন্য — আসল আরবি শুনে শেখাই সবচেয়ে ভালো।</p></div>
 <div class="card"><h3>🕌 <span data-t="prayer"></span> — উল্লাপাড়া, সিরাজগঞ্জ</h3>
-<div class="nextBox"><div class="small">পরের নামাজ</div><div class="big" id="nextPrayer">—</div><div id="prayerCount" style="font-weight:700"></div></div>
-<div id="prayerTbl" class="prayGrid"></div>
+<div class="islHero"><div class="lab">আসসালামু আলাইকুম 🌙 · উল্লাপাড়া, সিরাজগঞ্জ</div><div class="lab" style="margin-top:10px">পরবর্তী আজান</div><div class="waqt" id="nextPrayer">—</div><div class="count" id="nextCountdown">--:--:--</div><div class="units"><span>ঘণ্টা</span><span>মিনিট</span><span>সেকেন্ড</span></div><button class="azanPlay" onclick="speak('আসসালামু আলাইকুম। পরের নামাজের সময় দেখো।')"><i>▶</i> আজান শুনুন</button><div id="prayerCount" style="font-weight:700;margin-top:10px"></div></div>
+<div style="font-weight:900;color:#0b4f35;margin-top:6px">আজকের ওয়াক্ত</div><div id="prayerTbl" class="waqtList"></div>
 <label class="small">সময় আগ-পিছ (মিনিট)</label><input id="pAdj" type="number" value="0" onchange="renderPrayer()">
 <label class="row small"><input type="checkbox" id="azanOn" style="width:auto"> আজান চালু (অ্যাপ খোলা থাকলে)</label>
 <p class="small" id="eidInfo"></p><p class="srcNote">সময় আনুমানিক — নিজের মসজিদের সময়ের সঙ্গে মিলিয়ে আগ-পিছ করে নাও।</p></div>
-<div class="card"><h3>✅ <span data-t="tracker"></span></h3><div id="tracker"></div><p id="trackPct" style="font-weight:700"></p></div>
+<div class="card"><h3>✅ নামাজ ট্র্যাকার</h3><div id="trackerHero"></div><div id="weekCal"></div><div style="font-weight:900;color:#0b4f35">আজকের নামাজ</div><div id="tracker"></div><p id="trackPct" style="font-weight:700"></p></div>
 <div class="card"><h3>📿 তাসবিহ</h3>
 <select id="tasWord" onchange="tasReset()"><option>সুবহানাল্লাহ</option><option>আলহামদুলিল্লাহ</option><option>আল্লাহু আকবার</option><option>লা ইলাহা ইল্লাল্লাহ</option><option>আস্তাগফিরুল্লাহ</option><option>দরূদ শরীফ</option></select>
 <div class="tasCircle" onclick="tasbih(1)"><div class="n" id="tasbihN">০</div><div class="w" id="tasWordShow">সুবহানাল্লাহ</div><div class="small">চাপ দাও</div></div>
 <div class="row" style="justify-content:center"><button class="ghost" onclick="tasReset()">রিসেট</button><span class="small" id="tasTarget"></span></div></div>
-<div class="card"><h3>🌙 রমজান</h3><p id="ramadanShow" style="font-weight:700"></p>
+<div class="card"><h3>🌙 রমজান ও ঈদ</h3><div class="ramHero"><div class="ttl">রমজান ও ঈদ</div><div class="sub2">রমজান মোবারক 🌙</div><div style="margin-top:10px;font-size:13px">ঈদুল ফিতর আসতে বাকি (আনুমানিক)</div><div class="cdGrid"><div><b id="cdD">-</b><span>দিন</span></div><div><b id="cdH">-</b><span>ঘণ্টা</span></div><div><b id="cdM">-</b><span>মিনিট</span></div><div><b id="cdS">-</b><span>সেকেন্ড</span></div></div></div>
+<div class="ramTiles"><div><i>🌙</i>সেহরি ও ইফতার</div><div><i>🤲</i>দোয়া ও আমল</div><div><i>🎁</i>ঈদ কাউন্টডাউন</div><div><i>💛</i>যাকাত ও সদকা</div></div>
+<p id="ramadanShow" style="font-weight:700"></p>
 <label class="small">সেহরি শেষ</label><input id="sehri" type="time" value="05:10"><label class="small">ইফতার</label><input id="iftar" type="time" value="17:45"><button class="act" onclick="saveRamadan()" data-t="save"></button></div>
 </section>
 
@@ -604,7 +710,9 @@ body.focus-dolil .chip.on{background:#3a3f4d}
 <div class="card"><h3>🖼️ ছবির ওপর আঁকো — নকশা/ম্যাপের ছবি থেকে মাপ</h3>
 <p class="small">নকশা বা ম্যাপের ছবি দাও, তারপর ছবির ওপর জমির প্রতিটা কোণায় চাপ দিয়ে পয়েন্ট বসাও (কমপক্ষে ৩টা)। শেষে জানা একটা বাহুর আসল দৈর্ঘ্য ফুটে বসালেই ক্ষেত্রফল হিসাব হবে। ছবিটা ওপর থেকে তোলা/নকশা হলে হিসাব ঠিক হবে, বাঁকা ছবিতে ভুল হতে পারে।</p>
 <input type="file" id="photoFile" accept="image/*">
-<div id="photoWrap" onclick="photoTap(event)"><img id="photoImg" alt="নকশার ছবি"><svg id="photoSvg" preserveAspectRatio="none"></svg><div id="photoPins"></div></div>
+<div id="photoWrap"><div id="photoStage"><img id="photoImg" alt="নকশার ছবি"><svg id="photoSvg" preserveAspectRatio="none"></svg><div id="photoPins"></div></div></div>
+<div class="photoZoomBtns"><button class="ghost" onclick="photoZoomBtn(1.4)">➕ জুম বড়</button><button class="ghost" onclick="photoZoomBtn(0.7)">➖ জুম ছোট</button><button class="ghost" onclick="photoZoomReset()">⟲ আগের মতো</button></div>
+<p class="small">দুই আঙুলে ছবি বড়-ছোট করা যায়, জুম হলে টেনে সরানো যায়। কোণায় একবার চাপ দিলে পয়েন্ট বসবে।</p>
 <div class="row"><button class="ghost" onclick="photoUndo()">↩ শেষটা বাদ</button><button class="ghost" onclick="photoClear()">মুছো</button></div>
 <label class="small">জানা বাহু কোনটা</label>
 <select id="photoSide" onchange="photoCalc()"><option value="0">১ নম্বর পয়েন্ট → ২ নম্বর পয়েন্ট</option></select>
@@ -665,7 +773,7 @@ body.focus-dolil .chip.on{background:#3a3f4d}
 <div class="card"><h3>🗣️ <span data-t="voices"></span></h3><div id="voiceList"></div></div>
 <div class="card"><h3>🔑 API</h3><input id="gemKey" type="password" autocomplete="off" placeholder="Gemini API key (নিজের, অ্যাপেই থাকবে)"><input id="tgId" type="password" autocomplete="off" placeholder="Telegram api_id"><input id="tgHash" type="password" autocomplete="off" placeholder="Telegram api_hash">
 <button class="act" onclick="saveKeys()" data-t="save"></button><p class="small">key কখনো চ্যাটে দিও না, শুধু অ্যাপে বসাও।</p><p class="small">🤖 <b>আসল AI উত্তর পেতে ফ্রি Gemini key:</b><br>১. ব্রাউজারে <b>aistudio.google.com/apikey</b> খোলো<br>২. Google অ্যাকাউন্টে লগইন করো<br>৩. <b>Create API key</b> চাপ দাও<br>৪. keyটা কপি করে ওপরের ঘরে বসিয়ে সেভ করো<br>key ছাড়াও অফলাইন উত্তর চলবে।</p><button class="ghost" onclick="window.open('https://aistudio.google.com/apikey','_blank')">🔑 ফ্রি Gemini key নাও</button></div>
-<div class="card"><h3>ℹ️ My AI World v4.0</h3><button class="act" onclick="window.open('https://github.com/monnaf42mm/my-ai-world-apk/releases','_blank')" data-t="update"></button></div>
+<div class="card"><h3>ℹ️ My AI World v4.2</h3><button class="act" onclick="window.open('https://github.com/monnaf42mm/my-ai-world-apk/releases','_blank')" data-t="update"></button></div>
 </section>
 </main>
 <div id="galModal"><div class="row" style="justify-content:space-between"><b id="galModalTitle" style="word-break:break-all"></b><button class="ghost" onclick="closeGalModal()">✖ বন্ধ</button></div><div id="galModalBody" style="display:flex;flex-direction:column;flex:1"></div><p class="small" id="galModalStatus"></p><div class="row"><button class="act" id="galModalDl">⬇️ ডাউনলোড</button></div></div>
@@ -691,7 +799,7 @@ let tgChecked=false;
 let focusPref=store.get('focusMode',true);
 function setFocusPref(v){focusPref=!!v;store.set('focusMode',focusPref);applyFocus(cur);toast(focusPref?'🕌 কোরআন-হাদিস-দলিলে থিম বন্ধ থাকবে':'✨ সব পেজে থিম চলবে');}
 function applyFocus(s){const on=focusPref&&(s=='islamic'||s=='dolil');document.body.classList.toggle('focus',on);document.body.classList.toggle('focus-dolil',on&&s=='dolil');const c=$('focusMode');if(c)c.checked=focusPref;if(on){const fx=$('fx');if(fx)fx.innerHTML='';}else if(s=='home'){try{setFx();}catch(e){}}}
-function show(s){cur=s;applyFocus(s);document.body.classList.toggle('offHome',s!=='home');if((s=='upload'||s=='folders')&&!tgChecked){tgChecked=true;try{tgRefreshStatus(true);}catch(e){}}document.querySelectorAll('.screen').forEach(e=>e.classList.remove('on'));$('s-'+s).classList.add('on');renderNav();window.scrollTo(0,0);if(s=='folders')tgAllUploads(false);if(s=='islamic'){renderPrayer();loadQuran();renderHadithBooks();renderDuas();}if(s=='dolil'){gpsInitMap();}if(char3dCtl)char3dCtl.setRunning(s=='home'&&char3dReady);if(s=='home')ensureChar3D();}
+function show(s){cur=s;applyFocus(s);document.body.classList.toggle('offHome',s!=='home');if((s=='upload'||s=='folders')&&!tgChecked){tgChecked=true;try{tgRefreshStatus(true);}catch(e){}}document.querySelectorAll('.screen').forEach(e=>e.classList.remove('on'));$('s-'+s).classList.add('on');renderNav();window.scrollTo(0,0);if(s=='folders')tgAllUploads(false);if(s=='islamic'){renderPrayer();loadQuran();renderHadithBooks();renderDuas();}if(s=='dolil'){closeSub('dolil');}if(s=='islamic'){closeSub('islamic');}if(char3dCtl)char3dCtl.setRunning(s=='home'&&char3dReady);if(s=='home')ensureChar3D();}
 function charTap(){if(char3dCtl)charWave();else voiceTalk();}
 function renderHome(){const g=[['folders','📁'],['upload','⬆️'],['video','🎬','myVideo'],['downloads','⬇️']];
 $('homeGrid').innerHTML=g.map(x=>`<button class="gbtn" onclick="show('${x[0]}')"><span>${x[1]}</span>${t(x[2]||x[0])}</button>`).join('');}
@@ -929,20 +1037,33 @@ function adjTime(hm,adj){let[h,m]=hm.split(':').map(Number);let tot=h*60+m+adj;t
 function nextPray(adj){const now=new Date();const cur=now.getHours()*60+now.getMinutes();
 for(const p of PRAY){const[h,m]=adjTime(p[1],adj).split(':').map(Number);if(h*60+m>cur)return{p,mins:h*60+m-cur};}
 const[h,m]=adjTime(PRAY[0][1],adj).split(':').map(Number);return{p:PRAY[0],mins:h*60+m+1440-cur};}
-function renderPrayer(){const adj=+$('pAdj').value||0;const nx=nextPray(adj);
-$('prayerTbl').innerHTML=PRAY.map(p=>`<div class="prayItem${p[0]==nx.p[0]?' next':''}"><div class="pi">${p[2]}</div><b>${p[0]}</b><span>${fmt12(adjTime(p[1],adj))}</span></div>`).join('');
-$('nextPrayer').textContent=nx.p[2]+' '+nx.p[0]+' — '+fmt12(adjTime(nx.p[1],adj));
-$('prayerCount').textContent='আরো '+bnNum(Math.floor(nx.mins/60))+' ঘণ্টা '+bnNum(nx.mins%60)+' মিনিট বাকি';
+const PRAY_EN=['Fajr','Dhuhr','Asr','Maghrib','Isha'];
+function prayerTarget(){const adj=+$('pAdj').value||0;const nx=nextPray(adj);const[h,m]=adjTime(nx.p[1],adj).split(':').map(Number);const t=new Date();t.setHours(h,m,0,0);if(t<=new Date())t.setDate(t.getDate()+1);return{nx,adj,t};}
+function renderPrayer(){const{nx,adj}=prayerTarget();const today=store.get('track_'+new Date().toISOString().slice(0,10),{});
+const nowMin=new Date().getHours()*60+new Date().getMinutes();
+$('prayerTbl').innerHTML=PRAY.map((p,i)=>{const[h,m]=adjTime(p[1],adj).split(':').map(Number);const done=today[i]=='p'||(h*60+m<=nowMin&&p[0]!=nx.p[0]);
+return `<div class="waqtRow${p[0]==nx.p[0]?' next':''}${done?' done':''}"><span class="wi">${p[2]}</span><span><b>${p[0]}</b><small>${PRAY_EN[i]}</small></span>${p[0]==nx.p[0]?'<span class="nextTag">পরবর্তী</span>':''}<span class="wt">${fmt12(adjTime(p[1],adj))}</span><span class="chk">${done?'✓':''}</span></div>`;}).join('');
+$('nextPrayer').textContent=nx.p[0]+' '+nx.p[2];
+$('prayerCount').textContent='আরো '+bnNum(Math.floor(nx.mins/60))+' ঘণ্টা '+bnNum(nx.mins%60)+' মিনিট বাকি · '+fmt12(adjTime(nx.p[1],adj));
 const now=new Date();const eid=new Date(now.getFullYear(),2,20);let diff=Math.ceil((eid-now)/864e5);if(diff<0)diff+=354;
-$('eidInfo').textContent='🌙 ঈদুল ফিতর আনুমানিক আরো '+bnNum(diff)+' দিন (চাঁদ দেখার ওপর নির্ভরশীল)';const ec=$('eidCount2');if(ec)ec.textContent=$('eidInfo').textContent;}
-setInterval(()=>{if(cur=='islamic')renderPrayer();},30000);
+$('eidInfo').textContent='🌙 ঈদুল ফিতর আনুমানিক আরো '+bnNum(diff)+' দিন (চাঁদ দেখার ওপর নির্ভরশীল)';const ec=$('eidCount2');if(ec)ec.textContent=$('eidInfo').textContent;updateCountdown();}
+function updateCountdown(){const el=$('nextCountdown');if(!el)return;const{t}=prayerTarget();let sec=Math.max(0,Math.floor((t-new Date())/1000));
+const pad=n=>bnNum(String(n).padStart(2,'0'));el.textContent=pad(Math.floor(sec/3600))+' : '+pad(Math.floor(sec%3600/60))+' : '+pad(sec%60);
+const now=new Date();let eid=new Date(now.getFullYear(),2,20);if(eid<=now)eid=new Date(now.getFullYear()+1,2,20);
+let s2=Math.max(0,Math.floor((eid-now)/1000));const set=(id,v)=>{const e=$(id);if(e)e.textContent=bnNum(v);};
+set('cdD',Math.floor(s2/86400));set('cdH',Math.floor(s2%86400/3600));set('cdM',Math.floor(s2%3600/60));set('cdS',s2%60);}
+setInterval(()=>{if(cur=='islamic'){updateCountdown();if(new Date().getSeconds()==0)renderPrayer();}},1000);
 function renderTracker(){const key='track_'+new Date().toISOString().slice(0,10);const tr=store.get(key,{});
 $('tracker').innerHTML=PRAY.map((p,i)=>`<div class="trackRow"><b>${p[2]} ${p[0]}</b>
 <button class="tbtn${tr[i]=='p'?' on':''}" onclick="markP(${i},'p')">পড়েছি</button>
 <button class="tbtn bad${tr[i]=='m'?' on':''}" onclick="markP(${i},'m')">বাদ</button>
 <button class="tbtn jam${tr[i+'j']?' on':''}" onclick="markP('${i}j',${tr[i+'j']?'false':'true'})">জামাত</button></div>`).join('');
 let all=0,done=0;for(let d=1;d<=new Date().getDate();d++){const k='track_'+new Date().toISOString().slice(0,8)+String(d).padStart(2,'0');const v=store.get(k,{});PRAY.forEach((p,i)=>{if(v[i]){all++;if(v[i]=='p')done++;}});}
-$('trackPct').textContent=all?`এই মাসে: ${bnNum(done)}/${bnNum(all)} ওয়াক্ত (${bnNum(Math.round(done/all*100))}%)`:'আজ থেকে হিসাব শুরু করো';}
+$('trackPct').textContent=all?`এই মাসে: ${bnNum(done)}/${bnNum(all)} ওয়াক্ত (${bnNum(Math.round(done/all*100))}%)`:'আজ থেকে হিসাব শুরু করো';
+let wAll=0,wDone=0;const days=[];for(let k=6;k>=0;k--){const d=new Date();d.setDate(d.getDate()-k);const v=store.get('track_'+d.toISOString().slice(0,10),{});let dd=0;PRAY.forEach((p,i)=>{if(v[i]){wAll++;if(v[i]=='p'){wDone++;dd++;}}});days.push({d,dd});}
+const pct=wAll?Math.round(wDone/wAll*100):0;const circ=2*Math.PI*44;
+const hero=$('trackerHero');if(hero)hero.innerHTML=`<div class="trackHero"><div><div style="font-size:13px;opacity:.92">এই সপ্তাহের অগ্রগতি</div><div class="pct">${bnNum(pct)}%</div><div style="font-size:13px">${bnNum(wDone)} / ${bnNum(wAll)} ওয়াক্ত সম্পন্ন</div></div><div class="ringWrap2"><svg width="104" height="104"><circle cx="52" cy="52" r="44" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="9"/><circle cx="52" cy="52" r="44" fill="none" stroke="#f5d67b" stroke-width="9" stroke-linecap="round" stroke-dasharray="${circ}" stroke-dashoffset="${circ*(1-pct/100)}"/></svg><div class="mosq">🕌</div></div></div>`;
+const wc=$('weekCal');if(wc)wc.innerHTML='<div class="weekCal">'+days.map(x=>`<div class="${x.dd>=5?'ok':''}${x.d.toDateString()==new Date().toDateString()?' today':''}">${'রবি সোম মঙ্গল বুধ বৃহস্পতি শুক্র শনি'.split(' ')[x.d.getDay()]}<b>${bnNum(x.d.getDate())}</b>${x.dd>=5?'✓':bnNum(x.dd)+'/৫'}</div>`).join('')+'</div>';}
 function markP(i,v){const key='track_'+new Date().toISOString().slice(0,10);const tr=store.get(key,{});if(tr[i]===v)delete tr[i];else tr[i]=v;store.set(key,tr);renderTracker();}
 /* quran */
 let QURAN=null,quranLoading=false,arFs=store.get('arFs',27),curSurah=0,surahPage=1;const AYAH_PER=10;
@@ -950,9 +1071,11 @@ function setArFs(d){arFs=Math.min(40,Math.max(20,arFs+d));store.set('arFs',arFs)
 async function loadQuran(){if(QURAN||quranLoading)return;quranLoading=true;$('surahList').innerHTML='<p class="small">📖 কোরআন লোড হচ্ছে…</p>';
 try{const r=await fetch('quran.json');QURAN=await r.json();renderSurahList();}
 catch(e){$('surahList').innerHTML='<p class="small">কোরআন লোড হয়নি — অ্যাপ আপডেট করে আবার চেষ্টা করো।</p>';}quranLoading=false;}
-function renderSurahList(){if(!QURAN)return;const q=($('quranSearch').value||'').trim().toLowerCase();
+const cleanAr=t=>String(t||'').replace(/[\u06D6-\u06DC\u06DF-\u06E8\u06EA-\u06ED]/g,'');
+function loadArFonts(){try{document.fonts.load('24px "Noto Naskh Arabic"');document.fonts.load('24px "Amiri Quran"');}catch(e){}}
+function renderSurahList(){loadArFonts();if(!QURAN)return;const q=($('quranSearch').value||'').trim().toLowerCase();
 const list=QURAN.surahs.filter(x=>!q||x.bn.includes(q)||x.en.toLowerCase().includes(q)||String(x.n)==q||bnNum(x.n)==q);
-$('surahList').innerHTML=list.length?list.map(x=>`<button class="surahItem" onclick="openSurah(${x.n})"><span class="num">${bnNum(x.n)}</span><span><b>সূরা ${x.bn}</b><small>${x.rev} · ${bnNum(x.ayahs.length)} আয়াত</small></span><span class="arName">${x.ar}</span></button>`).join(''):'<p class="small">এই নামে সূরা পাওয়া যায়নি।</p>';}
+$('surahList').innerHTML=list.length?list.map(x=>`<button class="surahItem" onclick="openSurah(${x.n})"><span class="num"><span>${bnNum(x.n)}</span></span><span><b>সূরা ${x.bn}</b><small>${x.rev} · ${bnNum(x.ayahs.length)} আয়াত</small></span><span class="arName" lang="ar">${cleanAr(x.ar)}</span><span class="surahChk">✓</span></button>`).join(''):'<p class="small">এই নামে সূরা পাওয়া যায়নি।</p>';}
 function surahPager(x,pages){return `<div class="pager"><button class="ghost" ${surahPage<=1?'disabled style="opacity:.4"':''} onclick="surahGo(${surahPage-1})">⬅ আগের পেজ</button><span class="pgInfo">পেজ ${bnNum(surahPage)} / ${bnNum(pages)} · আয়াত ${bnNum((surahPage-1)*AYAH_PER+1)}–${bnNum(Math.min(x.ayahs.length,surahPage*AYAH_PER))}</span><button class="ghost" ${surahPage>=pages?'disabled style="opacity:.4"':''} onclick="surahGo(${surahPage+1})">পরের পেজ ➡</button></div>`;}
 function surahGo(pg){if(!curSurah)return;const x=QURAN.surahs[curSurah-1];const pages=Math.max(1,Math.ceil(x.ayahs.length/AYAH_PER));surahPage=Math.min(pages,Math.max(1,pg));renderSurahPage();}
 function surahJump(){const v=parseInt(($('ayahJump').value||'').replace(/[০-৯]/g,d=>'০১২৩৪৫৬৭৮৯'.indexOf(d)));if(!v)return;surahGo(Math.ceil(v/AYAH_PER));}
@@ -961,10 +1084,10 @@ function renderSurahPage(){const n=curSurah,x=QURAN.surahs[n-1];const pages=Math
 $('quranHome').style.display='none';const rd=$('surahReader');rd.style.display='block';
 const pageAyahs=x.ayahs.slice((surahPage-1)*AYAH_PER,surahPage*AYAH_PER);
 rd.innerHTML=`<button class="ghost" onclick="closeSurah()">⬅ সব সূরা</button>
-<div style="text-align:center;padding:10px"><div class="arTitle">${x.ar}</div><b style="font-size:18px">সূরা ${x.bn}</b><div class="small">${x.rev} · ${bnNum(x.ayahs.length)} আয়াত</div></div>
+<div style="text-align:center;padding:10px"><div class="arTitle" lang="ar">${cleanAr(x.ar)}</div><b style="font-size:18px">সূরা ${x.bn}</b><div class="small">${x.rev} · ${bnNum(x.ayahs.length)} আয়াত</div></div>
 <div class="row" style="justify-content:center"><input id="ayahJump" type="number" min="1" max="${x.ayahs.length}" placeholder="আয়াত নং" style="width:110px"><button class="ghost" onclick="surahJump()">আয়াতে যাও</button></div>`+
 surahPager(x,pages)+
-pageAyahs.map(a=>`<div class="ayah"><span class="ayahNo">${bnNum(a[0])}</span><div class="ar">${a[1]}</div>
+pageAyahs.map(a=>`<div class="ayah"><span class="ayahNo">${bnNum(a[0])}</span><div class="ar" lang="ar">${a[1]}</div>
 <div class="uch"><b>${lang=='bn'?'উচ্চারণ (বাংলা হরফে):':'Pronunciation:'}</b> ${lang=='bn'?(a[4]||a[2]):a[2]}</div><div class="ortho"><b>বাংলা অর্থ:</b> ${a[3]}</div>
 <button class="ghost" onclick="speak(${JSON.stringify(a[3]).replace(/"/g,'&quot;')})">🔊 অর্থ শোনো</button></div>`).join('')+
 surahPager(x,pages)+
@@ -1073,21 +1196,21 @@ function gpsLoadLeaflet(cb){if(window.L){cb();return;}if(gpsLeafletLoading){setT
 const css=document.createElement('link');css.rel='stylesheet';css.href='leaflet.css';document.head.appendChild(css);
 const sc=document.createElement('script');sc.src='leaflet.js';sc.onload=()=>cb();sc.onerror=()=>{$('gpsOut').innerHTML='<p class="small">ম্যাপ লোড হয়নি — আবার দলিল পেজে এসে দেখো।</p>';};document.head.appendChild(sc);}
 function gpsInitMap(){gpsLoadLeaflet(()=>{if(gpsMap){setTimeout(()=>gpsMap.invalidateSize(),150);return;}
-gpsMap=L.map('gpsMap',{zoomControl:true}).setView([24.3873,89.4719],17);
-gpsSat=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,attribution:'Esri World Imagery'});
-gpsOsm=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'});
-gpsLayer=gpsSat;gpsSat.addTo(gpsMap);
+gpsMap=L.map('gpsMap',{zoomControl:true,maxZoom:18,minZoom:5}).setView([24.3873,89.4719],17);
+gpsSat=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:18,maxNativeZoom:17,attribution:'Esri World Imagery'});
+gpsOsm=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,maxNativeZoom:18,attribution:'© OpenStreetMap'});
+gpsLayer=gpsSat;gpsOsm.addTo(gpsMap);gpsSat.addTo(gpsMap);gpsSat.on('tileerror',()=>{if(gpsLayer===gpsSat&&gpsMap.getZoom()>17)gpsMap.setZoom(17);});
 gpsMap.on('click',e=>{gpsAddPt(e.latlng.lat,e.latlng.lng,null,true);});
 setTimeout(()=>gpsMap.invalidateSize(),200);
 gpsLocate(false);drawSavedMeasures();renderMeasures();
 $('gpsOut').innerHTML='<p class="small">🛰️ স্যাটেলাইট ম্যাপ তৈরি। নীল বিন্দুটা তুমি। কোণায় গিয়ে “পয়েন্ট যোগ” চাপ দাও, বা ম্যাপে চাপ দিয়ে পয়েন্ট বসাও।</p>';});}
-function gpsToggleLayer(){if(!gpsMap)return;if(gpsLayer===gpsSat){gpsMap.removeLayer(gpsSat);gpsOsm.addTo(gpsMap);gpsLayer=gpsOsm;$('gpsLayerBtn').textContent='🛰️ স্যাটেলাইট';}else{gpsMap.removeLayer(gpsOsm);gpsSat.addTo(gpsMap);gpsLayer=gpsSat;$('gpsLayerBtn').textContent='🗺️ সাধারণ ম্যাপ';}}
+function gpsToggleLayer(){if(!gpsMap)return;if(gpsLayer===gpsSat){gpsMap.removeLayer(gpsSat);gpsLayer=gpsOsm;$('gpsLayerBtn').textContent='🛰️ স্যাটেলাইট';}else{gpsSat.addTo(gpsMap);gpsLayer=gpsSat;$('gpsLayerBtn').textContent='🗺️ সাধারণ ম্যাপ';}}
 function gpsLocate(center){if(!navigator.geolocation)return;
 navigator.geolocation.getCurrentPosition(p=>{const la=p.coords.latitude,lo=p.coords.longitude,acc=p.coords.accuracy;
 if(gpsMap){if(!gpsMeMarker){gpsMeMarker=L.marker([la,lo],{icon:L.divIcon({className:'',html:'<div class="gpsMe"></div>',iconSize:[18,18],iconAnchor:[9,9]})}).addTo(gpsMap);
 gpsMeCircle=L.circle([la,lo],{radius:acc,color:'#2563eb',weight:1,fillOpacity:.12}).addTo(gpsMap);}
 else{gpsMeMarker.setLatLng([la,lo]);gpsMeCircle.setLatLng([la,lo]);gpsMeCircle.setRadius(acc);}
-if(center!==false||gpsPts.length===0)gpsMap.setView([la,lo],Math.max(gpsMap.getZoom(),18));}
+if(center!==false||gpsPts.length===0)gpsMap.setView([la,lo],Math.min(18,Math.max(gpsMap.getZoom(),17)));}
 return p;},()=>{}, {enableHighAccuracy:true,timeout:10000});}
 function gpsAddPt(la,lo,acc,manual){gpsPts.push([la,lo]);gpsDraw();
 let msg='📍 '+bnNum(gpsPts.length)+' নম্বর পয়েন্ট যোগ হয়েছে'+(manual?' (ম্যাপে চাপ দিয়ে)':'')+(acc?' — GPS নির্ভুলতা ±'+bnNum(Math.round(acc))+' মিটার':'');
@@ -1127,8 +1250,8 @@ function addMeasure(name,color,type,sqft,pts){const ms=getMeasures();ms.unshift(
 function saveGpsMeasure(){if(gpsPts.length<3){$('gpsOut').innerHTML='<p class="small">আগে ম্যাপে কমপক্ষে ৩টা পয়েন্ট বসাও, তারপর সেভ করো।</p>';return;}
 addMeasure($('measName').value.trim(),$('measColor').value,'GPS ম্যাপ',polySqft(gpsPts),gpsPts.slice());
 $('measName').value='';$('gpsOut').innerHTML='<p class="small">✅ মাপ সেভ হয়েছে — নিচের “একাধিক মাপ” তালিকায় দেখো।</p>'+gpsAreaHtml();}
-function showMeasure(id){const m=getMeasures().find(x=>x.id==id);if(!m||!m.pts)return;gpsInitMap();
-setTimeout(()=>{if(gpsMap){drawSavedMeasures();gpsMap.fitBounds(L.latLngBounds(m.pts).pad(0.25));$('gpsMap').scrollIntoView({behavior:'smooth',block:'center'});}},350);}
+function showMeasure(id){const m=getMeasures().find(x=>x.id==id);if(!m||!m.pts)return;show('dolil');openSub('dolil','gps');gpsInitMap();
+setTimeout(()=>{if(gpsMap){drawSavedMeasures();gpsMap.fitBounds(L.latLngBounds(m.pts).pad(0.25));window.scrollTo(0,0);}},350);}
 function delMeasure(id){if(!confirm('এই মাপটা মুছে ফেলবে?'))return;setMeasures(getMeasures().filter(x=>x.id!=id));}
 function kmlFor(ms){const placemarks=ms.filter(m=>m.pts&&m.pts.length>=3).map(m=>{
 const coords=m.pts.concat([m.pts[0]]).map(p=>p[1]+','+p[0]+',0').join(' ');
@@ -1147,8 +1270,8 @@ function exportKmlAll(){const ms=getMeasures().filter(m=>m.pts);if(!ms.length){a
 /* photo draw */
 let photoPts=[],photoNat=[0,0],photoSqft=0;
 $('photoFile').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();
-r.onload=()=>{const img=$('photoImg');img.onload=()=>{photoNat=[img.naturalWidth,img.naturalHeight];$('photoWrap').style.display='block';photoPts=[];photoDraw();$('photoOut').innerHTML='<p class="small">এবার ছবির ওপর জমির কোণাগুলোতে একে একে চাপ দাও।</p>';};img.src=r.result;};r.readAsDataURL(f);});
-function photoTap(e){const rect=$('photoWrap').getBoundingClientRect();const x=(e.clientX-rect.left)/rect.width,y=(e.clientY-rect.top)/rect.height;
+r.onload=()=>{const img=$('photoImg');img.onload=()=>{photoNat=[img.naturalWidth,img.naturalHeight];$('photoWrap').style.display='block';photoZoomReset();photoPts=[];photoDraw();$('photoOut').innerHTML='<p class="small">এবার ছবির ওপর জমির কোণাগুলোতে একে একে চাপ দাও।</p>';};img.src=r.result;};r.readAsDataURL(f);});
+function photoTap(e){const rect=$('photoStage').getBoundingClientRect();const x=(e.clientX-rect.left)/rect.width,y=(e.clientY-rect.top)/rect.height;
 if(x<0||x>1||y<0||y>1)return;photoPts.push([x,y]);photoDraw();photoCalc();}
 function photoDraw(){const svg=$('photoSvg');const W=1000,H=photoNat[0]?Math.round(1000*photoNat[1]/photoNat[0]):1000;
 svg.setAttribute('viewBox','0 0 '+W+' '+H);
@@ -1502,7 +1625,7 @@ function renderDuas(){try{loadDuaReminderUI();}catch(e){}const cats=['সব',..
 $('duaChips').innerHTML=cats.map(c=>`<button class="${c===duaCat?'act':'ghost'}" style="flex:none;min-width:0;padding:8px 14px" onclick="duaCat='${c}';renderDuas()">${c}</button>`).join('');
 const q=($('duaSearch').value||'').trim();
 const list=DUAS.filter(d=>(duaCat==='সব'||d[0]===duaCat)&&(!q||(d[0]+d[1]+d[3]+d[4]).includes(q)));
-$('duaList').innerHTML=list.length?list.map(d=>`<div class="janStep"><h4>${d[1]} <span class="small">· ${d[0]}</span></h4><div class="janAr">${d[2]}</div><div class="janBn"><b>উচ্চারণ:</b> ${d[3]}</div><div class="janMean"><b>অর্থ:</b> ${d[4]}</div><p class="srcNote">উৎস: ${d[5]}</p></div>`).join(''):'<p class="small">কিছু পাওয়া যায়নি — অন্য কথা দিয়ে খুঁজো।</p>';}
+$('duaList').innerHTML=list.length?list.map(d=>`<div class="janStep"><h4>${d[1]} <span class="small">· ${d[0]}</span></h4><div class="janAr" lang="ar">${d[2]}</div><div class="janBn"><b>উচ্চারণ:</b> ${d[3]}</div><div class="janMean"><b>অর্থ:</b> ${d[4]}</div><p class="srcNote">উৎস: ${d[5]}</p></div>`).join(''):'<p class="small">কিছু পাওয়া যায়নি — অন্য কথা দিয়ে খুঁজো।</p>';}
 function namazShow(w){['rakat','surah','steps','dua'].forEach(k=>{const el=$('nam'+k.charAt(0).toUpperCase()+k.slice(1));if(el)el.style.display=k===w?'block':'none';const b=$('namTab'+k.charAt(0).toUpperCase()+k.slice(1));if(b)b.className=k===w?'act':'ghost';});}
 function janShow(w){['adult','child','info'].forEach(k=>{const el=$('jan'+k.charAt(0).toUpperCase()+k.slice(1));if(el)el.style.display=k===w?'block':'none';const b=$('janTab'+k.charAt(0).toUpperCase()+k.slice(1));if(b)b.className=k===w?'act':'ghost';});}
 
@@ -1527,11 +1650,94 @@ async function scheduleDuaReminders(announce){const c=duaRemCfg();const LN=windo
 async function testDuaReminder(){const LN=window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.LocalNotifications;const kind=new Date().getHours()<12?'morning':'night';if(!LN){showDuaPopup(kind);return;}
  try{let perm=await LN.checkPermissions();if(perm.display!=='granted')perm=await LN.requestPermissions();if(perm.display!=='granted'){toast('Settings থেকে Notifications অনুমতি দাও');return;}
  const t=duaNotifText(kind);await LN.schedule({notifications:[{id:3909,title:t.title,body:t.body,extra:{duaKind:kind},schedule:{at:new Date(Date.now()+3000)}}]});toast('৩ সেকেন্ডে নোটিফিকেশন আসবে 🔔');}catch(e){toast('সমস্যা: '+(e&&e.message||e));}}
-function showDuaPopup(kind){const d=duaPick(kind);$('duaPopupTitle').textContent=kind=='morning'?'🌅 সকালের দোয়া':'🌙 রাতের দোয়া';$('duaPopupBody').innerHTML=`<div class="janStep"><h4>${d[1]}</h4><div class="janAr">${d[2]}</div><div class="janBn"><b>উচ্চারণ:</b> ${d[3]}</div><div class="janMean"><b>অর্থ:</b> ${d[4]}</div><p class="srcNote">উৎস: ${d[5]}</p></div>`;$('duaPopup').style.display='block';$('duaPopup').dataset.kind=kind;}
+function showDuaPopup(kind){const d=duaPick(kind);$('duaPopupTitle').textContent=kind=='morning'?'🌅 সকালের দোয়া':'🌙 রাতের দোয়া';$('duaPopupBody').innerHTML=`<div class="janStep"><h4>${d[1]}</h4><div class="janAr" lang="ar">${d[2]}</div><div class="janBn"><b>উচ্চারণ:</b> ${d[3]}</div><div class="janMean"><b>অর্থ:</b> ${d[4]}</div><p class="srcNote">উৎস: ${d[5]}</p></div>`;$('duaPopup').style.display='block';$('duaPopup').dataset.kind=kind;}
 function closeDuaPopup(mark){const kind=$('duaPopup').dataset.kind;$('duaPopup').style.display='none';if(mark&&kind)store.set('duaPopup_'+kind,new Date().toDateString());}
 function duaPopupCheck(){const h=new Date().getHours();const kind=h>=4&&h<12?'morning':(h>=18||h<4?'night':null);if(!kind)return;if(store.get('duaPopup_'+kind,'')===new Date().toDateString())return;setTimeout(()=>showDuaPopup(kind),1200);}
 (function(){loadDuaReminderUI();scheduleDuaReminders(false);duaPopupCheck();
  const LN=window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.LocalNotifications;
- if(LN&&LN.addListener){LN.addListener('localNotificationActionPerformed',a=>{show('islamic');setTimeout(()=>{const el=$('duaSearch');if(el)el.scrollIntoView({behavior:'smooth'});},300);});}
+ if(LN&&LN.addListener){LN.addListener('localNotificationActionPerformed',a=>{show('islamic');openSub('islamic','dua');});}
 })();
-</script><div id="duaPopup" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.72);z-index:9999;padding:18px;box-sizing:border-box;overflow:auto"><div class="card" style="max-width:520px;margin:8vh auto"><h3 id="duaPopupTitle">🤲 দোয়া</h3><div id="duaPopupBody"></div><button class="act" onclick="closeDuaPopup(true)">পড়েছি, বন্ধ করো</button> <button class="ghost" onclick="closeDuaPopup(false);show('islamic')">সব দোয়া দেখো</button></div></div></body></html>
+
+/* v4.1 separate pages: islamic + dolil menus */
+const SUB_PAGES={
+islamic:{head:'🕌 ইসলামিক',sub:'যেটা পড়তে চাও, সেটায় চাপ দাও — আলাদা পেজ খুলবে।',pages:[
+['quran','📖','কোরআন শরিফ','১১৪ সূরা — আরবি, বাংলা উচ্চারণ ও অর্থ'],
+['hadith','📚','হাদিস বই','বুখারি, মুসলিমসহ ৮টা বই'],
+['janaza','🤲','জানাজা নামাজ','নিয়ম ও দোয়া'],
+['eid','🌙','ঈদের নামাজ','ঈদুল ফিতর ও ঈদুল আজহা'],
+['namaz','🕌','নামাজ শিক্ষা','রাকাত, সূরা, নিয়ম ও নামাজের দোয়া'],
+['dua','🤲','দোয়া','প্রতিদিনের দোয়া ও সকাল-রাতের রিমাইন্ডার'],
+['prayer','🕌','নামাজের সময়','উল্লাপাড়া, সিরাজগঞ্জ'],
+['tracker','✅','নামাজের হিসাব','আজকের ৫ ওয়াক্তের হিসাব'],
+['tasbih','📿','তাসবিহ','জিকির গোনা'],
+['ramadan','🌙','রমজান','সেহরি ও ইফতারের সময়']]},
+dolil:{cardKeys:['deeds','land','gps','saved','photo','manual'],head:'📜 দলিল ও জমি',sub:'যেটা করতে চাও, সেটায় চাপ দাও — আলাদা পেজ খুলবে।',pages:[
+['deeds','📜','দলিল — ৩৫ ধরনের দলিল','দলিলের নাম খুঁজে বিস্তারিত দেখো'],
+['land','📐','জমি মাপা','দৈর্ঘ্য-প্রস্থ দিয়ে ক্ষেত্রফল'],
+['manual','📏','হাতে দূরত্ব','বাহু মেপে ক্ষেত্রফল'],
+['photo','🖼️','ছবির ওপর আঁকো','নকশা/ম্যাপের ছবি থেকে মাপ'],
+['saved','🗂️','একাধিক মাপ','সেভ করা জমি'],
+['gps','📍','GPS দিয়ে জমি মাপা','স্যাটেলাইট ম্যাপে পয়েন্ট বসিয়ে মাপ']]}
+};
+function buildSubPages(sec){
+ const root=$('s-'+sec);if(!root||root.dataset.subBuilt)return;root.dataset.subBuilt='1';
+ const cfg=SUB_PAGES[sec];
+ const cards=[...root.children].filter(e=>e.classList&&e.classList.contains('card'));
+ const menu=document.createElement('div');menu.className='menuList';menu.id=sec+'Menu';
+ menu.innerHTML='<div class="menuHead">'+cfg.head+'</div><div class="menuSub">'+cfg.sub+'</div>'+
+  cfg.pages.map(pg=>'<button class="menuRow" onclick="openSub(\''+sec+'\',\''+pg[0]+'\')"><span class="mi">'+pg[1]+'</span><span class="mt"><b>'+pg[2]+'</b><span>'+pg[3]+'</span></span><span class="chev">›</span></button>').join('')+
+  (sec=='dolil'?'<button class="menuRow" onclick="askDolil()"><span class="mi">💬</span><span class="mt"><b>দলিল বিশেষজ্ঞকে জিজ্ঞেস করো</b><span>দলিল-জমির প্রশ্নের উত্তর</span></span><span class="chev">›</span></button>':'');
+ root.insertBefore(menu,root.firstChild);
+ cards.forEach((card,i)=>{
+   const pg=cfg.cardKeys?cfg.pages.find(x=>x[0]==cfg.cardKeys[i]):cfg.pages[i];
+   if(!pg){card.style.display='none';return;}
+   const wrap=document.createElement('div');wrap.className='subPage';wrap.id='sub-'+sec+'-'+pg[0];
+   const bar=document.createElement('div');bar.className='backBar';
+   bar.innerHTML='<button class="ghost" onclick="closeSub(\''+sec+'\')">← পেছনে যাও</button>';
+   root.insertBefore(wrap,card);wrap.appendChild(bar);wrap.appendChild(card);
+ });
+}
+function openSub(sec,key){
+ const menu=$(sec+'Menu');if(menu)menu.style.display='none';
+ document.querySelectorAll('#s-'+sec+' .subPage').forEach(e=>e.classList.remove('on'));
+ const el=$('sub-'+sec+'-'+key);if(el)el.classList.add('on');
+ window.scrollTo(0,0);
+ if(sec=='dolil'&&(key=='gps'||key=='saved')){gpsInitMap();setTimeout(()=>{if(gpsMap){gpsMap.invalidateSize();drawSavedMeasures();renderMeasures();}},250);}
+ if(sec=='islamic'&&key=='quran')loadQuran();
+ if(sec=='islamic'&&key=='hadith')renderHadithBooks();
+ if(sec=='islamic'&&key=='dua')renderDuas();
+ if(sec=='islamic'&&key=='prayer')renderPrayer();
+ if(sec=='islamic'&&key=='tracker')renderTracker();
+ if(sec=='islamic'&&key=='ramadan'){renderRamadanShow();updateCountdown();}
+}
+function closeSub(sec){
+ const menu=$(sec+'Menu');if(menu)menu.style.display='';
+ document.querySelectorAll('#s-'+sec+' .subPage').forEach(e=>e.classList.remove('on'));
+ window.scrollTo(0,0);
+}
+buildSubPages('islamic');buildSubPages('dolil');
+
+/* v4.1 photo pinch zoom + pan */
+let pz=1,ptx=0,pty=0;const pPtrs=new Map();let pStart=null,pMoved=false,pPinchD=0,pDownT=0;
+function photoApplyZoom(){const st=$('photoStage');if(!st)return;st.style.transform='translate('+ptx+'px,'+pty+'px) scale('+pz+')';st.style.setProperty('--pz',pz);}
+function photoClampPan(){const w=$('photoWrap'),st=$('photoStage');if(!w||!st)return;const ww=w.clientWidth,hh=w.clientHeight;const sw=st.offsetWidth*pz,sh=st.offsetHeight*pz;
+ ptx=sw<=ww?(ww-sw)/2:Math.min(0,Math.max(ww-sw,ptx));pty=sh<=hh?Math.min(0,(hh-sh)/2):Math.min(0,Math.max(hh-sh,pty));if(pz<=1){ptx=0;pty=0;}}
+function photoZoomReset(){pz=1;ptx=0;pty=0;photoApplyZoom();}
+function photoZoomBtn(f){const w=$('photoWrap');if(!w||w.style.display=='none')return;const cx=w.clientWidth/2,cy=w.clientHeight/2;const nz=Math.min(6,Math.max(1,pz*f));ptx=cx-(cx-ptx)*(nz/pz);pty=cy-(cy-pty)*(nz/pz);pz=nz;photoClampPan();photoApplyZoom();}
+(function(){const w=$('photoWrap');if(!w)return;
+ w.addEventListener('pointerdown',e=>{w.setPointerCapture(e.pointerId);pPtrs.set(e.pointerId,{x:e.clientX,y:e.clientY});pMoved=false;pDownT=Date.now();
+  if(pPtrs.size==2){const a=[...pPtrs.values()];pPinchD=Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y);pStart={pz:pz,ptx:ptx,pty:pty,mx:(a[0].x+a[1].x)/2,my:(a[0].y+a[1].y)/2};pMoved=true;}
+  else pStart={x:e.clientX,y:e.clientY,ptx:ptx,pty:pty};});
+ w.addEventListener('pointermove',e=>{if(!pPtrs.has(e.pointerId))return;pPtrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(pPtrs.size==2&&pStart&&pStart.pz){const a=[...pPtrs.values()];const d=Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y);if(!pPinchD)return;
+   const nz=Math.min(6,Math.max(1,pStart.pz*d/pPinchD));const r=w.getBoundingClientRect();const mx=pStart.mx-r.left,my=pStart.my-r.top;
+   ptx=mx-(mx-pStart.ptx)*(nz/pStart.pz);pty=my-(my-pStart.pty)*(nz/pStart.pz);pz=nz;photoClampPan();photoApplyZoom();pMoved=true;}
+  else if(pPtrs.size==1&&pStart&&pStart.x!==undefined){const dx=e.clientX-pStart.x,dy=e.clientY-pStart.y;
+   if(Math.hypot(dx,dy)>9)pMoved=true;
+   if(pMoved&&pz>1){ptx=pStart.ptx+dx;pty=pStart.pty+dy;photoClampPan();photoApplyZoom();}}});
+ const end=e=>{const wasTap=pPtrs.size==1&&!pMoved&&Date.now()-pDownT<600;pPtrs.delete(e.pointerId);
+  if(wasTap)photoTap(e);if(pPtrs.size==0)pStart=null;};
+ w.addEventListener('pointerup',end);w.addEventListener('pointercancel',e=>{pPtrs.delete(e.pointerId);pStart=null;});
+})();
+
+</script><div id="duaPopup" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.72);z-index:9999;padding:18px;box-sizing:border-box;overflow:auto"><div class="card" style="max-width:520px;margin:8vh auto"><h3 id="duaPopupTitle">🤲 দোয়া</h3><div id="duaPopupBody"></div><button class="act" onclick="closeDuaPopup(true)">পড়েছি, বন্ধ করো</button> <button class="ghost" onclick="closeDuaPopup(false);show('islamic');openSub('islamic','dua')">সব দোয়া দেখো</button></div></div></body></html>
