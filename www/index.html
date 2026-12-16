@@ -706,6 +706,83 @@ body.customTheme .card{background:linear-gradient(150deg,rgba(30,16,64,.82),rgba
 @media(max-height:520px){.vpCtlBar{padding-top:14px}.vpCtl{width:42px;height:42px}#vpPlay{width:56px;height:56px;font-size:22px}.vpCtlBar #vpTitle{font-size:14px}}
 body.lite #vpOverlay .vpCtlBar{background:linear-gradient(0deg,rgba(0,0,0,.94) 60%,transparent)}
 
+
+/* v8.9 PLAYit-like layout (own design, no PLAYit logo/branding): big-thumb list rows,
+   landscape player chrome, right-side subtitle/settings drawers, speed slider */
+.vpRow{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;padding:10px 2px;border-bottom:1px solid rgba(255,255,255,.07);color:#fff;cursor:pointer;background:transparent}
+.vpRow.on{background:rgba(52,211,153,.12);border-radius:12px}
+.vpRow:active{opacity:.75}
+.vpThumbWrap{position:relative;flex:0 0 44%;max-width:230px;aspect-ratio:16/9;border-radius:8px;overflow:hidden;background:linear-gradient(140deg,#3f3f46,#18181b)}
+.vpThumbWrap img,.vpThumbWrap .ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:flex;align-items:center;justify-content:center;font-size:34px;color:rgba(255,255,255,.65)}
+.vpDurBadge{position:absolute;right:5px;bottom:5px;background:rgba(0,0,0,.78);color:#fff;font-size:11.5px;font-weight:800;padding:1px 6px;border-radius:4px}
+.vpRow .inf{flex:1;min-width:0;padding-top:2px}
+.vpRow .nm{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:15px;font-weight:700;line-height:1.45;word-break:break-all;color:#fff}
+.vpRow .meta{display:block;margin-top:5px;font-size:12.5px;font-weight:600;color:#a1a1aa}
+.vpFolderChip{display:inline-block;margin-top:7px;background:rgba(255,255,255,.1);color:#d4d4d8;font-size:12px;font-weight:700;padding:3px 9px;border-radius:5px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:middle}
+.vpDots{flex:none;border:0;background:transparent;color:#d4d4d8;font-size:20px;font-weight:900;padding:6px 4px;line-height:1}
+#vpOverlay .vpCtlBar{padding:30px 16px calc(10px + env(safe-area-inset-bottom));background:linear-gradient(0deg,rgba(0,0,0,.82) 40%,transparent);overflow:visible;max-height:none}
+#vpOverlay #vpTitle,#vpOverlay #vpMeta{display:none}
+#vpOverlay .vpSeekRow{margin-top:0}
+#vpOverlay .vpTime{min-width:52px;font-size:12px;color:#fff}
+#vpOverlay .vpControls{justify-content:space-between;flex-wrap:nowrap;margin-top:2px}
+.vpCtlGroup{display:flex;align-items:center;gap:14px}
+#vpOverlay .vpCtl{width:44px;height:44px;border:0;background:transparent;box-shadow:none;font-size:19px}
+#vpOverlay #vpPlay{width:46px;height:46px;border:2px solid #fff;background:transparent;box-shadow:none;font-size:19px}
+#vpOverlay .vpCtl.small{width:auto;height:44px;padding:0 4px;font-size:14px}
+.vpSpeedBtn{border:0;background:transparent;color:#fff;font-size:14.5px;font-weight:700;padding:10px 2px}
+.vpSideBtns{position:absolute;left:12px;top:44%;transform:translateY(-50%);z-index:8;display:flex;flex-direction:column;gap:20px}
+.vpSideBtns button{border:0;background:transparent;color:#fff;font-size:21px;padding:4px;text-shadow:0 1px 6px #000}
+#vpOverlay .vpTopBar{background:linear-gradient(180deg,rgba(0,0,0,.66),transparent)}
+#vpOverlay .vpTopBtn{border:0;background:transparent;min-width:38px;font-size:14px}
+#vpOverlay .vpTopBtn.on{color:#34d399}
+#vpOverlay .vpCcMenu,#vpOverlay .vpSheet{position:fixed;top:0;right:0;bottom:0;left:auto;width:min(88vw,400px);z-index:9994;margin:0;border:0;border-radius:0;background:rgba(20,20,24,.97);overflow-y:auto;max-height:none;padding:calc(14px + env(safe-area-inset-top)) 0 calc(16px + env(safe-area-inset-bottom));box-shadow:-18px 0 44px rgba(0,0,0,.6)}
+#vpOverlay .vpSheet{display:none}
+#vpOverlay .vpSheet.on{display:block}
+.vpDrawerHead{display:flex;align-items:center;gap:8px;padding:4px 16px 12px;color:#fff;font-size:16.5px;font-weight:900}
+.vpDrawerHead button{border:0;background:transparent;color:#fff;font-size:21px;padding:2px 6px 2px 0}
+#vpOverlay .vpSheet .vpGrid{grid-template-columns:1fr;padding:0 14px}
+#vpOverlay .vpSheet #vpSheetList{padding:0 14px}
+.vpSpeedVal{font-weight:900;color:#6ee7b7;min-width:56px;text-align:right}
+#vpSubBrowse{position:fixed;inset:0;z-index:9995;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.55);padding:18px}
+.vpBrowseCard{width:min(92vw,430px);max-height:82vh;overflow-y:auto;background:rgba(28,28,32,.98);border-radius:10px;color:#fff;box-shadow:0 24px 60px rgba(0,0,0,.7)}
+.vpBrowseHead{display:flex;align-items:center;justify-content:space-between;padding:15px 17px 11px;font-size:16.5px;font-weight:900}
+.vpBrowseHead button{border:0;background:transparent;color:#fff;font-size:19px}
+.vpBrowseBody{padding:4px 17px 17px}
+.vpBrowseUp{color:#34d399;font-weight:800;font-size:14.5px}
+.vpBrowsePath{margin-top:5px;font-size:12.5px;color:#d4d4d8;word-break:break-all;line-height:1.55}
+.vpBrowseBtn{width:100%;margin-top:15px;padding:13px;border:0;border-radius:9px;background:#059669;color:#fff;font-size:15px;font-weight:900}
+.vpBrowseRecent{margin-top:14px;font-size:12.5px;color:#a1a1aa;line-height:1.7;word-break:break-all}
+@media(max-height:520px){.vpSideBtns{gap:12px}#vpOverlay .vpCtl{width:40px;height:40px}#vpOverlay #vpPlay{width:42px;height:42px}}
+
+
+/* v8.9 clean-up: old pink clutter removed from video page + player, flat dark like the video */
+#s-video .vpCard{background:#0a0a0c;border:0;box-shadow:none;border-radius:0}
+#s-video .vpHead{padding:12px 14px 2px}
+#s-video .vpTabs{justify-content:flex-start;gap:22px;padding:4px 14px 8px;border-bottom:1px solid rgba(255,255,255,.08)}
+#s-video .vpTab{flex:none;font-size:16px;color:#e4e4e7;padding:8px 1px}
+#s-video .vpTab.on{color:#22c55e;border-bottom-color:#22c55e}
+#s-video .vpBody{padding:6px 14px 16px}
+#s-video .vpPick{margin-top:10px;padding:11px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);box-shadow:none;font-size:14px;border-radius:10px}
+#s-video .vpPerm{margin:10px 14px 2px;border:1px solid rgba(34,197,94,.5);background:rgba(6,40,24,.55);border-radius:12px;font-size:13px}
+#s-video .vpPerm button{background:#059669;border-radius:9px;padding:11px}
+#s-video .vpListHead{margin-top:12px}
+#s-video .vpListHead b{font-size:14.5px;color:#e4e4e7}
+#s-video .vpNote{color:#a1a1aa}
+#vpOverlay .vpEmpty{background:#000}
+#vpOverlay #vpBigPlay{border:2px solid #fff;background:rgba(0,0,0,.35);box-shadow:none;width:68px;height:68px}
+#vpOverlay input[type=range].vpRange::-webkit-slider-runnable-track{background:linear-gradient(90deg,#22c55e var(--fill,0%),rgba(255,255,255,.28) var(--fill,0%));box-shadow:none;height:4px}
+#vpOverlay input[type=range].vpRange::-webkit-slider-thumb{width:15px;height:15px;margin-top:-5.5px;border:0;box-shadow:none}
+#vpOverlay input[type=range].vpRange::-moz-range-progress{background:#22c55e}
+#vpOverlay input[type=range].vpRange::-moz-range-thumb{border:0;box-shadow:none}
+#vpOverlay .vpPanel{border:0;background:transparent;box-shadow:none;padding:6px 2px 12px;border-bottom:1px solid rgba(255,255,255,.09);border-radius:0}
+#vpOverlay .vpPanel h4{color:#fff;font-size:14.5px}
+#vpOverlay .vpChip{border:1px solid rgba(255,255,255,.3);background:transparent;color:#e4e4e7}
+#vpOverlay .vpChip.on{background:#059669;border-color:#059669;box-shadow:none}
+#vpOverlay .vpCcMenu button{border-bottom:1px solid rgba(255,255,255,.09);font-weight:600}
+#vpOverlay .vpCcMenu button small{color:#a1a1aa}
+#vpOverlay .vpGestureHint{color:#a1a1aa;text-align:left}
+#vpOverlay #vpStatus{background:rgba(20,20,24,.92);border-color:rgba(255,255,255,.25)}
+
 /* v7.6 preview match: melodies, AI auto melody, auto theme, prayer tracker, cloud boards */
 .pvHead{font-size:20px;font-weight:900;margin:2px 0 2px}.pvSub{font-size:13px;opacity:.85;margin-bottom:10px}
 .melRow{display:flex;align-items:center;gap:11px;padding:10px 11px;border:1px solid rgba(255,255,255,.18);border-radius:17px;margin:8px 0;background:rgba(5,2,22,.38);cursor:pointer}
@@ -913,12 +990,11 @@ body.lite .nhHero,body.lite .nhCard,body.lite .nhPray{box-shadow:none}
 <div class="vpTabs"><button class="vpTab on" id="vpTabBtnVideo" onclick="vpTab('video')">🎬 ভিডিও</button><button class="vpTab" id="vpTabBtnFolder" onclick="vpTab('folder')">📁 ফোল্ডার</button><button class="vpTab" id="vpTabBtnPlaylist" onclick="vpTab('playlist')">🎵 প্লেলিস্ট</button><button class="vpTab" id="vpTabBtnMusic" onclick="vpTab('music')">🎧 গান</button></div>
 <div class="vpPerm" id="vpPerm"><b>📂 ফোনের সব ভিডিও ও গান এখানে দেখতে চাও?</b><br>স্টোরেজ অনুমতি দিলে ফোনের সব ভিডিও আর গান নিজে নিজেই এই পেজে সাজানো থাকবে — PLAYit-এর মতো, ফোল্ডার অনুযায়ী। অনুমতি না দিলেও নিচে ফাইল বেছে নিয়ে চালানো যাবে।<button onclick="vpAskPerm()">✅ অনুমতি দাও — সব ভিডিও/গান দেখাও</button><span id="vpPermStatus"></span></div>
 <div id="vpTabVideo"><div class="vpBody">
-<label class="vpPick" for="vidFile">📂 ভিডিও বেছে নাও (একসাথে অনেকগুলোও হবে)</label>
+<label class="vpPick" for="vidFile">＋ ভিডিও বেছে নাও</label>
 <input type="file" id="vidFile" class="vpFileHidden" accept="video/*" multiple>
-<p class="vpNote">▶️ ভিডিওতে চাপ দিলেই বড় প্লেয়ার খুলবে — সাবটাইটেল (CC) যোগ, স্পিড, ব্রাইটনেস, ভলিউম, লক সব প্লেয়ারের ভিতরেই, বাইরে কিছু নেই।</p>
-<div class="vpListHead"><b>🎬 বাছাই করা ভিডিও</b><button onclick="vpClearList()">তালিকা মুছো</button></div>
+<div class="vpListHead"><b>বাছাই করা</b><button onclick="vpClearList()">তালিকা মুছো</button></div>
 <div id="vpHomeList"></div>
-<div class="vpListHead"><b>📱 ফোনের ভিডিও</b><button onclick="vpTab('folder')">📁 ফোল্ডার দেখো</button></div>
+<div class="vpListHead"><b>ফোনের ভিডিও</b><button onclick="vpTab('folder')">📁 ফোল্ডার</button></div>
 <div id="vpHomeLib"></div>
 </div></div>
 <div id="vpTabFolder" style="display:none"><div class="vpBody">
@@ -1400,7 +1476,7 @@ body.lite .nhHero,body.lite .nhCard,body.lite .nhPray{box-shadow:none}
 <p class="small">হোম থেকে মাইকে বললেই সব হবে: "সূরা ফাতিহা পড়ো", "বুখারি ১ নম্বর হাদিস শোনাও", "সকালের দোয়া শোনাও", "আজানের সময় কত", "আবহাওয়া কেমন", "ভিডিও চালাও", "গান চালাও", "সাপ গেম খোলো", "ইসলামিক থিম করো", "প্রজাপতি এফেক্ট চালু করো", "জানাজা খোলো", "ক্যালেন্ডার খোলো", "জমি মাপা খোলো", "ফোল্ডার খোলো", "আপলোড খোলো", "প্রেমিকাকে ডাকো", "ক্যাপশন দাও", "গল্প শোনাও"। পড়া থামাতে লাল "পড়া বন্ধ করো" বাটন।</p></div>
 <div class="card"><h3>🔑 API</h3><input id="gemKey" type="password" autocomplete="off" placeholder="Gemini API key (নিজের, অ্যাপেই থাকবে)"><input id="tgId" type="password" autocomplete="off" placeholder="Telegram api_id"><input id="tgHash" type="password" autocomplete="off" placeholder="Telegram api_hash">
 <button class="act" onclick="saveKeys()" data-t="save"></button><p class="small">key কখনো চ্যাটে দিও না, শুধু অ্যাপে বসাও।</p><p class="small">🤖 <b>আসল AI উত্তর পেতে ফ্রি Gemini key:</b><br>১. ব্রাউজারে <b>aistudio.google.com/apikey</b> খোলো<br>২. Google অ্যাকাউন্টে লগইন করো<br>৩. <b>Create API key</b> চাপ দাও<br>৪. keyটা কপি করে ওপরের ঘরে বসিয়ে সেভ করো<br>key ছাড়াও অফলাইন উত্তর চলবে।</p><button class="ghost" onclick="window.open('https://aistudio.google.com/apikey','_blank')">🔑 ফ্রি Gemini key নাও</button></div>
-<div class="card"><h3>ℹ️ My AI World v8.6</h3><button class="act" onclick="window.open('https://github.com/monnaf42mm/my-ai-world-apk/releases','_blank')" data-t="update"></button></div>
+<div class="card"><h3>ℹ️ My AI World v8.9</h3><button class="act" onclick="window.open('https://github.com/monnaf42mm/my-ai-world-apk/releases','_blank')" data-t="update"></button></div>
 </section>
 </main>
 <div id="calModal"><div class="calHead"><b>📅 ক্যালেন্ডার</b><button class="ghost" onclick="closeCalendar()">✖ বন্ধ</button></div>
@@ -1413,32 +1489,36 @@ body.lite .nhHero,body.lite .nhCard,body.lite .nhPray{box-shadow:none}
 <div id="toast" style="position:fixed;left:12px;right:12px;bottom:104px;z-index:9997;background:rgba(20,10,40,.95);color:#fff;border:1px solid #a78bfa;border-radius:14px;padding:10px 14px;font-size:14px;display:none"></div>
 <div id="vpOverlay" style="display:none">
 <div id="vpStage"><video id="player" playsinline preload="metadata"></video>
-<div class="vpTopBar vpChrome"><button class="vpTopBtn" onclick="vpClosePlayer()" aria-label="প্লেয়ার বন্ধ করো">✕</button><span class="ttl" id="vpTopTitle">আমার ভিডিও</span><button class="vpTopBtn" id="vpHdrBtn" onclick="vpToggleHdr()">HDR</button><button class="vpTopBtn" onclick="vpCcMenuToggle()">CC</button><button class="vpTopBtn" id="vpMuteBtn" onclick="vpToggleMute()">🔊</button><button class="vpTopBtn" onclick="vpAspect()" aria-label="ছবির আকার">↔️</button><button class="vpTopBtn" onclick="vpLock(true)" aria-label="কন্ট্রোল লক">🔒</button></div>
+<div class="vpTopBar vpChrome"><button class="vpTopBtn" onclick="vpClosePlayer()" aria-label="ফিরে যাও" style="font-size:20px">←</button><span class="ttl" id="vpTopTitle">আমার ভিডিও</span><button class="vpTopBtn" id="vpHdrBtn" onclick="vpToggleHdr()">HDR</button><button class="vpTopBtn" onclick="vpCcMenuToggle()">CC</button><button class="vpTopBtn" onclick="vpSheetToggle('list')" aria-label="প্লেলিস্ট">☰</button><button class="vpTopBtn" onclick="vpSheetToggle('set')" aria-label="সেটিংস" style="font-size:19px">⋮</button></div>
+<div class="vpSideBtns vpChrome"><button id="vpMuteBtn" onclick="vpToggleMute()" aria-label="শব্দ চালু/বন্ধ">🔊</button><button onclick="vpLock(true)" aria-label="কন্ট্রোল লক">🔒</button></div>
 <div class="vpEmpty" id="vpEmpty"><div class="vpEmptyIcon">🎬</div><b>নিজের ভিডিও বেছে নাও</b><span>তালিকা থেকে ভিডিওতে চাপ দিলেই এখানে চলবে।</span></div>
 <button id="vpBigPlay" onclick="vpToggle()" aria-label="চালাও / থামাও">▶</button>
 <div id="vpStatus"></div><div id="vpCue" style="position:absolute;left:4%;right:4%;bottom:18px;text-align:center;pointer-events:none;z-index:5;display:none"><span id="vpCueTxt" style="display:inline-block;background:rgba(0,0,0,.72);color:#fff;font-weight:700;line-height:1.35;padding:4px 12px;border-radius:8px;text-shadow:0 1px 3px #000;white-space:pre-line"></span></div></div>
 <div class="vpCtlBar vpChrome">
 <div id="vpTitle">কোনো ভিডিও বাছাই করা হয়নি</div><div id="vpMeta"></div>
 <div class="vpSeekRow"><span class="vpTime" id="vpCur">০:০০</span><input type="range" class="vpRange" id="vpSeek" min="0" max="1000" value="0" step="1" aria-label="ভিডিও আগ-পিছ করো"><span class="vpTime" id="vpDur">০:০০</span></div>
-<div class="vpControls"><button class="vpCtl small" onclick="vpStep(-1)" aria-label="আগের ভিডিও">⏮</button><button class="vpCtl" onclick="vpSkip(-10)" aria-label="১০ সেকেন্ড পেছনে">↺১০</button><button class="vpCtl" id="vpPlay" onclick="vpToggle()" aria-label="চালাও / থামাও">▶</button><button class="vpCtl" onclick="vpSkip(10)" aria-label="১০ সেকেন্ড সামনে">১০↻</button><button class="vpCtl small" onclick="vpStep(1)" aria-label="পরের ভিডিও">⏭</button><button class="vpCtl small" onclick="vpSheetToggle('list')" aria-label="প্লেলিস্ট">☰</button><button class="vpCtl small" onclick="vpSheetToggle('set')" aria-label="ব্রাইটনেস ভলিউম স্পিড">⚙️</button><button class="vpCtl small" onclick="vpPip()" aria-label="ছোট জানালা">🗔</button><button class="vpCtl small" onclick="vpFullscreen()" aria-label="ফুলস্ক্রিন">⛶</button></div>
-<div class="vpSheet" id="vpSheet">
+<div class="vpControls"><div class="vpCtlGroup"><button class="vpCtl" id="vpPlay" onclick="vpToggle()" aria-label="চালাও / থামাও">▶</button><button class="vpCtl" onclick="vpStep(-1)" aria-label="আগের ভিডিও">⏮</button><button class="vpCtl" onclick="vpStep(1)" aria-label="পরের ভিডিও">⏭</button><button class="vpCtl small" onclick="vpSkip(-10)" aria-label="১০ সেকেন্ড পেছনে">↺১০</button><button class="vpCtl small" onclick="vpSkip(10)" aria-label="১০ সেকেন্ড সামনে">১০↻</button></div><div class="vpCtlGroup"><button class="vpSpeedBtn" id="vpSpeedBtn" onclick="vpSheetToggle('set')">Speed</button><button class="vpCtl small" onclick="vpAspect()" aria-label="ছবির আকার" style="font-size:17px">↔️</button><button class="vpCtl small" onclick="vpPip()" aria-label="ছোট জানালা" style="font-size:17px">🗔</button><button class="vpCtl small" onclick="vpFullscreen()" aria-label="ফুলস্ক্রিন" style="font-size:17px">⛶</button></div></div>
+<div class="vpSheet" id="vpSheet"><div class="vpDrawerHead"><button onclick="vpSheetClose()" aria-label="বন্ধ করো">‹</button><span id="vpSheetTitle">সেটিংস (Settings)</span></div>
 <div id="vpSheetSet"><div class="vpGrid">
 <div class="vpPanel"><h4>☀️ ব্রাইটনেস</h4><div class="vpSliderRow"><span>🌑</span><input type="range" class="vpRange" id="vpBright" min="40" max="160" value="100" step="1" aria-label="ব্রাইটনেস"><span>☀️</span></div>
 <h4 style="margin-top:12px">🔊 ভলিউম</h4><div class="vpSliderRow"><span>🔈</span><input type="range" class="vpRange" id="vpVol" min="0" max="100" value="100" step="1" aria-label="ভলিউম"><span>🔊</span></div></div>
-<div class="vpPanel"><h4>⏩ স্পিড</h4><div class="vpChips" id="vpSpeeds"><button class="vpChip" data-speed="0.5" onclick="setSpeed(0.5)">0.5x</button><button class="vpChip" data-speed="0.75" onclick="setSpeed(0.75)">0.75x</button><button class="vpChip" data-speed="1" onclick="setSpeed(1)">1x</button><button class="vpChip" data-speed="1.25" onclick="setSpeed(1.25)">1.25x</button><button class="vpChip" data-speed="1.5" onclick="setSpeed(1.5)">1.5x</button><button class="vpChip" data-speed="2" onclick="setSpeed(2)">2x</button></div>
+<div class="vpPanel"><h4>⏩ স্পিড (Speed)</h4><div class="vpSliderRow"><span>🐢</span><input type="range" class="vpRange" id="vpSpeedRange" min="0.25" max="3" step="0.05" value="1" oninput="vpSpeedSlide(this.value)" aria-label="স্পিড স্লাইডার"><span class="vpSpeedVal" id="vpSpeedVal">1x</span></div><div style="height:9px"></div><div class="vpChips" id="vpSpeeds"><button class="vpChip" data-speed="0.5" onclick="setSpeed(0.5)">0.5x</button><button class="vpChip" data-speed="0.75" onclick="setSpeed(0.75)">0.75x</button><button class="vpChip" data-speed="1" onclick="setSpeed(1)">1x</button><button class="vpChip" data-speed="1.25" onclick="setSpeed(1.25)">1.25x</button><button class="vpChip" data-speed="1.5" onclick="setSpeed(1.5)">1.5x</button><button class="vpChip" data-speed="2" onclick="setSpeed(2)">2x</button></div>
 <p class="vpGestureHint">👆 বাম দিকে ওপরে-নিচে টানলে ব্রাইটনেস, ডান দিকে টানলে ভলিউম। দুইবার চাপ দিলে বামে ১০ সেকেন্ড পেছনে, ডানে ১০ সেকেন্ড সামনে, মাঝে চালু/থামা। একবার চাপে কন্ট্রোল দেখা/লুকানো।</p></div>
 </div></div>
 <div id="vpSheetList"><div class="vpListHead"><b>🎵 প্লেলিস্ট · এরপর যা চলবে</b><button onclick="vpClearList()">তালিকা মুছো</button></div>
 <div id="vpPlayerList"></div></div>
 </div>
-<div class="vpCcMenu" id="vpCcMenu">
+<div class="vpCcMenu" id="vpCcMenu"><div class="vpDrawerHead"><button onclick="vpCcClose()" aria-label="বন্ধ করো">‹</button><span>সাবটাইটেল (Subtitle)</span></div>
 <div class="vpCcRow"><button class="vpChip" id="vpCcBtn" onclick="vpToggleCc()">CC চালু</button><button class="vpChip" onclick="vpCcSize(-2)">A-</button><button class="vpChip" onclick="vpCcSize(2)">A+</button></div>
+<div class="vpCcRow" style="flex-wrap:wrap;align-items:center"><span style="font-weight:800">⏱️ সাবটাইটেল মিলাও:</span><button class="vpChip" onclick="vpSubSync(-2)">−২সে</button><button class="vpChip" onclick="vpSubSync(-0.5)">−০.৫সে আগে</button><span id="vpSubSyncVal" style="font-weight:800;min-width:64px;text-align:center">০.০ সে</span><button class="vpChip" onclick="vpSubSync(0.5)">+০.৫সে পরে</button><button class="vpChip" onclick="vpSubSync(2)">+২সে</button><button class="vpChip" onclick="vpSubSyncReset()">রিসেট</button></div>
+<div class="vpSubName">সাবটাইটেল আগে এলে <b>+ পরে</b> চাপ দাও, দেরি করে এলে <b>− আগে</b> চাপ দাও। এই ভিডিওর জন্য সেভ থাকবে।</div>
 <button onclick="vpCcNone()">🚫 সাবটাইটেল নেই (None)<small>সাবটাইটেল বন্ধ করে দেবে</small></button>
-<button onclick="vpPickSubtitle()">📂 সাবটাইটেল ফাইল বেছে নাও (Select files)<small>File Manager থেকে .srt .vtt .ass .ssa .sub .sbv .ttml — সব ফরম্যাট চলবে</small></button>
+<button onclick="vpSubBrowse()">📂 সাবটাইটেল ফাইল বেছে নাও (Select files)<small>File Manager থেকে .srt .vtt .ass .ssa .sub .sbv .ttml — সব ফরম্যাট চলবে</small></button>
 <button onclick="vpCcAiTranslate()">🤖 AI সাবটাইটেল অনুবাদ<small>Gemini key থাকলে সাবটাইটেল বাংলায় অনুবাদ হবে</small></button>
 <button onclick="vpCcOnline()">🌐 অনলাইন সাবটাইটেল<small>অনলাইন থেকে খুঁজে আনা</small></button>
 <div class="vpSubName" id="vpSubName">সাবটাইটেল যোগ করা হয়নি</div>
 </div>
+<div id="vpSubBrowse"><div class="vpBrowseCard"><div class="vpBrowseHead"><span>Select files · ফাইল বেছে নাও</span><button onclick="vpSubBrowseClose()" aria-label="বন্ধ করো">✕</button></div><div class="vpBrowseBody"><div class="vpBrowseUp">↩ Folder up · ফোল্ডার</div><div class="vpBrowsePath" id="vpBrowsePath">File Manager থেকে সাবটাইটেল ফাইলটা বেছে নাও</div><button class="vpBrowseBtn" onclick="vpSubBrowseClose();vpPickSubtitle()">📂 File Manager খোলো — সাবটাইটেল বেছে নাও</button><p class="vpBrowseRecent">.srt .vtt .ass .ssa .sub .sbv .ttml — সব ফরম্যাট চলবে। ফোনের নিরাপত্তার জন্য অ্যাপ সরাসরি ফোল্ডারের ভিতর ঢুকতে পারে না, তাই File Manager দিয়ে বাছতে হয়।</p><div class="vpBrowseRecent" id="vpBrowseRecent"></div></div></div></div>
 <input type="file" id="subFile" class="vpFileHidden" accept="*/*">
 </div>
 <div id="vpLockOverlay"><button onclick="vpLock(false)" aria-label="লক খোলো">🔓</button></div>
@@ -2309,6 +2389,7 @@ function speakCap(){const t=($('capText')||{}).textContent||'';if(t)speak(t);}
 function capWallTheme(){if(!capCur)return;const w=CAP_WALL[capCur.t];try{setTheme(w[1]);toast('🖼️ '+THEMES[w[1]][0]+' থিম বসানো হয়েছে — '+w[0]);}catch(e){}}
 /* folders/upload */
 function folders(){return store.get('folders',['ভিডিও','ছবি','প্রাইভেট','ডকুমেন্ট']);}
+let foldCat='সব'; /* v8.7: declared early — init calls renderFolders() long before the v7.6 folder-grid block below; a late let caused TDZ 'Cannot access foldCat' */
 function renderFolders(){$('folderList').innerHTML=folders().map(f=>`📁 ${esc(f)}<br>`).join('');$('upFolder').innerHTML=folders().map(f=>`<option>${esc(f)}</option>`).join('');const tf=$('tgFileFolder');if(tf)tf.innerHTML='<option value="__me__">💾 Saved Messages</option>'+folders().map(f=>`<option value="${esc(f)}">📁 ${esc(f)}</option>`).join('');}
 function addFolder(){const v=$('newFolder').value.trim();if(!v)return;const f=folders();f.push(v);store.set('folders',f);$('newFolder').value='';renderFolders();}
 function setPin(){if($('pinIn').value.length<4){$('pinMsg').textContent='কমপক্ষে ৪ সংখ্যা দাও';return;}store.set('pin',$('pinIn').value);$('pinMsg').textContent='✅ PIN সেট হয়েছে';}
@@ -2347,11 +2428,16 @@ $('dlList').innerHTML=$('queue').innerHTML;}
 /* v5.7 cinematic video player (file picking + subtitle attach kept) */
 const vpBnD='০১২৩৪৫৬৭৮৯';const vpBn=n=>String(n).replace(/\d/g,d=>vpBnD[d]);
 function vpFmt(t){if(!isFinite(t)||t<0)t=0;t=Math.floor(t);const h=Math.floor(t/3600),m=Math.floor(t%3600/60),s=t%60;const mm=h?String(m).padStart(2,'0'):String(m);return vpBn((h?h+':':'')+mm+':'+String(s).padStart(2,'0'));}
+function vpSize2(b){if(!b)return '';return b>=1073741824?vpBn((b/1073741824).toFixed(2))+'GB':b>=1048576?vpBn((b/1048576).toFixed(2))+'MB':vpBn(Math.max(1,Math.round(b/1024)))+'KB';}
+function vpResLabel(x){const w=+x.width||0,h=+x.height||0;if(!w||!h)return '';return vpBn(Math.min(w,h))+'p';}
+function vpRowHtml(x,onclick,chip,on){const res=vpResLabel(x);const meta=[res,vpSize2(x.size)].filter(Boolean).join(' | ');
+return '<div class="vpRow'+(on?' on':'')+'" onclick="'+onclick+'"><span class="vpThumbWrap">'+(x.thumb?'<img src="'+x.thumb+'" alt="">':'<span class="ph"'+(x.id?' id="vpTh'+x.id+'"':'')+'>🎬</span>')+(x.dur?'<span class="vpDurBadge">▶ '+vpFmt(x.dur)+'</span>':'')+'</span><span class="inf"><span class="nm">'+esc(x.name)+'</span>'+(meta?'<span class="meta">'+meta+'</span>':'')+(chip?'<span class="vpFolderChip">📁 '+esc(chip)+'</span>':'')+'</span><button class="vpDots" onclick="event.stopPropagation();vpRowMenu(this.dataset.n,this.dataset.s)" data-n="'+esc(x.name)+'" data-s="'+esc(vpSize2(x.size))+'" aria-label="আরো">⋮</button></div>';}
+function vpRowMenu(n,s){toast('🎬 '+n+(s?' · '+s:''),6000);}
 function vpSize(b){if(!b)return '';return b>=1073741824?vpBn((b/1073741824).toFixed(2))+' GB':vpBn((b/1048576).toFixed(1))+' MB';}
 let vpFiles=[],vpIdx=-1,vpScrub=false,vpSaveAt=0;
 let vpCcOn=store.get('vpCcOn',true),vpCuePx=store.get('vpCuePx',18),vpBrightV=store.get('vpBright',100),vpVolV=store.get('vpVol',100),vpSpeedV=store.get('vpSpeed',1);
 let vpHdr=store.get('vpHdr',false),vpAspectMode=store.get('vpAspect','contain'),vpLocked=false;
-let vpLibVideos=[],vpLibSongs=[],vpLibFolder='',vpScanned=false,vpPermGranted=false,vpCues=[],vpSubLabel=''; /* v7.9 TDZ fix: declared before vpInit */
+let vpLibVideos=[],vpLibSongs=[],vpLibFolder='',vpScanned=false,vpPermGranted=false,vpCues=[],vpSubLabel='',vpSubOffset=0; /* v8.8: subtitle sync offset seconds, + = subtitle later */ /* v7.9 TDZ fix: declared before vpInit */
 let vpChromeTimer=0,vpTapTimer=0,vpLastTapAt=0,vpLastTapZone='',vpSheetMode='',vpPtr=null; /* v6.0: was declared after vpInit -> TDZ error killed whole script (clock/nav/labels dead) */
 function vpEl(){return $('player');}
 function vpStatus(m){const e=$('vpStatus');if(!e)return;e.textContent=m||'';e.style.display=m?'block':'none';}
@@ -2359,21 +2445,27 @@ function vpFill(el){if(!el)return;const pc=(el.value-el.min)/(el.max-el.min)*100
 function vpApplyPrefs(){const v=vpEl();if(!v)return;v.style.filter='brightness('+(vpBrightV/100)+')'+(vpHdr?' contrast(1.18) saturate(1.35)':'');v.style.objectFit=vpAspectMode||'contain';const hb=$('vpHdrBtn');if(hb)hb.classList.toggle('on',!!vpHdr);v.style.setProperty('--cueSize',vpCuePx+'px');v.volume=Math.max(0,Math.min(1,vpVolV/100));v.playbackRate=vpSpeedV;
 const b=$('vpBright'),vo=$('vpVol');if(b){b.value=vpBrightV;vpFill(b);}if(vo){vo.value=vpVolV;vpFill(vo);}
 document.querySelectorAll('#vpSpeeds .vpChip').forEach(c=>c.classList.toggle('on',parseFloat(c.dataset.speed)===vpSpeedV));
+const sr=$('vpSpeedRange');if(sr){sr.value=vpSpeedV;vpFill(sr);}
+const sv=$('vpSpeedVal');if(sv)sv.textContent=vpBn((+vpSpeedV).toFixed(2).replace(/0+$/,'').replace(/\.$/,''))+'x';
+const sb=$('vpSpeedBtn');if(sb)sb.textContent=vpSpeedV===1?'Speed':'Speed '+vpBn((+vpSpeedV).toFixed(2).replace(/0+$/,'').replace(/\.$/,''))+'x';
 const cc=$('vpCcBtn');if(cc){cc.textContent=vpCcOn?'CC চালু':'CC বন্ধ';cc.classList.toggle('on',!!vpCcOn);}
+vpSubSyncRender();
 if(v.textTracks)for(let i=0;i<v.textTracks.length;i++)v.textTracks[i].mode='hidden'; /* v8.6: subtitle overlay only, native track hidden so it never shows twice */ vpCueTick();}
 function vpRenderList(){const html=!vpFiles.length?'<p class="vpNote">তালিকা খালি। ওপরে ভিডিও বেছে নাও, অথবা নিচে ফোনের ভিডিওতে চাপ দাও — প্লেয়ার খুলে চলবে, একটা শেষ হলে পরেরটা নিজে নিজে চলবে।</p>'
-:vpFiles.map((x,i)=>'<button class="vpItem'+(i===vpIdx?' on':'')+'" onclick="vpPlayAt('+i+',true)"><span class="vpThumb">'+(i===vpIdx?'▶':'🎬')+'</span><span class="vpInfo"><span class="vpName">'+esc(x.name)+'</span><span class="vpSub">'+vpBn(i+1)+' নম্বর · '+vpSize(x.size)+(x.dur?' · '+vpFmt(x.dur):'')+'</span></span>'+(i===vpIdx?'<span class="vpNow">এখন চলছে</span>':(i===vpIdx+1?'<span class="vpNow">এরপর</span>':''))+'</button>').join('');
+:vpFiles.map((x,i)=>vpRowHtml(x.lib?Object.assign({},x.lib,{name:x.name,size:x.size,dur:x.dur||x.lib.dur,thumb:x.lib.thumb}):x,'vpPlayAt('+i+',true)',i===vpIdx?'এখন চলছে':(i===vpIdx+1?'এরপর চলবে':(x.lib?x.lib.folder:'বাছাই করা')),i===vpIdx)).join('');
 ['vpList','vpHomeList','vpPlayerList'].forEach(id=>{const b=$(id);if(b)b.innerHTML=html;});}
 function vpRenderHomeLib(){const box=$('vpHomeLib');if(!box)return;
-box.innerHTML=vpLibVideos.length?vpLibVideos.slice(0,100).map((x,i)=>'<button class="vpLibItem" onclick="vpPlayLib('+i+')">'+(x.thumb?'<img src="'+x.thumb+'" alt="">':'<span class="ph">🎬</span>')+'<span class="inf"><span class="nm">'+esc(x.name)+'</span><span class="sb">'+(x.dur?vpFmt(x.dur)+' · ':'')+vpSize(x.size)+' · 📁 '+esc(x.folder)+'</span></span></button>').join('')
+box.innerHTML=vpLibVideos.length?vpLibVideos.slice(0,100).map((x,i)=>vpRowHtml(x,'vpPlayLib('+i+')',x.folder,false)).join('')
 +(vpLibVideos.length>100?'<p class="vpNote">আরো '+vpBn(vpLibVideos.length-100)+'টা আছে — ফোল্ডার ট্যাবে খুঁজে নাও।</p>':'')
 :'<p class="vpNote">স্টোরেজ অনুমতি দিলে ফোনের সব ভিডিও এখানে আসবে। অনুমতি না দিলে ওপরে ভিডিও বেছে নাও।</p>';}
 /* v7.3 fullscreen player overlay: all controls inside, nothing outside */
-function vpOpenPlayer(){const o=$('vpOverlay');if(!o)return;o.style.display='block';o.classList.remove('hideChrome');vpShowChrome();}
+function vpOpenPlayer(){const o=$('vpOverlay');if(!o)return;const wasClosed=o.style.display!=='block';o.style.display='block';o.classList.remove('hideChrome');vpShowChrome();
+if(wasClosed&&!document.fullscreenElement&&o.requestFullscreen){o.requestFullscreen().then(()=>{try{screen.orientation.lock('landscape').catch(()=>{});}catch(e){}}).catch(()=>{});}} /* v8.9 landscape player like PLAYit; silent if phone refuses */
 function vpHidePlayer(){const o=$('vpOverlay');if(o){o.style.display='none';o.classList.remove('hideChrome');}
 const m=$('vpCcMenu');if(m)m.style.display='none';const sh=$('vpSheet');if(sh)sh.classList.remove('on');vpSheetMode='';
 if(vpLocked)vpLock(false);clearTimeout(vpChromeTimer);}
 function vpClosePlayer(){const v=vpEl();vpSaveResume();if(v)v.pause();
+try{screen.orientation.unlock();}catch(e){}
 if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});
 vpHidePlayer();}
 function vpShowChrome(){const o=$('vpOverlay');if(!o)return;o.classList.remove('hideChrome');
@@ -2386,8 +2478,20 @@ function vpSheetToggle(which){const sh=$('vpSheet');if(!sh)return;
 const m=$('vpCcMenu');if(m)m.style.display='none';
 if(sh.classList.contains('on')&&vpSheetMode===which){sh.classList.remove('on');vpSheetMode='';}
 else{sh.classList.add('on');vpSheetMode=which;
-const t=$(which==='list'?'vpSheetList':'vpSheetSet');if(t)setTimeout(()=>t.scrollIntoView({block:'nearest'}),30);}
+const set=$('vpSheetSet'),lst=$('vpSheetList'),ttl=$('vpSheetTitle');
+if(set)set.style.display=which==='set'?'block':'none';
+if(lst)lst.style.display=which==='list'?'block':'none';
+if(ttl)ttl.textContent=which==='list'?'প্লেলিস্ট (Playlist)':'সেটিংস (Settings)';}
 vpShowChrome();}
+function vpSheetClose(){const sh=$('vpSheet');if(sh)sh.classList.remove('on');vpSheetMode='';vpShowChrome();}
+function vpCcClose(){const m=$('vpCcMenu');if(m)m.style.display='none';vpShowChrome();}
+function vpSubBrowse(){const d=$('vpSubBrowse');if(!d)return;const x=vpFiles[vpIdx];
+const folder=(x&&x.lib&&x.lib.folder)||'File Manager';
+const pth=$('vpBrowsePath');if(pth)pth.textContent='ভিডিওর ফোল্ডার: '+folder+' — সাবটাইটেল ফাইলটা সাধারণত এই ফোল্ডারেই থাকে, File Manager খুলে ওই ফোল্ডার থেকে বেছে নাও।';
+const rec=store.get('vpSubRecent',[]);const rb=$('vpBrowseRecent');
+if(rb)rb.innerHTML=rec.length?'<b style="color:#d4d4d8">আগে ব্যবহার করা সাবটাইটেল:</b><br>'+rec.map(esc).join('<br>'):'';
+d.style.display='flex';vpShowChrome();}
+function vpSubBrowseClose(){const d=$('vpSubBrowse');if(d)d.style.display='none';vpShowChrome();}
 function vpKey(x){return x.name+'|'+x.size;}
 function vpSaveResume(){const v=vpEl(),x=vpFiles[vpIdx];if(!v||!x||!isFinite(v.duration)||v.duration<=0)return;
 const all=store.get('vpResume',{});if(v.currentTime>5&&v.currentTime<v.duration-8)all[vpKey(x)]={t:v.currentTime,dur:v.duration,ts:Date.now()};else delete all[vpKey(x)];
@@ -2396,7 +2500,7 @@ store.set('vpResume',all);}
 function vpPlayAt(i,autoplay){if(i<0||i>=vpFiles.length)return;vpSaveResume();vpIdx=i;const x=vpFiles[i],v=vpEl();
 if(!x.url)x.url=URL.createObjectURL(x.file);
 $('vpEmpty').style.display='none';$('vpTitle').textContent=x.name;const tt=$('vpTopTitle');if(tt)tt.textContent=x.name;if(typeof vpPushHistory==='function')vpPushHistory(x);$('vpMeta').textContent=vpBn(i+1)+' / '+vpBn(vpFiles.length)+' নম্বর ভিডিও · '+vpSize(x.size);
-vpOpenPlayer();vpStatus('⏳ ভিডিও লোড হচ্ছে…');v.src=x.url;v.load();vpApplyPrefs();vpRenderList();
+vpSubSyncLoad();vpOpenPlayer();vpStatus('⏳ ভিডিও লোড হচ্ছে…');v.src=x.url;v.load();vpApplyPrefs();vpRenderList();
 if(autoplay)v.play().catch(()=>vpStatus('▶ চালাতে মাঝের বাটনে চাপ দাও'));}
 function vpToggle(){const v=vpEl();if(vpIdx<0){if(vpFiles.length)vpPlayAt(0,true);else toast('আগে ভিডিও বেছে নাও, অথবা তালিকার ভিডিওতে চাপ দাও');return;}
 vpOpenPlayer();vpShowChrome();
@@ -2411,14 +2515,26 @@ try{if(document.fullscreenElement){await document.exitFullscreen();return;}
 if(st.requestFullscreen){await st.requestFullscreen();try{await screen.orientation.lock('landscape');}catch(e){}}
 else if(v.webkitEnterFullscreen)v.webkitEnterFullscreen();else toast('এই ফোনে ফুলস্ক্রিন চালু করা যায়নি');}
 catch(e){try{if(v.webkitEnterFullscreen)v.webkitEnterFullscreen();else toast('ফুলস্ক্রিন চালু করা যায়নি');}catch(e2){toast('ফুলস্ক্রিন চালু করা যায়নি');}}}
+function vpSubSyncFmt(){const v=vpSubOffset;return vpBn((v>0?'+':'')+v.toFixed(1))+' সে';}
+function vpSubSyncRender(){const e=$('vpSubSyncVal');if(e)e.textContent=vpSubSyncFmt();}
+function vpSubSyncSave(){const x=vpFiles[vpIdx];if(!x)return;const all=store.get('vpSubOffsets',{});const k=vpKey(x);
+if(vpSubOffset)all[k]=vpSubOffset;else delete all[k];
+const keys=Object.keys(all);if(keys.length>200)keys.slice(0,keys.length-200).forEach(kk=>delete all[kk]);
+store.set('vpSubOffsets',all);}
+function vpSubSyncLoad(){const x=vpFiles[vpIdx];vpSubOffset=x?(+store.get('vpSubOffsets',{})[vpKey(x)]||0):0;vpSubSyncRender();}
+function vpSubSync(d){vpSubOffset=Math.max(-60,Math.min(60,Math.round((vpSubOffset+d)*10)/10));vpSubSyncSave();vpSubSyncRender();vpCueTick();
+toast('⏱️ সাবটাইটেল '+(vpSubOffset===0?'ঠিক সময়ে (০.০ সে)':vpSubOffset>0?vpBn(vpSubOffset.toFixed(1))+' সেকেন্ড পরে আসবে':vpBn(Math.abs(vpSubOffset).toFixed(1))+' সেকেন্ড আগে আসবে'));}
+function vpSubSyncReset(){vpSubOffset=0;vpSubSyncSave();vpSubSyncRender();vpCueTick();toast('⏱️ সাবটাইটেল সিঙ্ক রিসেট — ০.০ সে');}
 function vpToggleCc(){vpCcOn=!vpCcOn;store.set('vpCcOn',vpCcOn);vpApplyPrefs();toast(vpCcOn?'CC সাবটাইটেল চালু':'CC সাবটাইটেল বন্ধ');}
 function vpCcSize(d){vpCuePx=Math.max(12,Math.min(34,vpCuePx+d));store.set('vpCuePx',vpCuePx);vpApplyPrefs();toast('সাবটাইটেলের আকার: '+vpBn(vpCuePx));}
 function setSpeed(sp){vpSpeedV=sp;store.set('vpSpeed',sp);vpApplyPrefs();toast('স্পিড: '+sp+'x');}
+function vpSpeedSlide(val){vpSpeedV=Math.round(parseFloat(val)*100)/100;store.set('vpSpeed',vpSpeedV);vpApplyPrefs();vpShowChrome();}
 function vpSyncSeek(){const v=vpEl(),sk=$('vpSeek');if(!v||!sk)return;
 if(!vpScrub&&isFinite(v.duration)&&v.duration>0){sk.value=Math.round(v.currentTime/v.duration*1000);vpFill(sk);}
-$('vpCur').textContent=vpFmt(v.currentTime);$('vpDur').textContent=vpFmt(v.duration);vpCueTick();}
+$('vpCur').textContent=vpFmt(v.currentTime);$('vpDur').textContent=isFinite(v.duration)&&v.duration>0?'-'+vpFmt(Math.max(0,v.duration-v.currentTime)):vpFmt(0);vpCueTick();}
 function vpCueTick(){const box=$('vpCue'),txt=$('vpCueTxt'),v=vpEl();if(!box||!txt||!v)return;
-let cue=null;try{if(vpCcOn&&vpCues&&vpCues.length)cue=vpCues.find(c=>v.currentTime>=c.a&&v.currentTime<c.b);}catch(e){}
+let cue=null;try{if(vpCcOn&&vpCues&&vpCues.length){const t=v.currentTime-vpSubOffset; /* +offset delays subtitle */
+for(const c of vpCues){if(t>=c.a&&t<c.b&&(!cue||c.a>=cue.a))cue=c;}}}catch(e){}
 if(cue){txt.textContent=cue.t;txt.style.fontSize=vpCuePx+'px';box.style.display='block';}else box.style.display='none';}
 $('vidFile').onchange=e=>{const fs=[...e.target.files];e.target.value='';if(!fs.length)return;
 const start=vpFiles.length;fs.forEach(f=>vpFiles.push({file:f,name:f.name,size:f.size,url:''}));vpRenderList();
@@ -2432,6 +2548,7 @@ catch(e2){txt=new TextDecoder('windows-1252').decode(buf);}
 const cues=parseSubtitles(txt,f.name);
 if(!cues.length)throw new Error('no cues');
 vpSetSubtitle(cues,'✅ সাবটাইটেল: '+f.name+' ('+vpBn(cues.length)+' লাইন)');
+try{let rec=store.get('vpSubRecent',[]).filter(n=>n!==f.name);rec.unshift(f.name);store.set('vpSubRecent',rec.slice(0,8));}catch(e){}
 $('vpCcMenu').style.display='none';
 toast('সাবটাইটেল যোগ হয়েছে — CC চালু আছে');}
 catch(err){toast('সাবটাইটেল পড়া যায়নি ('+f.name+') — .srt .vtt .ass .ssa .sub .sbv .ttml ফাইল দাও',9000);}};
@@ -2504,7 +2621,7 @@ try{if(announce)toast('⏳ ফোনের সব ভিডিও ও গান 
 const [v,a]=await Promise.all([MS.scan({kind:'video',limit:800}),MS.scan({kind:'audio',limit:800})]);
 vpLibVideos=v.items||[];vpLibSongs=a.items||[];vpScanned=true;vpPermGranted=true;
 const perm=$('vpPerm');if(perm)perm.style.display='none';
-vpRenderLib();muRenderList();
+vpRenderLib();muRenderList();vpLoadThumbs(vpLibVideos.slice(0,40),'video');
 if(announce)toast('✅ '+vpBn(vpLibVideos.length)+'টা ভিডিও আর '+vpBn(vpLibSongs.length)+'টা গান পাওয়া গেছে');
 }catch(e){if(announce)toast('স্ক্যান হয়নি — অনুমতি দিয়েছো তো? না হলে ফাইল বেছে নাও');}}
 function vpFolderGroups(){const g={};vpLibVideos.forEach(x=>{(g[x.folder]=g[x.folder]||[]).push(x);});
@@ -2518,7 +2635,7 @@ let items=vpLibVideos.filter(x=>(!vpLibFolder||x.folder===vpLibFolder)&&(!q||x.n
 $('vpLibHead').textContent=vpLibFolder?'📁 '+vpLibFolder:'🎬 সব ভিডিও';
 $('vpLibCount').textContent=vpBn(items.length)+'টা';
 lb.innerHTML=items.length?items.slice(0,200).map(x=>{const i=vpLibVideos.indexOf(x);
-return '<button class="vpLibItem" onclick="vpPlayLib('+i+')"><span class="ph" id="vpTh'+x.id+'">🎬</span><span class="inf"><span class="nm">'+esc(x.name)+'</span><span class="sb">'+(x.dur?vpFmt(x.dur)+' · ':'')+vpSize(x.size)+' · 📁 '+esc(x.folder)+(x.width?' · '+vpBn(x.width)+'×'+vpBn(x.height):'')+'</span></span></button>';}).join('')
+return vpRowHtml(x,'vpPlayLib('+i+')',x.folder,false);}).join('')
 +(items.length>200?'<p class="vpNote">আরো '+vpBn(items.length-200)+'টা আছে — খুঁজে বের করো বা ফোল্ডার বেছে নাও।</p>':'')
 :'<p class="vpNote">কোনো ভিডিও পাওয়া যায়নি। অনুমতি দাও অথবা ফোল্ডার/ফাইল বেছে নাও।</p>';
 vpRenderHomeLib();vpLoadThumbs(items.slice(0,40),'video');}
@@ -2637,7 +2754,7 @@ function cuesToVtt(cues){const f=t=>{const h=Math.floor(t/3600),m=Math.floor(t%3
 s=Math.floor(t%60),ms=Math.round((t-Math.floor(t))*1000);
 return String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0')+'.'+String(ms).padStart(3,'0');};
 return 'WEBVTT\n\n'+cues.map(c=>f(c.a)+' --> '+f(c.b)+'\n'+c.t).join('\n\n')+'\n';}
-function vpSetSubtitle(cues,label){vpCues=cues;vpSubLabel=label;const v=vpEl();
+function vpSetSubtitle(cues,label){vpCues=(cues||[]).slice().sort((x,y)=>x.a-y.a||x.b-y.b);vpSubLabel=label;vpSubSyncRender();const v=vpEl();
 /* v8.6: ONE subtitle only — the #vpCue overlay. No <track> element is added,
    and any track already in the video is removed/hidden, so the same line
    can never appear twice (track + overlay). */
@@ -4288,8 +4405,7 @@ function renderTrackerExtra(){const now=new Date(),y=now.getFullYear(),mo=now.ge
   +'<p class="small" style="color:#0b4f35">মোট পড়া: <b>'+bnNum(yP)+' ওয়াক্ত</b> · বাদ (কাজা বাকি): <b>'+bnNum(yM)+' ওয়াক্ত</b> · হার: <b>'+bnNum(yPct)+'%</b> · সেরা ধারাবাহিকতা: <b>'+bnNum(best)+' দিন</b></p>';}
 const _pvRenderTracker=renderTracker;
 renderTracker=function(){_pvRenderTracker();try{renderTrackerExtra();}catch(e){}};
-/* cloud boards: folders grid / dest cards / downloads manager */
-let foldCat='সব';
+/* cloud boards: folders grid / dest cards / downloads manager (foldCat declared earlier, v8.7 TDZ fix) */
 function foldIcon(n){if(/প্রাইভেট|private/i.test(n))return'🔒';if(/ছবি|photo|image/i.test(n))return'🖼️';
  if(/ভিডিও|video|anime/i.test(n))return'🎬';if(/গান|music|audio/i.test(n))return'🎵';
  if(/ডকুমেন্ট|document|doc/i.test(n))return'📄';if(/কাজ|work/i.test(n))return'💼';return'📁';}
