@@ -604,6 +604,16 @@ body.lite #vpStatus{backdrop-filter:none}
 @media (prefers-reduced-motion:reduce){.muDisc.spin{animation:none}}
 
 @media(max-width:380px){.vpGrid{grid-template-columns:1fr}.vpCtl{width:44px;height:44px}#vpPlay{width:60px;height:60px}}
+
+/* v6.1 character stage: image no longer fills whole stage (face was huge).
+   Portrait arch frame centred in the ring, all characters same framing. */
+.ringWrap{height:min(50vh,460px);min-height:372px}
+#charTilt{inset:0}
+#charTilt #charImg{position:absolute;left:0;right:0;top:4%;margin:0 auto;width:min(72%,285px);height:93%;max-height:428px;object-fit:cover;object-position:50% 14%;border-radius:999px 999px 30px 30px;border:2px solid rgba(240,171,252,.8);box-shadow:0 18px 38px rgba(0,0,0,.55),0 0 26px rgba(217,70,239,.45);animation:breathe 4.6s ease-in-out infinite}
+#charGlowRing{width:min(80%,320px);top:47%}
+#mouthGlow{top:31%;width:92px;height:50px}
+body.lite #charTilt #charImg{box-shadow:0 8px 20px rgba(0,0,0,.45);animation:breathe 5.5s ease-in-out infinite}
+@media(max-width:380px){.ringWrap{height:min(48vh,420px);min-height:348px}#charTilt #charImg{width:min(74%,258px)}}
 </style></head><body><div id="fx"></div><main>
 <header><div class="brand"><img class="logo" decoding="async" src="logo.webp" alt=""><div><h1>My AI World</h1><div class="sub" id="greet"></div></div></div><button onclick="toggleLang()" id="langbtn">BN | EN</button></header>
 
@@ -1099,7 +1109,7 @@ body.lite #vpStatus{backdrop-filter:none}
 <p class="small">বলতে পারো: "গেমস খোলো", "কোরআন খোলো", "হাদিস খোলো", "দলিল খোলো", "আপলোড খোলো", "থিম বদলাও", "আজানের সময় কত", "হুজুরকে ডাকো"।</p></div>
 <div class="card"><h3>🔑 API</h3><input id="gemKey" type="password" autocomplete="off" placeholder="Gemini API key (নিজের, অ্যাপেই থাকবে)"><input id="tgId" type="password" autocomplete="off" placeholder="Telegram api_id"><input id="tgHash" type="password" autocomplete="off" placeholder="Telegram api_hash">
 <button class="act" onclick="saveKeys()" data-t="save"></button><p class="small">key কখনো চ্যাটে দিও না, শুধু অ্যাপে বসাও।</p><p class="small">🤖 <b>আসল AI উত্তর পেতে ফ্রি Gemini key:</b><br>১. ব্রাউজারে <b>aistudio.google.com/apikey</b> খোলো<br>২. Google অ্যাকাউন্টে লগইন করো<br>৩. <b>Create API key</b> চাপ দাও<br>৪. keyটা কপি করে ওপরের ঘরে বসিয়ে সেভ করো<br>key ছাড়াও অফলাইন উত্তর চলবে।</p><button class="ghost" onclick="window.open('https://aistudio.google.com/apikey','_blank')">🔑 ফ্রি Gemini key নাও</button></div>
-<div class="card"><h3>ℹ️ My AI World v5.9</h3><button class="act" onclick="window.open('https://github.com/monnaf42mm/my-ai-world-apk/releases','_blank')" data-t="update"></button></div>
+<div class="card"><h3>ℹ️ My AI World v6.1</h3><button class="act" onclick="window.open('https://github.com/monnaf42mm/my-ai-world-apk/releases','_blank')" data-t="update"></button></div>
 </section>
 </main>
 <div id="calModal"><div class="calHead"><b>📅 ক্যালেন্ডার</b><button class="ghost" onclick="closeCalendar()">✖ বন্ধ</button></div>
@@ -1116,10 +1126,18 @@ body.lite #vpStatus{backdrop-filter:none}
 const $=id=>document.getElementById(id);
 const store={get(k,d){try{return JSON.parse(localStorage.getItem('maw_'+k))??d}catch(e){return d}},set(k,v){localStorage.setItem('maw_'+k,JSON.stringify(v))}};
 let lang=store.get('lang','bn');
+/* v6.0: global error diagnostics + fault-isolated init — one broken part must never kill the whole app */
+window.__mawErrors=[];let __mawErrShown=0;
+function mawErrToast(m){try{const e=document.getElementById('toast');if(!e)return;e.textContent=m;e.style.display='block';clearTimeout(window.__mawErrT);window.__mawErrT=setTimeout(()=>e.style.display='none',12000);}catch(_){}}
+function mawReportErr(where,e){const msg=String((e&&e.message)||e||'unknown');window.__mawErrors.push(where+': '+msg);try{store.set('lastError',where+': '+msg);}catch(_){}
+ if(Date.now()-__mawErrShown>4000){__mawErrShown=Date.now();mawErrToast('⚠️ '+where+' সমস্যা: '+msg);}}
+window.addEventListener('error',ev=>{mawReportErr('অ্যাপ',ev.message||ev.error);});
+window.addEventListener('unhandledrejection',ev=>{mawReportErr('অ্যাপ',ev.reason);});
+function safeInit(name,fn){try{const r=fn();if(r&&typeof r.catch==='function')r.catch(e=>mawReportErr(name,e));return r;}catch(e){mawReportErr(name,e);}}
 const T={bn:{home:'হোম',folders:'ফোল্ডার',upload:'আপলোড',games:'গেমস',islamic:'ইসলামিক',dolil:'দলিল',settings:'সেটিংস',myVideo:'আমার ভিডিও',downloads:'ডাউনলোড',health:'স্বাস্থ্য',theme:'থিম',profile:'প্রোফাইল',chat:'কথা বলো',talk:'কথা বলো',charSel:'ক্যারেক্টার বেছে নাও',caption:'আজকের ক্যাপশন',another:'আরেকটা দাও',copy:'কপি',create:'বানাও',private:'প্রাইভেট ফোল্ডার',setPin:'PIN সেট',open:'খোলো',dest:'কোথায় আপলোড হবে',folder:'ফোল্ডার',addQueue:'তালিকায় যোগ করো',moreGames:'আরো গেমস',prayer:'নামাজের সময়',tracker:'নামাজের হিসাব (আজ)',save:'সেভ করো',land:'জমি মাপা',calc:'হিসাব করো',effect:'ভাসমান এফেক্ট',melody:'খোলার সুর',voices:'ভয়েস (১০ মেয়ে + ১০ ছেলে)',update:'আপডেট দেখো',tapTalk:'বলতে ট্যাপ করো',listening:'আমি শুনছি...'},
 en:{home:'Home',folders:'Folders',upload:'Upload',games:'Games',islamic:'Islamic',dolil:'Dolil',settings:'Settings',myVideo:'My Video',downloads:'Downloads',health:'Health',theme:'Themes',profile:'Profile',chat:'Chat',talk:'Talk',charSel:'Choose character',caption:"Today's caption",another:'Another',copy:'Copy',create:'Create',private:'Private folder',setPin:'Set PIN',open:'Open',dest:'Upload destination',folder:'Folder',addQueue:'Add to queue',moreGames:'More games',prayer:'Prayer times',tracker:"Prayer tracker (today)",save:'Save',land:'Land measure',calc:'Calculate',effect:'Floating effects',melody:'Opening melody',voices:'Voices (10F + 10M)',update:'Check update',tapTalk:'Tap to talk',listening:'I am listening...'}};
 const t=k=>T[lang][k]||k;
-function applyLang(){document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));$('langbtn').innerHTML=lang=='bn'?'<b>BN</b> <i>|</i> EN':'BN <i>|</i> <b>EN</b>';renderNav();renderHome();renderChar();try{setTalkUI();}catch(e){}try{updateDateHeader();}catch(e){}}
+function applyLang(){safeInit('ভাষা',()=>{document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));$('langbtn').innerHTML=lang=='bn'?'<b>BN</b> <i>|</i> EN':'BN <i>|</i> <b>EN</b>';});safeInit('নেভিগেশন',renderNav);safeInit('হোম',renderHome);safeInit('ক্যারেক্টার',renderChar);safeInit('কথা বলা বাটন',()=>setTalkUI());safeInit('ঘড়ি',updateDateHeader);}
 function toggleLang(){lang=lang=='bn'?'en':'bn';store.set('lang',lang);applyLang();if(curSurah&&QURAN)renderSurahPage();}
 const NAV=[['home','🏠'],['folders','📁'],['games','🎮'],['upload','⬆️'],['islamic','🕌'],['dolil','📜'],['settings','⚙️']];
 let cur='home';let backGuard=false,lastBackAt=0;
@@ -1145,11 +1163,13 @@ function setFx(){const i=+$('fxSel').value;store.set('fx',i);const e=FX[i][1];$(
 /* characters + voices */
 const CHARS=[['লাইরা','💗','আমি লাইরা, যত্ন নিয়ে তোমার পাশে আছি।'],['হুজুর','🕌','আমি হুজুর, কোরআন-হাদিস দিয়ে বুঝিয়ে বলব ইনশাআল্লাহ।'],['ডাক্তার','🩺','আমি ডাক্তার, স্বাস্থ্যের সাধারণ পরামর্শ দেব।'],['শিক্ষক','📚','আমি শিক্ষক, পড়া সহজ করে বুঝিয়ে দেব।'],['বন্ধু','🤝','আমি তোমার বন্ধু, আড্ডা দিতে এসেছি!'],['গল্পকার','📖','আমি গল্পকার, সুন্দর গল্প শোনাব।'],['দলিল বিশেষজ্ঞ','📜','আমি দলিল বিশেষজ্ঞ, জমি-দলিলের সব প্রশ্নের উত্তর দেব।'],['প্রেমিকা','💕','আমি তোমার প্রেমিকা, তোমার বউয়ের মতো মিষ্টি যত্ন আর ভালোবাসা নিয়ে সবসময় তোমার পাশে আছি।']]; /* v5.9: প্রেমিকা (প্রাপ্তবয়স্ক) লাইরা 3D থেকে আলাদা ক্যারেক্টার */
 let charIdx=store.get('char',0);
+let char3dCtl=null,char3dReady=false,char3dLoading=false; /* v6.0: declared early, renderChar uses these */
 if(store.get('charName_0','')==='প্রেমিকা')store.set('charName_0','');
 function charName(){return store.get('charName_'+charIdx,'')||CHARS[charIdx][0];}
 function userName(){return store.get('profile',{}).name||'';}
-const CHAR_IMG=['character.webp','char-hujur.webp','char-doctor.webp','char-teacher.webp','char-friend.webp','char-storyteller.webp','char-dolil.webp','character.webp']; /* প্রেমিকার ছবি, লাইরা 3D আলাদা */
-function renderChar(){$('charFace').textContent=CHARS[charIdx][1];const ci=$('charImg');if(ci){ci.src=CHAR_IMG[charIdx];ci.style.display=char3dReady?'none':'block';}const pb=document.querySelector('.poseBtns');if(pb)pb.style.display=char3dReady?'flex':'none';const st=$('char3dStatus');if(st&&!char3dLoading)st.style.display='none';const c3=$('char3d');if(c3)c3.style.display=char3dReady?'block':'none';if(char3dCtl)char3dCtl.setRunning(char3dReady&&cur=='home');$('charTitle').textContent=charName();$('chatTitle').textContent=CHARS[charIdx][1]+' '+charName();try{ensureChar3D();updateVrmStatus();}catch(e){}$('greet').textContent='আসসালামু আলাইকুম'+(userName()?', '+userName():'')+' 💜';}
+const CHAR_IMG=['character.webp','char-hujur.webp','char-doctor.webp','char-teacher.webp','char-friend.webp','char-storyteller.webp','char-dolil.webp','character.webp'];
+const CHAR_POS=['50% 12%','50% 10%','50% 12%','50% 12%','50% 12%','50% 14%','50% 12%','50% 12%']; /* v6.1: face framing per character, arch frame */ /* প্রেমিকার ছবি, লাইরা 3D আলাদা */
+function renderChar(){$('charFace').textContent=CHARS[charIdx][1];const ci=$('charImg');if(ci){ci.src=CHAR_IMG[charIdx];ci.style.objectPosition=CHAR_POS[charIdx]||'50% 14%';ci.style.display=char3dReady?'none':'block';}const pb=document.querySelector('.poseBtns');if(pb)pb.style.display=char3dReady?'flex':'none';const st=$('char3dStatus');if(st&&!char3dLoading)st.style.display='none';const c3=$('char3d');if(c3)c3.style.display=char3dReady?'block':'none';if(char3dCtl)char3dCtl.setRunning(char3dReady&&cur=='home');$('charTitle').textContent=charName();$('chatTitle').textContent=CHARS[charIdx][1]+' '+charName();try{ensureChar3D();updateVrmStatus();}catch(e){}$('greet').textContent='আসসালামু আলাইকুম'+(userName()?', '+userName():'')+' 💜';}
 const CHAR_VOICE=[0,11,1,12,13,2,10,3]; /* Lyra Aoede, Hujur Charon, Doctor Kore, Teacher Puck, Friend Orus, Storyteller Leda, Dolil Fenrir, Premika Callirrhoe (মেয়ে কণ্ঠ) */
 function voiceLocked(){return !!store.get('voiceLock',false);}
 function applyCharVoice(){if(!voiceLocked()){voiceIdx=CHAR_VOICE[charIdx]??0;store.set('voice',voiceIdx);}try{updateVoiceDiag();}catch(e){}}
@@ -1559,7 +1579,7 @@ function renderFavs(){$('favList').innerHTML=store.get('favs',[]).map(f=>'⭐ '+
 function askDolil(){charIdx=6;store.set('char',6);$('charSel').value=6;renderChar();show('chat');addMsg('আসসালামু আলাইকুম, দলিল-জমির কি জানতে চাও?');}
 /* captions */
 const CAPS={sad:['বাস্তবতার কাছে আবেগ বড় অসহায়..!😔💔','চুপ করে থাকা মানেই ভালো থাকা না..!😔','কিছু কষ্ট কাউকে বলা যায় না..!💔'],mot:['স্বপ্ন বড় রাখো, পরিশ্রম তার চেয়েও বড়!🔥','হার মানা যাবে না, ইনশাআল্লাহ জিতবো!💪'],isl:['আলহামদুলিল্লাহ, সবকিছুর জন্য শুকরিয়া।🤲','নামাজই মনের শান্তি।🌙']};
-function newCaption(){const a=CAPS[$('capType').value];$('capText').textContent=a[Math.floor(Math.random()*a.length)];}
+function newCaption(){const a=CAPS[$('capType').value]||CAPS.sad;$('capText').textContent=a[Math.floor(Math.random()*a.length)];}
 function copyCap(){navigator.clipboard&&navigator.clipboard.writeText($('capText').textContent);}
 /* folders/upload */
 function folders(){return store.get('folders',['ভিডিও','ছবি','প্রাইভেট','ডকুমেন্ট']);}
@@ -1598,14 +1618,15 @@ function vpFmt(t){if(!isFinite(t)||t<0)t=0;t=Math.floor(t);const h=Math.floor(t/
 function vpSize(b){if(!b)return '';return b>=1073741824?vpBn((b/1073741824).toFixed(2))+' GB':vpBn((b/1048576).toFixed(1))+' MB';}
 let vpFiles=[],vpIdx=-1,vpScrub=false,vpSaveAt=0;
 let vpCcOn=store.get('vpCcOn',true),vpCuePx=store.get('vpCuePx',18),vpBrightV=store.get('vpBright',100),vpVolV=store.get('vpVol',100),vpSpeedV=store.get('vpSpeed',1);
+let vpHdr=store.get('vpHdr',false),vpAspectMode=store.get('vpAspect','contain'),vpLocked=false; /* v6.0: was declared after vpInit -> TDZ error killed whole script (clock/nav/labels dead) */
 function vpEl(){return $('player');}
 function vpStatus(m){const e=$('vpStatus');if(!e)return;e.textContent=m||'';e.style.display=m?'block':'none';}
 function vpFill(el){if(!el)return;const pc=(el.value-el.min)/(el.max-el.min)*100;el.style.setProperty('--fill',pc+'%');}
-function vpApplyPrefs(){const v=vpEl();if(!v)return;v.style.filter='brightness('+(vpBrightV/100)+')'+(typeof vpHdr!=='undefined'&&vpHdr?' contrast(1.18) saturate(1.35)':'');v.style.objectFit=(typeof vpAspectMode!=='undefined'?vpAspectMode:'contain');const hb=$('vpHdrBtn');if(hb)hb.classList.toggle('on',typeof vpHdr!=='undefined'&&vpHdr);v.style.setProperty('--cueSize',vpCuePx+'px');v.volume=Math.max(0,Math.min(1,vpVolV/100));v.playbackRate=vpSpeedV;
+function vpApplyPrefs(){const v=vpEl();if(!v)return;v.style.filter='brightness('+(vpBrightV/100)+')'+(vpHdr?' contrast(1.18) saturate(1.35)':'');v.style.objectFit=vpAspectMode||'contain';const hb=$('vpHdrBtn');if(hb)hb.classList.toggle('on',!!vpHdr);v.style.setProperty('--cueSize',vpCuePx+'px');v.volume=Math.max(0,Math.min(1,vpVolV/100));v.playbackRate=vpSpeedV;
 const b=$('vpBright'),vo=$('vpVol');if(b){b.value=vpBrightV;vpFill(b);}if(vo){vo.value=vpVolV;vpFill(vo);}
 document.querySelectorAll('#vpSpeeds .vpChip').forEach(c=>c.classList.toggle('on',parseFloat(c.dataset.speed)===vpSpeedV));
 const cc=$('vpCcBtn');if(cc){cc.textContent=vpCcOn?'CC চালু':'CC বন্ধ';cc.classList.toggle('on',!!vpCcOn);}
-for(let i=0;i<v.textTracks.length;i++)v.textTracks[i].mode=vpCcOn?'showing':'hidden';}
+if(v.textTracks)for(let i=0;i<v.textTracks.length;i++)v.textTracks[i].mode=vpCcOn?'showing':'hidden';}
 function vpRenderList(){const box=$('vpList');if(!box)return;
 if(!vpFiles.length){box.innerHTML='<p class="vpNote">তালিকা খালি। ভিডিও বেছে নিলে এখানে সাজানো থাকবে, একটা শেষ হলে পরেরটা নিজে নিজে চলবে।</p>';return;}
 box.innerHTML=vpFiles.map((x,i)=>'<button class="vpItem'+(i===vpIdx?' on':'')+'" onclick="vpPlayAt('+i+',true)"><span class="vpThumb">'+(i===vpIdx?'▶':'🎬')+'</span><span class="vpInfo"><span class="vpName">'+esc(x.name)+'</span><span class="vpSub">'+vpBn(i+1)+' নম্বর · '+vpSize(x.size)+(x.dur?' · '+vpFmt(x.dur):'')+'</span></span>'+(i===vpIdx?'<span class="vpNow">এখন চলছে</span>':(i===vpIdx+1?'<span class="vpNow">এরপর</span>':''))+'</button>').join('');}
@@ -1650,13 +1671,13 @@ vpSetSubtitle(cues,'✅ সাবটাইটেল: '+f.name+' ('+vpBn(cues.len
 $('vpCcMenu').style.display='none';
 toast('সাবটাইটেল যোগ হয়েছে — CC চালু আছে');}
 catch(err){toast('সাবটাইটেল পড়া যায়নি — .srt .vtt .ass .ssa .sub .sbv .ttml ফাইল দাও',9000);}};
-(function vpInit(){const v=vpEl();if(!v)return;vpApplyPrefs();vpRenderList();
+safeInit('ভিডিও প্লেয়ার',function vpInit(){const v=vpEl();if(!v)return;vpApplyPrefs();vpRenderList();
 const sk=$('vpSeek');sk.addEventListener('pointerdown',()=>vpScrub=true);
 sk.addEventListener('input',()=>{vpFill(sk);if(isFinite(v.duration)&&v.duration>0)$('vpCur').textContent=vpFmt(sk.value/1000*v.duration);});
 sk.addEventListener('change',()=>{if(isFinite(v.duration)&&v.duration>0)v.currentTime=sk.value/1000*v.duration;vpScrub=false;vpSaveResume();});
 $('vpBright').addEventListener('input',e=>{vpBrightV=+e.target.value;store.set('vpBright',vpBrightV);vpApplyPrefs();});
 $('vpVol').addEventListener('input',e=>{vpVolV=+e.target.value;store.set('vpVol',vpVolV);vpApplyPrefs();});
-v.addEventListener('click',()=>{if(typeof vpLocked!=='undefined'&&vpLocked)return;if(vpIdx>=0)vpToggle();});
+v.addEventListener('click',()=>{if(vpLocked)return;if(vpIdx>=0)vpToggle();});
 v.addEventListener('loadedmetadata',()=>{const x=vpFiles[vpIdx];if(x){x.dur=v.duration;vpRenderList();}
 vpApplyPrefs();vpSyncSeek();vpStatus('');
 const saved=x?store.get('vpResume',{})[vpKey(x)]:null;
@@ -1670,10 +1691,9 @@ v.addEventListener('ended',()=>{vpSaveResume();$('vpPlay').textContent='▶';
 if(vpIdx+1<vpFiles.length){toast('⏭ পরের ভিডিও চলছে');vpPlayAt(vpIdx+1,true);}else{vpStatus('✅ তালিকার সব ভিডিও শেষ');$('vpBigPlay').style.display='flex';}});
 v.addEventListener('error',()=>{if(vpIdx>=0)vpStatus('❌ এই ভিডিওটা চালানো যায়নি — অন্য ফরম্যাটের ভিডিও বেছে নাও');});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)vpSaveResume();});
-window.addEventListener('pagehide',vpSaveResume);})();
+window.addEventListener('pagehide',vpSaveResume);});
 /* v5.8 PLAYit-style library: tabs, MediaStore scan, music, all subtitle formats */
 let vpLibVideos=[],vpLibSongs=[],vpLibFolder='',vpScanned=false,vpPermGranted=false;
-let vpHdr=store.get('vpHdr',false),vpAspectMode=store.get('vpAspect','contain'),vpLocked=false;
 let vpCues=[],vpSubLabel='';
 function msPlugin(){return window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.MediaScan;}
 function vpTab(t){['video','folder','playlist','music'].forEach(x=>{const el=$('vpTab'+x[0].toUpperCase()+x.slice(1));if(el)el.style.display=x===t?'block':'none';
@@ -1884,7 +1904,7 @@ toast(muRepeat?'🔁 একই গান বারবার চলবে':'র�
 $('muFile').onchange=e=>{const fs=[...e.target.files];e.target.value='';if(!fs.length)return;
 fs.forEach(f=>muFiles.push({file:f,name:f.name,size:f.size,url:'',folder:'বাছাই করা'}));
 muRenderList();toast(vpBn(fs.length)+'টা গান যোগ হয়েছে');if(muIdx<0)muPlayAt(vpLibSongs.length);};
-(function muInit(){const a=$('muPlayer');if(!a)return;const sk=$('muSeek');
+safeInit('গানের প্লেয়ার',function muInit(){const a=$('muPlayer');if(!a)return;const sk=$('muSeek');
 sk.addEventListener('pointerdown',()=>muScrub=true);
 sk.addEventListener('input',()=>{vpFill(sk);if(isFinite(a.duration)&&a.duration>0)$('muCur').textContent=vpFmt(sk.value/1000*a.duration);});
 sk.addEventListener('change',()=>{if(isFinite(a.duration)&&a.duration>0)a.currentTime=sk.value/1000*a.duration;muScrub=false;});
@@ -1894,7 +1914,7 @@ a.addEventListener('loadedmetadata',()=>{$('muDur').textContent=vpFmt(a.duration
 a.addEventListener('playing',()=>{$('muPlay').textContent='⏸';$('muDisc').classList.add('spin');});
 a.addEventListener('pause',()=>{$('muPlay').textContent='▶';$('muDisc').classList.remove('spin');});
 a.addEventListener('ended',()=>{if(muRepeat){a.currentTime=0;a.play().catch(()=>{});}else muStep(1);});
-a.addEventListener('error',()=>{if(muIdx>=0)toast('এই গানটা চালানো যায়নি');});})();
+a.addEventListener('error',()=>{if(muIdx>=0)toast('এই গানটা চালানো যায়নি');});});
 
 /* islamic */
 const BN_D='০১২৩৪৫৬৭৮৯';const bnNum=n=>String(n).replace(/\d/g,d=>BN_D[d]);
@@ -1933,6 +1953,7 @@ function hijriMonthLen(hy,mi){const st=hijriMonthStart(hy,mi);
 for(let len=29;len<=30;len++){const d=new Date(st.getFullYear(),st.getMonth(),st.getDate()+len);const p=hijriParts(d);
 if(p.month!==mi||p.year!==hy)return len;}return 30;}
 function dayPeriod(h){return h<4?'রাত':h<6?'ভোর':h<12?'সকাল':h<15?'দুপুর':h<17.5?'বিকেল':h<19?'সন্ধ্যা':'রাত';}
+let weatherAt=0; /* v6.0: before first clock call */
 function updateDateHeader(){const el=$('clockTime');if(!el)return;const d=new Date();const h=d.getHours();
 el.textContent=(h%12||12)+':'+String(d.getMinutes()).padStart(2,'0');
 $('clockPeriod').textContent=dayPeriod(h);
@@ -1943,12 +1964,13 @@ $('clockHijriDate').textContent=hijriDate(d);
 const gr=h<4?'শুভ রাত্রি':h<12?'শুভ সকাল':h<15?'শুভ দুপুর':h<17.5?'শুভ বিকেল':h<20?'শুভ সন্ধ্যা':'শুভ রাত্রি';
 const g=$('hhGreet');if(g){g.textContent=gr;const nm=(typeof userName=='function')?userName():'';if(nm){g.appendChild(document.createTextNode(', '));const sp=document.createElement('span');sp.className='hhName';sp.textContent=nm;g.appendChild(sp);}}
 try{loadWeather();}catch(e){}}
-setInterval(updateDateHeader,1000);
+safeInit('ঘড়ি',updateDateHeader);setInterval(()=>safeInit('ঘড়ি',updateDateHeader),1000);
 /* v5.2 Ullapara weather (Open-Meteo, no key) */
-let weatherAt=0;
 function wxDesc(c,day){if(c==0)return[day?'☀️':'🌙','পরিষ্কার আকাশ'];if(c<=2)return[day?'🌤️':'🌙','হালকা মেঘলা'];if(c==3)return['☁️','মেঘলা'];if(c==45||c==48)return['🌫️','কুয়াশা'];if(c>=51&&c<=57)return['🌦️','গুঁড়ি বৃষ্টি'];if(c>=61&&c<=67)return['🌧️','বৃষ্টি'];if(c>=71&&c<=77)return['❄️','তুষার'];if(c>=80&&c<=82)return['🌧️','বৃষ্টির ঝাপটা'];if(c>=95)return['⛈️','বজ্রবৃষ্টি'];return[day?'🌤️':'🌙','আবহাওয়া'];}
 async function loadWeather(){const now=Date.now();if(now-weatherAt<30*60*1000)return;weatherAt=now;
-try{const r=await fetch('https://api.open-meteo.com/v1/forecast?latitude=24.32&longitude=89.57&current=temperature_2m,weather_code,is_day&timezone=Asia%2FDhaka');
+const cw=store.get('weather',null);if(cw&&cw.t!=null&&$('hhTemp').textContent.indexOf('--')>=0){$('hhTemp').textContent=cw.t+'°';$('hhTemp2').textContent=cw.t+'°C';$('hhWIcon').textContent=cw.ic;$('hhIcon2').textContent=cw.ic;$('hhWDesc').textContent=cw.ds;}
+try{const ctl=(typeof AbortController!=='undefined')?new AbortController():null;const to=ctl?setTimeout(()=>ctl.abort(),8000):null;
+const r=await fetch('https://api.open-meteo.com/v1/forecast?latitude=24.32&longitude=89.57&current=temperature_2m,weather_code,is_day&timezone=Asia%2FDhaka',ctl?{signal:ctl.signal}:undefined);if(to)clearTimeout(to);
 if(!r.ok)throw 0;const j=await r.json();const cur=j.current||{};const t=Math.round(cur.temperature_2m);
 if(isNaN(t))throw 0;const[ic,ds]=wxDesc(cur.weather_code,cur.is_day==1);
 $('hhTemp').textContent=t+'°';$('hhTemp2').textContent=t+'°C';$('hhWIcon').textContent=ic;$('hhIcon2').textContent=ic;$('hhWDesc').textContent=ds;
@@ -2614,21 +2636,21 @@ st.textContent='📁 '+x.folder+(x.size?' · '+galFmtSize(x.size):'');
 }catch(e){st.textContent='⚠️ '+tgErrText(e)+' — ডাউনলোড বাটনে চেষ্টা করো।';}}
 function closeGalModal(){galModalIdx=-1;$('galModal').style.display='none';$('galModalBody').innerHTML='';}
 
-/* init */
-$('themeSel').innerHTML=THEMES.map((x,i)=>`<option value="${i}">${i+1}. ${x[0]}</option>`).join('');
-$('fxSel').innerHTML=FX.map((x,i)=>`<option value="${i}">${x[1]} ${x[0]}</option>`).join('');
-$('charSel').innerHTML=CHARS.map((c,i)=>`<option value="${i}">${c[1]} ${c[0]}</option>`).join('');$('charSel').value=charIdx;
-renderDeeds();
-const prof=store.get('profile',{});$('profName').value=prof.name||'';$('profGmail').value=prof.gmail||'';if(prof.img)$('profImg').src=prof.img;
-$('gemKey').value=store.get('gemKey','');$('tgId').value=store.get('tgId','');$('tgHash').value=store.get('tgHash','');
-$('tgId2').value=store.get('tgId','');$('tgHash2').value=store.get('tgHash','');$('tgPhone').value=store.get('tgPhone','');
-try{tgRefreshStatus(false);}catch(e){}
-$('autoTheme').checked=store.get('autoTheme',false);
-let th=store.get('theme',0);if($('autoTheme').checked)th=(th+1)%21;setTheme(th);
+/* init — v6.0: every part fault-isolated */
+safeInit('থিম তালিকা',()=>{$('themeSel').innerHTML=THEMES.map((x,i)=>`<option value="${i}">${i+1}. ${x[0]}</option>`).join('');});
+safeInit('এফেক্ট তালিকা',()=>{$('fxSel').innerHTML=FX.map((x,i)=>`<option value="${i}">${x[1]} ${x[0]}</option>`).join('');});
+safeInit('ক্যারেক্টার তালিকা',()=>{$('charSel').innerHTML=CHARS.map((c,i)=>`<option value="${i}">${c[1]} ${c[0]}</option>`).join('');$('charSel').value=charIdx;});
+safeInit('দলিল তালিকা',renderDeeds);
+safeInit('প্রোফাইল',()=>{const prof=store.get('profile',{});$('profName').value=prof.name||'';$('profGmail').value=prof.gmail||'';if(prof.img)$('profImg').src=prof.img;});
+safeInit('API ঘর',()=>{$('gemKey').value=store.get('gemKey','');$('tgId').value=store.get('tgId','');$('tgHash').value=store.get('tgHash','');
+$('tgId2').value=store.get('tgId','');$('tgHash2').value=store.get('tgHash','');$('tgPhone').value=store.get('tgPhone','');});
+safeInit('Telegram অবস্থা',()=>tgRefreshStatus(false));
+safeInit('থিম',()=>{$('autoTheme').checked=store.get('autoTheme',false);
+let th=store.get('theme',0);if($('autoTheme').checked)th=(th+1)%21;setTheme(th);});
 
 /* 3D character: Lyra built-in VRM; other chars 3D-feel tilt stage, or user's own .vrm from IndexedDB */
 if(!store.get('poseV24',false)){store.set('charPose','sit');store.set('poseV24',true);}
-let char3dCtl=null,char3dReady=false,char3dLoading=false,charPose=store.get('charPose','sit'),char3dKey='',char3dUrl='';
+let charPose=store.get('charPose','sit'),char3dKey='',char3dUrl='';
 function setCharPose(p){charPose=p;store.set('charPose',p);const a=$('poseStand'),b=$('poseSit');if(a)a.classList.toggle('on',p=='stand');if(b)b.classList.toggle('on',p=='sit');if(char3dCtl)char3dCtl.setPose(p);}
 function charWave(){if(char3dCtl&&char3dReady){char3dCtl.wave();speak('আসসালামু আলাইকুম'+(userName()?', '+userName():'')+'!');}else speak('আসসালামু আলাইকুম'+(userName()?', '+userName():'')+'!');}
 /* IndexedDB for user VRM models, one per character */
@@ -2659,7 +2681,7 @@ setCharPose(charPose);renderCharStage();char3dCtl.smile();
 char3dLoading=false;}
 function renderCharStage(){const ci=$('charImg');if(ci)ci.style.display=char3dReady?'none':'block';const c3=$('char3d');if(c3)c3.style.display=char3dReady?'block':'none';const pb=document.querySelector('.poseBtns');if(pb)pb.style.display=char3dReady?'flex':'none';const gr=$('charGlowRing'),sh=$('charShadow');if(gr)gr.style.display=char3dReady?'none':'block';if(sh)sh.style.display=char3dReady?'none':'block';if(char3dCtl)char3dCtl.setRunning(char3dReady&&cur=='home');}
 /* 3D-feel tilt: touch/drag + deviceorientation parallax (image characters) */
-(function(){const stage=$('charStage');if(!stage)return;let raf=0,tx=0,ty=0;
+safeInit('ক্যারেক্টার 3D-ভাব',function(){const stage=$('charStage');if(!stage)return;let raf=0,tx=0,ty=0;
 function apply(){raf=0;const amp=lite?0.55:1;stage.style.setProperty('--ry',(tx*11*amp).toFixed(2)+'deg');stage.style.setProperty('--rx',(-ty*8*amp).toFixed(2)+'deg');stage.style.setProperty('--tx',(tx*14*amp).toFixed(1)+'px');stage.style.setProperty('--ty',(ty*9*amp).toFixed(1)+'px');stage.style.setProperty('--gx',(-tx*22*amp).toFixed(1)+'px');stage.style.setProperty('--gy',(-ty*16*amp).toFixed(1)+'px');stage.style.setProperty('--sx',(-tx*18*amp).toFixed(1)+'px');}
 function set(x,y){tx=Math.max(-1,Math.min(1,x));ty=Math.max(-1,Math.min(1,y));if(!raf)raf=requestAnimationFrame(apply);}
 stage.addEventListener('pointermove',e=>{if(char3dReady||cur!='home')return;const r=stage.getBoundingClientRect();set(((e.clientX-r.left)/r.width)*2-1,((e.clientY-r.top)/r.height)*2-1);});
@@ -2667,7 +2689,7 @@ stage.addEventListener('pointerleave',()=>set(0,0));
 let baseG=null,baseB=null;
 window.addEventListener('deviceorientation',e=>{if(char3dReady||cur!='home'||e.gamma==null||e.beta==null)return;if(baseG==null){baseG=e.gamma;baseB=e.beta;}set((e.gamma-baseG)/22,(e.beta-baseB)/26);});
 stage.addEventListener('click',()=>{if(window.DeviceOrientationEvent&&typeof DeviceOrientationEvent.requestPermission=='function')DeviceOrientationEvent.requestPermission().catch(()=>{});baseG=null;baseB=null;});
-})();
+});
 
 /* floating character outside app (overlay bubble) */
 function floatPlugin(){return window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.Floating;}
@@ -2697,9 +2719,15 @@ try{const AppP=window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.App;if(App
 setInterval(checkFloatingTalk,2000);
 setTimeout(checkFloatingTalk,800);
 
-applyLite();applyFocus(cur);refreshFloating();setCharPose(charPose);ensureChar3D();$('fxSel').value=store.get('fx',2);setFx();
-updateVoiceDiag();applyLang();renderFolders();renderQueue();renderPrayer();renderTracker();setArFs(0);tasReset();renderRamadanShow();renderVoices();renderFavs();renderHealth();newCaption();startMem();startTTT();
-const ram=store.get('ramadan',null);if(ram){$('sehri').value=ram.s;$('iftar').value=ram.i;renderRamadanShow();}
+[['হালকা মোড',applyLite],['ফোকাস মোড',()=>applyFocus(cur)],['ভাসমান ক্যারেক্টার',refreshFloating],
+['ক্যারেক্টার ভঙ্গি',()=>setCharPose(charPose)],['3D ক্যারেক্টার',ensureChar3D],
+['এফেক্ট',()=>{$('fxSel').value=store.get('fx',2);setFx();}],
+['ভয়েস তথ্য',updateVoiceDiag],['ভাষা ও হোম',applyLang],['ফোল্ডার',renderFolders],['আপলোড তালিকা',renderQueue],
+['নামাজের সময়',renderPrayer],['নামাজের হিসাব',renderTracker],['আরবি আকার',()=>setArFs(0)],['তাসবিহ',tasReset],
+['রমজান',renderRamadanShow],['ভয়েস তালিকা',renderVoices],['পছন্দের কথা',renderFavs],['স্বাস্থ্য',renderHealth],
+['ক্যাপশন',newCaption],['মেমোরি গেম',startMem],['টিক-ট্যাক-টো',startTTT],
+['রমজানের সময়',()=>{const ram=store.get('ramadan',null);if(ram){$('sehri').value=ram.s;$('iftar').value=ram.i;renderRamadanShow();}}]
+].forEach(x=>safeInit(x[0],x[1]));
 
 function eidShow(w){['rules','fitr','adha'].forEach(k=>{const el=$('eid'+k.charAt(0).toUpperCase()+k.slice(1));if(el)el.style.display=k===w?'block':'none';const b=$('eidTab'+k.charAt(0).toUpperCase()+k.slice(1));if(b)b.className=k===w?'act':'ghost';});}
 const DUAS=[["সকাল-সন্ধ্যা", "সকালে পড়ার দোয়া", "أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، رَبِّ أَسْأَلُكَ خَيْرَ مَا فِي هَذَا الْيَوْمِ وَخَيْرَ مَا بَعْدَهُ، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِي هَذَا الْيَوْمِ وَشَرِّ مَا بَعْدَهُ، رَبِّ أَعُوذُ بِكَ مِنَ الْكَسَلِ وَسُوءِ الْكِبَرِ، رَبِّ أَعُوذُ بِكَ مِنْ عَذَابٍ فِي النَّارِ وَعَذَابٍ فِي الْقَبْرِ", "আসবাহনা ওয়া আসবাহাল মুলকু লিল্লাহি, ওয়ালহামদু লিল্লাহি, লা ইলাহা ইল্লাল্লাহু ওয়াহদাহু লা শারিকা লাহু, লাহুল মুলকু ওয়া লাহুল হামদু ওয়া হুয়া আলা কুল্লি শাইয়িন কাদির। রাব্বি আসআলুকা খাইরা মা ফি হাজাল ইয়াওমি ওয়া খাইরা মা বা'দাহু, ওয়া আউজু বিকা মিন শাররি মা ফি হাজাল ইয়াওমি ওয়া শাররি মা বা'দাহু। রাব্বি আউজু বিকা মিনাল কাসালি ওয়া সুইল কিবারি, রাব্বি আউজু বিকা মিন আজাবিন ফিন নারি ওয়া আজাবিন ফিল কাবর", "আমরা সকালে উপনীত হলাম, আর সব রাজত্ব আল্লাহরই। সব প্রশংসা আল্লাহর। আল্লাহ ছাড়া কোনো উপাস্য নেই, তিনি এক, তাঁর কোনো শরিক নেই। রাজত্ব তাঁরই, প্রশংসা তাঁরই, তিনি সবকিছুর ওপর ক্ষমতাবান। হে আমার রব, আজকের দিনের ও এর পরের কল্যাণ চাই, আজকের দিনের ও এর পরের অনিষ্ট থেকে আপনার আশ্রয় চাই। অলসতা ও বার্ধক্যের কষ্ট থেকে, জাহান্নামের ও কবরের আজাব থেকে আপনার আশ্রয় চাই। সন্ধ্যায় 'আসবাহনা'-এর জায়গায় 'আমসাইনা' আর 'হাজাল ইয়াওম'-এর জায়গায় 'হাজিহিল লাইলা' বলতে হয়।", "হিসনুল মুসলিম ৭৭ · সহীহ মুসলিম ২৭২৩"], ["সকাল-সন্ধ্যা", "সকাল-সন্ধ্যার ছোট দোয়া", "اللَّهُمَّ بِكَ أَصْبَحْنَا، وَبِكَ أَمْسَيْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ وَإِلَيْكَ النُّشُورُ", "আল্লাহুম্মা বিকা আসবাহনা, ওয়া বিকা আমসাইনা, ওয়া বিকা নাহইয়া, ওয়া বিকা নামুতু ওয়া ইলাইকান নুশুর", "হে আল্লাহ, আপনারই অনুগ্রহে আমরা সকালে উপনীত হলাম, আপনারই অনুগ্রহে সন্ধ্যায় উপনীত হই, আপনারই অনুগ্রহে বাঁচি ও মরি, আর আপনার কাছেই পুনরুত্থান। সন্ধ্যায় বলতে হয়: আল্লাহুম্মা বিকা আমসাইনা, ওয়া বিকা আসবাহনা, ওয়া বিকা নাহইয়া, ওয়া বিকা নামুতু ওয়া ইলাইকাল মাসির।", "হিসনুল মুসলিম ৭৮ · তিরমিজি ৩৩৯১ · আবু দাউদ ৫০৬৮"], ["সকাল-সন্ধ্যা", "সুরক্ষার দোয়া (৩ বার)", "بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ", "বিসমিল্লাহিল্লাজি লা ইয়াদুররু মা'আসমিহি শাইউন ফিল আরদি ওয়া লা ফিস সামায়ি ওয়া হুওয়াস সামিউল আলিম", "আল্লাহর নামে, যাঁর নামের সঙ্গে আসমান-জমিনের কোনো কিছুই ক্ষতি করতে পারে না; তিনি সর্বশ্রোতা, সর্বজ্ঞ। সকাল-সন্ধ্যা ৩ বার পড়লে কোনো কিছু ক্ষতি করতে পারবে না।", "হিসনুল মুসলিম ৮৬ · আবু দাউদ ৫০৮৮ · তিরমিজি ৩৩৮৮"], ["সকাল-সন্ধ্যা", "ঘুম থেকে উঠে", "الْحَمْدُ لِلَّهِ الَّذِي أَحْيَانَا بَعْدَ مَا أَمَاتَنَا وَإِلَيْهِ النُّشُورُ", "আলহামদু লিল্লাহিল্লাজি আহইয়ানা বা'দা মা আমাতানা ওয়া ইলাইহিন নুশুর", "সব প্রশংসা আল্লাহর, যিনি আমাদের মৃত্যু (ঘুম) দেওয়ার পর আবার জীবন দিলেন, আর তাঁর কাছেই পুনরুত্থান।", "হিসনুল মুসলিম ১ · সহীহ বুখারি ৬৩১২"], ["ঘুম", "ঘুমানোর আগে", "بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا", "বিসমিকাল্লাহুম্মা আমুতু ওয়া আহইয়া", "হে আল্লাহ, আপনার নামেই আমি মরি ও বাঁচি।", "হিসনুল মুসলিম ১১৮ · সহীহ বুখারি ৬৩২৪"], ["ঘুম", "ঘুমানোর দোয়া (বড়)", "اللَّهُمَّ أَسْلَمْتُ نَفْسِي إِلَيْكَ، وَفَوَّضْتُ أَمْرِي إِلَيْكَ، وَوَجَّهْتُ وَجْهِي إِلَيْكَ، وَأَلْجَأْتُ ظَهْرِي إِلَيْكَ، رَغْبَةً وَرَهْبَةً إِلَيْكَ، لَا مَلْجَأَ وَلَا مَنْجَا مِنْكَ إِلَّا إِلَيْكَ، آمَنْتُ بِكِتَابِكَ الَّذِي أَنْزَلْتَ، وَبِنَبِيِّكَ الَّذِي أَرْسَلْتَ", "আল্লাহুম্মা আসলামতু নাফসি ইলাইকা, ওয়া ফাওওয়াদতু আমরি ইলাইকা, ওয়া ওয়াজজাহতু ওয়াজহি ইলাইকা, ওয়া আলজা'তু জাহরি ইলাইকা, রাগবাতান ওয়া রাহবাতান ইলাইকা, লা মালজাআ ওয়া লা মানজা মিনকা ইল্লা ইলাইকা, আমানতু বিকিতাবিকাল্লাজি আনজালতা, ওয়া বিনাবিয়্যিকাল্লাজি আরসালতা", "হে আল্লাহ, আমি নিজেকে আপনার কাছে সঁপে দিলাম, আমার সব কাজ আপনার ওপর ছেড়ে দিলাম, মুখ আপনার দিকে ফেরালাম, পিঠ আপনার আশ্রয়ে দিলাম — আশা ও ভয় নিয়ে। আপনি ছাড়া কোনো আশ্রয় ও মুক্তি নেই। আপনার নাজিল করা কিতাবে ও আপনার পাঠানো নবীর ওপর ঈমান আনলাম।", "হিসনুল মুসলিম ১১৯ · সহীহ বুখারি ২৪৭ · সহীহ মুসলিম ২৭১০"], ["ঘুম", "ভয় পেয়ে ঘুম ভাঙলে", "أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ غَضَبِهِ وَعِقَابِهِ، وَشَرِّ عِبَادِهِ، وَمِنْ هَمَزَاتِ الشَّيَاطِينِ وَأَنْ يَحْضُرُونِ", "আউজু বিকালিমাতিল্লাহিত তাম্মাতি মিন গাদাবিহি ওয়া ইকাবিহি, ওয়া শাররি ইবাদিহি, ওয়া মিন হামাজাতিশ শায়াতিনি ওয়া আই ইয়াহদুরুন", "আল্লাহর পরিপূর্ণ বাণীর মাধ্যমে তাঁর ক্রোধ ও শাস্তি থেকে, তাঁর বান্দাদের অনিষ্ট থেকে, শয়তানের কুমন্ত্রণা ও তাদের উপস্থিতি থেকে আশ্রয় চাই।", "হিসনুল মুসলিম ১২১ · আবু দাউদ ৩৮৯৩ · তিরমিজি ৩৫২৮"], ["খাবার", "খাবার শুরুর আগে", "بِسْمِ اللَّهِ", "বিসমিল্লাহ", "আল্লাহর নামে (খাওয়া শুরু করছি)। শুরুতে ভুলে গেলে মনে পড়লে বলবে: বিসমিল্লাহি আওওয়ালাহু ওয়া আখিরাহু — শুরু ও শেষে আল্লাহর নামে।", "হিসনুল মুসলিম ১৭০ · আবু দাউদ ৩৭৬৭ · তিরমিজি ১৮৫৮"], ["খাবার", "খাবার শেষে", "الْحَمْدُ لِلَّهِ الَّذِي أَطْعَمَنِي هَذَا وَرَزَقَنِيهِ مِنْ غَيْرِ حَوْلٍ مِنِّي وَلَا قُوَّةٍ", "আলহামদু লিল্লাহিল্লাজি আতআমানি হাজা ওয়া রাজাকানিহি মিন গাইরি হাওলিম মিন্নি ওয়া লা কুওয়াহ", "সব প্রশংসা আল্লাহর, যিনি আমাকে এ খাবার খাওয়ালেন ও রিজিক দিলেন, আমার কোনো শক্তি ও সামর্থ্য ছাড়াই। যে এটা পড়ে তার আগের গুনাহ মাফ করে দেওয়া হয়।", "হিসনুল মুসলিম ১৭১ · আবু দাউদ ৪০২৩ · তিরমিজি ৩৪৫৮"], ["খাবার", "খাবার শেষের আরেক দোয়া", "الْحَمْدُ لِلَّهِ الَّذِي أَطْعَمَنَا وَسَقَانَا وَجَعَلَنَا مُسْلِمِينَ", "আলহামদু লিল্লাহিল্লাজি আতআমানা ওয়া সাকানা ওয়া জাআলানা মুসলিমিন", "সব প্রশংসা আল্লাহর, যিনি আমাদের খাওয়ালেন, পান করালেন ও মুসলিম বানালেন।", "হিসনুল মুসলিম ১৭২ · আবু দাউদ ৩৮৫০ · তিরমিজি ৩৪৫৭"], ["খাবার", "যে খাওয়ালো তার জন্য", "اللَّهُمَّ أَطْعِمْ مَنْ أَطْعَمَنِي وَاسْقِ مَنْ سَقَانِي", "আল্লাহুম্মা আতইম মান আতআমানি ওয়াসকি মান সাকানি", "হে আল্লাহ, যে আমাকে খাওয়ালো তাকে খাওয়ান, যে আমাকে পান করালো তাকে পান করান।", "হিসনুল মুসলিম ১৭৫ · সহীহ মুসলিম ২০৫৫"], ["বাথরুম", "বাথরুমে ঢোকার আগে", "بِسْمِ اللَّهِ، اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْخُبُثِ وَالْخَبَائِثِ", "বিসমিল্লাহ, আল্লাহুম্মা ইন্নি আউজু বিকা মিনাল খুবুসি ওয়াল খাবায়িস", "আল্লাহর নামে। হে আল্লাহ, নাপাক জিন ও জিননিদের থেকে আপনার আশ্রয় চাই।", "হিসনুল মুসলিম ৯ · সহীহ বুখারি ১৪২ · সহীহ মুসলিম ৩৭৫"], ["বাথরুম", "বাথরুম থেকে বের হয়ে", "غُفْرَانَكَ", "গুফরানাক", "(হে আল্লাহ) আপনার ক্ষমা চাই।", "হিসনুল মুসলিম ১০ · আবু দাউদ ৩০ · তিরমিজি ৭"], ["বাথরুম", "ওযুর পরে", "أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ، اللَّهُمَّ اجْعَلْنِي مِنَ التَّوَّابِينَ وَاجْعَلْنِي مِنَ الْمُتَطَهِّرِينَ", "আশহাদু আল লা ইলাহা ইল্লাল্লাহু ওয়াহদাহু লা শারিকা লাহু, ওয়া আশহাদু আন্না মুহাম্মাদান আবদুহু ওয়া রাসুলুহু। আল্লাহুম্মাজআলনি মিনাত তাওওয়াবিনা ওয়াজআলনি মিনাল মুতাতাহহিরিন", "আমি সাক্ষ্য দিচ্ছি আল্লাহ ছাড়া কোনো উপাস্য নেই, তিনি এক, তাঁর শরিক নেই; মুহাম্মদ (সা.) তাঁর বান্দা ও রাসুল। হে আল্লাহ, আমাকে তাওবাকারীদের ও পবিত্রদের অন্তর্ভুক্ত করুন। যে ওযুর পর এটা পড়ে তার জন্য জান্নাতের আট দরজা খুলে দেওয়া হয়।", "হিসনুল মুসলিম ১৩ · সহীহ মুসলিম ২৩৪ · তিরমিজি ৫৫"], ["মসজিদ", "মসজিদে ঢোকার সময়", "بِسْمِ اللَّهِ وَالصَّلَاةُ وَالسَّلَامُ عَلَى رَسُولِ اللَّهِ، اللَّهُمَّ افْتَحْ لِي أَبْوَابَ رَحْمَتِكَ", "বিসমিল্লাহি ওয়াস সালাতু ওয়াস সালামু আলা রাসুলিল্লাহি, আল্লাহুম্মাফতাহ লি আবওয়াবা রাহমাতিক", "আল্লাহর নামে, রাসুলুল্লাহ (সা.)-এর ওপর দরূদ ও সালাম। হে আল্লাহ, আমার জন্য আপনার রহমতের দরজা খুলে দিন।", "হিসনুল মুসলিম ২০ · সহীহ মুসলিম ৭১৩"], ["মসজিদ", "মসজিদ থেকে বের হওয়ার সময়", "بِسْمِ اللَّهِ وَالصَّلَاةُ وَالسَّلَامُ عَلَى رَسُولِ اللَّهِ، اللَّهُمَّ إِنِّي أَسْأَلُكَ مِنْ فَضْلِكَ", "বিসমিল্লাহি ওয়াস সালাতু ওয়াস সালামু আলা রাসুলিল্লাহি, আল্লাহুম্মা ইন্নি আসআলুকা মিন ফাদলিক", "আল্লাহর নামে, রাসুলুল্লাহ (সা.)-এর ওপর দরূদ ও সালাম। হে আল্লাহ, আমি আপনার অনুগ্রহ চাই।", "হিসনুল মুসলিম ২১ · সহীহ মুসলিম ৭১৩"], ["মসজিদ", "আজানের পরের দোয়া", "اللَّهُمَّ رَبَّ هَذِهِ الدَّعْوَةِ التَّامَّةِ وَالصَّلَاةِ الْقَائِمَةِ، آتِ مُحَمَّدًا الْوَسِيلَةَ وَالْفَضِيلَةَ، وَابْعَثْهُ مَقَامًا مَحْمُودًا الَّذِي وَعَدْتَهُ", "আল্লাহুম্মা রাব্বা হাজিহিদ দাওয়াতিত তাম্মাতি ওয়াস সালাতিল কায়িমাতি, আতি মুহাম্মাদানিল ওয়াসিলাতা ওয়াল ফাদিলাতা, ওয়াবআসহু মাকামাম মাহমুদানিল্লাজি ওয়াআদতাহু", "হে আল্লাহ, এই পরিপূর্ণ আহ্বান ও প্রতিষ্ঠিত নামাজের রব, মুহাম্মদ (সা.)-কে ওসিলা ও মর্যাদা দান করুন এবং তাঁকে সেই প্রশংসিত স্থানে পৌঁছে দিন যার ওয়াদা আপনি করেছেন।", "হিসনুল মুসলিম ২৫ · সহীহ বুখারি ৬১৪"], ["মসজিদ", "ঘর থেকে বের হওয়ার সময়", "بِسْمِ اللَّهِ تَوَكَّلْتُ عَلَى اللَّهِ وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ", "বিসমিল্লাহি তাওয়াক্কালতু আলাল্লাহি ওয়া লা হাওলা ওয়া লা কুওয়াতা ইল্লা বিল্লাহ", "আল্লাহর নামে বের হলাম, আল্লাহর ওপর ভরসা করলাম। আল্লাহ ছাড়া কোনো শক্তি ও সামর্থ্য নেই।", "হিসনুল মুসলিম ১৬ · আবু দাউদ ৫০৯৫ · তিরমিজি ৩৪২৬"], ["সফর", "গাড়ি/বাহনে ওঠার দোয়া", "سُبْحَانَ الَّذِي سَخَّرَ لَنَا هَذَا وَمَا كُنَّا لَهُ مُقْرِنِينَ وَإِنَّا إِلَى رَبِّنَا لَمُنْقَلِبُونَ", "সুবহানাল্লাজি সাখখারা লানা হাজা ওয়া মা কুন্না লাহু মুকরিনিনা ওয়া ইন্না ইলা রাব্বিনা লামুনকালিবুন", "পবিত্র সেই সত্তা, যিনি এ বাহনকে আমাদের অধীন করে দিয়েছেন, আমরা নিজেরা তা পারতাম না; আর আমরা আমাদের রবের কাছেই ফিরে যাব।", "হিসনুল মুসলিম ২০২ · সূরা যুখরুফ ৪৩:১৩-১৪ · সহীহ মুসলিম ১৩৪২"], ["সফর", "সফরের বড় দোয়া", "اللَّهُمَّ إِنَّا نَسْأَلُكَ فِي سَفَرِنَا هَذَا الْبِرَّ وَالتَّقْوَى، وَمِنَ الْعَمَلِ مَا تَرْضَى، اللَّهُمَّ هَوِّنْ عَلَيْنَا سَفَرَنَا هَذَا وَاطْوِ عَنَّا بُعْدَهُ، اللَّهُمَّ أَنْتَ الصَّاحِبُ فِي السَّفَرِ وَالْخَلِيفَةُ فِي الْأَهْلِ، اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ وَعْثَاءِ السَّفَرِ وَكَآبَةِ الْمَنْظَرِ وَسُوءِ الْمُنْقَلَبِ فِي الْمَالِ وَالْأَهْلِ", "আল্লাহুম্মা ইন্না নাসআলুকা ফি সাফারিনা হাজাল বিররা ওয়াত তাকওয়া, ওয়া মিনাল আমালি মা তারদা। আল্লাহুম্মা হাওউইন আলাইনা সাফারানা হাজা ওয়াতউই আন্না বু'দাহু। আল্লাহুম্মা আনতাস সাহিবু ফিস সাফারি ওয়াল খালিফাতু ফিল আহলি। আল্লাহুম্মা ইন্নি আউজু বিকা মিন ওয়া'সায়িস সাফারি ওয়া কাআবাতিল মানজারি ওয়া সুয়িল মুনকালাবি ফিল মালি ওয়াল আহল", "হে আল্লাহ, এই সফরে আমরা আপনার কাছে নেকি ও তাকওয়া চাই, আর এমন আমল চাই যাতে আপনি সন্তুষ্ট। হে আল্লাহ, এই সফর আমাদের জন্য সহজ করুন, এর দূরত্ব গুটিয়ে দিন। হে আল্লাহ, আপনিই সফরের সঙ্গী ও পরিবারের রক্ষক। সফরের কষ্ট, দুঃখের দৃশ্য এবং মাল ও পরিবারে মন্দ পরিণতি থেকে আপনার আশ্রয় চাই।", "হিসনুল মুসলিম ২০৩ · সহীহ মুসলিম ১৩৪২"], ["সফর", "সফর থেকে ফিরে", "آيِبُونَ تَائِبُونَ عَابِدُونَ لِرَبِّنَا حَامِدُونَ", "আয়িবুনা তায়িবুনা আবিদুনা লিরাব্বিনা হামিদুন", "আমরা ফিরে এলাম, তাওবা করলাম, ইবাদত করলাম, আমাদের রবের প্রশংসা করলাম।", "হিসনুল মুসলিম ২০৮ · সহীহ মুসলিম ১৩৪২"], ["অসুস্থতা", "রোগীর জন্য শিফার দোয়া", "اللَّهُمَّ رَبَّ النَّاسِ، أَذْهِبِ الْبَأْسَ، اشْفِ أَنْتَ الشَّافِي، لَا شِفَاءَ إِلَّا شِفَاؤُكَ، شِفَاءً لَا يُغَادِرُ سَقَمًا", "আল্লাহুম্মা রাব্বান নাসি, আজহিবিল বা'সা, ইশফি আনতাশ শাফি, লা শিফাআ ইল্লা শিফাউকা, শিফাআল লা ইউগাদিরু সাকামা", "হে আল্লাহ, মানুষের রব, কষ্ট দূর করুন, আরোগ্য দিন — আপনিই আরোগ্যদাতা। আপনার আরোগ্য ছাড়া কোনো আরোগ্য নেই; এমন আরোগ্য দিন যাতে কোনো রোগ বাকি না থাকে।", "হিসনুল মুসলিম ১৪২ · সহীহ বুখারি ৫৭৪৩ · সহীহ মুসলিম ২১৯১"], ["অসুস্থতা", "রোগী দেখতে গিয়ে (৭ বার)", "أَسْأَلُ اللَّهَ الْعَظِيمَ رَبَّ الْعَرْشِ الْعَظِيمِ أَنْ يَشْفِيَكَ", "আসআলুল্লাহাল আজিমা রাব্বাল আরশিল আজিমি আই ইয়াশফিয়াক", "মহান আল্লাহর কাছে, মহান আরশের রবের কাছে চাই — তিনি যেন তোমাকে আরোগ্য দেন। ৭ বার পড়লে, মৃত্যু নির্ধারিত না থাকলে আল্লাহ আরোগ্য দেন।", "হিসনুল মুসলিম ১৪৪ · আবু দাউদ ৩১০৬ · তিরমিজি ২০৮৩"], ["অসুস্থতা", "ব্যথার জায়গায় হাত রেখে", "بِسْمِ اللَّهِ (৩ বার) أَعُوذُ بِاللَّهِ وَقُدْرَتِهِ مِنْ شَرِّ مَا أَجِدُ وَأُحَاذِرُ (৭ বার)", "বিসমিল্লাহ (৩ বার), আউজু বিল্লাহি ওয়া কুদরাতিহি মিন শাররি মা আজিদু ওয়া উহাজিরু (৭ বার)", "আল্লাহর নামে। যে ব্যথা আমি পাচ্ছি ও যার আশঙ্কা করছি, তার অনিষ্ট থেকে আল্লাহ ও তাঁর ক্ষমতার আশ্রয় চাই। ব্যথার জায়গায় হাত রেখে পড়তে হয়।", "হিসনুল মুসলিম ১৪৬ · সহীহ মুসলিম ২২০২"], ["বিপদ", "বিপদ-দুশ্চিন্তায় (ইউনুস আ.-এর দোয়া)", "لَا إِلَهَ إِلَّا أَنْتَ سُبْحَانَكَ إِنِّي كُنْتُ مِنَ الظَّالِمِينَ", "লা ইলাহা ইল্লা আনতা সুবহানাকা ইন্নি কুনতু মিনাজ জালিমিন", "আপনি ছাড়া কোনো উপাস্য নেই, আপনি পবিত্র; নিশ্চয় আমি জালিমদের অন্তর্ভুক্ত ছিলাম। কোনো মুসলিম বিপদে এ দোয়া করলে আল্লাহ কবুল করেন।", "হিসনুল মুসলিম ১২৪ · সূরা আম্বিয়া ২১:৮৭ · তিরমিজি ৩৫০৫"], ["বিপদ", "কঠিন বিপদে", "لَا إِلَهَ إِلَّا اللَّهُ الْعَظِيمُ الْحَلِيمُ، لَا إِلَهَ إِلَّا اللَّهُ رَبُّ الْعَرْشِ الْعَظِيمِ، لَا إِلَهَ إِلَّا اللَّهُ رَبُّ السَّمَاوَاتِ وَرَبُّ الْأَرْضِ وَرَبُّ الْعَرْشِ الْكَرِيمِ", "লা ইলাহা ইল্লাল্লাহুল আজিমুল হালিম, লা ইলাহা ইল্লাল্লাহু রাব্বুল আরশিল আজিম, লা ইলাহা ইল্লাল্লাহু রাব্বুস সামাওয়াতি ওয়া রাব্বুল আরদি ওয়া রাব্বুল আরশিল কারিম", "মহান, ধৈর্যশীল আল্লাহ ছাড়া কোনো উপাস্য নেই। মহান আরশের রব আল্লাহ ছাড়া কোনো উপাস্য নেই। আসমান ও জমিনের রব, সম্মানিত আরশের রব আল্লাহ ছাড়া কোনো উপাস্য নেই।", "হিসনুল মুসলিম ১২২ · সহীহ বুখারি ৬৩৪৬ · সহীহ মুসলিম ২৭৩০"], ["বিপদ", "দুশ্চিন্তা ও ঋণ থেকে", "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْهَمِّ وَالْحَزَنِ، وَالْعَجْزِ وَالْكَسَلِ، وَالْجُبْنِ وَالْبُخْلِ، وَضَلَعِ الدَّيْنِ، وَغَلَبَةِ الرِّجَالِ", "আল্লাহুম্মা ইন্নি আউজু বিকা মিনাল হাম্মি ওয়াল হাজানি, ওয়াল আজজি ওয়াল কাসালি, ওয়াল জুবনি ওয়াল বুখলি, ওয়া দালায়িদ দাইনি, ওয়া গালাবাতির রিজাল", "হে আল্লাহ, দুশ্চিন্তা ও দুঃখ, অক্ষমতা ও অলসতা, কাপুরুষতা ও কৃপণতা, ঋণের বোঝা এবং মানুষের আধিপত্য থেকে আপনার আশ্রয় চাই।", "হিসনুল মুসলিম ১২৩ · সহীহ বুখারি ৬৩৬৩"], ["বিপদ", "বিপদে পড়া মানুষ দেখলে", "الْحَمْدُ لِلَّهِ الَّذِي عَافَانِي مِمَّا ابْتَلَاكَ بِهِ وَفَضَّلَنِي عَلَى كَثِيرٍ مِمَّنْ خَلَقَ تَفْضِيلًا", "আলহামদু লিল্লাহিল্লাজি আফানি মিম্মাবতালাকা বিহি ওয়া ফাদদালানি আলা কাসিরিম মিম্মান খালাকা তাফদিলা", "সব প্রশংসা আল্লাহর, যিনি তোমাকে যে বিপদে ফেলেছেন তা থেকে আমাকে মুক্ত রেখেছেন এবং তাঁর অনেক সৃষ্টির ওপর আমাকে মর্যাদা দিয়েছেন। মনে মনে পড়তে হয়, তাকে শুনিয়ে নয়।", "হিসনুল মুসলিম ২১৪ · তিরমিজি ৩৪৩১"], ["মা-বাবা", "মা-বাবার জন্য (কোরআনের দোয়া)", "رَبِّ ارْحَمْهُمَا كَمَا رَبَّيَانِي صَغِيرًا", "রাব্বির হামহুমা কামা রাব্বায়ানি সাগিরা", "হে আমার রব, তাদের দুজনের প্রতি রহম করুন, যেমন তারা ছোটবেলায় আমাকে লালন-পালন করেছেন।", "সূরা ইসরা ১৭:২৪"], ["মা-বাবা", "নিজের ও মা-বাবার ক্ষমার দোয়া", "رَبَّنَا اغْفِرْ لِي وَلِوَالِدَيَّ وَلِلْمُؤْمِنِينَ يَوْمَ يَقُومُ الْحِسَابُ", "রাব্বানাগফির লি ওয়া লিওয়ালিদাইয়া ওয়া লিল মুমিনিনা ইয়াওমা ইয়াকুমুল হিসাব", "হে আমাদের রব, হিসাবের দিন আমাকে, আমার মা-বাবাকে ও সব মুমিনকে ক্ষমা করুন। (ইবরাহিম আ.-এর দোয়া)", "সূরা ইবরাহিম ১৪:৪১"], ["মা-বাবা", "মা-বাবা ও সব মুমিনের জন্য", "رَبِّ اغْفِرْ لِي وَلِوَالِدَيَّ وَلِمَنْ دَخَلَ بَيْتِيَ مُؤْمِنًا وَلِلْمُؤْمِنِينَ وَالْمُؤْمِنَاتِ", "রাব্বিগফির লি ওয়া লিওয়ালিদাইয়া ওয়া লিমান দাখালা বাইতিয়া মুমিনান ওয়া লিল মুমিনিনা ওয়াল মুমিনাত", "হে আমার রব, আমাকে, আমার মা-বাবাকে, মুমিন হয়ে আমার ঘরে যে প্রবেশ করে তাকে এবং সব মুমিন নারী-পুরুষকে ক্ষমা করুন। (নূহ আ.-এর দোয়া)", "সূরা নূহ ৭১:২৮"], ["রিজিক", "হালাল রিজিকের দোয়া", "اللَّهُمَّ اكْفِنِي بِحَلَالِكَ عَنْ حَرَامِكَ، وَأَغْنِنِي بِفَضْلِكَ عَمَّنْ سِوَاكَ", "আল্লাহুম্মাকফিনি বিহালালিকা আন হারামিকা, ওয়া আগনিনি বিফাদলিকা আম্মান সিওয়াক", "হে আল্লাহ, আপনার হালাল দিয়ে হারাম থেকে আমাকে যথেষ্ট করুন, আর আপনার অনুগ্রহ দিয়ে আপনি ছাড়া সবার থেকে আমাকে অমুখাপেক্ষী করুন। ঋণ পাহাড়সম হলেও আল্লাহ তা পরিশোধের ব্যবস্থা করেন।", "হিসনুল মুসলিম ১৩৭ · তিরমিজি ৩৫৬৩"], ["রিজিক", "উপকারী জ্ঞান ও পবিত্র রিজিক", "اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا، وَرِزْقًا طَيِّبًا، وَعَمَلًا مُتَقَبَّلًا", "আল্লাহুম্মা ইন্নি আসআলুকা ইলমান নাফিআন, ওয়া রিজকান তাইয়িবান, ওয়া আমালান মুতাকাব্বালা", "হে আল্লাহ, আমি আপনার কাছে উপকারী জ্ঞান, পবিত্র রিজিক ও কবুলযোগ্য আমল চাই। ফজরের সালামের পর নবীজি (সা.) এটা পড়তেন।", "হিসনুল মুসলিম ৩৫ · ইবনে মাজাহ ৯২৫"], ["রিজিক", "বাজারে ঢোকার দোয়া", "لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ، يُحْيِي وَيُمِيتُ وَهُوَ حَيٌّ لَا يَمُوتُ، بِيَدِهِ الْخَيْرُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ", "লা ইলাহা ইল্লাল্লাহু ওয়াহদাহু লা শারিকা লাহু, লাহুল মুলকু ওয়া লাহুল হামদু, ইউহয়ি ওয়া ইউমিতু ওয়া হুয়া হাইয়ুন লা ইয়ামুতু, বিয়াদিহিল খাইরু ওয়া হুয়া আলা কুল্লি শাইয়িন কাদির", "আল্লাহ ছাড়া কোনো উপাস্য নেই, তিনি এক, তাঁর শরিক নেই। রাজত্ব ও প্রশংসা তাঁরই। তিনি জীবন দেন ও মৃত্যু দেন, তিনি চিরঞ্জীব, মরেন না। সব কল্যাণ তাঁর হাতে, তিনি সবকিছুর ওপর ক্ষমতাবান। বাজারে এটা পড়লে আল্লাহ দশ লক্ষ নেকি লেখেন।", "হিসনুল মুসলিম ১৮০ · তিরমিজি ৩৪২৮ · ইবনে মাজাহ ২২৩৫"], ["ক্ষমা", "সাইয়িদুল ইস্তিগফার (সেরা ক্ষমার দোয়া)", "اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ، وَأَبُوءُ لَكَ بِذَنْبِي فَاغْفِرْ لِي، فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ", "আল্লাহুম্মা আনতা রাব্বি লা ইলাহা ইল্লা আনতা, খালাকতানি ওয়া আনা আবদুকা, ওয়া আনা আলা আহদিকা ওয়া ওয়া'দিকা মাসতাতা'তু, আউজু বিকা মিন শাররি মা সানা'তু, আবুউ লাকা বিনি'মাতিকা আলাইয়া, ওয়া আবুউ লাকা বিজাম্বি ফাগফির লি, ফাইন্নাহু লা ইয়াগফিরুজ জুনুবা ইল্লা আনতা", "হে আল্লাহ, আপনি আমার রব, আপনি ছাড়া কোনো উপাস্য নেই। আপনি আমাকে সৃষ্টি করেছেন, আমি আপনার বান্দা। সাধ্য অনুযায়ী আপনার অঙ্গীকার ও ওয়াদার ওপর আছি। আমার কৃতকর্মের অনিষ্ট থেকে আপনার আশ্রয় চাই। আমার ওপর আপনার নেয়ামত স্বীকার করি, আমার গুনাহও স্বীকার করি — আমাকে ক্ষমা করুন, আপনি ছাড়া গুনাহ মাফ করার কেউ নেই। সকাল-সন্ধ্যা দৃঢ় বিশ্বাসে পড়লে জান্নাতের ওয়াদা আছে।", "হিসনুল মুসলিম ৭৯ · সহীহ বুখারি ৬৩০৬"], ["ক্ষমা", "ক্ষমা ও রহমতের দোয়া", "رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ", "রাব্বানা আতিনা ফিদ দুনিয়া হাসানাতান ওয়া ফিল আখিরাতি হাসানাতান ওয়া কিনা আজাবান নার", "হে আমাদের রব, দুনিয়াতে আমাদের কল্যাণ দিন, আখিরাতেও কল্যাণ দিন, আর জাহান্নামের আজাব থেকে বাঁচান।", "সূরা বাকারা ২:২০১ · সহীহ বুখারি ৬৩৮৯ · সহীহ মুসলিম ২৬৯০"], ["ক্ষমা", "নিজের ওপর জুলুমের ক্ষমা", "اللَّهُمَّ إِنِّي ظَلَمْتُ نَفْسِي ظُلْمًا كَثِيرًا، وَلَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ، فَاغْفِرْ لِي مَغْفِرَةً مِنْ عِنْدِكَ وَارْحَمْنِي، إِنَّكَ أَنْتَ الْغَفُورُ الرَّحِيمُ", "আল্লাহুম্মা ইন্নি জালামতু নাফসি জুলমান কাসিরান, ওয়া লা ইয়াগফিরুজ জুনুবা ইল্লা আনতা, ফাগফির লি মাগফিরাতাম মিন ইনদিকা ওয়ারহামনি, ইন্নাকা আনতাল গাফুরুর রাহিম", "হে আল্লাহ, আমি নিজের ওপর অনেক জুলুম করেছি। আপনি ছাড়া গুনাহ মাফ করার কেউ নেই। আপনার পক্ষ থেকে আমাকে ক্ষমা করুন ও রহম করুন; নিশ্চয় আপনি ক্ষমাশীল, দয়ালু।", "হিসনুল মুসলিম ৪৫ · সহীহ বুখারি ৮৩৪ · সহীহ মুসলিম ২৭০৫"], ["ক্ষমা", "ক্ষমা চাওয়ার ছোট দোয়া", "أَسْتَغْفِرُ اللَّهَ وَأَتُوبُ إِلَيْهِ", "আস্তাগফিরুল্লাহা ওয়া আতুবু ইলাইহি", "আল্লাহর কাছে ক্ষমা চাই ও তাঁর দিকে তাওবা করি। নবীজি (সা.) দিনে ১০০ বারের বেশি এটা পড়তেন।", "হিসনুল মুসলিম ২২১ · সহীহ বুখারি ৬৩০৭"]];
@@ -2775,10 +2803,10 @@ async function notifPermission(){const LN=LNplugin();const st=$('notifStatus');i
   if(st)st.textContent=(ok?'✅ নোটিফিকেশনের অনুমতি আছে':'⚠️ অনুমতি নেই — Settings → Apps → My AI World → Notifications চালু করো')+exact;
   if(ok)scheduleAllNotifs(false);}catch(e){if(st)st.textContent='সমস্যা: '+(e&&e.message||e);}}
 
-(function(){loadDuaReminderUI();loadNotifUI();scheduleAllNotifs(false);scheduleDuaReminders(false);duaPopupCheck();
+safeInit('নোটিফিকেশন',function(){safeInit('দোয়া রিমাইন্ডার',loadDuaReminderUI);safeInit('নোটিফিকেশন সেটিংস',loadNotifUI);safeInit('আজান নোটিফিকেশন',()=>scheduleAllNotifs(false));safeInit('দোয়ার সময়',()=>scheduleDuaReminders(false));safeInit('দোয়া পপআপ',duaPopupCheck);
  const LN=window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.LocalNotifications;
  if(LN&&LN.addListener){LN.addListener('localNotificationActionPerformed',a=>{const ex=(a&&a.notification&&a.notification.extra)||{};show(ex.screen||'islamic');if(ex.sub)openSub(ex.screen||'islamic',ex.sub);});}
-})();
+});
 
 /* v4.1 separate pages: islamic + dolil menus */
 const SUB_PAGES={
@@ -2838,7 +2866,7 @@ function closeSub(sec){
  document.querySelectorAll('#s-'+sec+' .subPage').forEach(e=>e.classList.remove('on'));
  window.scrollTo(0,0);
 }
-buildSubPages('islamic');buildSubPages('dolil');
+safeInit('ইসলামিক মেনু',()=>buildSubPages('islamic'));safeInit('দলিল মেনু',()=>buildSubPages('dolil'));
 /* v4.5 phone back button (@capacitor/app) + browser history */
 function pushHist(){try{history.pushState({maw:1},'');}catch(e){}}
 function elShown(id){const e=$(id);return !!(e&&e.style.display&&e.style.display!=='none');}
@@ -2876,7 +2904,7 @@ function photoZoomReset(){pz=1;ptx=0;pty=0;photoApplyZoom();}
 function photoZoomBtn(f){const w=$('photoWrap');if(!w||w.style.display=='none')return;const r=w.getBoundingClientRect();
  const cx=Math.min(w.clientWidth,Math.max(0,window.innerWidth/2-r.left)),cy=Math.min(w.clientHeight,Math.max(0,window.innerHeight/2-r.top));
  const nz=Math.min(6,Math.max(1,pz*f));ptx=cx-(cx-ptx)*(nz/pz);pty=cy-(cy-pty)*(nz/pz);pz=nz;photoClampPan();photoApplyZoom();}
-(function(){const w=$('photoWrap');if(!w)return;
+safeInit('ছবির ওপর আঁকো',function(){const w=$('photoWrap');if(!w)return;
  w.addEventListener('pointerdown',e=>{try{w.setPointerCapture(e.pointerId);}catch(_){}pPtrs.set(e.pointerId,{x:e.clientX,y:e.clientY});pMoved=false;pDownT=Date.now();
   if(pPtrs.size==2){pDragPin=-1;if(photoDrawing){photoDrawing=false;photoStroke=[];photoDraw();}
    const a=[...pPtrs.values()];pPinchD=Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y);pStart={pz:pz,ptx:ptx,pty:pty,mx:(a[0].x+a[1].x)/2,my:(a[0].y+a[1].y)/2};pMoved=true;}
@@ -2907,6 +2935,20 @@ function photoZoomBtn(f){const w=$('photoWrap');if(!w||w.style.display=='none')r
   if(pPtrs.size==0){pStart=null;pDragPin=-1;}};
  w.addEventListener('pointerup',end);w.addEventListener('pointercancel',e=>{pPtrs.delete(e.pointerId);
   if(pPtrs.size==0){pStart=null;pDragPin=-1;if(photoDrawing){photoDrawing=false;photoStroke=[];photoDraw();}}});
-})();
+});
 
+</script>
+<script>
+/* v6.0 rescue: if main script died early, clock/nav/labels still come alive */
+(function(){function rescue(){try{
+ var c=document.getElementById('clockTime');
+ if(c&&c.textContent.indexOf('--')>=0){
+   if(typeof updateDateHeader==='function'){try{updateDateHeader();}catch(e){}}
+   setInterval(function(){try{updateDateHeader();}catch(e){}},1000);
+ }
+ var nav=document.getElementById('nav');
+ if(nav&&!nav.innerHTML&&typeof applyLang==='function'){try{applyLang();}catch(e){}}
+}catch(e){}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(rescue,1200);});
+else setTimeout(rescue,1200);})();
 </script><div id="duaPopup" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.72);z-index:9999;padding:18px;box-sizing:border-box;overflow:auto"><div class="card" style="max-width:520px;margin:8vh auto"><h3 id="duaPopupTitle">🤲 দোয়া</h3><div id="duaPopupBody"></div><button class="act" onclick="closeDuaPopup(true)">পড়েছি, বন্ধ করো</button> <button class="ghost" onclick="closeDuaPopup(false);show('islamic');openSub('islamic','dua')">সব দোয়া দেখো</button></div></div></body></html>
