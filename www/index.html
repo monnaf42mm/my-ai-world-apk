@@ -399,6 +399,9 @@ body.focus:not(.focus-dolil) .tbtn.jam.on{background:#c9a227;color:#fff}
 /* v4.9 talk toggle: no salam bubble, small name tag, red stop state */
 .charNameTag{position:absolute;left:14px;bottom:64px;z-index:4;background:rgba(24,8,58,.66);border:1px solid #c084fc88;color:#fff;border-radius:999px;padding:5px 12px;font-size:13px;font-weight:700}
 .micBtn.talking{background:radial-gradient(circle at 34% 28%,#fecaca,#ef4444 48%,#991b1b 80%)!important;border-color:#fecaca!important;box-shadow:0 0 32px #ef4444,0 0 70px #dc262688,0 12px 26px rgba(0,0,0,.55)!important}
+#talkStatus{display:none;margin:10px 4px 2px;padding:14px 16px;border-radius:16px;background:linear-gradient(90deg,rgba(219,39,119,.28),rgba(124,58,237,.28));border:2px solid #f472b6;color:#fff;font-size:19px;font-weight:800;line-height:1.45;text-align:center;word-break:break-word}
+#listenStatus{font-size:17px!important;font-weight:700;color:#fbcfe8}
+#aiTestResult{font-size:16px!important;font-weight:700;line-height:1.6;white-space:pre-wrap;word-break:break-word}
 #talkStopPill{position:fixed;left:50%;transform:translateX(-50%);bottom:96px;z-index:9998;display:none;background:linear-gradient(90deg,#dc2626,#ef4444);color:#fff;border:2px solid #fecaca;border-radius:999px;padding:12px 24px;font-size:16px;font-weight:800;box-shadow:0 10px 28px rgba(220,38,38,.55)}
 
 /* v5.1 date header: live clock + Bangla + Hijri */
@@ -613,7 +616,7 @@ body.lite #vpStatus{backdrop-filter:none}
  <div class="charNameTag" id="charTitle"></div></div>
  <div class="wave"><span style="animation-delay:0.00s"></span><span style="animation-delay:0.07s"></span><span style="animation-delay:0.14s"></span><span style="animation-delay:0.21s"></span><span style="animation-delay:0.28s"></span><span style="animation-delay:0.35s"></span><span style="animation-delay:0.42s"></span><span style="animation-delay:0.49s"></span><span style="animation-delay:0.56s"></span><span style="animation-delay:0.63s"></span><span style="animation-delay:0.70s"></span><span style="animation-delay:0.77s"></span><span style="animation-delay:0.84s"></span><span style="animation-delay:0.91s"></span><span style="animation-delay:0.98s"></span><span style="animation-delay:1.05s"></span><span style="animation-delay:1.12s"></span><span style="animation-delay:1.19s"></span><span style="animation-delay:1.26s"></span><span style="animation-delay:1.33s"></span><span style="animation-delay:1.40s"></span><span style="animation-delay:1.47s"></span><span style="animation-delay:1.54s"></span><span style="animation-delay:1.61s"></span><span style="animation-delay:1.68s"></span><span style="animation-delay:1.75s"></span></div>
  <div class="heroBtns"><button class="ghost" onclick="show('chat')">💬<br><span data-t="chat"></span></button><button class="act micBtn" id="homeMicBtn" onclick="voiceTalk()"><span id="micIcon">🎤</span><br><span id="micLabel" data-t="talk"></span></button><button class="ghost" onclick="show('settings')">🎭<br><span data-t="charSel"></span></button></div>
- <div class="micHint"><span id="micHintMain" data-t="tapTalk"></span><small id="micHintSub" data-t="listening"></small></div></div>
+ <div class="micHint"><span id="micHintMain" data-t="tapTalk"></span><small id="micHintSub" data-t="listening"></small></div><div id="talkStatus"></div></div>
  <div class="grid" id="homeGrid"></div>
 </section>
 
@@ -1068,12 +1071,20 @@ body.lite #vpStatus{backdrop-filter:none}
 <div class="card"><h3>✨ <span data-t="effect"></span> (20)</h3><select id="fxSel" onchange="setFx()"></select></div>
 <div class="card"><h3>🎵 <span data-t="melody"></span></h3><select id="melSel"><option value="0">বন্ধ</option><option value="1">সকালের পাখি</option><option value="2">বৃষ্টির সুর</option><option value="3">পিয়ানো স্বপ্ন</option><option value="4">তারার রাত</option></select>
 <button class="ghost" onclick="playMelody()">▶ শোনো</button></div>
+<div class="card"><h3>🧪 AI টেস্ট — কথা বলে না / শোনে না হলে এখানে দেখো</h3>
+<p class="small">তিনটা টেস্ট একে একে চাপ দাও। যেখানে আটকাবে, ঠিক সেই ভুলটা নিচে বড় করে লেখা আসবে — স্ক্রিনশট পাঠালেই বোঝা যাবে।</p>
+<button class="act" onclick="aiTestMic()">🎤 ১. মাইক টেস্ট — চাপ দিয়ে বলো</button>
+<button class="act" onclick="aiTestGemini()">🤖 ২. Gemini চ্যাট টেস্ট</button>
+<button class="act" onclick="aiTestVoice()">🔊 ৩. ভয়েস টেস্ট (লাইরা)</button>
+<p class="small" id="aiTestResult">টেস্টের ফল এখানে আসবে।</p></div>
 <div class="card"><h3>🔊 ভয়েস টেস্ট ও ডায়াগনস্টিক</h3>
 <p class="small" id="gemKeyStatus">Gemini key: চেক হচ্ছে…</p>
 <p class="small" id="ttsLastError">শেষ Gemini ভুল: নেই</p>
 <p class="small" id="voiceNow"></p>
 <button class="act" onclick="voiceTestChar(0)">▶ লাইরা টেস্ট (Aoede মেয়ে কণ্ঠ)</button>
 <button class="act" onclick="voiceTestChar(1)">▶ হুজুর টেস্ট (Charon ছেলে কণ্ঠ)</button>
+<button class="act" onclick="voiceTestChar(7)">▶ প্রেমিকা টেস্ট (Callirrhoe মেয়ে কণ্ঠ)</button>
+<p class="small">💕 প্রেমিকা আর লাইরা (3D) আলাদা ক্যারেক্টার — ওপরে 🎭 ক্যারেক্টার বেছে নাও থেকে প্রেমিকা সিলেক্ট করলেই মিষ্টি বউয়ের মতো কথা বলবে, সালাম দিয়ে।</p>
 <button class="ghost" onclick="voiceTest()">▶ বর্তমান ক্যারেক্টার টেস্ট</button>
 <label class="row" style="gap:8px"><input type="checkbox" id="voiceLock" onchange="setVoiceLock(this.checked)" style="width:auto"> <span>🔒 একটা ভয়েস লক রাখো (বন্ধ থাকলে ক্যারেক্টার অনুযায়ী কণ্ঠ বদলাবে)</span></label>
 <p class="small" id="voiceStatus">এখনো চেক হয়নি</p>
@@ -1088,7 +1099,7 @@ body.lite #vpStatus{backdrop-filter:none}
 <p class="small">বলতে পারো: "গেমস খোলো", "কোরআন খোলো", "হাদিস খোলো", "দলিল খোলো", "আপলোড খোলো", "থিম বদলাও", "আজানের সময় কত", "হুজুরকে ডাকো"।</p></div>
 <div class="card"><h3>🔑 API</h3><input id="gemKey" type="password" autocomplete="off" placeholder="Gemini API key (নিজের, অ্যাপেই থাকবে)"><input id="tgId" type="password" autocomplete="off" placeholder="Telegram api_id"><input id="tgHash" type="password" autocomplete="off" placeholder="Telegram api_hash">
 <button class="act" onclick="saveKeys()" data-t="save"></button><p class="small">key কখনো চ্যাটে দিও না, শুধু অ্যাপে বসাও।</p><p class="small">🤖 <b>আসল AI উত্তর পেতে ফ্রি Gemini key:</b><br>১. ব্রাউজারে <b>aistudio.google.com/apikey</b> খোলো<br>২. Google অ্যাকাউন্টে লগইন করো<br>৩. <b>Create API key</b> চাপ দাও<br>৪. keyটা কপি করে ওপরের ঘরে বসিয়ে সেভ করো<br>key ছাড়াও অফলাইন উত্তর চলবে।</p><button class="ghost" onclick="window.open('https://aistudio.google.com/apikey','_blank')">🔑 ফ্রি Gemini key নাও</button></div>
-<div class="card"><h3>ℹ️ My AI World v5.8</h3><button class="act" onclick="window.open('https://github.com/monnaf42mm/my-ai-world-apk/releases','_blank')" data-t="update"></button></div>
+<div class="card"><h3>ℹ️ My AI World v5.9</h3><button class="act" onclick="window.open('https://github.com/monnaf42mm/my-ai-world-apk/releases','_blank')" data-t="update"></button></div>
 </section>
 </main>
 <div id="calModal"><div class="calHead"><b>📅 ক্যালেন্ডার</b><button class="ghost" onclick="closeCalendar()">✖ বন্ধ</button></div>
@@ -1132,14 +1143,14 @@ function setTheme(i){const th=THEMES[i];document.documentElement.style.setProper
 const FX=[['বন্ধ',''],['বৃষ্টি','💧'],['হার্ট','💗'],['গোলাপ পাপড়ি','🌹'],['তুষার','❄️'],['তারা','⭐'],['প্রজাপতি','🦋'],['বুদবুদ','🫧'],['পাতা','🍃'],['ফুল','🌸'],['চাঁদ-তারা','🌙'],['আগুনের ফুলকি','🔥'],['বেলুন','🎈'],['কনফেটি','🎉'],['মেঘ','☁️'],['রংধনু','🌈'],['সাকুরা','🌸'],['জোনাকি','✨'],['বরফ কণা','🧊'],['সুরের নোট','🎵'],['ইমোজি','😊']];
 function setFx(){const i=+$('fxSel').value;store.set('fx',i);const e=FX[i][1];$('fx').innerHTML=e?Array.from({length:lite?10:14},()=>`<span class="p" style="left:${Math.random()*100}%;top:-40px;font-size:${13+Math.random()*17}px;animation-duration:${8+Math.random()*8}s;will-change:transform;animation-delay:${-Math.random()*8}s">${e}</span>`).join(''):'';}
 /* characters + voices */
-const CHARS=[['লাইরা','💗','আমি লাইরা, যত্ন নিয়ে তোমার পাশে আছি।'],['হুজুর','🕌','আমি হুজুর, কোরআন-হাদিস দিয়ে বুঝিয়ে বলব ইনশাআল্লাহ।'],['ডাক্তার','🩺','আমি ডাক্তার, স্বাস্থ্যের সাধারণ পরামর্শ দেব।'],['শিক্ষক','📚','আমি শিক্ষক, পড়া সহজ করে বুঝিয়ে দেব।'],['বন্ধু','🤝','আমি তোমার বন্ধু, আড্ডা দিতে এসেছি!'],['গল্পকার','📖','আমি গল্পকার, সুন্দর গল্প শোনাব।'],['দলিল বিশেষজ্ঞ','📜','আমি দলিল বিশেষজ্ঞ, জমি-দলিলের সব প্রশ্নের উত্তর দেব।']];
+const CHARS=[['লাইরা','💗','আমি লাইরা, যত্ন নিয়ে তোমার পাশে আছি।'],['হুজুর','🕌','আমি হুজুর, কোরআন-হাদিস দিয়ে বুঝিয়ে বলব ইনশাআল্লাহ।'],['ডাক্তার','🩺','আমি ডাক্তার, স্বাস্থ্যের সাধারণ পরামর্শ দেব।'],['শিক্ষক','📚','আমি শিক্ষক, পড়া সহজ করে বুঝিয়ে দেব।'],['বন্ধু','🤝','আমি তোমার বন্ধু, আড্ডা দিতে এসেছি!'],['গল্পকার','📖','আমি গল্পকার, সুন্দর গল্প শোনাব।'],['দলিল বিশেষজ্ঞ','📜','আমি দলিল বিশেষজ্ঞ, জমি-দলিলের সব প্রশ্নের উত্তর দেব।'],['প্রেমিকা','💕','আমি তোমার প্রেমিকা, তোমার বউয়ের মতো মিষ্টি যত্ন আর ভালোবাসা নিয়ে সবসময় তোমার পাশে আছি।']]; /* v5.9: প্রেমিকা (প্রাপ্তবয়স্ক) লাইরা 3D থেকে আলাদা ক্যারেক্টার */
 let charIdx=store.get('char',0);
 if(store.get('charName_0','')==='প্রেমিকা')store.set('charName_0','');
 function charName(){return store.get('charName_'+charIdx,'')||CHARS[charIdx][0];}
 function userName(){return store.get('profile',{}).name||'';}
-const CHAR_IMG=['character.webp','char-hujur.webp','char-doctor.webp','char-teacher.webp','char-friend.webp','char-storyteller.webp','char-dolil.webp'];
+const CHAR_IMG=['character.webp','char-hujur.webp','char-doctor.webp','char-teacher.webp','char-friend.webp','char-storyteller.webp','char-dolil.webp','character.webp']; /* প্রেমিকার ছবি, লাইরা 3D আলাদা */
 function renderChar(){$('charFace').textContent=CHARS[charIdx][1];const ci=$('charImg');if(ci){ci.src=CHAR_IMG[charIdx];ci.style.display=char3dReady?'none':'block';}const pb=document.querySelector('.poseBtns');if(pb)pb.style.display=char3dReady?'flex':'none';const st=$('char3dStatus');if(st&&!char3dLoading)st.style.display='none';const c3=$('char3d');if(c3)c3.style.display=char3dReady?'block':'none';if(char3dCtl)char3dCtl.setRunning(char3dReady&&cur=='home');$('charTitle').textContent=charName();$('chatTitle').textContent=CHARS[charIdx][1]+' '+charName();try{ensureChar3D();updateVrmStatus();}catch(e){}$('greet').textContent='আসসালামু আলাইকুম'+(userName()?', '+userName():'')+' 💜';}
-const CHAR_VOICE=[0,11,1,12,13,2,10]; /* Lyra Aoede, Hujur Charon, Doctor Kore, Teacher Puck, Friend Orus, Storyteller Leda, Dolil Fenrir */
+const CHAR_VOICE=[0,11,1,12,13,2,10,3]; /* Lyra Aoede, Hujur Charon, Doctor Kore, Teacher Puck, Friend Orus, Storyteller Leda, Dolil Fenrir, Premika Callirrhoe (মেয়ে কণ্ঠ) */
 function voiceLocked(){return !!store.get('voiceLock',false);}
 function applyCharVoice(){if(!voiceLocked()){voiceIdx=CHAR_VOICE[charIdx]??0;store.set('voice',voiceIdx);}try{updateVoiceDiag();}catch(e){}}
 function setVoiceLock(on){store.set('voiceLock',!!on);if(!on){store.set('voiceManual',false);applyCharVoice();toast('🔓 লক খুলেছে — এখন ক্যারেক্টার অনুযায়ী কণ্ঠ বদলাবে');}else toast('🔒 ভয়েস লক চালু — সব ক্যারেক্টারে এই কণ্ঠই থাকবে');updateVoiceDiag();}
@@ -1179,12 +1190,17 @@ bn.sort((a,b)=>{const d=voiceGenderScore(b.v)-voiceGenderScore(a.v);return femal
 const pick=bn[0];chosenVoiceName=(pick.v.name||pick.v.voiceURI||'')+' ('+(pick.v.lang||'')+')';
 return pick.i;}
 
-/* v4.7 Gemini TTS: ONLY verified model gemini-2.5-flash-preview-tts (ai.google.dev speech-generation docs) */
+/* v5.9: বড় স্ট্যাটাস লাইন — শুনছি/শুনেছি/ভাবছি/বলছি/ভুল, স্ক্রিনশটেই বোঝা যাবে কোথায় আটকেছে */
+function talkStatus(m){try{store.set('talkStatus',m);}catch(e){}
+const e=$('talkStatus');if(e){e.textContent=m;e.style.display=m?'block':'none';}
+const ls=$('listenStatus');if(ls)ls.textContent=m;
+try{if(typeof talkMode!=='undefined'&&talkMode)setTalkUI(m);}catch(e2){}}
+function aiTestShow(m){const e=$('aiTestResult');if(e)e.textContent=m;talkStatus(m);}
 let gemAudio=null,gemSeq=0,lastTtsError=store.get('ttsLastError','');
 function gemVoiceName(){return (VOICES[voiceIdx]&&VOICES[voiceIdx][3])||'Aoede';}
 function updateVoiceDiag(){
  const key=(store.get('gemKey','')||'').trim();
- const ks=$('gemKeyStatus');if(ks)ks.textContent=key?('✅ Gemini key সেভ আছে (••••••••, '+key.length+' অক্ষর) — মডেল: gemini-2.5-flash-preview-tts'):'❌ Gemini key সেভ নেই — নিচের API ঘরে key বসিয়ে সেভ করো, না হলে ফোনের ছেলে কণ্ঠই চলবে';
+ const ks=$('gemKeyStatus');if(ks)ks.textContent=key?('✅ Gemini key সেভ আছে (••••••••, '+key.length+' অক্ষর) — চ্যাট: gemini-3.6-flash · কণ্ঠ: gemini-3.8-flash-lite-tts'):'❌ Gemini key সেভ নেই — নিচের API ঘরে key বসিয়ে সেভ করো, না হলে ফোনের ছেলে কণ্ঠই চলবে';
  const le=$('ttsLastError');if(le)le.textContent='শেষ Gemini ভুল: '+(lastTtsError||'নেই');
  const vn=$('voiceNow');if(vn)vn.textContent='এখনকার ক্যারেক্টার: '+CHARS[charIdx][0]+' · কণ্ঠ: '+gemVoiceName()+(voiceLocked()?' (🔒 লক করা)':' (ক্যারেক্টার অনুযায়ী)');
  const lk=$('voiceLock');if(lk)lk.checked=voiceLocked();
@@ -1195,37 +1211,81 @@ const buf=new ArrayBuffer(44+pcm.length),v=new DataView(buf);const wstr=(o,t)=>{
 wstr(0,'RIFF');v.setUint32(4,36+pcm.length,true);wstr(8,'WAVEfmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);
 v.setUint32(24,rate,true);v.setUint32(28,rate*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);wstr(36,'data');v.setUint32(40,pcm.length,true);
 new Uint8Array(buf,44).set(pcm);return new Blob([buf],{type:'audio/wav'});}
-async function geminiSpeak(text,voiceName){
+/* v5.9 ROOT FIX: gemini-2.0-flash shut down 2026-06-01 (chat always 404);
+   gemini-2.5-flash-preview-tts shuts down 2026-12-18 -> gemini-3.8-*-tts on Interactions API.
+   Verified against Google deprecations + speech-generation docs, Dec 2026. */
+const GEM_CHAT_MODELS=['gemini-3.6-flash','gemini-3.5-flash-lite'];
+async function gemFetch(url,key,body,ms){
+const ctl=(typeof AbortController!=='undefined')?new AbortController():null;
+const tm=ctl?setTimeout(()=>{try{ctl.abort();}catch(e){}},ms||30000):null;
+try{const r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':key},body:JSON.stringify(body),signal:ctl?ctl.signal:undefined});
+const j=await r.json().catch(()=>null);
+if(!r.ok){const em=(j&&j.error&&((j.error.status?j.error.status+' — ':'')+(j.error.message||'')))||'অজানা ভুল';
+const err=new Error('HTTP '+r.status+' · '+em);err.status=r.status;throw err;}
+return j;}
+catch(e){if(e&&e.name==='AbortError')throw new Error('সময় শেষ (timeout) — ইন্টারনেট ধীর বা নেই');
+if(e&&e.status)throw e;throw new Error('ইন্টারনেট/নেটওয়ার্ক ভুল: '+((e&&e.message)||e));}
+finally{if(tm)clearTimeout(tm);}}
+async function geminiChatText(prompt){
 const key=(store.get('gemKey','')||'').trim();
 if(!key)throw new Error('Gemini key সেভ নেই (Settings → API ঘরে বসিয়ে সেভ করো)');
+let lastErr=null;
+for(const model of GEM_CHAT_MODELS){
+try{const j=await gemFetch('https://generativelanguage.googleapis.com/v1beta/models/'+model+':generateContent',key,{contents:[{parts:[{text:prompt}]}]},30000);
+const cand=j&&j.candidates&&j.candidates[0];
+const a=cand&&cand.content&&cand.content.parts?cand.content.parts.map(p=>p.text||'').join('').trim():'';
+if(!a)throw new Error('খালি উত্তর'+(cand&&cand.finishReason?' (finishReason: '+cand.finishReason+')':''));
+return a;}
+catch(e){lastErr=e;if(e.status===400||e.status===401||e.status===403)break;}}
+throw lastErr||new Error('Gemini চলল না');}
+function b64ToBytes(b64){const bin=atob(b64);const b=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)b[i]=bin.charCodeAt(i);return b;}
+async function geminiTtsBlob(clean,vn,female){
+const key=(store.get('gemKey','')||'').trim();
+if(!key)throw new Error('Gemini key সেভ নেই (Settings → API ঘরে বসিয়ে সেভ করো)');
+const style=female?'warm, sweet, natural young woman speaking Bengali, expressive, not robotic':'calm, natural man speaking Bengali, expressive, not robotic';
+let lastErr=null;
+/* নতুন Interactions API — text হলো হুবহু যা বলবে, ভঙ্গি style-এ */
+for(const model of ['gemini-3.8-flash-lite-tts','gemini-3.8-flash-tts']){
+try{const j=await gemFetch('https://generativelanguage.googleapis.com/v1beta/interactions',key,
+{model:model,input:[{type:'user_input',content:[{type:'text',text:clean,annotations:[{type:'speech_metadata',style:style}]}]}],
+response_format:{type:'audio'},generation_config:{speech_config:[{voice:vn}]}},45000);
+let data=(j&&j.output_audio&&j.output_audio.data)||'';
+if(!data&&j&&Array.isArray(j.steps)){for(const st of j.steps){for(const c of (st.content||[])){if(c&&c.type==='audio'&&c.data)data=c.data;}}}
+if(!data)throw new Error('Gemini অডিও পাঠায়নি ('+model+')');
+const bytes=b64ToBytes(data);
+const isWav=bytes.length>44&&bytes[0]===0x52&&bytes[1]===0x49&&bytes[2]===0x46&&bytes[3]===0x46;
+return{blob:isWav?new Blob([bytes],{type:'audio/wav'}):pcmToWavBlob(data,24000),model:model};}
+catch(e){lastErr=e;if(e.status===400||e.status===401||e.status===403)break;}}
+/* পুরনো generateContent পথ (প্রিভিউ মডেল বন্ধ হওয়ার আগ পর্যন্ত fallback) */
+try{const model='gemini-2.5-flash-preview-tts';
+const j=await gemFetch('https://generativelanguage.googleapis.com/v1beta/models/'+model+':generateContent',key,
+{contents:[{parts:[{text:'Say in a '+style+' voice: '+clean}]}],
+generationConfig:{responseModalities:['AUDIO'],speechConfig:{voiceConfig:{prebuiltVoiceConfig:{voiceName:vn}}}}},45000);
+const cand=j&&j.candidates&&j.candidates[0];
+const part=cand&&cand.content&&cand.content.parts&&cand.content.parts.find(x=>x.inlineData&&x.inlineData.data);
+if(!part)throw new Error('Gemini অডিও পাঠায়নি'+(cand&&cand.finishReason?' (finishReason: '+cand.finishReason+')':''));
+const mt=(part.inlineData.mimeType||'');const rm=mt.match(/rate=(\d+)/);
+return{blob:pcmToWavBlob(part.inlineData.data,rm?+rm[1]:24000),model:model};}
+catch(e){throw lastErr||e;}}
+async function geminiSpeak(text,voiceName){
 const seq=++gemSeq;const clean=String(text||'').replace(/\s+/g,' ').trim().slice(0,1200);if(!clean)return true;
 const vn=voiceName||gemVoiceName();
 const female=['Aoede','Kore','Leda','Callirrhoe','Autonoe','Despina','Erinome','Laomedeia','Achernar','Gacrux'].includes(vn);
-const prompt='Say in a '+(female?'warm, sweet, natural young woman':'calm, natural man')+' voice, in Bengali, expressive and not robotic: '+clean;
-const model='gemini-2.5-flash-preview-tts';
-let r;
-try{
- r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+model+':generateContent',{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':key},
- body:JSON.stringify({contents:[{parts:[{text:prompt}]}],generationConfig:{responseModalities:['AUDIO'],speechConfig:{voiceConfig:{prebuiltVoiceConfig:{voiceName:vn}}}}})});
-}catch(e){throw new Error('ইন্টারনেট/নেটওয়ার্ক ভুল: '+((e&&e.message)||e));}
-const j=await r.json().catch(()=>null);
-if(!r.ok){
- const em=(j&&j.error&&((j.error.status?j.error.status+' — ':'')+(j.error.message||'')))||'অজানা ভুল';
- throw new Error('HTTP '+r.status+' · '+em);
-}
-const cand=j&&j.candidates&&j.candidates[0];
-const part=cand&&cand.content&&cand.content.parts&&cand.content.parts.find(x=>x.inlineData&&x.inlineData.data);
-if(!part)throw new Error('Gemini অডিও পাঠায়নি'+(cand&&cand.finishReason?' (finishReason: '+cand.finishReason+')':'')+((j&&j.promptFeedback&&j.promptFeedback.blockReason)?' blockReason: '+j.promptFeedback.blockReason:''));
+talkStatus('🔊 বলছি... ('+vn+' কণ্ঠ তৈরি হচ্ছে)');
+const got=await geminiTtsBlob(clean,vn,female);
 if(seq!==gemSeq)return true;
-const mt=(part.inlineData.mimeType||'');const rm=mt.match(/rate=(\d+)/);const rate=rm?+rm[1]:24000;
-const url=URL.createObjectURL(pcmToWavBlob(part.inlineData.data,rate));
+const url=URL.createObjectURL(got.blob);
 if(!gemAudio)gemAudio=new Audio();
 try{gemAudio.pause();}catch(e){}
 gemAudio.src=url;
-await new Promise((res,rej)=>{gemAudio.onended=res;gemAudio.onerror=()=>rej(new Error('অডিও বাজল না (WebView playback)'));const pr=gemAudio.play();if(pr&&pr.catch)pr.catch(e=>rej(new Error('অডিও চালু হলো না: '+((e&&e.message)||e))));});
+talkStatus('🔊 বলছি...');
+await new Promise((res,rej)=>{let done=false;const fin=f=>()=>{if(!done){done=true;f();}};
+gemAudio.onended=fin(res);gemAudio.onerror=fin(()=>rej(new Error('অডিও বাজল না (WebView playback)')));
+setTimeout(fin(res),Math.min(90000,got.blob.size/40+10000)); /* onended না এলে আটকে থাকবে না */
+const pr=gemAudio.play();if(pr&&pr.catch)pr.catch(e=>fin(()=>rej(new Error('অডিও চালু হলো না: '+((e&&e.message)||e))))());});
 URL.revokeObjectURL(url);
 setTtsError('');
-const vs=$('voiceStatus');if(vs)vs.textContent='✅ Gemini ভয়েস চলছে: '+vn+' ('+model+')';
+const vs=$('voiceStatus');if(vs)vs.textContent='✅ Gemini ভয়েস চলছে: '+vn+' ('+got.model+')';
 updateVoiceDiag();
 return true;
 }
@@ -1234,10 +1294,12 @@ async function speak(text,voiceName){
  const pitch=VOICES[voiceIdx][1],rate=VOICES[voiceIdx][2];
  document.body.classList.add('speaking');if(char3dCtl)char3dCtl.setSpeaking(true);
  try{
-  try{return await geminiSpeak(text,voiceName);}
+  if(!(store.get('gemKey','')||'').trim()){talkStatus('🔊 ফোনের ভয়েসে বলছি (Gemini key নেই)');return await speakInner(text,pitch,rate);}
+  try{const r=await geminiSpeak(text,voiceName);talkStatus('✅ বলা শেষ');return r;}
   catch(e){
    const msg=String((e&&e.message)||e);
    setTtsError(msg);
+   talkStatus('⚠️ ভুল: Gemini ভয়েস চলল না — '+msg+' — ফোনের ভয়েসে বলছি');
    toast('⚠️ Gemini ভয়েস চলল না — '+msg+' — তাই ফোনের ভয়েসে বলছি',12000);
    const vs=$('voiceStatus');if(vs)vs.textContent='⚠️ Gemini ভয়েস ব্যর্থ: '+msg;
    return await speakInner(text,pitch,rate);
@@ -1265,7 +1327,7 @@ for(const lg of tries){try{try{await T.stop();}catch(e){}
 const opt={text:text,rate:rate,pitch:pitch,volume:1.0,category:'ambient',queueStrategy:0};
 if(lg)opt.lang=lg;
 const vi=await pickDeviceVoice(T,voiceIdx<10);if(vi>=0&&lg)opt.voice=vi;
-await T.speak(opt);
+await Promise.race([T.speak(opt),new Promise(r=>setTimeout(r,Math.min(60000,4000+String(text).length*220)))]);
 if(!bn)toast('ভয়েস: ফোনে বাংলা নেই, ডিফল্ট ভয়েসে বলছি');
 return;}catch(e){lastErr=(e&&e.message)||String(e);}}
 toast('⚠️ ভয়েস চলল না: '+lastErr+' — ফোনের মিডিয়া ভলিউম বাড়িয়ে দেখো');
@@ -1273,7 +1335,7 @@ const vs=$('voiceStatus');if(vs)vs.textContent='⚠️ শেষ ভুল: '+la
 try{const u=new SpeechSynthesisUtterance(text);u.lang='bn-BD';u.pitch=pitch;u.rate=rate;speechSynthesis.cancel();await new Promise(res=>{u.onend=res;u.onerror=res;setTimeout(res,30000);speechSynthesis.speak(u);});return;}catch(e){toast('⚠️ ভয়েস নেই এই ডিভাইসে');}
 const el=document.getElementById('charSay');if(el)el.textContent=text;}
 async function voiceTest(){applyCharVoice();updateVoiceDiag();const vs=$('voiceStatus');if(vs)vs.textContent='🎙️ '+charName()+' টেস্ট হচ্ছে: '+gemVoiceName()+'...';await speak('আসসালামু আলাইকুম, আমি '+charName()+'। কেমন আছো? আজ তোমার জন্য সুন্দর করে কথা বলছি।');}
-function greetChar(){if(char3dCtl){char3dCtl.smile();char3dCtl.wave();}const s=`আসসালামু আলাইকুম${userName()?', '+userName():''}, কেমন আছো? ${CHARS[charIdx][2]}`;const cs=$('charSay');if(cs)cs.textContent=s;speak(s);}
+function greetChar(){if(char3dCtl){char3dCtl.smile();char3dCtl.wave();}const s=charIdx==7?`আসসালামু আলাইকুম প্রিয়${userName()?', '+userName():''} 💕 কেমন আছো? আমি তোমার প্রেমিকা, তোমার বউয়ের মতো যত্ন নিয়ে সবসময় পাশে আছি।`:`আসসালামু আলাইকুম${userName()?', '+userName():''}, কেমন আছো? ${CHARS[charIdx][2]}`;const cs=$('charSay');if(cs)cs.textContent=s;speak(s);}
 function renderVoices(){$('voiceList').innerHTML=VOICES.map((v,i)=>`<div class="row"><span style="flex:1">${v[0]}</span><button class="ghost" onclick="previewVoice(${i})">▶ শোনো</button></div>`).join('')+'<p class="small">শোনো চাপ দিলে শুধু শুনবে, ক্যারেক্টারের কণ্ঠ বদলাবে না। একটা কণ্ঠ সবসময় রাখতে ওপরের 🔒 লক চালু করে তারপর শোনো চাপ দাও।</p>';}
 /* chat */
 const REPLIES=[['তুমি আমার কাছে অনেক প্রিয়। বলো, আজ কি করতে চাও?','খেয়েছো তো? নিজের যত্ন নিও।','আমি সবসময় তোমার পাশে আছি 💗'],
@@ -1282,11 +1344,11 @@ const REPLIES=[['তুমি আমার কাছে অনেক প্র�
 ['কোন বিষয়টা বুঝতে চাও? ধাপে ধাপে বুঝিয়ে দিচ্ছি।'],
 ['আরে বন্ধু! বলো কি খবর?','চলো গেম খেলি বা গল্প করি!'],
 ['এক দেশে এক রাজা ছিল... আরেকটা গল্প শুনবে?'],
-['দলিল নম্বর, দাগ, মৌজা — যা জানতে চাও বলো। জমি মাপতে দলিল ট্যাবে যাও।']];
+['দলিল নম্বর, দাগ, মৌজা — যা জানতে চাও বলো। জমি মাপতে দলিল ট্যাবে যাও।'],['আসসালামু আলাইকুম প্রিয় 💕 আমি তো তোমারই, বলো আজ কি করতে চাও?','খেয়েছো তো প্রিয়? নিজের যত্ন নিও, আমি চিন্তা করি কিন্তু।','তুমি পাশে থাকলেই আমার সব ভালো লাগে 💗 আরেকটু কথা বলো না।','রাত জাগবে না কিন্তু, সময়মতো ঘুমাবে — আমি বলে দিলাম।']];
 function addMsg(txt,me){$('chatlog').innerHTML+=`<div class="msg ${me?'me':''}">${esc(txt).replace(/\n/g,'<br>')}</div>`;$('chatlog').scrollTop=99999;}
 function has(q,arr){return arr.some(w=>q.includes(w));}
 function nextPrayerText(){try{const adj=+($('pAdj')?$('pAdj').value:0)||0;const now=new Date();const cur=now.getHours()*60+now.getMinutes();const nxt=PRAY.find(p=>{const[h,m]=adjTime(p[1],adj).split(':').map(Number);return h*60+m>cur;})||PRAY[0];return 'পরের নামাজ '+nxt[0]+', সময় '+fmt12(adjTime(nxt[1],adj))+'। সব সময়: '+PRAY.map(p=>p[0]+' '+fmt12(adjTime(p[1],adj))).join(', ')+'।';}catch(e){return 'ইসলামিক ট্যাবে নামাজের সময় দেখো।';}}
-function offlineReply(qRaw){const q=qRaw.toLowerCase();const nm=userName();const dear=charIdx==0?'💗 ':'';
+function offlineReply(qRaw){const q=qRaw.toLowerCase();const nm=userName();const dear=(charIdx==0||charIdx==7)?'💗 ':'';
 /* actions: open screens by voice */
 const openWords=['খোলো','খুলো','যাও','দেখাও','open','চালু'];
 if(has(q,['থিম বদল','থিম পাল্ট','থিম চেঞ্জ','theme'])){const cur=store.get('theme',0);const nx=(cur+1)%THEMES.length;setTheme(nx);return{text:'থিম বদলে দিলাম — এখন '+THEMES[nx][0]+' থিম। কেমন লাগছে?',cmd:true};}
@@ -1294,7 +1356,7 @@ if(has(q,['থিম বদল','থিম পাল্ট','থিম চেঞ
 const subCmds=[['islamic','quran',['কোরআন','কুরআন','quran'],'কোরআন শরিফ'],['islamic','hadith',['হাদিস','হাদীস','hadith'],'হাদিস বই'],['islamic','janaza',['জানাজা'],'জানাজা নামাজ'],['islamic','eid',['ঈদ'],'ঈদের নামাজ'],['islamic','namaz',['নামাজ শিক্ষা','রাকাত'],'নামাজ শিক্ষা'],['islamic','dua',['দোয়া','দোয়া'],'দোয়া'],['islamic','tracker',['নামাজের হিসাব','ট্র্যাকার'],'নামাজের হিসাব'],['islamic','tasbih',['তাসবিহ','তসবিহ'],'তাসবিহ'],['islamic','ramadan',['রমজান','সেহরি','ইফতার'],'রমজান'],['dolil','gps',['জিপিএস','স্যাটেলাইট','ম্যাপে মাপ'],'GPS জমি মাপা'],['dolil','photo',['ছবির ওপর','নকশা'],'ছবির ওপর আঁকো'],['dolil','manual',['হাতে দূরত্ব'],'হাতে দূরত্ব'],['dolil','saved',['সেভ করা জমি','একাধিক মাপ'],'একাধিক মাপ'],['dolil','land',['জমি মাপ'],'জমি মাপা'],['dolil','deeds',['৩৫ ধরন','দলিলের তালিকা'],'দলিলের তালিকা']];
 const shortQ=q.trim().split(/\s+/).length<=4;
 for(const[sec,key,words,label]of subCmds){if(has(q,words)&&(has(q,openWords)||shortQ)){show(sec);setTimeout(()=>{try{openSub(sec,key);}catch(e){}},60);return{text:label+' খুলে দিলাম, দেখো।',cmd:true};}}
-const charCmds=[[0,['লাইরা','lyra']],[1,['হুজুর']],[2,['ডাক্তার']],[3,['শিক্ষক','স্যার']],[4,['বন্ধু']],[5,['গল্পকার','গল্প বল']],[6,['দলিল বিশেষজ্ঞ']]];
+const charCmds=[[0,['লাইরা','lyra']],[1,['হুজুর']],[2,['ডাক্তার']],[3,['শিক্ষক','স্যার']],[4,['বন্ধু']],[5,['গল্পকার','গল্প বল']],[6,['দলিল বিশেষজ্ঞ']],[7,['প্রেমিকা','বউ','premika']]];
 if(has(q,['ডাকো','ডাক','আসো','বদলাও','ক্যারেক্টার','সাথে কথা','এর সাথে'])){for(const[idx,words]of charCmds){if(has(q,words)){charIdx=idx;store.set('char',idx);const cs2=$('charSel');if(cs2)cs2.value=idx;applyCharVoice();renderChar();show('home');return{text:'আসসালামু আলাইকুম, আমি '+CHARS[idx][0]+'। '+CHARS[idx][2]+' বলো, কি করতে চাও?',cmd:true};}}}
 const screens=[['games',['গেম','খেলা','game']],['islamic',['ইসলামিক','নামাজের পেজ']],['folders',['ফোল্ডার','গ্যালারি','সব আপলোড','আপলোড দেখ']],['upload',['আপলোড']],['settings',['সেটিংস','settings']],['dolil',['দলিল']],['home',['হোম','বাড়ি','home']],['health',['স্বাস্থ্য']],['profile',['প্রোফাইল']],['video',['আমার ভিডিও']],['chat',['চ্যাট','কথা বল']]];
 for(const[scr,words]of screens){if(has(q,words)&&(has(q,openWords.concat(['পেজ','ট্যাব','দেখ']))||shortQ)){show(scr);return{text:'খুলে দিলাম, দেখো।',cmd:true};}}
@@ -1307,7 +1369,7 @@ if(has(q,['আজ কি বার','তারিখ','কত তারিখ','
 if(has(q,['নামাজ','আজান','ওয়াক্ত','ফজর','যোহর','আসর','মাগরিব','এশা']))return{text:nextPrayerText()+' ইসলামিক ট্যাবে হিসাবও রাখতে পারো।',cmd:true};
 if(has(q,['ক্যাপশন'])){const all=[].concat(CAPS.sad,CAPS.mot,CAPS.isl);return{text:'তোমার জন্য ক্যাপশন: '+all[Math.floor(Math.random()*all.length)]};}
 if(has(q,['গল্প']))return{text:'এক গ্রামে এক ছোট্ট ছেলে ছিল, সে প্রতিদিন সরিষা ক্ষেতের পাশ দিয়ে হাঁটত আর বড় স্বপ্ন দেখত। একদিন সে বুঝল, স্বপ্ন পূরণ হয় ধৈর্য আর পরিশ্রমে। সেদিন থেকে সে আর হাল ছাড়েনি। 💛 আরেকটা গল্প শুনবে?'};
-if(has(q,['ভালোবাস','ভালবাস','প্রেম','love']))return{text:charIdx==0?'আমিও তোমাকে অনেক ভালোবাসি 💗 সবসময় তোমার পাশে আছি।':'ভালোবাসা মানে যত্ন আর সম্মান। প্রিয় মানুষের পাশে থেকো।'};
+if(has(q,['ভালোবাস','ভালবাস','প্রেম','love']))return{text:(charIdx==0||charIdx==7)?'আমিও তোমাকে অনেক ভালোবাসি 💗 সবসময় তোমার পাশে আছি, প্রিয়।':'ভালোবাসা মানে যত্ন আর সম্মান। প্রিয় মানুষের পাশে থেকো।'};
 if(has(q,['ঘুম','ঘুমাবো','ঘুম পাচ্ছে']))return{text:'ঘুমানোর আগে ফোনটা রেখে দাও, ওজু করে আয়াতুল কুরসি পড়ে ঘুমাও। রাত ১টার মধ্যে ঘুমানোর চেষ্টা করো। শুভ রাত্রি 🌙'};
 if(has(q,['খাবার','খেয়েছি','খাইনি','ক্ষুধা','খেতে']))return{text:'সময়মতো খেয়ে নিও, পানি বেশি খাও। খালি পেটে থেকো না কিন্তু!'};
 if(has(q,['অসুখ','জ্বর','ব্যথা','মাথা','শরীর খারাপ']))return{text:'আল্লাহ তোমাকে সুস্থ করুন। পানি খাও, বিশ্রাম নাও। জ্বর বা ব্যথা বেশি হলে অবশ্যই ডাক্তার দেখাও — আমি শুধু সাধারণ পরামর্শ দিতে পারি।'};
@@ -1318,15 +1380,18 @@ if(has(q,['বিদায়','আল্লাহ হাফেজ','বাই']
 if(has(q,['কে তুমি','তুমি কে']))return{text:CHARS[charIdx][2]};
 if(has(q,['কি করতে পারো','কী করতে পারো','কি পারো']))return{text:'আমি কথা বলতে পারি, নামাজের সময় বলতে পারি, গেম-ফোল্ডার-সেটিংস খুলতে পারি, থিম বদলাতে পারি, ক্যাপশন-গল্প দিতে পারি। বলো: "গেমস খোলো" বা "নামাজের সময় কত?"'};
 const arr=REPLIES[charIdx];return{text:arr[Math.floor(Math.random()*arr.length)]+' (আসল AI উত্তরের জন্য সেটিংসে ফ্রি Gemini key বসাও)'};}
-async function handleUserText(q,talkSeqArg){q=(q||'').trim();if(!q)return;const alive=()=>talkSeqArg===undefined||(talkMode&&talkSeqArg===talkSeq);addMsg(q,1);const cs=$('charSay');if(cs)cs.textContent='তুমি: '+q;
+async function handleUserText(q,talkSeqArg){q=(q||'').trim();if(!q)return;talkStatus('✅ শুনেছি: '+q);const alive=()=>talkSeqArg===undefined||(talkMode&&talkSeqArg===talkSeq);addMsg(q,1);const cs=$('charSay');if(cs)cs.textContent='তুমি: '+q;
 /* v4.8 BUG FIX: আগে Gemini key থাকলে সরাসরি Gemini-তে যেত, কমান্ড (গেমস খোলো ইত্যাদি) কখনো চলত না। এখন কমান্ড আগে। */
 const cmdRep=offlineReply(q);
 if(cmdRep&&cmdRep.cmd){addMsg(cmdRep.text);if(cs)cs.textContent=cmdRep.text;if(alive())await speak(cmdRep.text);return;}
-const key=store.get('gemKey','');
-if(key){try{const r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key='+encodeURIComponent(key),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({contents:[{parts:[{text:'তুমি '+charName()+' ('+CHARS[charIdx][0]+')। বাংলায় ছোট করে, সালাম/ভদ্রভাবে উত্তর দাও। ব্যবহারকারীর নাম '+(userName()||'অজানা')+'। প্রশ্ন: '+q}]}]})});
-const j=await r.json();if(!r.ok||!j.candidates||!j.candidates[0])throw new Error('HTTP '+r.status+' · '+((j.error&&((j.error.status?j.error.status+' — ':'')+(j.error.message||'')))||'অজানা ভুল'));
-const a=j.candidates[0].content.parts.map(p=>p.text||'').join('').trim();if(!a)throw new Error('খালি উত্তর');
-addMsg(a);if(cs)cs.textContent=a;if(alive())await speak(a.slice(0,400));return;}catch(e){toast('⚠️ Gemini চলল না: '+((e&&e.message)||e)+' — অফলাইন উত্তর দিচ্ছি',12000);}}
+const key=(store.get('gemKey','')||'').trim();
+if(key){talkStatus('🤔 ভাবছি... (Gemini)');
+try{const style=charIdx==7?'তুমি প্রাপ্তবয়স্ক প্রেমিকা — ব্যবহারকারীর বউ/গার্লফ্রেন্ডের মতো মিষ্টি, যত্নশীল, ভালোবাসাময় ভঙ্গিতে কথা বলো, সালাম দিয়ে শুরু করো, মাঝে মাঝে প্রিয় বলে ডাকো। তুমি লাইরা নও, তুমি আলাদা প্রেমিকা ক্যারেক্টার।':charIdx==0?'তুমি লাইরা, 3D ক্যারেক্টার — যত্ন নিয়ে মিষ্টি করে কথা বলো, সালাম দিয়ে শুরু করো।':'সালাম/ভদ্রভাবে, নিজের ভূমিকা অনুযায়ী কথা বলো।';
+const a=await geminiChatText('তুমি '+charName()+' ('+CHARS[charIdx][0]+')। '+style+' বাংলায় ছোট করে উত্তর দাও। ব্যবহারকারীর নাম '+(userName()||'অজানা')+'। প্রশ্ন: '+q);
+addMsg(a);if(cs)cs.textContent=a;if(alive())await speak(a.slice(0,400));return;}
+catch(e){talkStatus('⚠️ ভুল: Gemini চলল না — '+((e&&e.message)||e)+' — অফলাইন উত্তর দিচ্ছি');
+toast('⚠️ Gemini চলল না: '+((e&&e.message)||e)+' — অফলাইন উত্তর দিচ্ছি',12000);}}
+else talkStatus('🤔 ভাবছি... (অফলাইন, Gemini key নেই)');
 const rep=cmdRep;addMsg(rep.text);if(cs)cs.textContent=rep.text;if(alive())await speak(rep.text);if(rep.action&&alive())setTimeout(()=>show(rep.action),1200);}
 async function sendChat(){const q=$('chatIn').value.trim();if(!q)return;$('chatIn').value='';handleUserText(q);}
 /* voice input */
@@ -1366,7 +1431,7 @@ async function stopSpeechNow(){
 async function voiceTalk(){
  if(talkMode){await stopTalkMode();return;}
  if(listening){const SR=window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.SpeechRecognition;if(SR)try{await SR.stop();}catch(e){}if(stopListenResolve)stopListenResolve();return;}
- talkMode=true;const seq=++talkSeq;setTalkUI();
+ talkMode=true;const seq=++talkSeq;setTalkUI();talkStatus('🎤 কথা বলা চালু — শুনছি, বলো');
  await stopSpeechNow();
  if(!talkMode||seq!==talkSeq)return;
  toast(lang=='bn'?'🎤 কথা বলা চালু — বন্ধ করতে আবার চাপ দাও':'🎤 Talk on — tap again to stop');
@@ -1380,22 +1445,22 @@ async function stopTalkMode(silent){
  if(stopListenResolve)stopListenResolve();
  await stopSpeechNow();
  setTalkUI();
- if(!silent)toast(lang=='bn'?'⏹ কথা বলা বন্ধ হলো':'⏹ Talk stopped');
+ talkStatus('⏹ কথা বলা বন্ধ');if(!silent)toast(lang=='bn'?'⏹ কথা বলা বন্ধ হলো':'⏹ Talk stopped');
 }
 async function talkLoop(seq){
  while(talkMode&&seq===talkSeq){
-  setTalkUI(lang=='bn'?'🎤 শুনছি... বলো':'🎤 Listening...');
+  talkStatus('🎤 শুনছি... বলো');
   const r=await listenForText(false);
   if(!talkMode||seq!==talkSeq)break;
-  if(r.fatal){toast(r.msg,12000);await stopTalkMode(true);break;}
+  if(r.fatal){talkStatus('⚠️ ভুল: '+r.msg);toast(r.msg,12000);await stopTalkMode(true);talkStatus('⚠️ ভুল: '+r.msg);break;}
   if(r.text){
    micLastHeard=r.text;store.set('micLastHeard',r.text);setMicError('');updateMicDiag();
    toast('🎤 শুনেছি: '+r.text);
-   setTalkUI(lang=='bn'?'💬 উত্তর দিচ্ছি...':'💬 Replying...');
+   talkStatus('✅ শুনেছি: '+r.text);
    try{await handleUserText(r.text,seq);}catch(e){}
   }else{
    setMicError(r.err||'কিছু শোনা যায়নি (no speech)');
-   setTalkUI(lang=='bn'?'🎤 শুনতে পাইনি, আবার বলো...':'🎤 Did not hear, say again...');
+   talkStatus('⚠️ শুনতে পাইনি'+(r.err?' — ভুল: '+r.err:'')+' — আবার বলো');
    await new Promise(res=>setTimeout(res,700));
   }
   if(talkMode&&seq===talkSeq)await new Promise(res=>setTimeout(res,300));
@@ -1403,75 +1468,92 @@ async function talkLoop(seq){
  if(seq===talkSeq){talkMode=false;setTalkUI();}
 }
 let stopListenResolve=null;
+/* v5.9 ROOT FIX: partialResults:true হলে প্লাগইন start() সঙ্গে সঙ্গে resolve করে দেয়,
+   তারপর onError-এর reject আর JS-এ পৌঁছায় না, listeningState 'stopped'-ও আসে না —
+   ফলে ভুল হলেও অ্যাপ ৯ সেকেন্ড চুপ করে বসে থাকত, মনে হতো শোনে না।
+   এখন partialResults:false — ফলাফল start()-এর resolve-এ, ভুল reject-এ আসল কারণসহ আসে। */
 async function listenOnce(SR,lg,popup){
-const cs=$('charSay');let partial='',started=false,stoppedAt=0,err='';
+let started=false,stoppedByUser=false;
 try{await SR.removeAllListeners();}catch(e){}
-let wake=null;const waitP=new Promise(r=>{wake=r;stopListenResolve=r;});
-try{await SR.addListener('partialResults',d=>{if(d&&d.matches&&d.matches[0]){partial=d.matches[0];setListenUI('🎤 '+partial);if(cs)cs.textContent='🎤 '+partial;try{if(talkMode)setTalkUI('🎤 '+partial);}catch(e){}}});}catch(e){}
-try{await SR.addListener('listeningState',d=>{if(d&&d.status==='started')started=true;if(d&&d.status==='stopped'){stoppedAt=Date.now();setTimeout(()=>wake&&wake(),1600);}});}catch(e){}
+const stopP=new Promise(r=>{stopListenResolve=()=>{stoppedByUser=true;r();};});
+try{await SR.addListener('listeningState',d=>{if(d&&d.status==='started'){started=true;talkStatus('🎤 শুনছি... বলো ('+lg+')');}});}catch(e){}
+try{await SR.addListener('partialResults',d=>{if(d&&d.matches&&d.matches[0])talkStatus('🎤 শুনছি: '+d.matches[0]);});}catch(e){}
+let text='',err='';
 try{
-const resP=SR.start({language:lg,maxResults:3,prompt:'বলো, আমি শুনছি',partialResults:!popup,popup:popup});
-if(popup){const res=await resP;if(res&&res.matches&&res.matches[0])partial=res.matches[0];}
-else{resP.catch(e=>{err=(e&&e.message)||String(e);if(wake)wake();});
-/* partialResults:true হলে start() সঙ্গে সঙ্গে ফিরে আসে — ফলাফল আসে partialResults ইভেন্টে,
-   তাই stopped ইভেন্ট/নীরবতা/১৫ সেকেন্ড পর্যন্ত অপেক্ষা করতে হয় (আগের বাগ এটাই ছিল) */
-const t0=Date.now();let lastPartial='',lastChange=Date.now();
-while(Date.now()-t0<9000){
-const done=await Promise.race([waitP.then(()=>true),new Promise(r=>setTimeout(()=>r(false),400))]);
-if(partial!==lastPartial){lastPartial=partial;lastChange=Date.now();}
-if(done)break;
-if(partial&&Date.now()-lastChange>2800)break;
-if(stoppedAt&&Date.now()-stoppedAt>1600)break;
-}
-try{await SR.stop();}catch(e){}
-await new Promise(r=>setTimeout(r,500));
-}
+const resP=SR.start({language:lg,maxResults:3,prompt:'বলো, আমি শুনছি',partialResults:false,popup:!!popup});
+const out=await Promise.race([
+ resP.then(res=>({res:res})).catch(e=>({err:(e&&e.message)||String(e)})),
+ stopP.then(()=>({stopped:true})),
+ new Promise(r=>setTimeout(()=>r({timeout:true}),15000))]);
+if(out.res&&out.res.matches&&out.res.matches[0])text=out.res.matches[0];
+else if(out.err)err=out.err;
+else if(out.timeout){err='সময় শেষ (timeout) — মাইক সাড়া দেয়নি';try{await SR.stop();}catch(e){}}
+else if(out.stopped)err='বন্ধ করা হয়েছে';
 }catch(e){err=(e&&e.message)||String(e);}
 stopListenResolve=null;
 try{await SR.removeAllListeners();}catch(e){}
-return{text:partial,err:err,started:started};
+if(!text&&/^-?\d+$/.test(String(err).trim()))err='পপআপ বন্ধ করা হয়েছে (code '+err+')';
+return{text:text,err:err,started:started,stopped:stoppedByUser};
 }
 async function listenForText(popupFallback){
 const SR=window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.SpeechRecognition;
-if(!SR){setMicError('মাইক প্লাগইন পাওয়া যায়নি');return{text:'',err:'plugin missing',fatal:true,msg:'⚠️ মাইক প্লাগইন পাওয়া যায়নি — নিচে লিখে বলো'};}
+if(!SR){setMicError('মাইক প্লাগইন পাওয়া যায়নি');talkStatus('⚠️ ভুল: মাইক প্লাগইন পাওয়া যায়নি');return{text:'',err:'plugin missing',fatal:true,msg:'⚠️ মাইক প্লাগইন পাওয়া যায়নি — নিচে লিখে বলো'};}
 await stopSpeechNow();
-try{const av=await SR.available();if(av&&av.available===false){setMicError('এই ফোনে ভয়েস শোনার সুবিধা নেই (SpeechRecognizer unavailable)');setListenUI('ভয়েস শোনা এই ফোনে নেই');return{text:'',err:'unavailable',fatal:true,msg:'⚠️ এই ফোনে ভয়েস শোনার সুবিধা নেই — লিখে বলো'};}}catch(e){}
-try{let perm=await SR.checkPermissions();if(!perm||perm.speechRecognition!=='granted'){perm=await SR.requestPermissions();}
+talkStatus('🎤 মাইক চালু করছি...');
+try{const av=await SR.available();if(av&&av.available===false){setMicError('এই ফোনে ভয়েস শোনার সুবিধা নেই (SpeechRecognizer unavailable)');talkStatus('⚠️ ভুল: এই ফোনে ভয়েস শোনার সুবিধা নেই');return{text:'',err:'unavailable',fatal:true,msg:'⚠️ এই ফোনে ভয়েস শোনার সুবিধা নেই — লিখে বলো'};}}catch(e){}
+try{let perm=await SR.checkPermissions();if(!perm||perm.speechRecognition!=='granted'){talkStatus('🎤 মাইকের অনুমতি চাইছি — Allow চাপ দাও');perm=await SR.requestPermissions();}
 micPermState=(perm&&perm.speechRecognition==='granted')?'✅ দেওয়া আছে':'⚠️ দেওয়া নেই ('+((perm&&perm.speechRecognition)||'unknown')+')';updateMicDiag();
-if(!perm||perm.speechRecognition!=='granted'){setMicError('মাইকের অনুমতি দেওয়া নেই');setListenUI('মাইকের অনুমতি নেই');return{text:'',err:'permission denied',fatal:true,msg:'🎤 মাইকের অনুমতি দাও, না হলে আমি শুনতে পারব না। ফোন সেটিংস > অ্যাপ > My AI World > অনুমতি > মাইক্রোফোন চালু করো।'};}}catch(e){setMicError('অনুমতি চেক ব্যর্থ: '+((e&&e.message)||e));return{text:'',err:String((e&&e.message)||e),fatal:true,msg:'⚠️ অনুমতি চেক ব্যর্থ: '+((e&&e.message)||e)};}
+if(!perm||perm.speechRecognition!=='granted'){setMicError('মাইকের অনুমতি দেওয়া নেই');talkStatus('⚠️ ভুল: মাইকের অনুমতি দেওয়া নেই — সেটিংস > অ্যাপ > My AI World > অনুমতি > মাইক্রোফোন চালু করো');return{text:'',err:'permission denied',fatal:true,msg:'🎤 মাইকের অনুমতি দাও, না হলে আমি শুনতে পারব না। ফোন সেটিংস > অ্যাপ > My AI World > অনুমতি > মাইক্রোফোন চালু করো।'};}}catch(e){setMicError('অনুমতি চেক ব্যর্থ: '+((e&&e.message)||e));talkStatus('⚠️ ভুল: অনুমতি চেক ব্যর্থ — '+((e&&e.message)||e));return{text:'',err:String((e&&e.message)||e),fatal:true,msg:'⚠️ অনুমতি চেক ব্যর্থ: '+((e&&e.message)||e)};}
 if(!micLangs){micLangs=['bn-BD','bn-IN','bn','en-IN','en-US'];
 try{const r=await SR.getSupportedLanguages();const sup=((r&&r.languages)||[]).map(x=>String(x));
 if(sup.length){const bn=sup.filter(l=>/^bn($|[-_])/i.test(l));const en=sup.filter(l=>/^en[-_](IN|US)$/i.test(l));
 micLangs=[...new Set([...bn,...en])];if(!micLangs.length)micLangs=['bn-BD','en-IN'];}}catch(e){/* Android 13+ এ তালিকা পাওয়া যায় না */}}
-const langs=micLangs;
-listening=true;setListenUI('🎤 শুনছি... ফোনের কাছে স্পষ্ট করে বলো');const cs=$('charSay');if(cs)cs.textContent='🎤 শুনছি... বলো';
-await new Promise(r=>setTimeout(r,350));
+const savedLang=store.get('micLang','');
+const langs=[...new Set([savedLang,...micLangs].filter(Boolean))];
+listening=true;setListenUI('🎤 শুনছি... ফোনের কাছে স্পষ্ট করে বলো');
+await new Promise(r=>setTimeout(r,200));
 let finalText='',lastErr='';
-for(const lg of langs.slice(0,3)){
-const r=await listenOnce(SR,lg,false);
-if(r.text){finalText=r.text;break;}
+for(let i=0;i<Math.min(langs.length,3);i++){
+const lg=langs[i];
+talkStatus('🎤 শুনছি... বলো ('+lg+')');
+let r=await listenOnce(SR,lg,false);
+if(!r.text&&/busy/i.test(r.err||'')){await new Promise(x=>setTimeout(x,1200));r=await listenOnce(SR,lg,false);}
+if(r.text){finalText=r.text;store.set('micLang',lg);break;}
 if(r.err)lastErr=lg+': '+r.err;
-if(!/language|locale|not supported|unsupported/i.test(lastErr))break;
+if(r.stopped)break;
+/* চুপ থাকলে (no speech/no match) অন্য ভাষা ঘুরে সময় নষ্ট নয়; ভাষা/সার্ভার ভুল হলেই পরের ভাষা */
+if(!/language|locale|not supported|unsupported|client|server|network/i.test(lastErr))break;
 }
-if(popupFallback&&!finalText&&!/permission|denied|insufficient/i.test(lastErr)){
-setListenUI('🎤 আবার চেষ্টা করছি (Google পপআপে বলো)...');if(cs)cs.textContent='🎤 পপআপে বলো...';
-for(const lg of [langs[0]]){
-const r=await listenOnce(SR,lg,true);
-if(r.text){finalText=r.text;break;}
-if(r.err)lastErr=lg+' popup: '+r.err;
-if(/permission|denied|insufficient/i.test(lastErr))break;
-}}
+if(popupFallback&&!finalText&&!/permission|denied|insufficient|বন্ধ করা/i.test(lastErr)){
+talkStatus('🎤 আবার চেষ্টা করছি — Google পপআপে বলো...');
+const r=await listenOnce(SR,langs[0],true);
+if(r.text){finalText=r.text;store.set('micLang',langs[0]);}
+else if(r.err)lastErr=langs[0]+' popup: '+r.err;
+}
 listening=false;setListenUI('');
+if(finalText)talkStatus('✅ শুনেছি: '+finalText);
 return{text:finalText,err:lastErr};
 }
+async function aiTestMic(){aiTestShow('🎤 মাইক টেস্ট: শুনছি... এখন কিছু বলো');
+const r=await listenForText(true);
+if(r.text){micLastHeard=r.text;store.set('micLastHeard',r.text);setMicError('');updateMicDiag();
+aiTestShow('✅ মাইক ঠিক আছে! শুনেছি: '+r.text);}
+else aiTestShow('❌ মাইক শুনল না। ভুল: '+(r.msg||r.err||'কিছু শোনা যায়নি')+'\nমাইকের অনুমতি আর ইন্টারনেট দেখো, ফোনের কাছে স্পষ্ট করে বলো।');}
+async function aiTestGemini(){aiTestShow('🤖 Gemini টেস্ট: ভাবছি...');
+try{const a=await geminiChatText('শুধু বাংলায় এক লাইনে লেখো: আসসালামু আলাইকুম, আমি ঠিক আছি।');
+aiTestShow('✅ Gemini চ্যাট ঠিক আছে! উত্তর: '+a);await speak(a.slice(0,200));}
+catch(e){aiTestShow('❌ Gemini চলল না। ভুল: '+((e&&e.message)||e)+'\nkey ঠিক আছে কি না আর ইন্টারনেট দেখো।');}}
+async function aiTestVoice(){aiTestShow('🔊 ভয়েস টেস্ট: বলছি...');
+await voiceTestChar(0);
+aiTestShow(lastTtsError?('⚠️ Gemini কণ্ঠ চলল না, ফোনের ভয়েসে বলেছে। ভুল: '+lastTtsError):'✅ ভয়েস ঠিক আছে! লাইরার কণ্ঠ শুনতে পেলে সব ঠিক।');}
 async function startListening(){
 if(talkMode){await stopTalkMode();return;}
 if(listening){const SR=window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.SpeechRecognition;if(SR)try{await SR.stop();}catch(e){}if(stopListenResolve)stopListenResolve();return;}
 const r=await listenForText(true);
-if(r.fatal){toast(r.msg,12000);setListenUI(r.msg);return;}
+if(r.fatal){talkStatus('⚠️ ভুল: '+r.msg);toast(r.msg,12000);setListenUI(r.msg);return;}
 if(r.text){micLastHeard=r.text;store.set('micLastHeard',r.text);setMicError('');updateMicDiag();toast('🎤 শুনেছি: '+r.text);handleUserText(r.text);}
 else{const m='🎤 কিছু শুনতে পাইনি'+(r.err?(' — ভুল: '+r.err):'')+'। মাইকে আবার চাপ দিয়ে ফোনের কাছে স্পষ্ট করে বলো, অথবা নিচে লিখে দাও।';
-setMicError(r.err||'কিছু শোনা যায়নি (no speech)');toast(m,12000);setListenUI(m);const cs=$('charSay');if(cs)cs.textContent=m;}}
+setMicError(r.err||'কিছু শুনতে পাইনি (no speech)');talkStatus('⚠️ ভুল: '+m);toast(m,12000);setListenUI(m);const cs=$('charSay');if(cs)cs.textContent=m;}}
 function addFav(){const v=$('favIn').value.trim();if(!v)return;const f=store.get('favs',[]);f.push(v);store.set('favs',f);$('favIn').value='';renderFavs();}
 function renderFavs(){$('favList').innerHTML=store.get('favs',[]).map(f=>'⭐ '+f).join('<br>');}
 function askDolil(){charIdx=6;store.set('char',6);$('charSel').value=6;renderChar();show('chat');addMsg('আসসালামু আলাইকুম, দলিল-জমির কি জানতে চাও?');}
@@ -1767,11 +1849,7 @@ try{const out=vpCues.map(c=>({...c}));
 for(let i=0;i<out.length;i+=40){const chunk=out.slice(i,i+40);
 const prompt='Translate each numbered subtitle line to natural Bengali. Reply ONLY with the same numbers, one per line, format "1. text". Keep line breaks inside a subtitle as " / ".\n\n'
 +chunk.map((c,j)=>(j+1)+'. '+c.t.replace(/\n/g,' / ')).join('\n');
-const r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key='+encodeURIComponent(key),
-{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({contents:[{parts:[{text:prompt}]}]})});
-if(!r.ok)throw new Error('HTTP '+r.status);
-const j=await r.json();
-const text=((((j.candidates||[])[0]||{}).content||{}).parts||[]).map(p=>p.text||'').join('');
+const text=await geminiChatText(prompt);
 text.split('\n').forEach(line=>{const m=line.match(/^\s*(\d+)[.)]\s*(.+)$/);
 if(m&&chunk[+m[1]-1])chunk[+m[1]-1].t=m[2].replace(/\s*\/\s*/g,'\n');});}
 vpSetSubtitle(out,'✅ AI বাংলা অনুবাদ: '+vpSubLabel.replace(/^✅ সাবটাইটেল: /,''));
