@@ -26,6 +26,6 @@ jobs:
       - name: Publish release APK
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.3
-          name: My AI World 1.3
+          tag_name: v1.4
+          name: My AI World 1.4
           files: android/app/build/outputs/apk/debug/app-debug.apk

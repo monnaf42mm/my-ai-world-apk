@@ -37,14 +37,38 @@ video{width:100%;border-radius:14px;background:#000}
 </section>
 
 <section id="s-folders" class="screen"><div class="card"><h3 data-t="folders"></h3><div class="row"><input id="newFolder" placeholder="ফোল্ডারের নাম / Folder name" style="flex:1"><button class="act" onclick="addFolder()" data-t="create"></button></div><div id="folderList"></div></div>
+<div class="card"><h3>✈️ Telegram-এর ফাইল</h3>
+<label class="small">কোন ফোল্ডার (প্রাইভেট চ্যানেল) / Saved Messages</label>
+<select id="tgFileFolder"></select>
+<button class="act" onclick="tgListFiles()">🔄 ফাইলের তালিকা আনো</button>
+<p class="small">আপলোড করা ফাইল ফোল্ডারের প্রাইভেট চ্যানেলে থাকে। ডাউনলোডে চাপ দিলে ফাইল ফোনে নামবে। বড় ফাইলে মেমরি বেশি লাগতে পারে।</p>
+<div id="tgFiles"><p class="small">এখনো তালিকা আনা হয়নি</p></div></div>
 <div class="card"><h3>🔒 <span data-t="private"></span></h3><input id="pinIn" type="password" inputmode="numeric" placeholder="PIN"><div class="row"><button class="act" onclick="setPin()" data-t="setPin"></button><button class="ghost" onclick="checkPin()" data-t="open"></button></div><p class="small" id="pinMsg"></p></div></section>
 
-<section id="s-upload" class="screen"><div class="card"><h3 data-t="upload"></h3>
+<section id="s-upload" class="screen">
+<div class="card"><h3>✈️ Telegram লগইন</h3>
+<p id="tgStatus" style="font-weight:700">⏳ অবস্থা চেক হয়নি</p>
+<div id="tgLoginBox">
+<label class="small">api_id (my.telegram.org থেকে, শুধু এই অ্যাপেই থাকবে)</label><input id="tgId2" inputmode="numeric" placeholder="Telegram api_id">
+<label class="small">api_hash</label><input id="tgHash2" placeholder="Telegram api_hash">
+<label class="small">Telegram ফোন নম্বর (দেশের কোডসহ, যেমন +8801XXXXXXXXX)</label><input id="tgPhone" type="tel" placeholder="+8801XXXXXXXXX">
+<button class="act" id="tgLoginBtn" onclick="tgLogin()">📲 কোড পাঠাও / লগইন করো</button>
+<div id="tgCodeBox" style="display:none"><label class="small">Telegram অ্যাপে আসা কোডটা বসাও</label>
+<input id="tgCode" inputmode="numeric" placeholder="কোড"><button class="act" onclick="tgSubmitCode()">✅ কোড দিলাম</button></div>
+<div id="tgPassBox" style="display:none"><label class="small">Two-Step Verification পাসওয়ার্ড</label>
+<input id="tgPass" type="password" placeholder="পাসওয়ার্ড"><button class="act" onclick="tgSubmitPass()">✅ পাসওয়ার্ড দিলাম</button></div>
+<button class="ghost" id="tgCancelBtn" style="display:none" onclick="tgCancel()">বাতিল</button>
+</div>
+<button class="ghost" id="tgLogoutBtn" style="display:none" onclick="tgLogout()">লগআউট</button>
+<p id="tgErr" style="display:none;background:rgba(244,63,94,.25);border:1px solid #f43f5e;border-radius:12px;padding:10px"></p>
+<p class="small">ℹ️ api_id/api_hash, কোড, পাসওয়ার্ড কখনো চ্যাটে দিও না — শুধু এই অ্যাপে বসাও। লগইন সেভ থাকবে, বারবার কোড লাগবে না। আপডেট ইনস্টল করলেও লগইন থাকবে, অ্যাপ মুছে ফেললে আবার লগইন করতে হবে।</p></div>
+<div class="card"><h3 data-t="upload"></h3>
 <input type="file" id="upFiles" multiple>
 <label class="small" data-t="dest"></label><select id="dest"><option value="Telegram">শুধু Telegram (আনলিমিটেড)</option><option value="Drive">শুধু Google Drive</option><option value="Both">দুই জায়গাতেই</option></select>
 <label class="small" data-t="folder"></label><select id="upFolder"></select>
 <button class="act" onclick="queueUpload()" data-t="addQueue"></button>
-<p class="small">ℹ️ Telegram লগইন পরের ভার্সনে যুক্ত হবে — এখন ফাইল তালিকা অপেক্ষমাণ হিসেবে সেভ থাকবে, ভুয়া সফল দেখানো হবে না। সেটিংসে api_id/api_hash বসিয়ে রাখো।</p>
+<p class="small">ℹ️ Telegram লগইন থাকলে ফাইল সরাসরি ফোল্ডারের প্রাইভেট চ্যানেলে আপলোড হবে (প্রগ্রেস % দেখাবে)। লগইন না থাকলে তালিকা অপেক্ষমাণ থাকবে — তবে অ্যাপ বন্ধ/রিস্টার্ট হলে বাছাই করা ফাইলটা থাকে না, আবার বেছে নিতে হবে। Google Drive আপলোড এখনো চালু হয়নি। বড় ফাইল (কয়েকশ MB+) আপলোডে ফোনের মেমরি বেশি লাগতে পারে।</p>
+<div id="upProgress"></div>
 <div id="queue"></div></div></section>
 
 <section id="s-video" class="screen"><div class="card"><h3>🎬 <span data-t="myVideo"></span></h3>
@@ -84,7 +108,7 @@ video{width:100%;border-radius:14px;background:#000}
 <input id="hSteps" type="number" placeholder="আজকের কদম"><input id="hWeight" type="number" placeholder="ওজন (কেজি)"><input id="hSleep" type="number" placeholder="ঘুম (ঘণ্টা)">
 <button class="act" onclick="saveHealth()" data-t="save"></button><div id="healthBars"></div></div></section>
 
-<section id="s-downloads" class="screen"><div class="card"><h3>⬇️ <span data-t="downloads"></span></h3><p class="small">ডাউনলোড করা ফাইল থাকবে: Internal Storage → My AI World → অফলাইন। ক্লাউড ডাউনলোড Telegram লগইনের পর চালু হবে।</p><div id="dlList"></div></div></section>
+<section id="s-downloads" class="screen"><div class="card"><h3>⬇️ <span data-t="downloads"></span></h3><p class="small">ডাউনলোড করা ফাইল থাকবে: Internal Storage → My AI World → অফলাইন। Telegram থেকে ডাউনলোড: ফোল্ডার ট্যাব → Telegram-এর ফাইল।</p><div id="dlList"></div></div></section>
 
 <section id="s-chat" class="screen"><div class="card"><h3 id="chatTitle"></h3><div id="chatlog"></div>
 <div class="row"><input id="chatIn" style="flex:1" placeholder="লিখো..."><button class="act" onclick="sendChat()">➤</button></div>
@@ -102,7 +126,7 @@ video{width:100%;border-radius:14px;background:#000}
 <div class="card"><h3>🗣️ <span data-t="voices"></span></h3><div id="voiceList"></div></div>
 <div class="card"><h3>🔑 API</h3><input id="gemKey" placeholder="Gemini API key (নিজের, অ্যাপেই থাকবে)"><input id="tgId" placeholder="Telegram api_id"><input id="tgHash" placeholder="Telegram api_hash">
 <button class="act" onclick="saveKeys()" data-t="save"></button><p class="small">key কখনো চ্যাটে দিও না, শুধু অ্যাপে বসাও।</p></div>
-<div class="card"><h3>ℹ️ My AI World v1.3</h3><button class="act" onclick="window.open('https://github.com/monnaf42mm/my-ai-world-apk/releases','_blank')" data-t="update"></button></div>
+<div class="card"><h3>ℹ️ My AI World v1.4</h3><button class="act" onclick="window.open('https://github.com/monnaf42mm/my-ai-world-apk/releases','_blank')" data-t="update"></button></div>
 </section>
 </main>
 <div id="toast" style="position:fixed;left:12px;right:12px;bottom:86px;z-index:99;background:rgba(20,10,40,.95);color:#fff;border:1px solid #a78bfa;border-radius:14px;padding:10px 14px;font-size:14px;display:none"></div>
@@ -210,13 +234,28 @@ function newCaption(){const a=CAPS[$('capType').value];$('capText').textContent=
 function copyCap(){navigator.clipboard&&navigator.clipboard.writeText($('capText').textContent);}
 /* folders/upload */
 function folders(){return store.get('folders',['ভিডিও','ছবি','প্রাইভেট','ডকুমেন্ট']);}
-function renderFolders(){$('folderList').innerHTML=folders().map(f=>`📁 ${f}<br>`).join('');$('upFolder').innerHTML=folders().map(f=>`<option>${f}</option>`).join('');}
+function renderFolders(){$('folderList').innerHTML=folders().map(f=>`📁 ${esc(f)}<br>`).join('');$('upFolder').innerHTML=folders().map(f=>`<option>${esc(f)}</option>`).join('');const tf=$('tgFileFolder');if(tf)tf.innerHTML='<option value="__me__">💾 Saved Messages</option>'+folders().map(f=>`<option value="${esc(f)}">📁 ${esc(f)}</option>`).join('');}
 function addFolder(){const v=$('newFolder').value.trim();if(!v)return;const f=folders();f.push(v);store.set('folders',f);$('newFolder').value='';renderFolders();}
 function setPin(){if($('pinIn').value.length<4){$('pinMsg').textContent='কমপক্ষে ৪ সংখ্যা দাও';return;}store.set('pin',$('pinIn').value);$('pinMsg').textContent='✅ PIN সেট হয়েছে';}
 function checkPin(){$('pinMsg').textContent=$('pinIn').value===store.get('pin','')?'✅ প্রাইভেট ফোল্ডার খুলল':'❌ PIN ভুল';}
-function queueUpload(){const files=[...$('upFiles').files];if(!files.length){alert('আগে ফাইল বেছে নাও');return;}
-const q=store.get('queue',[]);files.forEach(f=>q.push({name:f.name,size:f.size,dest:$('dest').value,folder:$('upFolder').value,status:'⏳ অপেক্ষমাণ (Telegram লগইন বাকি)'}));store.set('queue',q);renderQueue();}
-function renderQueue(){$('queue').innerHTML=store.get('queue',[]).map(x=>`<div class="msg">📄 ${x.name} (${(x.size/1048576).toFixed(1)} MB)<br><span class="small">${x.folder} → ${x.dest} · ${x.status}</span></div>`).join('')||'<p class="small">তালিকা খালি</p>';
+const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+async function queueUpload(){const files=[...$('upFiles').files];if(!files.length){alert('আগে ফাইল বেছে নাও');return;}
+const dest=$('dest').value,folder=$('upFolder').value;
+const q=store.get('queue',[]);const start=q.length;
+files.forEach(f=>q.push({name:f.name,size:f.size,dest:dest,folder:folder,status:'⏳ অপেক্ষমাণ'}));store.set('queue',q);renderQueue();
+if(dest=='Drive'){files.forEach((f,i)=>{q[start+i].status='⏳ অপেক্ষমাণ (Google Drive এখনো চালু হয়নি)';});store.set('queue',q);renderQueue();toast('Google Drive আপলোড এখনো চালু হয়নি — ফাইল অপেক্ষমাণ থাকল');return;}
+let client;
+try{client=await tgEnsureClient();if(!client.connected)await client.connect();if(!(await client.isUserAuthorized()))throw new Error('NOT_LOGGED_IN');}
+catch(e){files.forEach((f,i)=>{q[start+i].status='⏳ অপেক্ষমাণ (Telegram লগইন নেই — অ্যাপ রিস্টার্ট হলে ফাইল আবার বাছতে হবে)';});store.set('queue',q);renderQueue();tgShowErr('আগে ওপরে Telegram লগইন করো, তারপর আবার ফাইল বেছে আপলোড দাও।');return;}
+for(let i=0;i<files.length;i++){const f=files[i],qi=start+i;
+try{q[qi].status='⬆️ আপলোড হচ্ছে...';store.set('queue',q);renderQueue();
+const ch=await tgChannelForFolder(client,folder);
+await client.sendFile(ch,{file:f,forceDocument:true,caption:f.name,workers:2,progressCallback:p=>{const pc=Math.round(p*100);$('upProgress').innerHTML='<p class="small">⬆️ '+esc(f.name)+' — '+pc+'%</p><div class="bar" style="width:'+pc+'%"></div>';}});
+q[qi].status='✅ Telegram-এ আপলোড হয়েছে ('+folder+' চ্যানেল)'+(dest=='Both'?' · Drive অংশ এখনো চালু হয়নি':'');
+}catch(e){q[qi].status='❌ ব্যর্থ: '+tgErrText(e);}
+store.set('queue',q);renderQueue();}
+$('upProgress').innerHTML='';toast('আপলোড শেষ — তালিকায় অবস্থা দেখো');}
+function renderQueue(){$('queue').innerHTML=store.get('queue',[]).map(x=>`<div class="msg">📄 ${esc(x.name)} (${(x.size/1048576).toFixed(1)} MB)<br><span class="small">${esc(x.folder)} → ${esc(x.dest)} · ${esc(x.status)}</span></div>`).join('')||'<p class="small">তালিকা খালি</p>';
 $('dlList').innerHTML=$('queue').innerHTML;}
 /* video */
 $('vidFile').onchange=e=>{const f=e.target.files[0];if(f)$('player').src=URL.createObjectURL(f);};
@@ -284,10 +323,116 @@ function saveProfile(){const p=store.get('profile',{});p.name=$('profName').valu
 function saveHealth(){const h=store.get('health',[]);h.push({d:new Date().toISOString().slice(0,10),s:+$('hSteps').value||0,w:+$('hWeight').value||0,sl:+$('hSleep').value||0});store.set('health',h);renderHealth();}
 function renderHealth(){const h=store.get('health',[]).slice(-7);const max=Math.max(1,...h.map(x=>x.s));
 $('healthBars').innerHTML=h.map(x=>`<p class="small">${x.d} · ${x.s} কদম · ${x.w}kg · ${x.sl}ঘণ্টা</p><div class="bar" style="width:${x.s/max*100}%"></div>`).join('');}
-function saveKeys(){store.set('gemKey',$('gemKey').value.trim());store.set('tgId',$('tgId').value.trim());store.set('tgHash',$('tgHash').value.trim());alert('সেভ হয়েছে');}
+function saveKeys(){store.set('gemKey',$('gemKey').value.trim());store.set('tgId',$('tgId').value.trim());store.set('tgHash',$('tgHash').value.trim());$('tgId2').value=$('tgId').value.trim();$('tgHash2').value=$('tgHash').value.trim();alert('সেভ হয়েছে');}
 function saveSet(){store.set('autoTheme',$('autoTheme').checked);}
 function playMelody(){const v=+$('melSel').value;if(!v)return;const notes=[[523,659,784],[392,440,523],[659,587,523],[330,392,494]][v-1];
 const ctx=new (window.AudioContext||window.webkitAudioContext)();notes.forEach((n,i)=>{const o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=n;o.connect(g);g.connect(ctx.destination);g.gain.setValueAtTime(.15,ctx.currentTime+i*.35);o.start(ctx.currentTime+i*.35);o.stop(ctx.currentTime+i*.35+.3);});}
+
+/* ===== Telegram (GramJS, lazy-loaded local bundle; failure never breaks the app) ===== */
+let tgClient=null,tgLoadPromise=null,tgCodeResolve=null,tgPassResolve=null,tgCancelled=false;const tgChanCache={};
+function tgShowErr(m){const e=$('tgErr');e.textContent='⚠️ '+m;e.style.display='block';}
+function tgClearErr(){$('tgErr').style.display='none';}
+function tgSetStatus(m){$('tgStatus').textContent=m;}
+function tgErrText(e){const raw=((e&&e.errorMessage)||(e&&e.message)||String(e||''));
+if(/PHONE_NUMBER_INVALID/.test(raw))return 'ফোন নম্বর ঠিক নেই — দেশের কোডসহ দাও (যেমন +8801...)। ('+raw+')';
+if(/PHONE_CODE_INVALID/.test(raw))return 'কোড ভুল হয়েছে — Telegram অ্যাপের কোডটা আবার দেখে বসাও। ('+raw+')';
+if(/PHONE_CODE_EXPIRED/.test(raw))return 'কোডের মেয়াদ শেষ — বাতিল করে আবার লগইন শুরু করো। ('+raw+')';
+if(/API_ID_INVALID|API_ID_PUBLISHED_FLOOD/.test(raw))return 'api_id/api_hash ঠিক নেই — my.telegram.org থেকে আবার দেখে বসাও। ('+raw+')';
+if(/PASSWORD_HASH_INVALID/.test(raw))return 'Two-Step পাসওয়ার্ড ভুল — আবার বসাও। ('+raw+')';
+const fw=raw.match(/FLOOD_WAIT_(\d+)/);if(fw)return 'Telegram সাময়িক বিরতি দিয়েছে — '+fw[1]+' সেকেন্ড পর আবার চেষ্টা করো। ('+raw+')';
+if(/AUTH_USER_CANCEL/.test(raw))return 'লগইন বাতিল করা হয়েছে।';
+if(/NOT_LOGGED_IN/.test(raw))return 'Telegram লগইন করা নেই।';
+if(/network|timeout|websocket|closed|ECONN|fetch/i.test(raw))return 'নেটওয়ার্কে সমস্যা — ইন্টারনেট চালু আছে কিনা দেখে আবার চেষ্টা করো। ('+raw+')';
+return 'সমস্যা হয়েছে: '+raw;}
+function loadGram(){if(window.GramJS)return Promise.resolve(window.GramJS);
+if(tgLoadPromise)return tgLoadPromise;
+tgLoadPromise=new Promise((res,rej)=>{const sc=document.createElement('script');sc.src='gramjs.js';
+sc.onload=()=>window.GramJS?res(window.GramJS):rej(new Error('GramJS লোড হলো না'));
+sc.onerror=()=>{tgLoadPromise=null;rej(new Error('Telegram লাইব্রেরি (gramjs.js) লোড ব্যর্থ'));};
+document.head.appendChild(sc);});return tgLoadPromise;}
+async function tgEnsureClient(){const id=parseInt(store.get('tgId',''),10),hash=store.get('tgHash','');
+if(!id||!hash)throw new Error('API_ID_INVALID: api_id/api_hash সেভ নেই');
+if(tgClient&&tgClient.apiId===id)return tgClient;
+const G=await loadGram();
+tgClient=new G.TelegramClient(new G.StringSession(store.get('tgSession','')||''),id,hash,
+{connectionRetries:3,requestRetries:3,useWSS:true,deviceModel:'My AI World',systemVersion:'Android',appVersion:'1.4',langCode:'bn',systemLangCode:'bn'});
+return tgClient;}
+async function tgRefreshStatus(connect){try{
+if(!store.get('tgId','')||!store.get('tgHash','')){tgSetStatus('🔴 লগইন নেই — api_id/api_hash বসিয়ে লগইন করো');return;}
+if(!store.get('tgSession','')){tgSetStatus('🔴 লগইন নেই — ফোন নম্বর দিয়ে কোড নাও');return;}
+tgSetStatus('🟡 সেভ করা লগইন আছে — যাচাই হচ্ছে...');
+const c=await tgEnsureClient();if(!c.connected)await c.connect();
+if(await c.isUserAuthorized()){let who=store.get('tgUser','');try{const me=await c.getMe();who=[me.firstName,me.lastName].filter(Boolean).join(' ')+(me.username?' (@'+me.username+')':'');store.set('tgUser',who);}catch(e){}
+tgSetStatus('🟢 Telegram লগইন আছে'+(who?': '+who:''));$('tgLoginBox').style.display='none';$('tgLogoutBtn').style.display='';}
+else{tgSetStatus('🔴 সেভ করা লগইন আর কাজ করছে না — আবার লগইন করো');store.set('tgSession','');}
+}catch(e){tgSetStatus('🟡 লগইন যাচাই হলো না (নেট থাকলে আপলোড/লগইনে আবার চেষ্টা হবে)');}}
+async function tgLogin(){tgClearErr();tgCancelled=false;
+const id=$('tgId2').value.trim(),hash=$('tgHash2').value.trim(),phone=$('tgPhone').value.trim();
+if(!id||!hash){tgShowErr('আগে api_id আর api_hash বসাও (my.telegram.org থেকে)।');return;}
+if(!phone){tgShowErr('Telegram ফোন নম্বর বসাও (দেশের কোডসহ)।');return;}
+store.set('tgId',id);store.set('tgHash',hash);store.set('tgPhone',phone);$('tgId').value=id;$('tgHash').value=hash;
+$('tgLoginBtn').disabled=true;$('tgCancelBtn').style.display='';
+try{tgSetStatus('⏳ Telegram-এ যোগাযোগ হচ্ছে...');
+const c=await tgEnsureClient();
+await c.start({phoneNumber:phone,
+phoneCode:async(isApp)=>{tgSetStatus(isApp?'📲 কোড Telegram অ্যাপে পাঠানো হয়েছে — কোডটা বসাও':'📲 কোড SMS-এ পাঠানো হয়েছে — কোডটা বসাও');
+$('tgCodeBox').style.display='';$('tgCode').value='';$('tgCode').focus();
+return new Promise(r=>{tgCodeResolve=r;});},
+password:async(hint)=>{tgSetStatus('🔐 Two-Step Verification পাসওয়ার্ড দাও'+(hint?' (হিন্ট: '+hint+')':''));
+$('tgCodeBox').style.display='none';$('tgPassBox').style.display='';$('tgPass').value='';$('tgPass').focus();
+return new Promise(r=>{tgPassResolve=r;});},
+onError:async(err)=>{tgShowErr(tgErrText(err));return tgCancelled;}});
+store.set('tgSession',c.session.save());
+$('tgCodeBox').style.display='none';$('tgPassBox').style.display='none';tgClearErr();
+await tgRefreshStatus(true);toast('✅ Telegram লগইন হয়েছে');
+}catch(e){tgShowErr(tgErrText(e));tgSetStatus('🔴 লগইন হয়নি — ওপরের ভুলটা দেখে আবার চেষ্টা করো');}
+finally{$('tgLoginBtn').disabled=false;$('tgCancelBtn').style.display='none';}}
+function tgSubmitCode(){const v=$('tgCode').value.trim();if(!v){tgShowErr('কোড বসাও');return;}tgClearErr();if(tgCodeResolve){const r=tgCodeResolve;tgCodeResolve=null;r(v);}}
+function tgSubmitPass(){const v=$('tgPass').value;if(!v){tgShowErr('পাসওয়ার্ড বসাও');return;}tgClearErr();if(tgPassResolve){const r=tgPassResolve;tgPassResolve=null;r(v);}}
+function tgCancel(){tgCancelled=true;if(tgCodeResolve){const r=tgCodeResolve;tgCodeResolve=null;r('');}if(tgPassResolve){const r=tgPassResolve;tgPassResolve=null;r('');}
+$('tgCodeBox').style.display='none';$('tgPassBox').style.display='none';tgSetStatus('🔴 লগইন বাতিল');}
+async function tgLogout(){try{if(tgClient){const G=await loadGram();await tgClient.invoke(new G.Api.auth.LogOut());}}catch(e){}
+store.set('tgSession','');store.set('tgUser','');tgClient=null;for(const k in tgChanCache)delete tgChanCache[k];
+$('tgLoginBox').style.display='';$('tgLogoutBtn').style.display='none';tgSetStatus('🔴 লগআউট হয়েছে — ফাইল Telegram চ্যানেলেই থাকবে');}
+async function tgChannelForFolder(client,folder){if(tgChanCache[folder])return tgChanCache[folder];
+const dialogs=await client.getDialogs({limit:200});
+const found=dialogs.find(d=>d.isChannel&&d.entity&&d.entity.broadcast&&!d.entity.megagroup&&d.entity.creator&&!d.entity.username&&d.title===folder);
+if(found){tgChanCache[folder]=found.entity;return found.entity;}
+const G=await loadGram();
+const res=await client.invoke(new G.Api.channels.CreateChannel({title:folder,about:'My AI World ফোল্ডার — প্রাইভেট',broadcast:true,megagroup:false}));
+const chat=(res.chats||[])[0];if(!chat)throw new Error('চ্যানেল তৈরি হলো না');
+tgChanCache[folder]=chat;toast('📁 "'+folder+'" প্রাইভেট চ্যানেল তৈরি হয়েছে');return chat;}
+
+let tgFileMsgs=[];
+async function tgFindChannel(client,folder){if(tgChanCache[folder])return tgChanCache[folder];
+const dialogs=await client.getDialogs({limit:200});
+const found=dialogs.find(d=>d.isChannel&&d.entity&&d.entity.broadcast&&!d.entity.megagroup&&d.entity.creator&&!d.entity.username&&d.title===folder);
+if(found){tgChanCache[folder]=found.entity;return found.entity;}return null;}
+function tgFileInfo(m){let name='',size=0;const doc=m.media&&m.media.document;
+if(doc){size=Number(doc.size||0);const at=(doc.attributes||[]).find(a=>a.fileName);if(at)name=at.fileName;}
+if(!name)name=(m.message||'').split('\n')[0]||('ফাইল '+m.id);
+return{name,size};}
+async function tgListFiles(){const box=$('tgFiles');box.innerHTML='<p class="small">⏳ Telegram থেকে তালিকা আনা হচ্ছে...</p>';
+try{const client=await tgEnsureClient();if(!client.connected)await client.connect();
+if(!(await client.isUserAuthorized()))throw new Error('NOT_LOGGED_IN');
+const sel=$('tgFileFolder').value;let entity='me';
+if(sel!=='__me__'){entity=await tgFindChannel(client,sel);
+if(!entity){box.innerHTML='<p class="small">এই ফোল্ডারের চ্যানেল এখনো তৈরি হয়নি — আগে এই ফোল্ডারে একটা ফাইল আপলোড করো।</p>';return;}}
+const msgs=await client.getMessages(entity,{limit:50});
+tgFileMsgs=msgs.filter(m=>m.media);
+if(!tgFileMsgs.length){box.innerHTML='<p class="small">এখানে কোনো ফাইল নেই</p>';return;}
+box.innerHTML=tgFileMsgs.map((m,i)=>{const fi=tgFileInfo(m);const dt=m.date?new Date(m.date*1000).toLocaleString('bn-BD'):'';
+return `<div class="msg">📄 ${esc(fi.name)}<br><span class="small">${fi.size?(fi.size/1048576).toFixed(1)+' MB · ':''}${esc(dt)}</span><br><button class="ghost" onclick="tgDownload(${i})">⬇️ ডাউনলোড</button> <span class="small" id="tgDl${i}"></span></div>`;}).join('');
+}catch(e){box.innerHTML='<p class="small">⚠️ '+esc(tgErrText(e))+'</p>';}}
+async function tgDownload(i){const m=tgFileMsgs[i];if(!m)return;const st=$('tgDl'+i);
+try{const client=await tgEnsureClient();if(!client.connected)await client.connect();
+const fi=tgFileInfo(m);if(st)st.textContent='⏳ নামছে...';
+const buf=await client.downloadMedia(m,{progressCallback:(done,total)=>{if(st&&total)st.textContent='⬇️ '+Math.round(Number(done)/Number(total)*100)+'%';}});
+if(!buf)throw new Error('ডাউনলোড খালি এসেছে');
+const blob=new Blob([buf]);const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=fi.name||'telegram-file';
+document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000);
+if(st)st.textContent='✅ ডাউনলোড হয়েছে';toast('✅ '+fi.name+' ডাউনলোড হয়েছে');
+}catch(e){if(st)st.textContent='❌ '+tgErrText(e);toast('⚠️ '+tgErrText(e));}}
 /* init */
 $('themeSel').innerHTML=THEMES.map((x,i)=>`<option value="${i}">${i+1}. ${x[0]}</option>`).join('');
 $('fxSel').innerHTML=FX.map((x,i)=>`<option value="${i}">${x[1]} ${x[0]}</option>`).join('');
@@ -296,6 +441,8 @@ $('surahSel').innerHTML=SURAHS.map((s,i)=>`<option value="${i}">${s[0]}</option>
 $('deedList').innerHTML=DEEDS.map((d,i)=>`<div class="msg">${i+1}. ${d}</div>`).join('');
 const prof=store.get('profile',{});$('profName').value=prof.name||'';$('profGmail').value=prof.gmail||'';if(prof.img)$('profImg').src=prof.img;
 $('gemKey').value=store.get('gemKey','');$('tgId').value=store.get('tgId','');$('tgHash').value=store.get('tgHash','');
+$('tgId2').value=store.get('tgId','');$('tgHash2').value=store.get('tgHash','');$('tgPhone').value=store.get('tgPhone','');
+try{tgRefreshStatus(false);}catch(e){}
 $('autoTheme').checked=store.get('autoTheme',false);
 let th=store.get('theme',0);if($('autoTheme').checked)th=(th+1)%21;setTheme(th);
 $('fxSel').value=store.get('fx',2);setFx();
