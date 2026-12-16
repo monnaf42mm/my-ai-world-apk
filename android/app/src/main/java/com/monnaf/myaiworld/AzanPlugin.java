@@ -66,7 +66,8 @@ public class AzanPlugin extends Plugin {
             Intent svc = new Intent(getContext(), AzanService.class);
             svc.putExtra("name", call.getString("name", "ফজর"));
             svc.putExtra("index", call.getInt("index", 0));
-            svc.putExtra("test", true);
+            // v8.3: full=true plays the whole azan (voice command), still male native voice.
+            svc.putExtra("test", !call.getBoolean("full", false));
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
                 getContext().startForegroundService(svc);
             } else {
