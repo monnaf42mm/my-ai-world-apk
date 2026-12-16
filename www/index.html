@@ -49,8 +49,8 @@ video{width:100%;border-radius:14px;background:#000}
 <div class="card"><h3>✈️ Telegram লগইন</h3>
 <p id="tgStatus" style="font-weight:700">⏳ অবস্থা চেক হয়নি</p>
 <div id="tgLoginBox">
-<label class="small">api_id (my.telegram.org থেকে, শুধু এই অ্যাপেই থাকবে)</label><input id="tgId2" inputmode="numeric" placeholder="Telegram api_id">
-<label class="small">api_hash</label><input id="tgHash2" placeholder="Telegram api_hash">
+<label class="small">api_id (my.telegram.org থেকে, শুধু এই অ্যাপেই থাকবে)</label><input id="tgId2" type="password" inputmode="numeric" autocomplete="off" placeholder="Telegram api_id">
+<label class="small">api_hash</label><input id="tgHash2" type="password" autocomplete="off" placeholder="Telegram api_hash">
 <label class="small">Telegram ফোন নম্বর (দেশের কোডসহ, যেমন +8801XXXXXXXXX)</label><input id="tgPhone" type="tel" placeholder="+8801XXXXXXXXX">
 <button class="act" id="tgLoginBtn" onclick="tgLogin()">📲 কোড পাঠাও / লগইন করো</button>
 <div id="tgCodeBox" style="display:none"><label class="small">Telegram অ্যাপে আসা কোডটা বসাও</label>
@@ -124,9 +124,9 @@ video{width:100%;border-radius:14px;background:#000}
 <button class="ghost" onclick="playMelody()">▶ শোনো</button></div>
 <div class="card"><h3>🔊 ভয়েস টেস্ট</h3><button class="act" onclick="voiceTest()">▶ ভয়েস টেস্ট করো</button><p class="small" id="voiceStatus">এখনো চেক হয়নি</p><p class="small">ℹ️ ফোনের বাংলা ভয়েস ছেলে কণ্ঠের হলে পিচ বাড়িয়ে মেয়ে-মতো করা হয়েছে। আসল সুন্দর মেয়ে ভয়েস Azure/Gemini key দিলে পাওয়া যাবে।</p></div>
 <div class="card"><h3>🗣️ <span data-t="voices"></span></h3><div id="voiceList"></div></div>
-<div class="card"><h3>🔑 API</h3><input id="gemKey" placeholder="Gemini API key (নিজের, অ্যাপেই থাকবে)"><input id="tgId" placeholder="Telegram api_id"><input id="tgHash" placeholder="Telegram api_hash">
+<div class="card"><h3>🔑 API</h3><input id="gemKey" type="password" autocomplete="off" placeholder="Gemini API key (নিজের, অ্যাপেই থাকবে)"><input id="tgId" type="password" autocomplete="off" placeholder="Telegram api_id"><input id="tgHash" type="password" autocomplete="off" placeholder="Telegram api_hash">
 <button class="act" onclick="saveKeys()" data-t="save"></button><p class="small">key কখনো চ্যাটে দিও না, শুধু অ্যাপে বসাও।</p></div>
-<div class="card"><h3>ℹ️ My AI World v1.4</h3><button class="act" onclick="window.open('https://github.com/monnaf42mm/my-ai-world-apk/releases','_blank')" data-t="update"></button></div>
+<div class="card"><h3>ℹ️ My AI World v1.5</h3><button class="act" onclick="window.open('https://github.com/monnaf42mm/my-ai-world-apk/releases','_blank')" data-t="update"></button></div>
 </section>
 </main>
 <div id="toast" style="position:fixed;left:12px;right:12px;bottom:86px;z-index:99;background:rgba(20,10,40,.95);color:#fff;border:1px solid #a78bfa;border-radius:14px;padding:10px 14px;font-size:14px;display:none"></div>
@@ -355,7 +355,7 @@ if(!id||!hash)throw new Error('API_ID_INVALID: api_id/api_hash সেভ নে�
 if(tgClient&&tgClient.apiId===id)return tgClient;
 const G=await loadGram();
 tgClient=new G.TelegramClient(new G.StringSession(store.get('tgSession','')||''),id,hash,
-{connectionRetries:3,requestRetries:3,useWSS:true,deviceModel:'My AI World',systemVersion:'Android',appVersion:'1.4',langCode:'bn',systemLangCode:'bn'});
+{connectionRetries:3,requestRetries:3,useWSS:true,deviceModel:'My AI World',systemVersion:'Android',appVersion:'1.5',langCode:'bn',systemLangCode:'bn'});
 return tgClient;}
 async function tgRefreshStatus(connect){try{
 if(!store.get('tgId','')||!store.get('tgHash','')){tgSetStatus('🔴 লগইন নেই — api_id/api_hash বসিয়ে লগইন করো');return;}
