@@ -792,11 +792,11 @@ body.focus:not(.focus-dolil) .tbtn.jam.on{background:#c9a227;color:#fff}
 <div class="card"><h3>✨ <span data-t="effect"></span> (20)</h3><select id="fxSel" onchange="setFx()"></select></div>
 <div class="card"><h3>🎵 <span data-t="melody"></span></h3><select id="melSel"><option value="0">বন্ধ</option><option value="1">সকালের পাখি</option><option value="2">বৃষ্টির সুর</option><option value="3">পিয়ানো স্বপ্ন</option><option value="4">তারার রাত</option></select>
 <button class="ghost" onclick="playMelody()">▶ শোনো</button></div>
-<div class="card"><h3>🔊 ভয়েস টেস্ট</h3><button class="act" onclick="voiceTest()">▶ ভয়েস টেস্ট করো</button><p class="small" id="voiceStatus">এখনো চেক হয়নি</p><p class="small">ℹ️ ফোনের বাংলা ভয়েস ছেলে কণ্ঠের হলে পিচ বাড়িয়ে মেয়ে-মতো করা হয়েছে। আসল সুন্দর মেয়ে ভয়েস Azure/Gemini key দিলে পাওয়া যাবে।</p></div>
+<div class="card"><h3>🔊 ভয়েস টেস্ট</h3><button class="act" onclick="voiceTest()">▶ ভয়েস টেস্ট করো</button><p class="small" id="voiceStatus">এখনো চেক হয়নি</p><p class="small">ℹ️ ফোনের বাংলা ভয়েস ছেলে কণ্ঠের হলে পিচ বাড়িয়ে মেয়ে-মতো করা হয়েছে। Gemini key সেভ থাকলে আসল Gemini ভয়েস (Aoede/Kore/Leda/Fenrir/Charon) চলবে, না চললে কারণ দেখিয়ে ফোনের ভয়েসে যাবে।</p></div>
 <div class="card"><h3>🗣️ <span data-t="voices"></span></h3><div id="voiceList"></div></div>
 <div class="card"><h3>🔑 API</h3><input id="gemKey" type="password" autocomplete="off" placeholder="Gemini API key (নিজের, অ্যাপেই থাকবে)"><input id="tgId" type="password" autocomplete="off" placeholder="Telegram api_id"><input id="tgHash" type="password" autocomplete="off" placeholder="Telegram api_hash">
 <button class="act" onclick="saveKeys()" data-t="save"></button><p class="small">key কখনো চ্যাটে দিও না, শুধু অ্যাপে বসাও।</p><p class="small">🤖 <b>আসল AI উত্তর পেতে ফ্রি Gemini key:</b><br>১. ব্রাউজারে <b>aistudio.google.com/apikey</b> খোলো<br>২. Google অ্যাকাউন্টে লগইন করো<br>৩. <b>Create API key</b> চাপ দাও<br>৪. keyটা কপি করে ওপরের ঘরে বসিয়ে সেভ করো<br>key ছাড়াও অফলাইন উত্তর চলবে।</p><button class="ghost" onclick="window.open('https://aistudio.google.com/apikey','_blank')">🔑 ফ্রি Gemini key নাও</button></div>
-<div class="card"><h3>ℹ️ My AI World v4.5</h3><button class="act" onclick="window.open('https://github.com/monnaf42mm/my-ai-world-apk/releases','_blank')" data-t="update"></button></div>
+<div class="card"><h3>ℹ️ My AI World v4.6</h3><button class="act" onclick="window.open('https://github.com/monnaf42mm/my-ai-world-apk/releases','_blank')" data-t="update"></button></div>
 </section>
 </main>
 <div id="galModal"><div class="row" style="justify-content:space-between"><b id="galModalTitle" style="word-break:break-all"></b><button class="ghost" onclick="closeGalModal()">✖ বন্ধ</button></div><div id="galModalBody" style="display:flex;flex-direction:column;flex:1"></div><p class="small" id="galModalStatus"></p><div class="row"><button class="act" id="galModalDl">⬇️ ডাউনলোড</button></div></div>
@@ -840,10 +840,12 @@ function charName(){return store.get('charName_'+charIdx,'')||CHARS[charIdx][0];
 function userName(){return store.get('profile',{}).name||'';}
 const CHAR_IMG=['character.webp','char-hujur.webp','char-doctor.webp','char-teacher.webp','char-friend.webp','char-storyteller.webp','char-dolil.webp'];
 function renderChar(){$('charFace').textContent=CHARS[charIdx][1];const ci=$('charImg');if(ci){ci.src=CHAR_IMG[charIdx];ci.style.display=char3dReady?'none':'block';}const pb=document.querySelector('.poseBtns');if(pb)pb.style.display=char3dReady?'flex':'none';const st=$('char3dStatus');if(st&&!char3dLoading)st.style.display='none';const c3=$('char3d');if(c3)c3.style.display=char3dReady?'block':'none';if(char3dCtl)char3dCtl.setRunning(char3dReady&&cur=='home');$('charTitle').textContent=charName();$('chatTitle').textContent=CHARS[charIdx][1]+' '+charName();try{ensureChar3D();updateVrmStatus();}catch(e){}$('greet').textContent='আসসালামু আলাইকুম'+(userName()?', '+userName():'')+' 💜';}
-const CHAR_VOICE=[0,10,0,10,10,0,10]; /* lyra/doctor/storyteller female, hujur/teacher/friend/dolil male */
+const CHAR_VOICE=[0,11,1,12,13,2,10]; /* Lyra Aoede, Hujur Charon, Doctor Kore, Teacher Puck, Friend Orus, Storyteller Leda, Dolil Fenrir */
 function setChar(){charIdx=+$('charSel').value;store.set('char',charIdx);if(!store.get('voiceManual',false)){voiceIdx=CHAR_VOICE[charIdx];store.set('voice',voiceIdx);}renderChar();greetChar();}
 function saveCharName(){store.set('charName_'+charIdx,$('charName').value.trim());renderChar();}
-const VOICES=[];const FP=[1.65,1.5,1.8,1.55,1.9,1.6,1.75,1.52,1.85,1.7];for(let i=1;i<=10;i++)VOICES.push(['মেয়ে ভয়েস '+i,FP[i-1],0.92+i*0.015]);for(let i=1;i<=10;i++)VOICES.push(['ছেলে ভয়েস '+i,0.78+i*0.022,0.92+i*0.015]);
+const GEM_F=['Aoede','Kore','Leda','Callirrhoe','Autonoe','Despina','Erinome','Laomedeia','Achernar','Gacrux'];
+const GEM_M=['Fenrir','Charon','Puck','Orus','Enceladus','Iapetus','Umbriel','Algieba','Algenib','Rasalgethi'];
+const VOICES=[];const FP=[1.65,1.5,1.8,1.55,1.9,1.6,1.75,1.52,1.85,1.7];for(let i=1;i<=10;i++)VOICES.push(['মেয়ে ভয়েস '+i+' · '+GEM_F[i-1],FP[i-1],0.92+i*0.015,GEM_F[i-1]]);for(let i=1;i<=10;i++)VOICES.push(['ছেলে ভয়েস '+i+' · '+GEM_M[i-1],0.78+i*0.022,0.92+i*0.015,GEM_M[i-1]]);
 let voiceIdx=store.get('voice',0);if(!store.get('voiceManual',false)){voiceIdx=CHAR_VOICE[charIdx]??0;}
 let toastTimer=null;
 function toast(m){const e=$('toast');if(!e)return;e.textContent=m;e.style.display='block';clearTimeout(toastTimer);toastTimer=setTimeout(()=>e.style.display='none',6000);}
@@ -871,7 +873,44 @@ if(!bn.length){chosenVoiceName='';return -1;}
 bn.sort((a,b)=>{const d=voiceGenderScore(b.v)-voiceGenderScore(a.v);return female?d:-d;});
 const pick=bn[0];chosenVoiceName=(pick.v.name||pick.v.voiceURI||'')+' ('+(pick.v.lang||'')+')';
 return pick.i;}
-async function speak(text){const pitch=VOICES[voiceIdx][1],rate=VOICES[voiceIdx][2];document.body.classList.add('speaking');if(char3dCtl)char3dCtl.setSpeaking(true);try{return await speakInner(text,pitch,rate);}finally{document.body.classList.remove('speaking');if(char3dCtl)char3dCtl.setSpeaking(false);}}
+
+/* v4.6 Gemini TTS: natural voices via user's in-app key; PCM 24kHz -> WAV */
+let gemAudio=null,gemSeq=0;
+function gemVoiceName(){return (VOICES[voiceIdx]&&VOICES[voiceIdx][3])||'Aoede';}
+function pcmToWavBlob(b64,rate){const bin=atob(b64);const pcm=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)pcm[i]=bin.charCodeAt(i);
+const buf=new ArrayBuffer(44+pcm.length),v=new DataView(buf);const wstr=(o,t)=>{for(let i=0;i<t.length;i++)v.setUint8(o+i,t.charCodeAt(i));};
+wstr(0,'RIFF');v.setUint32(4,36+pcm.length,true);wstr(8,'WAVEfmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);
+v.setUint32(24,rate,true);v.setUint32(28,rate*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);wstr(36,'data');v.setUint32(40,pcm.length,true);
+new Uint8Array(buf,44).set(pcm);return new Blob([buf],{type:'audio/wav'});}
+async function geminiSpeak(text){
+const key=(store.get('gemKey','')||'').trim();if(!key)return false;
+const seq=++gemSeq;const clean=String(text||'').replace(/\s+/g,' ').trim().slice(0,1200);if(!clean)return true;
+const style=voiceIdx<10?'warm, sweet, natural young woman':'calm, natural man';
+const prompt='Read the following Bengali text aloud in a '+style+' voice, natural and expressive, not robotic. Speak only the text, nothing else:\n'+clean;
+const models=['gemini-3.8-flash-lite-tts','gemini-2.5-flash-preview-tts','gemini-3.1-flash-tts-preview'];
+let lastErr='';
+for(const model of models){
+try{
+const r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+model+':generateContent',{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':key},
+body:JSON.stringify({contents:[{parts:[{text:prompt}]}],generationConfig:{responseModalities:['AUDIO'],speechConfig:{voiceConfig:{prebuiltVoiceConfig:{voiceName:gemVoiceName()}}}}})});
+const j=await r.json().catch(()=>null);
+if(!r.ok){lastErr=(j&&j.error&&j.error.message)||('HTTP '+r.status);continue;}
+const part=j&&j.candidates&&j.candidates[0]&&j.candidates[0].content&&j.candidates[0].content.parts&&j.candidates[0].content.parts.find(x=>x.inlineData&&x.inlineData.data);
+if(!part){lastErr='অডিও আসেনি';continue;}
+if(seq!==gemSeq)return true;
+const mt=(part.inlineData.mimeType||'');const rm=mt.match(/rate=(\d+)/);const rate=rm?+rm[1]:24000;
+const url=URL.createObjectURL(pcmToWavBlob(part.inlineData.data,rate));
+if(gemAudio){try{gemAudio.pause();}catch(e){}}
+gemAudio=new Audio(url);
+await new Promise((res,rej)=>{gemAudio.onended=res;gemAudio.onerror=()=>rej(new Error('অডিও বাজল না'));gemAudio.play().catch(rej);});
+URL.revokeObjectURL(url);
+const vs=$('voiceStatus');if(vs)vs.textContent='✅ Gemini ভয়েস চলছে: '+gemVoiceName()+' ('+model+')';
+return true;
+}catch(e){lastErr=(e&&e.message)||String(e);}
+}
+throw new Error(lastErr||'Gemini TTS ব্যর্থ');
+}
+async function speak(text){const pitch=VOICES[voiceIdx][1],rate=VOICES[voiceIdx][2];document.body.classList.add('speaking');if(char3dCtl)char3dCtl.setSpeaking(true);try{if((store.get('gemKey','')||'').trim()){try{return await geminiSpeak(text);}catch(e){toast('⚠️ Gemini ভয়েস চলল না: '+String((e&&e.message)||e).slice(0,120)+' — ফোনের ভয়েসে বলছি');const vs=$('voiceStatus');if(vs)vs.textContent='⚠️ Gemini ভয়েস ব্যর্থ: '+String((e&&e.message)||e).slice(0,200);}}return await speakInner(text,pitch,rate);}finally{document.body.classList.remove('speaking');if(char3dCtl)char3dCtl.setSpeaking(false);}}
 async function speakInner(text,pitch,rate){
 const T=window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.TextToSpeech;
 if(T){const bn=await pickBnLang(T);
@@ -888,7 +927,7 @@ toast('⚠️ ভয়েস চলল না: '+lastErr+' — ফোনের 
 const vs=$('voiceStatus');if(vs)vs.textContent='⚠️ শেষ ভুল: '+lastErr;return;}
 try{const u=new SpeechSynthesisUtterance(text);u.lang='bn-BD';u.pitch=pitch;u.rate=rate;speechSynthesis.cancel();speechSynthesis.speak(u);return;}catch(e){toast('⚠️ ভয়েস নেই এই ডিভাইসে');}
 const el=document.getElementById('charSay');if(el)el.textContent=text;}
-async function voiceTest(){bnLangCache=undefined;devVoicesCache=undefined;const T=window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.TextToSpeech;
+async function voiceTest(){if((store.get('gemKey','')||'').trim()){$('voiceStatus').textContent='🎙️ Gemini ভয়েস পরীক্ষা হচ্ছে: '+gemVoiceName()+'...';await speak('আসসালামু আলাইকুম, আমি '+charName()+'। কেমন আছো? আজ তোমার জন্য সুন্দর করে কথা বলছি।');return;}bnLangCache=undefined;devVoicesCache=undefined;const T=window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.TextToSpeech;
 if(!T){$('voiceStatus').textContent='⚠️ নেটিভ ভয়েস প্লাগইন পাওয়া যায়নি';return;}
 await pickBnLang(T);const vi=await pickDeviceVoice(T,voiceIdx<10);const vs=$('voiceStatus');if(vs)vs.textContent+=' | বেছে নেওয়া ভয়েস: '+(chosenVoiceName||'ডিফল্ট')+' | '+VOICES[voiceIdx][0]+' (পিচ '+VOICES[voiceIdx][1]+')';await speak('আসসালামু আলাইকুম, আমি লাইরা। কেমন আছো?');}
 function greetChar(){if(char3dCtl){char3dCtl.smile();char3dCtl.wave();}const s=`আসসালামু আলাইকুম${userName()?', '+userName():''}, কেমন আছো? ${CHARS[charIdx][2]}`;$('charSay').textContent=s;speak(s);}
