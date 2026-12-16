@@ -25,6 +25,14 @@ canvas.game{background:#000;border-radius:14px;max-width:100%}
 .mem{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.mem button{font-size:26px;padding:16px;border-radius:12px;background:rgba(255,255,255,.12);border:0;color:#fff}
 .ttt{display:grid;grid-template-columns:repeat(3,70px);gap:8px}.ttt button{height:70px;font-size:30px;border-radius:12px;background:rgba(255,255,255,.12);border:0;color:#fff}
 video{width:100%;border-radius:14px;background:#000}
+.gal{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.gcard{background:rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.15);border-radius:14px;padding:8px;overflow:hidden}
+.gthumb{width:100%;height:130px;object-fit:cover;border-radius:10px;background:rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;font-size:44px;cursor:pointer}
+.gname{font-size:13px;font-weight:700;word-break:break-all;margin:6px 0 2px}
+.chip{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);color:#fff;padding:7px 12px;border-radius:999px;margin:3px;font-size:13px}
+.chip.on{background:linear-gradient(90deg,var(--acc),var(--acc2));font-weight:800}
+#galModal{position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:200;display:none;flex-direction:column;padding:14px;overflow:auto}
+#galModal img,#galModal video{max-width:100%;max-height:72vh;margin:auto;border-radius:14px}
 </style></head><body><div id="fx"></div><main>
 <header><div><h1>🌍 My AI World</h1><div class="sub" id="greet"></div></div><button class="ghost" onclick="toggleLang()" id="langbtn">EN</button></header>
 
@@ -37,7 +45,13 @@ video{width:100%;border-radius:14px;background:#000}
 </section>
 
 <section id="s-folders" class="screen"><div class="card"><h3 data-t="folders"></h3><div class="row"><input id="newFolder" placeholder="ফোল্ডারের নাম / Folder name" style="flex:1"><button class="act" onclick="addFolder()" data-t="create"></button></div><div id="folderList"></div></div>
-<div class="card"><h3>✈️ Telegram-এর ফাইল</h3>
+<div class="card"><h3>🖼️ সব আপলোড</h3>
+<p class="small">তুমি যা যা আপলোড করেছো, সব ফোল্ডারের ফাইল এখানে একসাথে দেখাবে।</p>
+<input id="galSearch" placeholder="🔍 নাম দিয়ে খুঁজো" oninput="renderGallery()">
+<div id="galChips"></div>
+<div class="row"><button class="act" onclick="tgAllUploads(true)">🔄 রিফ্রেশ</button><span class="small" id="galStatus">ফোল্ডার ট্যাব খুললেই লোড হবে</span></div>
+<div id="galGrid" class="gal"></div></div>
+<div class="card"><h3>✈️ Telegram-এর ফাইল (ফোল্ডার অনুযায়ী)</h3>
 <label class="small">কোন ফোল্ডার (প্রাইভেট চ্যানেল) / Saved Messages</label>
 <select id="tgFileFolder"></select>
 <button class="act" onclick="tgListFiles()">🔄 ফাইলের তালিকা আনো</button>
@@ -126,9 +140,10 @@ video{width:100%;border-radius:14px;background:#000}
 <div class="card"><h3>🗣️ <span data-t="voices"></span></h3><div id="voiceList"></div></div>
 <div class="card"><h3>🔑 API</h3><input id="gemKey" type="password" autocomplete="off" placeholder="Gemini API key (নিজের, অ্যাপেই থাকবে)"><input id="tgId" type="password" autocomplete="off" placeholder="Telegram api_id"><input id="tgHash" type="password" autocomplete="off" placeholder="Telegram api_hash">
 <button class="act" onclick="saveKeys()" data-t="save"></button><p class="small">key কখনো চ্যাটে দিও না, শুধু অ্যাপে বসাও।</p></div>
-<div class="card"><h3>ℹ️ My AI World v1.6</h3><button class="act" onclick="window.open('https://github.com/monnaf42mm/my-ai-world-apk/releases','_blank')" data-t="update"></button></div>
+<div class="card"><h3>ℹ️ My AI World v1.7</h3><button class="act" onclick="window.open('https://github.com/monnaf42mm/my-ai-world-apk/releases','_blank')" data-t="update"></button></div>
 </section>
 </main>
+<div id="galModal"><div class="row" style="justify-content:space-between"><b id="galModalTitle" style="word-break:break-all"></b><button class="ghost" onclick="closeGalModal()">✖ বন্ধ</button></div><div id="galModalBody" style="display:flex;flex-direction:column;flex:1"></div><p class="small" id="galModalStatus"></p><div class="row"><button class="act" id="galModalDl">⬇️ ডাউনলোড</button></div></div>
 <div id="toast" style="position:fixed;left:12px;right:12px;bottom:86px;z-index:99;background:rgba(20,10,40,.95);color:#fff;border:1px solid #a78bfa;border-radius:14px;padding:10px 14px;font-size:14px;display:none"></div>
 <nav id="nav"></nav>
 <script>
@@ -143,7 +158,7 @@ function toggleLang(){lang=lang=='bn'?'en':'bn';store.set('lang',lang);applyLang
 const NAV=[['home','🏠'],['folders','📁'],['upload','⬆️'],['games','🎮'],['islamic','🕌'],['dolil','📜'],['settings','⚙️']];
 let cur='home';
 function renderNav(){$('nav').innerHTML=NAV.map(n=>`<button class="${cur==n[0]?'on':''}" onclick="show('${n[0]}')"><span>${n[1]}</span>${t(n[0])}</button>`).join('');}
-function show(s){cur=s;document.querySelectorAll('.screen').forEach(e=>e.classList.remove('on'));$('s-'+s).classList.add('on');renderNav();window.scrollTo(0,0);}
+function show(s){cur=s;document.querySelectorAll('.screen').forEach(e=>e.classList.remove('on'));$('s-'+s).classList.add('on');renderNav();window.scrollTo(0,0);if(s=='folders')tgAllUploads(false);}
 function renderHome(){const g=[['folders','📁'],['upload','⬆️'],['video','🎬','myVideo'],['downloads','⬇️'],['games','🎮'],['islamic','🕌'],['dolil','📜'],['health','❤️'],['settings','🎨','theme'],['profile','👤'],['chat','💬'],['settings','⚙️']];
 $('homeGrid').innerHTML=g.map(x=>`<button class="gbtn" onclick="show('${x[0]}')"><span>${x[1]}</span>${t(x[2]||x[0])}</button>`).join('');}
 /* themes */
@@ -361,7 +376,7 @@ if(!id||!hash)throw new Error('API_ID_INVALID: api_id/api_hash সেভ নে�
 if(tgClient&&tgClient.apiId===id)return tgClient;
 const G=await loadGram();
 tgClient=new G.TelegramClient(new G.StringSession(store.get('tgSession','')||''),id,hash,
-{connectionRetries:3,requestRetries:3,useWSS:true,deviceModel:'My AI World',systemVersion:'Android',appVersion:'1.6',langCode:'bn',systemLangCode:'bn'});
+{connectionRetries:3,requestRetries:3,useWSS:true,deviceModel:'My AI World',systemVersion:'Android',appVersion:'1.7',langCode:'bn',systemLangCode:'bn'});
 return tgClient;}
 async function tgRefreshStatus(connect){try{
 if(!store.get('tgId','')||!store.get('tgHash','')){tgSetStatus('🔴 লগইন নেই — api_id/api_hash বসিয়ে লগইন করো');return;}
@@ -439,6 +454,101 @@ const blob=new Blob([buf]);const a=document.createElement('a');a.href=URL.create
 document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000);
 if(st)st.textContent='✅ ডাউনলোড হয়েছে';toast('✅ '+fi.name+' ডাউনলোড হয়েছে');
 }catch(e){if(st)st.textContent='❌ '+tgErrText(e);toast('⚠️ '+tgErrText(e));}}
+
+/* ===== সব আপলোড গ্যালারি (v1.7) ===== */
+let allUploads=[],galFilter='সব',galLoaded=false,galLoading=false,galModalIdx=-1;
+const galThumbCache=new Map(); /* memory only */
+function galKind(m){const md=m.media||{};if(md.photo)return'image';
+const doc=md.document;const mime=(doc&&doc.mimeType)||'';
+if(/^image\//.test(mime))return'image';if(/^video\//.test(mime))return'video';if(/^audio\//.test(mime))return'audio';
+const at=(doc&&doc.attributes)||[];if(at.some(a=>a.className=='DocumentAttributeVideo'||a.w!==undefined&&a.duration!==undefined))return'video';
+if(at.some(a=>a.className=='DocumentAttributeAudio'||a.voice!==undefined))return'audio';
+return'file';}
+function galIcon(k){return{image:'🖼️',video:'🎬',audio:'🎵',file:'📄'}[k]||'📄';}
+function galFmtSize(n){if(!n)return'';if(n<1024)return n+' B';if(n<1048576)return(n/1024).toFixed(0)+' KB';if(n<1073741824)return(n/1048576).toFixed(1)+' MB';return(n/1073741824).toFixed(2)+' GB';}
+async function tgAllUploads(force){
+const st=$('galStatus');if(!st)return;
+if(galLoading)return;
+if(galLoaded&&!force){renderGallery();return;}
+if(!store.get('tgId','')||!store.get('tgHash','')||!store.get('tgSession','')){
+st.textContent='🔴 আগে আপলোড ট্যাবে Telegram লগইন করো — তারপর সব আপলোড এখানে দেখাবে।';return;}
+galLoading=true;st.textContent='⏳ Telegram-এ যোগাযোগ হচ্ছে...';
+try{const client=await tgEnsureClient();if(!client.connected)await client.connect();
+if(!(await client.isUserAuthorized()))throw new Error('NOT_LOGGED_IN');
+const dialogs=await client.getDialogs({limit:200});
+const chanByTitle={};
+dialogs.forEach(d=>{if(d.isChannel&&d.entity&&d.entity.broadcast&&!d.entity.megagroup&&d.entity.creator&&!d.entity.username)chanByTitle[d.title]=d.entity;});
+let names=[...folders()];
+store.get('queue',[]).forEach(q=>{if(q.folder&&!names.includes(q.folder))names.push(q.folder);});
+const sources=names.filter(n=>chanByTitle[n]).map(n=>({folder:n,entity:chanByTitle[n]}));
+sources.push({folder:'Saved Messages',entity:'me'});
+const items=[];let done=0;
+for(const src of sources){st.textContent='⏳ লোড হচ্ছে: '+src.folder+' ('+(done+1)+'/'+sources.length+')';
+try{const msgs=await client.getMessages(src.entity,{limit:50});
+msgs.filter(m=>m.media).forEach(m=>{const fi=tgFileInfo(m);
+items.push({msg:m,folder:src.folder,name:fi.name,size:fi.size,date:m.date||0,kind:galKind(m),
+key:src.folder+'_'+m.id});});}catch(e){/* এক ফোল্ডার ব্যর্থ হলে বাকিগুলো চলবে */}
+done++;}
+items.sort((a,b)=>b.date-a.date);
+allUploads=items;galLoaded=true;
+st.textContent=items.length?('✅ মোট '+items.length+'টা ফাইল পাওয়া গেছে'):'এখনো কোনো আপলোড নেই — আপলোড ট্যাব থেকে ফাইল আপলোড করো।';
+renderGallery();galLoadThumbs(client);
+}catch(e){st.textContent='⚠️ '+tgErrText(e);}
+finally{galLoading=false;}}
+function renderGallery(){const grid=$('galGrid'),chips=$('galChips');if(!grid)return;
+const folderNames=['সব',...new Set(allUploads.map(x=>x.folder))];
+if(!folderNames.includes(galFilter))galFilter='সব';
+chips.innerHTML=folderNames.map(f=>`<button class="chip ${galFilter==f?'on':''}" onclick="galFilter='${esc(f).replace(/'/g,"\\'")}';renderGallery()">${f=='সব'?'🌍 সব':'📁 '+esc(f)}</button>`).join('');
+const q=($('galSearch').value||'').trim().toLowerCase();
+const list=allUploads.map((x,i)=>({x,i})).filter(({x})=>(galFilter=='সব'||x.folder==galFilter)&&(!q||x.name.toLowerCase().includes(q)));
+if(!list.length){grid.innerHTML='<p class="small">'+(allUploads.length?'খোঁজে কিছু পাওয়া যায়নি':'এখনো কোনো ফাইল নেই')+'</p>';return;}
+grid.innerHTML=list.map(({x,i})=>{const th=galThumbCache.get(x.key);
+const dt=x.date?new Date(x.date*1000).toLocaleDateString('bn-BD'):'';
+return `<div class="gcard">${th?`<img class="gthumb" src="${th}" onclick="galOpen(${i})">`:`<div class="gthumb" onclick="galOpen(${i})">${galIcon(x.kind)}</div>`}
+<div class="gname">${esc(x.name)}</div>
+<div class="small">📁 ${esc(x.folder)}${x.size?' · '+galFmtSize(x.size):''}${dt?' · '+esc(dt):''}</div>
+<button class="ghost" onclick="galDownload(${i})">⬇️ ডাউনলোড</button> <span class="small" id="galDl${i}"></span></div>`;}).join('');}
+async function galLoadThumbs(client){
+const todo=allUploads.filter(x=>(x.kind=='image'||x.kind=='video')&&!galThumbCache.has(x.key));
+let idx=0;
+async function worker(){while(idx<todo.length){const x=todo[idx++];
+try{let buf=await client.downloadMedia(x.msg,{thumb:1});
+if(!buf)buf=await client.downloadMedia(x.msg,{thumb:0});
+if(buf){galThumbCache.set(x.key,URL.createObjectURL(new Blob([buf],{type:'image/jpeg'})));renderGallery();}}catch(e){}}}
+await Promise.all([worker(),worker(),worker()]);}
+async function galFetchBlob(i,onProg){const x=allUploads[i];const client=await tgEnsureClient();
+if(!client.connected)await client.connect();
+const buf=await client.downloadMedia(x.msg,{progressCallback:(d,t)=>{if(onProg&&t)onProg(Math.round(Number(d)/Number(t)*100));}});
+if(!buf)throw new Error('ডাউনলোড খালি এসেছে');
+const mime=(x.msg.media&&x.msg.media.document&&x.msg.media.document.mimeType)||(x.kind=='image'?'image/jpeg':'');
+return new Blob([buf],mime?{type:mime}:undefined);}
+async function galDownload(i){const x=allUploads[i];if(!x)return;const st=$('galDl'+i);
+try{if(st)st.textContent='⏳ নামছে...';
+const blob=await galFetchBlob(i,pc=>{if(st)st.textContent='⬇️ '+pc+'%';});
+const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=x.name||'telegram-file';
+document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000);
+if(st)st.textContent='✅ হয়েছে';toast('✅ '+x.name+' ডাউনলোড হয়েছে');
+}catch(e){if(st)st.textContent='❌ '+tgErrText(e);toast('⚠️ '+tgErrText(e));}}
+async function galOpen(i){const x=allUploads[i];if(!x)return;galModalIdx=i;
+$('galModal').style.display='flex';$('galModalTitle').textContent=x.name;
+$('galModalDl').onclick=()=>galDownload(i);
+const body=$('galModalBody'),st=$('galModalStatus');
+const th=galThumbCache.get(x.key);
+body.innerHTML=th?`<img src="${th}">`:`<div style="font-size:80px;text-align:center;margin:auto">${galIcon(x.kind)}</div>`;
+if(x.kind=='file'){st.textContent='📁 '+x.folder+(x.size?' · '+galFmtSize(x.size):'')+' — এই ফাইলটা ডাউনলোড করে খুলতে হবে।';return;}
+if((x.kind=='video'||x.kind=='audio')&&x.size>60*1048576){
+st.textContent='🎬 বড় ফাইল ('+galFmtSize(x.size)+') — সরাসরি চালালে মেমরি বেশি লাগবে, ডাউনলোড করে দেখো।';return;}
+st.textContent='⏳ লোড হচ্ছে...';
+try{const blob=await galFetchBlob(i,pc=>{st.textContent='⏳ লোড হচ্ছে '+pc+'%';});
+if(galModalIdx!==i)return;
+const url=URL.createObjectURL(blob);
+if(x.kind=='image')body.innerHTML=`<img src="${url}">`;
+else if(x.kind=='video')body.innerHTML=`<video src="${url}" controls autoplay playsinline></video>`;
+else if(x.kind=='audio')body.innerHTML=`<div style="margin:auto;text-align:center"><div style="font-size:80px">🎵</div><audio src="${url}" controls autoplay style="width:100%"></audio></div>`;
+st.textContent='📁 '+x.folder+(x.size?' · '+galFmtSize(x.size):'');
+}catch(e){st.textContent='⚠️ '+tgErrText(e)+' — ডাউনলোড বাটনে চেষ্টা করো।';}}
+function closeGalModal(){galModalIdx=-1;$('galModal').style.display='none';$('galModalBody').innerHTML='';}
+
 /* init */
 $('themeSel').innerHTML=THEMES.map((x,i)=>`<option value="${i}">${i+1}. ${x[0]}</option>`).join('');
 $('fxSel').innerHTML=FX.map((x,i)=>`<option value="${i}">${x[1]} ${x[0]}</option>`).join('');
