@@ -1,0 +1,257 @@
+<!DOCTYPE html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>My AI World</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:var(--bg);color:#fff;padding-bottom:86px}
+:root{--bg:linear-gradient(160deg,#120826,#2b1055 55%,#0b2a4a);--card:rgba(255,255,255,.09);--acc:#c084fc;--acc2:#38bdf8}
+header{padding:16px;display:flex;justify-content:space-between;align-items:center}
+h1{font-size:22px;margin:0}.sub{opacity:.8;font-size:13px}
+.card{background:var(--card);border:1px solid rgba(255,255,255,.15);border-radius:18px;padding:14px;margin:12px;backdrop-filter:blur(8px)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:12px}
+.gbtn{background:var(--card);border:1px solid rgba(255,255,255,.15);color:#fff;border-radius:16px;padding:14px 4px;font-size:13px}
+.gbtn span{display:block;font-size:24px;margin-bottom:6px}
+button.act{background:linear-gradient(90deg,var(--acc),var(--acc2));border:0;color:#fff;padding:10px 16px;border-radius:12px;font-weight:700;margin:4px}
+button.ghost{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);color:#fff;padding:9px 13px;border-radius:12px;margin:4px}
+input,select,textarea{width:100%;padding:11px;border-radius:12px;border:1px solid rgba(255,255,255,.25);background:rgba(0,0,0,.35);color:#fff;margin:5px 0}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:rgba(10,5,30,.94);border-top:1px solid rgba(255,255,255,.15);z-index:9}
+nav button{flex:1;background:none;border:0;color:#cbd5e1;padding:9px 0 12px;font-size:11px}nav button.on{color:#fff;font-weight:800}nav span{display:block;font-size:19px}
+.screen{display:none}.screen.on{display:block}
+#fx{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:1}.p{position:absolute;animation:fall linear infinite;opacity:.85}
+@keyframes fall{to{transform:translateY(110vh) rotate(300deg)}}
+main{position:relative;z-index:2}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.small{font-size:12px;opacity:.85}
+.ar{font-size:24px;line-height:2;text-align:right;direction:rtl}
+#chatlog{max-height:300px;overflow:auto}.msg{background:rgba(0,0,0,.3);padding:9px;border-radius:12px;margin:6px 0}.me{text-align:right;background:rgba(192,132,252,.35)}
+table{width:100%;border-collapse:collapse}td,th{padding:7px;border-bottom:1px solid rgba(255,255,255,.12);text-align:left}
+.bar{height:12px;background:linear-gradient(90deg,var(--acc),var(--acc2));border-radius:8px}
+canvas.game{background:#000;border-radius:14px;max-width:100%}
+.mem{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.mem button{font-size:26px;padding:16px;border-radius:12px;background:rgba(255,255,255,.12);border:0;color:#fff}
+.ttt{display:grid;grid-template-columns:repeat(3,70px);gap:8px}.ttt button{height:70px;font-size:30px;border-radius:12px;background:rgba(255,255,255,.12);border:0;color:#fff}
+video{width:100%;border-radius:14px;background:#000}
+</style></head><body><div id="fx"></div><main>
+<header><div><h1>🌍 My AI World</h1><div class="sub" id="greet"></div></div><button class="ghost" onclick="toggleLang()" id="langbtn">EN</button></header>
+
+<section id="s-home" class="screen on">
+ <div class="card"><h3 id="charTitle"></h3><div id="charFace" style="font-size:64px;text-align:center"></div><p id="charSay" style="text-align:center"></p>
+ <div class="row" style="justify-content:center"><button class="act" onclick="greetChar()">🎤 <span data-t="talk"></span></button><button class="ghost" onclick="show('settings')" data-t="charSel"></button></div></div>
+ <div class="grid" id="homeGrid"></div>
+ <div class="card"><h3 data-t="caption"></h3><p id="capText"></p><div class="row"><button class="act" onclick="newCaption()" data-t="another"></button><button class="ghost" onclick="copyCap()" data-t="copy"></button>
+ <select id="capType" style="width:auto"><option value="sad">😔 দুঃখের</option><option value="mot">🔥 অনুপ্রেরণা</option><option value="isl">🌙 ইসলামিক</option></select></div></div>
+</section>
+
+<section id="s-folders" class="screen"><div class="card"><h3 data-t="folders"></h3><div class="row"><input id="newFolder" placeholder="ফোল্ডারের নাম / Folder name" style="flex:1"><button class="act" onclick="addFolder()" data-t="create"></button></div><div id="folderList"></div></div>
+<div class="card"><h3>🔒 <span data-t="private"></span></h3><input id="pinIn" type="password" inputmode="numeric" placeholder="PIN"><div class="row"><button class="act" onclick="setPin()" data-t="setPin"></button><button class="ghost" onclick="checkPin()" data-t="open"></button></div><p class="small" id="pinMsg"></p></div></section>
+
+<section id="s-upload" class="screen"><div class="card"><h3 data-t="upload"></h3>
+<input type="file" id="upFiles" multiple>
+<label class="small" data-t="dest"></label><select id="dest"><option value="Telegram">শুধু Telegram (আনলিমিটেড)</option><option value="Drive">শুধু Google Drive</option><option value="Both">দুই জায়গাতেই</option></select>
+<label class="small" data-t="folder"></label><select id="upFolder"></select>
+<button class="act" onclick="queueUpload()" data-t="addQueue"></button>
+<p class="small">ℹ️ Telegram লগইন পরের ভার্সনে যুক্ত হবে — এখন ফাইল তালিকা অপেক্ষমাণ হিসেবে সেভ থাকবে, ভুয়া সফল দেখানো হবে না। সেটিংসে api_id/api_hash বসিয়ে রাখো।</p>
+<div id="queue"></div></div></section>
+
+<section id="s-video" class="screen"><div class="card"><h3>🎬 <span data-t="myVideo"></span></h3>
+<input type="file" id="vidFile" accept="video/*"><video id="player" controls playsinline></video>
+<label class="small">সাবটাইটেল (.srt/.vtt)</label><input type="file" id="subFile" accept=".srt,.vtt">
+<div class="row"><button class="ghost" onclick="setSpeed(0.5)">0.5x</button><button class="ghost" onclick="setSpeed(1)">1x</button><button class="ghost" onclick="setSpeed(1.5)">1.5x</button><button class="ghost" onclick="setSpeed(2)">2x</button></div></div></section>
+
+<section id="s-games" class="screen"><div class="card"><h3>🐍 Snake <span class="small" id="snakeScore"></span></h3><canvas id="snake" class="game" width="300" height="300"></canvas>
+<div class="row"><button class="act" onclick="startSnake()">▶ Start</button><button class="ghost" onclick="dir(0,-1)">⬆</button><button class="ghost" onclick="dir(0,1)">⬇</button><button class="ghost" onclick="dir(-1,0)">⬅</button><button class="ghost" onclick="dir(1,0)">➡</button></div></div>
+<div class="card"><h3>🧠 Memory Match <span class="small" id="memScore"></span></h3><div class="mem" id="mem"></div><button class="act" onclick="startMem()">▶ Start</button></div>
+<div class="card"><h3>❌⭕ Tic-Tac-Toe</h3><div class="ttt" id="ttt"></div><p id="tttMsg"></p><button class="act" onclick="startTTT()">▶ Start</button></div>
+<div class="card"><h3 data-t="moreGames"></h3><p class="small">ট্রেন রানার, লুডো, কালার সর্ট, বাবল শুটার, টেট্রিস, ২০৪৮, ক্যারম, ক্রিকেট, ফুটবল পেনাল্টি, রেসিং, ফ্ল্যাপি পাখি, ফল কাটা, ম্যাচ-৩, সুডোকু, শব্দ খোঁজা, সাপ-মই, সলিটেয়ার, পুল, তীর ছোড়া, মাছ ধরা, রান্না, ইসলামিক কুইজ — আপডেটে আসবে ইনশাআল্লাহ।</p></div></section>
+
+<section id="s-islamic" class="screen"><div class="card"><h3>🕌 <span data-t="prayer"></span> — উল্লাপাড়া, সিরাজগঞ্জ</h3><div id="prayerTbl"></div>
+<label class="small">সময় আগ-পিছ (মিনিট)</label><input id="pAdj" type="number" value="0" onchange="renderPrayer()">
+<label class="row small"><input type="checkbox" id="azanOn" style="width:auto"> আজান চালু (অ্যাপ খোলা থাকলে)</label>
+<p id="nextPrayer"></p><p class="small" id="eidInfo"></p></div>
+<div class="card"><h3>📿 <span data-t="tracker"></span></h3><div id="tracker"></div><p id="trackPct"></p></div>
+<div class="card"><h3>📖 কোরআন — ছোট সুরা</h3><select id="surahSel" onchange="renderSurah()"></select><div id="surah"></div>
+<p class="small">পূর্ণ কোরআন ও হাদিসের বই পরের আপডেটে।</p></div>
+<div class="card"><h3>📿 তাসবিহ</h3><div style="font-size:44px;text-align:center" id="tasbihN">0</div>
+<div class="row" style="justify-content:center"><button class="act" onclick="tasbih(1)">সুবহানাল্লাহ +</button><button class="ghost" onclick="tasbih(0)">রিসেট</button></div></div>
+<div class="card"><h3>🌙 রমজান</h3><label class="small">সেহরি শেষ</label><input id="sehri" type="time" value="05:10"><label class="small">ইফতার</label><input id="iftar" type="time" value="17:45"><button class="act" onclick="saveRamadan()" data-t="save"></button></div></section>
+
+<section id="s-dolil" class="screen"><div class="card"><h3>📜 <span data-t="dolil"></span></h3><div id="deedList"></div></div>
+<div class="card"><h3>📐 <span data-t="land"></span></h3><input id="len" type="number" placeholder="দৈর্ঘ্য (ফুট)"><input id="wid" type="number" placeholder="প্রস্থ (ফুট)">
+<button class="act" onclick="calcLand()" data-t="calc"></button><p id="landOut"></p>
+<h4>GPS দিয়ে মাপ</h4><div class="row"><button class="ghost" onclick="gpsPoint()">📍 পয়েন্ট যোগ</button><button class="ghost" onclick="gpsArea()">ক্ষেত্রফল হিসাব</button><button class="ghost" onclick="gpsPts=[];document.getElementById('gpsOut').textContent=''">মুছো</button></div><p id="gpsOut" class="small"></p></div>
+<div class="card"><button class="act" onclick="askDolil()">💬 দলিল বিশেষজ্ঞকে জিজ্ঞেস করো</button></div></section>
+
+<section id="s-profile" class="screen"><div class="card"><h3>👤 <span data-t="profile"></span></h3>
+<img id="profImg" style="width:96px;height:96px;border-radius:50%;object-fit:cover;display:block;margin:auto">
+<input type="file" id="profPhoto" accept="image/*"><input id="profName" placeholder="তোমার নাম"><input id="profGmail" placeholder="Gmail">
+<button class="act" onclick="saveProfile()" data-t="save"></button><p class="small">Gmail সিঙ্ক পরের ভার্সনে — এখন তথ্য ফোনেই সেভ থাকে।</p></div></section>
+
+<section id="s-health" class="screen"><div class="card"><h3>❤️ <span data-t="health"></span></h3>
+<input id="hSteps" type="number" placeholder="আজকের কদম"><input id="hWeight" type="number" placeholder="ওজন (কেজি)"><input id="hSleep" type="number" placeholder="ঘুম (ঘণ্টা)">
+<button class="act" onclick="saveHealth()" data-t="save"></button><div id="healthBars"></div></div></section>
+
+<section id="s-downloads" class="screen"><div class="card"><h3>⬇️ <span data-t="downloads"></span></h3><p class="small">ডাউনলোড করা ফাইল থাকবে: Internal Storage → My AI World → অফলাইন। ক্লাউড ডাউনলোড Telegram লগইনের পর চালু হবে।</p><div id="dlList"></div></div></section>
+
+<section id="s-chat" class="screen"><div class="card"><h3 id="chatTitle"></h3><div id="chatlog"></div>
+<div class="row"><input id="chatIn" style="flex:1" placeholder="লিখো..."><button class="act" onclick="sendChat()">➤</button></div>
+<label class="small">⭐ ফেভারিট কথা</label><div class="row"><input id="favIn" style="flex:1" placeholder="পছন্দের কথা লিখো"><button class="ghost" onclick="addFav()" data-t="save"></button></div><div id="favList" class="small"></div></div></section>
+
+<section id="s-settings" class="screen">
+<div class="card"><h3>🎭 <span data-t="charSel"></span></h3><select id="charSel" onchange="setChar()"></select>
+<input id="charName" placeholder="ক্যারেক্টারের নাম (নিজে বসাও)"><button class="act" onclick="saveCharName()" data-t="save"></button></div>
+<div class="card"><h3>🎨 <span data-t="theme"></span> (21)</h3><select id="themeSel" onchange="setTheme(this.value)"></select>
+<label class="row small"><input type="checkbox" id="autoTheme" style="width:auto" onchange="saveSet()"> অ্যাপ খুললেই অটো থিম বদল</label></div>
+<div class="card"><h3>✨ <span data-t="effect"></span> (20)</h3><select id="fxSel" onchange="setFx()"></select></div>
+<div class="card"><h3>🎵 <span data-t="melody"></span></h3><select id="melSel"><option value="0">বন্ধ</option><option value="1">সকালের পাখি</option><option value="2">বৃষ্টির সুর</option><option value="3">পিয়ানো স্বপ্ন</option><option value="4">তারার রাত</option></select>
+<button class="ghost" onclick="playMelody()">▶ শোনো</button></div>
+<div class="card"><h3>🗣️ <span data-t="voices"></span></h3><div id="voiceList"></div></div>
+<div class="card"><h3>🔑 API</h3><input id="gemKey" placeholder="Gemini API key (নিজের, অ্যাপেই থাকবে)"><input id="tgId" placeholder="Telegram api_id"><input id="tgHash" placeholder="Telegram api_hash">
+<button class="act" onclick="saveKeys()" data-t="save"></button><p class="small">key কখনো চ্যাটে দিও না, শুধু অ্যাপে বসাও।</p></div>
+<div class="card"><h3>ℹ️ My AI World v1.0</h3><button class="act" onclick="window.open('https://github.com/monnaf42mm/my-ai-world-apk/releases','_blank')" data-t="update"></button></div>
+</section>
+</main>
+<nav id="nav"></nav>
+<script>
+const $=id=>document.getElementById(id);
+const store={get(k,d){try{return JSON.parse(localStorage.getItem('maw_'+k))??d}catch(e){return d}},set(k,v){localStorage.setItem('maw_'+k,JSON.stringify(v))}};
+let lang=store.get('lang','bn');
+const T={bn:{home:'হোম',folders:'ফোল্ডার',upload:'আপলোড',games:'গেমস',islamic:'ইসলামিক',dolil:'দলিল',settings:'সেটিংস',myVideo:'আমার ভিডিও',downloads:'ডাউনলোড',health:'স্বাস্থ্য',theme:'থিম',profile:'প্রোফাইল',chat:'কথা বলো',talk:'কথা বলো',charSel:'ক্যারেক্টার বেছে নাও',caption:'আজকের ক্যাপশন',another:'আরেকটা দাও',copy:'কপি',create:'বানাও',private:'প্রাইভেট ফোল্ডার',setPin:'PIN সেট',open:'খোলো',dest:'কোথায় আপলোড হবে',folder:'ফোল্ডার',addQueue:'তালিকায় যোগ করো',moreGames:'আরো গেমস',prayer:'নামাজের সময়',tracker:'নামাজের হিসাব (আজ)',save:'সেভ করো',land:'জমি মাপা',calc:'হিসাব করো',effect:'ভাসমান এফেক্ট',melody:'খোলার সুর',voices:'ভয়েস (১০ মেয়ে + ১০ ছেলে)',update:'আপডেট দেখো'},
+en:{home:'Home',folders:'Folders',upload:'Upload',games:'Games',islamic:'Islamic',dolil:'Dolil',settings:'Settings',myVideo:'My Video',downloads:'Downloads',health:'Health',theme:'Themes',profile:'Profile',chat:'Chat',talk:'Talk',charSel:'Choose character',caption:"Today's caption",another:'Another',copy:'Copy',create:'Create',private:'Private folder',setPin:'Set PIN',open:'Open',dest:'Upload destination',folder:'Folder',addQueue:'Add to queue',moreGames:'More games',prayer:'Prayer times',tracker:"Prayer tracker (today)",save:'Save',land:'Land measure',calc:'Calculate',effect:'Floating effects',melody:'Opening melody',voices:'Voices (10F + 10M)',update:'Check update'}};
+const t=k=>T[lang][k]||k;
+function applyLang(){document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));$('langbtn').textContent=lang=='bn'?'EN':'বাংলা';renderNav();renderHome();renderChar();}
+function toggleLang(){lang=lang=='bn'?'en':'bn';store.set('lang',lang);applyLang();}
+const NAV=[['home','🏠'],['folders','📁'],['upload','⬆️'],['games','🎮'],['islamic','🕌'],['dolil','📜'],['settings','⚙️']];
+let cur='home';
+function renderNav(){$('nav').innerHTML=NAV.map(n=>`<button class="${cur==n[0]?'on':''}" onclick="show('${n[0]}')"><span>${n[1]}</span>${t(n[0])}</button>`).join('');}
+function show(s){cur=s;document.querySelectorAll('.screen').forEach(e=>e.classList.remove('on'));$('s-'+s).classList.add('on');renderNav();window.scrollTo(0,0);}
+function renderHome(){const g=[['folders','📁'],['upload','⬆️'],['video','🎬','myVideo'],['downloads','⬇️'],['games','🎮'],['islamic','🕌'],['dolil','📜'],['health','❤️'],['settings','🎨','theme'],['profile','👤'],['chat','💬'],['settings','⚙️']];
+$('homeGrid').innerHTML=g.map(x=>`<button class="gbtn" onclick="show('${x[0]}')"><span>${x[1]}</span>${t(x[2]||x[0])}</button>`).join('');}
+/* themes */
+const THEMES=[['অরোরা','#120826','#c084fc','#38bdf8'],['ইসলামিক','#04231a','#34d399','#fbbf24'],['অ্যানিমে','#2a0a2e','#f472b6','#fda4af'],['গেমিং','#050510','#22d3ee','#e879f9'],['প্রকৃতি','#1a2a05','#facc15','#4ade80'],['মহাকাশ','#020617','#818cf8','#38bdf8'],['রয়্যাল','#0a0a0a','#f59e0b','#fde68a'],['সাকুরা','#33102b','#f9a8d4','#fbcfe8'],['সমুদ্র','#021a33','#38bdf8','#2dd4bf'],['সূর্যাস্ত','#2a1002','#fb923c','#f43f5e'],['বর্ষা','#0a1f2e','#60a5fa','#93c5fd'],['শরৎ','#2e1a05','#f59e0b','#ef4444'],['শীত','#0b1e3a','#bae6fd','#e0f2fe'],['বসন্ত','#122a12','#86efac','#f9a8d4'],['ঈদ','#052e22','#6ee7b7','#fbbf24'],['বিয়ে','#2e0a1a','#f43f5e','#fbbf24'],['গ্রাম','#1c2a0a','#a3e635','#facc15'],['শহর','#111827','#94a3b8','#38bdf8'],['পাহাড়','#0f2027','#5eead4','#a5b4fc'],['মরুভূমি','#2a1a05','#fbbf24','#fb923c'],['লাভ','#2e0518','#fb7185','#f472b6']];
+function setTheme(i){const th=THEMES[i];document.documentElement.style.setProperty('--bg',`linear-gradient(160deg,${th[1]},#1e1b4b 60%,#0b2a4a)`);document.documentElement.style.setProperty('--acc',th[2]);document.documentElement.style.setProperty('--acc2',th[3]);store.set('theme',+i);$('themeSel').value=i;}
+/* effects */
+const FX=[['বন্ধ',''],['বৃষ্টি','💧'],['হার্ট','💗'],['গোলাপ পাপড়ি','🌹'],['তুষার','❄️'],['তারা','⭐'],['প্রজাপতি','🦋'],['বুদবুদ','🫧'],['পাতা','🍃'],['ফুল','🌸'],['চাঁদ-তারা','🌙'],['আগুনের ফুলকি','🔥'],['বেলুন','🎈'],['কনফেটি','🎉'],['মেঘ','☁️'],['রংধনু','🌈'],['সাকুরা','🌸'],['জোনাকি','✨'],['বরফ কণা','🧊'],['সুরের নোট','🎵'],['ইমোজি','😊']];
+function setFx(){const i=+$('fxSel').value;store.set('fx',i);const e=FX[i][1];$('fx').innerHTML=e?Array.from({length:26},()=>`<span class="p" style="left:${Math.random()*100}%;top:-40px;font-size:${14+Math.random()*22}px;animation-duration:${6+Math.random()*8}s;animation-delay:${-Math.random()*8}s">${e}</span>`).join(''):'';}
+/* characters + voices */
+const CHARS=[['প্রেমিকা','💗','আমি তোমার প্রেমিকা, যত্ন নিয়ে পাশে আছি।'],['হুজুর','🕌','আমি হুজুর, কোরআন-হাদিস দিয়ে বুঝিয়ে বলব ইনশাআল্লাহ।'],['ডাক্তার','🩺','আমি ডাক্তার, স্বাস্থ্যের সাধারণ পরামর্শ দেব।'],['শিক্ষক','📚','আমি শিক্ষক, পড়া সহজ করে বুঝিয়ে দেব।'],['বন্ধু','🤝','আমি তোমার বন্ধু, আড্ডা দিতে এসেছি!'],['গল্পকার','📖','আমি গল্পকার, সুন্দর গল্প শোনাব।'],['দলিল বিশেষজ্ঞ','📜','আমি দলিল বিশেষজ্ঞ, জমি-দলিলের সব প্রশ্নের উত্তর দেব।']];
+let charIdx=store.get('char',0);
+function charName(){return store.get('charName_'+charIdx,'')||CHARS[charIdx][0];}
+function userName(){return store.get('profile',{}).name||'';}
+function renderChar(){$('charFace').textContent=CHARS[charIdx][1];$('charTitle').textContent=charName();$('chatTitle').textContent=CHARS[charIdx][1]+' '+charName();
+$('greet').textContent='আসসালামু আলাইকুম'+(userName()?', '+userName():'')+' 💜';}
+function setChar(){charIdx=+$('charSel').value;store.set('char',charIdx);renderChar();greetChar();}
+function saveCharName(){store.set('charName_'+charIdx,$('charName').value.trim());renderChar();}
+const VOICES=[];for(let i=1;i<=10;i++)VOICES.push(['মেয়ে ভয়েস '+i,1.1+i*0.07,0.9+i*0.02]);for(let i=1;i<=10;i++)VOICES.push(['ছেলে ভয়েস '+i,0.65+i*0.05,0.9+i*0.02]);
+let voiceIdx=store.get('voice',0);
+function speak(text){try{const u=new SpeechSynthesisUtterance(text);u.lang='bn-BD';u.pitch=VOICES[voiceIdx][1];u.rate=VOICES[voiceIdx][2];speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){}}
+function greetChar(){const s=`আসসালামু আলাইকুম${userName()?', '+userName():''}, কেমন আছো? ${CHARS[charIdx][2]}`;$('charSay').textContent=s;speak(s);}
+function renderVoices(){$('voiceList').innerHTML=VOICES.map((v,i)=>`<div class="row"><span style="flex:1">${v[0]}</span><button class="ghost" onclick="voiceIdx=${i};store.set('voice',${i});speak('আসসালামু আলাইকুম, আমি ${v[0]}')">▶ শোনো / সেট</button></div>`).join('');}
+/* chat */
+const REPLIES=[['তুমি আমার কাছে অনেক প্রিয়। বলো, আজ কি করতে চাও?','খেয়েছো তো? নিজের যত্ন নিও।','আমি সবসময় তোমার পাশে আছি 💗'],
+['আলহামদুলিল্লাহ। কোরআন-হাদিসের যেকোনো প্রশ্ন করো, বুঝিয়ে বলব।','নামাজের হিসাব ইসলামিক ট্যাবে রাখতে পারো।'],
+['সাধারণ পরামর্শ দিতে পারি, তবে অসুখ বেশি হলে ডাক্তার দেখাও।','পানি বেশি খাও, ঘুম ঠিক রাখো।'],
+['কোন বিষয়টা বুঝতে চাও? ধাপে ধাপে বুঝিয়ে দিচ্ছি।'],
+['আরে বন্ধু! বলো কি খবর?','চলো গেম খেলি বা গল্প করি!'],
+['এক দেশে এক রাজা ছিল... আরেকটা গল্প শুনবে?'],
+['দলিল নম্বর, দাগ, মৌজা — যা জানতে চাও বলো। জমি মাপতে দলিল ট্যাবে যাও।']];
+function addMsg(txt,me){$('chatlog').innerHTML+=`<div class="msg ${me?'me':''}">${txt}</div>`;$('chatlog').scrollTop=99999;}
+async function sendChat(){const q=$('chatIn').value.trim();if(!q)return;$('chatIn').value='';addMsg(q,1);
+const key=store.get('gemKey','');
+if(key){try{const r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key='+key,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({contents:[{parts:[{text:'তুমি '+charName()+'। বাংলায় উত্তর দাও: '+q}]}]})});
+const j=await r.json();const a=j.candidates[0].content.parts[0].text;addMsg(a);speak(a.slice(0,300));return;}catch(e){}}
+const arr=REPLIES[charIdx];const a=arr[Math.floor(Math.random()*arr.length)];addMsg(a);speak(a);}
+function addFav(){const v=$('favIn').value.trim();if(!v)return;const f=store.get('favs',[]);f.push(v);store.set('favs',f);$('favIn').value='';renderFavs();}
+function renderFavs(){$('favList').innerHTML=store.get('favs',[]).map(f=>'⭐ '+f).join('<br>');}
+function askDolil(){charIdx=6;store.set('char',6);$('charSel').value=6;renderChar();show('chat');addMsg('আসসালামু আলাইকুম, দলিল-জমির কি জানতে চাও?');}
+/* captions */
+const CAPS={sad:['বাস্তবতার কাছে আবেগ বড় অসহায়..!😔💔','চুপ করে থাকা মানেই ভালো থাকা না..!😔','কিছু কষ্ট কাউকে বলা যায় না..!💔'],mot:['স্বপ্ন বড় রাখো, পরিশ্রম তার চেয়েও বড়!🔥','হার মানা যাবে না, ইনশাআল্লাহ জিতবো!💪'],isl:['আলহামদুলিল্লাহ, সবকিছুর জন্য শুকরিয়া।🤲','নামাজই মনের শান্তি।🌙']};
+function newCaption(){const a=CAPS[$('capType').value];$('capText').textContent=a[Math.floor(Math.random()*a.length)];}
+function copyCap(){navigator.clipboard&&navigator.clipboard.writeText($('capText').textContent);}
+/* folders/upload */
+function folders(){return store.get('folders',['ভিডিও','ছবি','প্রাইভেট','ডকুমেন্ট']);}
+function renderFolders(){$('folderList').innerHTML=folders().map(f=>`📁 ${f}<br>`).join('');$('upFolder').innerHTML=folders().map(f=>`<option>${f}</option>`).join('');}
+function addFolder(){const v=$('newFolder').value.trim();if(!v)return;const f=folders();f.push(v);store.set('folders',f);$('newFolder').value='';renderFolders();}
+function setPin(){if($('pinIn').value.length<4){$('pinMsg').textContent='কমপক্ষে ৪ সংখ্যা দাও';return;}store.set('pin',$('pinIn').value);$('pinMsg').textContent='✅ PIN সেট হয়েছে';}
+function checkPin(){$('pinMsg').textContent=$('pinIn').value===store.get('pin','')?'✅ প্রাইভেট ফোল্ডার খুলল':'❌ PIN ভুল';}
+function queueUpload(){const files=[...$('upFiles').files];if(!files.length){alert('আগে ফাইল বেছে নাও');return;}
+const q=store.get('queue',[]);files.forEach(f=>q.push({name:f.name,size:f.size,dest:$('dest').value,folder:$('upFolder').value,status:'⏳ অপেক্ষমাণ (Telegram লগইন বাকি)'}));store.set('queue',q);renderQueue();}
+function renderQueue(){$('queue').innerHTML=store.get('queue',[]).map(x=>`<div class="msg">📄 ${x.name} (${(x.size/1048576).toFixed(1)} MB)<br><span class="small">${x.folder} → ${x.dest} · ${x.status}</span></div>`).join('')||'<p class="small">তালিকা খালি</p>';
+$('dlList').innerHTML=$('queue').innerHTML;}
+/* video */
+$('vidFile').onchange=e=>{const f=e.target.files[0];if(f)$('player').src=URL.createObjectURL(f);};
+$('subFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;let txt=await f.text();
+if(!txt.startsWith('WEBVTT'))txt='WEBVTT\n\n'+txt.replace(/\r/g,'').replace(/(\d{2}:\d{2}:\d{2}),(\d{3})/g,'$1.$2');
+const tr=document.createElement('track');tr.kind='subtitles';tr.label='বাংলা';tr.srclang='bn';tr.src=URL.createObjectURL(new Blob([txt],{type:'text/vtt'}));tr.default=true;$('player').appendChild(tr);};
+function setSpeed(s){$('player').playbackRate=s;}
+/* islamic */
+const PRAY=[['ফজর','05:15'],['যোহর','12:05'],['আসর','15:35'],['মাগরিব','17:45'],['এশা','19:10']];
+function adjTime(hm,adj){let[h,m]=hm.split(':').map(Number);let tot=h*60+m+adj;tot=((tot%1440)+1440)%1440;return String(Math.floor(tot/60)).padStart(2,'0')+':'+String(tot%60).padStart(2,'0');}
+function renderPrayer(){const adj=+$('pAdj').value||0;$('prayerTbl').innerHTML='<table>'+PRAY.map(p=>`<tr><td>${p[0]}</td><td>${adjTime(p[1],adj)}</td></tr>`).join('')+'</table>';
+const now=new Date();const cur=now.getHours()*60+now.getMinutes();let nxt=PRAY.find(p=>{const[h,m]=adjTime(p[1],adj).split(':').map(Number);return h*60+m>cur;})||PRAY[0];
+$('nextPrayer').textContent='পরের নামাজ: '+nxt[0]+' '+adjTime(nxt[1],adj);
+const eid=new Date(now.getFullYear(),2,20);let diff=Math.ceil((eid-now)/864e5);if(diff<0)diff+=354;
+$('eidInfo').textContent='🌙 ঈদুল ফিতর আনুমানিক আরো '+diff+' দিন (চাঁদ দেখার ওপর নির্ভরশীল)';}
+function renderTracker(){const key='track_'+new Date().toISOString().slice(0,10);const tr=store.get(key,{});
+$('tracker').innerHTML=PRAY.map((p,i)=>`<div class="row"><span style="flex:1">${p[0]}</span>
+<label class="small"><input type="checkbox" style="width:auto" ${tr[i]=='p'?'checked':''} onchange="markP(${i},'p')"> পড়েছি</label>
+<label class="small"><input type="checkbox" style="width:auto" ${tr[i]=='m'?'checked':''} onchange="markP(${i},'m')"> বাদ</label>
+<label class="small"><input type="checkbox" style="width:auto" ${tr[i+'j']?'checked':''} onchange="markP('${i}j',this.checked)"> জামাত</label></div>`).join('');
+let all=0,done=0;for(let d=1;d<=new Date().getDate();d++){const k='track_'+new Date().toISOString().slice(0,8)+String(d).padStart(2,'0');const v=store.get(k,{});PRAY.forEach((p,i)=>{if(v[i]){all++;if(v[i]=='p')done++;}});}
+$('trackPct').textContent=all?`এই মাসে: ${done}/${all} (${Math.round(done/all*100)}%)`:'';}
+function markP(i,v){const key='track_'+new Date().toISOString().slice(0,10);const tr=store.get(key,{});tr[i]=v;store.set(key,tr);renderTracker();}
+const SURAHS=[['সূরা ফাতিহা','بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ ۝ الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ','বিসমিল্লাহির রাহমানির রাহীম। আলহামদু লিল্লাহি রাব্বিল আলামীন।','পরম করুণাময় আল্লাহর নামে শুরু। সকল প্রশংসা আল্লাহর, যিনি সৃষ্টিজগতের রব।'],
+['সূরা ইখলাস','قُلْ هُوَ اللَّهُ أَحَدٌ ۝ اللَّهُ الصَّمَدُ','কুল হুওয়াল্লাহু আহাদ। আল্লাহুস সামাদ।','বলো, তিনি আল্লাহ, এক। আল্লাহ অমুখাপেক্ষী।'],
+['সূরা ফালাক','قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ','কুল আউযু বিরাব্বিল ফালাক।','বলো, আমি আশ্রয় চাই ঊষার রবের কাছে।'],
+['সূরা নাস','قُلْ أَعُوذُ بِرَبِّ النَّاسِ','কুল আউযু বিরাব্বিন নাস।','বলো, আমি আশ্রয় চাই মানুষের রবের কাছে।'],
+['সূরা কাওসার','إِنَّا أَعْطَيْنَاكَ الْكَوْثَرَ','ইন্না আতাইনাকাল কাওসার।','নিশ্চয় আমি তোমাকে কাওসার দান করেছি।']];
+function renderSurah(){const s=SURAHS[+$('surahSel').value];$('surah').innerHTML=`<div class="ar">${s[1]}</div><p><b>উচ্চারণ:</b> ${s[2]}</p><p><b>বাংলা অর্থ:</b> ${s[3]}</p><button class="ghost" onclick="speak('${s[3]}')">🔊 অর্থ শোনো</button>`;}
+let tas=0;function tasbih(x){tas=x?tas+1:0;$('tasbihN').textContent=tas;}
+function saveRamadan(){store.set('ramadan',{s:$('sehri').value,i:$('iftar').value});alert('সেভ হয়েছে');}
+/* dolil */
+const DEEDS=['সাফ-কবলা','দানপত্র','হেবা','বণ্টননামা','বায়নাপত্র','পাওয়ার অব অ্যাটর্নি','ইজারা','চুক্তিপত্র','জামানত','রহিতকরণ','ঘোষণাপত্র','ট্রাস্ট','উইল','নাদাবি','এওয়াজ','বন্ধক','কট কবলা','খাই খালাসি','অর্পণনামা','সমর্পণ','ভাগ বাটোয়ারা','দত্তক','বিবাহ চুক্তি','তালাকনামা','হলফনামা','অঙ্গীকারনামা','লাইসেন্স','ফ্র্যাঞ্চাইজ','অংশীদারি','কোম্পানি','সমিতি','ওয়াকফ','দেবোত্তর','মোতোয়াল্লি','সেবায়েত'];
+function calcLand(){const a=(+$('len').value)*(+$('wid').value);if(!a)return;
+$('landOut').innerHTML=`বর্গফুট: ${a.toFixed(0)}<br>শতাংশ: ${(a/435.6).toFixed(2)}<br>কাঠা: ${(a/720).toFixed(2)}<br>বিঘা: ${(a/14400).toFixed(3)}<br>একর: ${(a/43560).toFixed(3)}`;}
+let gpsPts=[];
+function gpsPoint(){navigator.geolocation?navigator.geolocation.getCurrentPosition(p=>{gpsPts.push([p.coords.latitude,p.coords.longitude]);$('gpsOut').textContent=gpsPts.length+' পয়েন্ট যোগ হয়েছে';},()=>$('gpsOut').textContent='GPS পাওয়া যায়নি — পারমিশন দাও'):$('gpsOut').textContent='GPS নেই';}
+function gpsArea(){if(gpsPts.length<3){$('gpsOut').textContent='কমপক্ষে ৩ পয়েন্ট লাগবে';return;}
+const R=6371000;let area=0;for(let i=0;i<gpsPts.length;i++){const a=gpsPts[i],b=gpsPts[(i+1)%gpsPts.length];area+=(b[1]-a[1])*Math.PI/180*(2+Math.sin(a[0]*Math.PI/180)+Math.sin(b[0]*Math.PI/180));}
+area=Math.abs(area*R*R/2);const sqft=area*10.7639;$('gpsOut').textContent=`ক্ষেত্রফল ≈ ${sqft.toFixed(0)} বর্গফুট = ${(sqft/435.6).toFixed(2)} শতাংশ`;}
+/* games */
+let snake,food,sdir,sTimer,sScore=0;
+function startSnake(){snake=[[7,7]];sdir=[1,0];food=[10,10];sScore=0;clearInterval(sTimer);sTimer=setInterval(stepSnake,160);}
+function dir(x,y){sdir=[x,y];}
+function stepSnake(){const c=$('snake').getContext('2d');const head=[snake[0][0]+sdir[0],snake[0][1]+sdir[1]];
+if(head[0]<0||head[1]<0||head[0]>14||head[1]>14||snake.some(s=>s[0]==head[0]&&s[1]==head[1])){clearInterval(sTimer);$('snakeScore').textContent='শেষ! স্কোর '+sScore;return;}
+snake.unshift(head);if(head[0]==food[0]&&head[1]==food[1]){sScore+=10;food=[Math.floor(Math.random()*15),Math.floor(Math.random()*15)];}else snake.pop();
+$('snakeScore').textContent='স্কোর '+sScore;c.fillStyle='#000';c.fillRect(0,0,300,300);c.fillStyle='#f43f5e';c.fillRect(food[0]*20,food[1]*20,18,18);c.fillStyle='#4ade80';snake.forEach(s=>c.fillRect(s[0]*20,s[1]*20,18,18));}
+let memOpen=[],memDone=0,memTry=0;
+function startMem(){const icons=['🍎','🍌','🍇','🍓','🍎','🍌','🍇','🍓'].sort(()=>Math.random()-.5);memOpen=[];memDone=0;memTry=0;
+$('mem').innerHTML=icons.map((ic,i)=>`<button data-ic="${ic}" onclick="flipMem(this)">❓</button>`).join('');$('memScore').textContent='';}
+function flipMem(b){if(b.textContent!='❓'||memOpen.length==2)return;b.textContent=b.dataset.ic;memOpen.push(b);
+if(memOpen.length==2){memTry++;if(memOpen[0].dataset.ic==memOpen[1].dataset.ic){memDone++;memOpen=[];if(memDone==4)$('memScore').textContent='🎉 জিতেছো! '+memTry+' চেষ্টায়';}
+else setTimeout(()=>{memOpen.forEach(x=>x.textContent='❓');memOpen=[];},700);}}
+let tttBoard,tttTurn;
+function startTTT(){tttBoard=Array(9).fill('');tttTurn='❌';$('tttMsg').textContent='';renderTTT();}
+function renderTTT(){$('ttt').innerHTML=tttBoard.map((v,i)=>`<button onclick="playTTT(${i})">${v}</button>`).join('');}
+function playTTT(i){if(tttBoard[i])return;tttBoard[i]=tttTurn;const W=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+if(W.some(w=>w.every(x=>tttBoard[x]==tttTurn)))$('tttMsg').textContent='🎉 '+tttTurn+' জিতেছে!';
+else if(tttBoard.every(x=>x))$('tttMsg').textContent='ড্র!';
+tttTurn=tttTurn=='❌'?'⭕':'❌';renderTTT();}
+/* profile/health/settings */
+$('profPhoto').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{$('profImg').src=r.result;const p=store.get('profile',{});p.img=r.result;store.set('profile',p);};r.readAsDataURL(f);};
+function saveProfile(){const p=store.get('profile',{});p.name=$('profName').value;p.gmail=$('profGmail').value;store.set('profile',p);renderChar();alert('সেভ হয়েছে');}
+function saveHealth(){const h=store.get('health',[]);h.push({d:new Date().toISOString().slice(0,10),s:+$('hSteps').value||0,w:+$('hWeight').value||0,sl:+$('hSleep').value||0});store.set('health',h);renderHealth();}
+function renderHealth(){const h=store.get('health',[]).slice(-7);const max=Math.max(1,...h.map(x=>x.s));
+$('healthBars').innerHTML=h.map(x=>`<p class="small">${x.d} · ${x.s} কদম · ${x.w}kg · ${x.sl}ঘণ্টা</p><div class="bar" style="width:${x.s/max*100}%"></div>`).join('');}
+function saveKeys(){store.set('gemKey',$('gemKey').value.trim());store.set('tgId',$('tgId').value.trim());store.set('tgHash',$('tgHash').value.trim());alert('সেভ হয়েছে');}
+function saveSet(){store.set('autoTheme',$('autoTheme').checked);}
+function playMelody(){const v=+$('melSel').value;if(!v)return;const notes=[[523,659,784],[392,440,523],[659,587,523],[330,392,494]][v-1];
+const ctx=new (window.AudioContext||window.webkitAudioContext)();notes.forEach((n,i)=>{const o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=n;o.connect(g);g.connect(ctx.destination);g.gain.setValueAtTime(.15,ctx.currentTime+i*.35);o.start(ctx.currentTime+i*.35);o.stop(ctx.currentTime+i*.35+.3);});}
+/* init */
+$('themeSel').innerHTML=THEMES.map((x,i)=>`<option value="${i}">${i+1}. ${x[0]}</option>`).join('');
+$('fxSel').innerHTML=FX.map((x,i)=>`<option value="${i}">${x[1]} ${x[0]}</option>`).join('');
+$('charSel').innerHTML=CHARS.map((c,i)=>`<option value="${i}">${c[1]} ${c[0]}</option>`).join('');$('charSel').value=charIdx;
+$('surahSel').innerHTML=SURAHS.map((s,i)=>`<option value="${i}">${s[0]}</option>`).join('');
+$('deedList').innerHTML=DEEDS.map((d,i)=>`<div class="msg">${i+1}. ${d}</div>`).join('');
+const prof=store.get('profile',{});$('profName').value=prof.name||'';$('profGmail').value=prof.gmail||'';if(prof.img)$('profImg').src=prof.img;
+$('gemKey').value=store.get('gemKey','');$('tgId').value=store.get('tgId','');$('tgHash').value=store.get('tgHash','');
+$('autoTheme').checked=store.get('autoTheme',false);
+let th=store.get('theme',0);if($('autoTheme').checked)th=(th+1)%21;setTheme(th);
+$('fxSel').value=store.get('fx',2);setFx();
+applyLang();renderFolders();renderQueue();renderPrayer();renderTracker();renderSurah();renderVoices();renderFavs();renderHealth();newCaption();startMem();startTTT();
+const ram=store.get('ramadan',null);if(ram){$('sehri').value=ram.s;$('iftar').value=ram.i;}
+</script></body></html>
