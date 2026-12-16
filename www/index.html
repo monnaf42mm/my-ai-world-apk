@@ -126,7 +126,7 @@ video{width:100%;border-radius:14px;background:#000}
 <div class="card"><h3>🗣️ <span data-t="voices"></span></h3><div id="voiceList"></div></div>
 <div class="card"><h3>🔑 API</h3><input id="gemKey" type="password" autocomplete="off" placeholder="Gemini API key (নিজের, অ্যাপেই থাকবে)"><input id="tgId" type="password" autocomplete="off" placeholder="Telegram api_id"><input id="tgHash" type="password" autocomplete="off" placeholder="Telegram api_hash">
 <button class="act" onclick="saveKeys()" data-t="save"></button><p class="small">key কখনো চ্যাটে দিও না, শুধু অ্যাপে বসাও।</p></div>
-<div class="card"><h3>ℹ️ My AI World v1.5</h3><button class="act" onclick="window.open('https://github.com/monnaf42mm/my-ai-world-apk/releases','_blank')" data-t="update"></button></div>
+<div class="card"><h3>ℹ️ My AI World v1.6</h3><button class="act" onclick="window.open('https://github.com/monnaf42mm/my-ai-world-apk/releases','_blank')" data-t="update"></button></div>
 </section>
 </main>
 <div id="toast" style="position:fixed;left:12px;right:12px;bottom:86px;z-index:99;background:rgba(20,10,40,.95);color:#fff;border:1px solid #a78bfa;border-radius:14px;padding:10px 14px;font-size:14px;display:none"></div>
@@ -250,7 +250,13 @@ catch(e){files.forEach((f,i)=>{q[start+i].status='⏳ অপেক্ষমা�
 for(let i=0;i<files.length;i++){const f=files[i],qi=start+i;
 try{q[qi].status='⬆️ আপলোড হচ্ছে...';store.set('queue',q);renderQueue();
 const ch=await tgChannelForFolder(client,folder);
-await client.sendFile(ch,{file:f,forceDocument:true,caption:f.name,workers:2,progressCallback:p=>{const pc=Math.round(p*100);$('upProgress').innerHTML='<p class="small">⬆️ '+esc(f.name)+' — '+pc+'%</p><div class="bar" style="width:'+pc+'%"></div>';}});
+const G=await loadGram();const ab=await f.arrayBuffer();
+const buf=G.Buffer?G.Buffer.from(ab):new Uint8Array(ab);
+const cf=new G.CustomFile(f.name,f.size,'',buf);
+const onProg=p=>{const pc=Math.round(p*100);$('upProgress').innerHTML='<p class="small">⬆️ '+esc(f.name)+' — '+pc+'%</p><div class="bar" style="width:'+pc+'%"></div>';};
+if(f.size>19*1024*1024){const handle=await client.uploadFile({file:cf,workers:2,onProgress:onProg,maxBufferSize:f.size+1});
+await client.sendFile(ch,{file:handle,forceDocument:true,caption:f.name,workers:2});}
+else await client.sendFile(ch,{file:cf,forceDocument:true,caption:f.name,workers:2,progressCallback:onProg});
 q[qi].status='✅ Telegram-এ আপলোড হয়েছে ('+folder+' চ্যানেল)'+(dest=='Both'?' · Drive অংশ এখনো চালু হয়নি':'');
 }catch(e){q[qi].status='❌ ব্যর্থ: '+tgErrText(e);}
 store.set('queue',q);renderQueue();}
@@ -355,7 +361,7 @@ if(!id||!hash)throw new Error('API_ID_INVALID: api_id/api_hash সেভ নে�
 if(tgClient&&tgClient.apiId===id)return tgClient;
 const G=await loadGram();
 tgClient=new G.TelegramClient(new G.StringSession(store.get('tgSession','')||''),id,hash,
-{connectionRetries:3,requestRetries:3,useWSS:true,deviceModel:'My AI World',systemVersion:'Android',appVersion:'1.5',langCode:'bn',systemLangCode:'bn'});
+{connectionRetries:3,requestRetries:3,useWSS:true,deviceModel:'My AI World',systemVersion:'Android',appVersion:'1.6',langCode:'bn',systemLangCode:'bn'});
 return tgClient;}
 async function tgRefreshStatus(connect){try{
 if(!store.get('tgId','')||!store.get('tgHash','')){tgSetStatus('🔴 লগইন নেই — api_id/api_hash বসিয়ে লগইন করো');return;}
