@@ -658,7 +658,7 @@ body.focus .islCalToday{color:#064e3b}
  <div class="heroTop"><span id="charFace"></span><span class="online"><i></i>Online</span></div>
  <div class="charNameTag" id="charTitle"></div></div>
  <div class="wave"><span style="animation-delay:0.00s"></span><span style="animation-delay:0.07s"></span><span style="animation-delay:0.14s"></span><span style="animation-delay:0.21s"></span><span style="animation-delay:0.28s"></span><span style="animation-delay:0.35s"></span><span style="animation-delay:0.42s"></span><span style="animation-delay:0.49s"></span><span style="animation-delay:0.56s"></span><span style="animation-delay:0.63s"></span><span style="animation-delay:0.70s"></span><span style="animation-delay:0.77s"></span><span style="animation-delay:0.84s"></span><span style="animation-delay:0.91s"></span><span style="animation-delay:0.98s"></span><span style="animation-delay:1.05s"></span><span style="animation-delay:1.12s"></span><span style="animation-delay:1.19s"></span><span style="animation-delay:1.26s"></span><span style="animation-delay:1.33s"></span><span style="animation-delay:1.40s"></span><span style="animation-delay:1.47s"></span><span style="animation-delay:1.54s"></span><span style="animation-delay:1.61s"></span><span style="animation-delay:1.68s"></span><span style="animation-delay:1.75s"></span></div>
- <div class="heroBtns"><button class="ghost" onclick="show('chat')">💬<br><span data-t="chat"></span></button><button class="act micBtn" id="homeMicBtn" onclick="voiceTalk()"><span id="micIcon">🎤</span><br><span id="micLabel" data-t="talk"></span></button><button class="ghost" onclick="show('settings')">🎭<br><span data-t="charSel"></span></button></div>
+ <div class="heroBtns"><span></span><button class="act micBtn" id="homeMicBtn" onclick="voiceTalk()"><span id="micIcon">🎤</span><br><span id="micLabel" data-t="talk"></span></button><button class="ghost" onclick="show('settings')">🎭<br><span data-t="charSel"></span></button></div>
  <div class="micHint"><span id="micHintMain" data-t="tapTalk"></span><small id="micHintSub" data-t="listening"></small></div><div id="talkStatus"></div></div>
  <div class="grid" id="homeGrid"></div>
 </section>
@@ -1131,6 +1131,11 @@ body.focus .islCalToday{color:#064e3b}
 <button class="act" onclick="voiceTestChar(0)">▶ লাইরা টেস্ট (Aoede মেয়ে কণ্ঠ)</button>
 <button class="act" onclick="voiceTestChar(1)">▶ হুজুর টেস্ট (Charon ছেলে কণ্ঠ)</button>
 <button class="act" onclick="voiceTestChar(7)">▶ প্রেমিকা টেস্ট (Callirrhoe মেয়ে কণ্ঠ)</button>
+<button class="act" onclick="voiceTestChar(2)">▶ ডাক্তার টেস্ট (Kore মেয়ে কণ্ঠ)</button>
+<button class="act" onclick="voiceTestChar(3)">▶ শিক্ষক টেস্ট (Leda মেয়ে কণ্ঠ)</button>
+<button class="act" onclick="voiceTestChar(4)">▶ বন্ধু টেস্ট (Puck ছোট ছেলে কণ্ঠ)</button>
+<button class="act" onclick="voiceTestChar(5)">▶ গল্পকার টেস্ট (Sulafat মেয়ে কণ্ঠ)</button>
+<p class="small">সব ক্যারেক্টারের আলাদা আলাদা কণ্ঠ: লাইরা Aoede · হুজুর Charon · ডাক্তার Kore · শিক্ষক Leda · বন্ধু Puck · গল্পকার Sulafat · দলিল Fenrir · প্রেমিকা Callirrhoe।</p>
 <p class="small">💕 প্রেমিকা আর লাইরা (3D) আলাদা ক্যারেক্টার — ওপরে 🎭 ক্যারেক্টার বেছে নাও থেকে প্রেমিকা সিলেক্ট করলেই মিষ্টি বউয়ের মতো কথা বলবে, সালাম দিয়ে।</p>
 <button class="ghost" onclick="voiceTest()">▶ বর্তমান ক্যারেক্টার টেস্ট</button>
 <label class="row" style="gap:8px"><input type="checkbox" id="voiceLock" onchange="setVoiceLock(this.checked)" style="width:auto"> <span>🔒 একটা ভয়েস লক রাখো (বন্ধ থাকলে ক্যারেক্টার অনুযায়ী কণ্ঠ বদলাবে)</span></label>
@@ -1143,10 +1148,10 @@ body.focus .islCalToday{color:#064e3b}
 <p class="small" id="micLastError">শেষ মাইক ভুল: নেই</p>
 <button class="ghost" onclick="micDiagCheck()">🔄 অনুমতি চেক করো</button>
 <button class="act" onclick="startListening()">🎤 মাইক টেস্ট — চাপ দিয়ে বলো</button>
-<p class="small">বলতে পারো: "গেমস খোলো", "কোরআন খোলো", "হাদিস খোলো", "দলিল খোলো", "আপলোড খোলো", "থিম বদলাও", "আজানের সময় কত", "হুজুরকে ডাকো"।</p></div>
+<p class="small">হোম থেকে মাইকে বললেই সব হবে: "সূরা ফাতিহা পড়ো", "বুখারি ১ নম্বর হাদিস শোনাও", "সকালের দোয়া শোনাও", "আজানের সময় কত", "আবহাওয়া কেমন", "ভিডিও চালাও", "গান চালাও", "সাপ গেম খোলো", "ইসলামিক থিম করো", "প্রজাপতি এফেক্ট চালু করো", "জানাজা খোলো", "ক্যালেন্ডার খোলো", "জমি মাপা খোলো", "ফোল্ডার খোলো", "আপলোড খোলো", "প্রেমিকাকে ডাকো", "ক্যাপশন দাও", "গল্প শোনাও"। পড়া থামাতে লাল "পড়া বন্ধ করো" বাটন।</p></div>
 <div class="card"><h3>🔑 API</h3><input id="gemKey" type="password" autocomplete="off" placeholder="Gemini API key (নিজের, অ্যাপেই থাকবে)"><input id="tgId" type="password" autocomplete="off" placeholder="Telegram api_id"><input id="tgHash" type="password" autocomplete="off" placeholder="Telegram api_hash">
 <button class="act" onclick="saveKeys()" data-t="save"></button><p class="small">key কখনো চ্যাটে দিও না, শুধু অ্যাপে বসাও।</p><p class="small">🤖 <b>আসল AI উত্তর পেতে ফ্রি Gemini key:</b><br>১. ব্রাউজারে <b>aistudio.google.com/apikey</b> খোলো<br>২. Google অ্যাকাউন্টে লগইন করো<br>৩. <b>Create API key</b> চাপ দাও<br>৪. keyটা কপি করে ওপরের ঘরে বসিয়ে সেভ করো<br>key ছাড়াও অফলাইন উত্তর চলবে।</p><button class="ghost" onclick="window.open('https://aistudio.google.com/apikey','_blank')">🔑 ফ্রি Gemini key নাও</button></div>
-<div class="card"><h3>ℹ️ My AI World v6.4</h3><button class="act" onclick="window.open('https://github.com/monnaf42mm/my-ai-world-apk/releases','_blank')" data-t="update"></button></div>
+<div class="card"><h3>ℹ️ My AI World v6.8</h3><button class="act" onclick="window.open('https://github.com/monnaf42mm/my-ai-world-apk/releases','_blank')" data-t="update"></button></div>
 </section>
 </main>
 <div id="calModal"><div class="calHead"><b>📅 ক্যালেন্ডার</b><button class="ghost" onclick="closeCalendar()">✖ বন্ধ</button></div>
@@ -1158,6 +1163,7 @@ body.focus .islCalToday{color:#064e3b}
 <div id="galModal"><div class="row" style="justify-content:space-between"><b id="galModalTitle" style="word-break:break-all"></b><button class="ghost" onclick="closeGalModal()">✖ বন্ধ</button></div><div id="galModalBody" style="display:flex;flex-direction:column;flex:1"></div><p class="small" id="galModalStatus"></p><div class="row"><button class="act" id="galModalDl">⬇️ ডাউনলোড</button></div></div>
 <div id="toast" style="position:fixed;left:12px;right:12px;bottom:104px;z-index:9997;background:rgba(20,10,40,.95);color:#fff;border:1px solid #a78bfa;border-radius:14px;padding:10px 14px;font-size:14px;display:none"></div>
 <button id="talkStopPill" onclick="voiceTalk()">⏹ বন্ধ করো</button>
+<button id="readStopPill" onclick="stopVoiceRead()" style="position:fixed;left:50%;transform:translateX(-50%);bottom:calc(210px + env(safe-area-inset-bottom));z-index:9999;display:none;background:linear-gradient(90deg,#dc2626,#ef4444);color:#fff;border:2px solid #fecaca;border-radius:999px;padding:12px 24px;font-size:16px;font-weight:800;box-shadow:0 10px 28px rgba(220,38,38,.55)">⏹ পড়া বন্ধ করো</button>
 <nav id="nav"></nav>
 <script>
 const $=id=>document.getElementById(id);
@@ -1198,7 +1204,7 @@ function setTheme(i){const th=THEMES[i];document.documentElement.style.setProper
 const FX=[['বন্ধ',''],['বৃষ্টি','💧'],['হার্ট','💗'],['গোলাপ পাপড়ি','🌹'],['তুষার','❄️'],['তারা','⭐'],['প্রজাপতি','🦋'],['বুদবুদ','🫧'],['পাতা','🍃'],['ফুল','🌸'],['চাঁদ-তারা','🌙'],['আগুনের ফুলকি','🔥'],['বেলুন','🎈'],['কনফেটি','🎉'],['মেঘ','☁️'],['রংধনু','🌈'],['সাকুরা','🌸'],['জোনাকি','✨'],['বরফ কণা','🧊'],['সুরের নোট','🎵'],['ইমোজি','😊']];
 function setFx(){const i=+$('fxSel').value;store.set('fx',i);const e=FX[i][1];$('fx').innerHTML=e?Array.from({length:lite?10:14},()=>`<span class="p" style="left:${Math.random()*100}%;top:-40px;font-size:${13+Math.random()*17}px;animation-duration:${8+Math.random()*8}s;will-change:transform;animation-delay:${-Math.random()*8}s">${e}</span>`).join(''):'';}
 /* characters + voices */
-const CHARS=[['লাইরা','💗','আমি লাইরা, যত্ন নিয়ে তোমার পাশে আছি।'],['হুজুর','🕌','আমি হুজুর, কোরআন-হাদিস দিয়ে বুঝিয়ে বলব ইনশাআল্লাহ।'],['ডাক্তার','🩺','আমি ডাক্তার, স্বাস্থ্যের সাধারণ পরামর্শ দেব।'],['শিক্ষক','📚','আমি শিক্ষক, পড়া সহজ করে বুঝিয়ে দেব।'],['বন্ধু','🤝','আমি তোমার বন্ধু, আড্ডা দিতে এসেছি!'],['গল্পকার','📖','আমি গল্পকার, সুন্দর গল্প শোনাব।'],['দলিল বিশেষজ্ঞ','📜','আমি দলিল বিশেষজ্ঞ, জমি-দলিলের সব প্রশ্নের উত্তর দেব।'],['প্রেমিকা','💕','আমি তোমার প্রেমিকা, তোমার বউয়ের মতো মিষ্টি যত্ন আর ভালোবাসা নিয়ে সবসময় তোমার পাশে আছি।']]; /* v5.9: প্রেমিকা (প্রাপ্তবয়স্ক) লাইরা 3D থেকে আলাদা ক্যারেক্টার */
+const CHARS=[['লাইরা','💗','আমি লাইরা, আমি সব কিছু করতে পারি — কথা, কোরআন-হাদিস পড়া, ভিডিও-গান, গেম, থিম, ফোল্ডার, সব বললেই করে দেব।'],['হুজুর','🕌','আমি হুজুর, কোরআন-হাদিস দিয়ে বুঝিয়ে বলব ইনশাআল্লাহ।'],['ডাক্তার','🩺','আমি ডাক্তার, মেয়ে কণ্ঠে যত্ন করে স্বাস্থ্যের সাধারণ পরামর্শ দেব।'],['শিক্ষক','📚','আমি শিক্ষক, মেয়ে কণ্ঠে পড়া সহজ করে ধাপে ধাপে বুঝিয়ে দেব।'],['বন্ধু','🤝','আমি তোমার দুষ্টু বন্ধু! ছোট ছেলের মতো ফানি আড্ডা আর মজার গল্প হবে!'],['গল্পকার','📖','আমি গল্পকার, মেয়ে কণ্ঠে সুন্দর সুন্দর গল্প শোনাব।'],['দলিল বিশেষজ্ঞ','📜','আমি দলিল বিশেষজ্ঞ, জমি-দলিলের সব প্রশ্নের উত্তর দেব।'],['প্রেমিকা','💕','আমি তোমার প্রেমিকা, তোমার বউয়ের মতো মিষ্টি যত্ন আর ভালোবাসা নিয়ে সবসময় তোমার পাশে আছি।']]; /* v5.9: প্রেমিকা (প্রাপ্তবয়স্ক) লাইরা 3D থেকে আলাদা ক্যারেক্টার */
 let charIdx=store.get('char',0);
 let char3dCtl=null,char3dReady=false,char3dLoading=false; /* v6.0: declared early, renderChar uses these */
 if(store.get('charName_0','')==='প্রেমিকা')store.set('charName_0','');
@@ -1207,13 +1213,14 @@ function userName(){return store.get('profile',{}).name||'';}
 const CHAR_IMG=['character.webp','char-hujur.webp','char-doctor.webp','char-teacher.webp','char-friend.webp','char-storyteller.webp','char-dolil.webp','character.webp'];
 const CHAR_POS=['50% 12%','50% 10%','50% 12%','50% 12%','50% 12%','50% 14%','50% 12%','50% 12%']; /* v6.1: face framing per character, arch frame */ /* প্রেমিকার ছবি, লাইরা 3D আলাদা */
 function renderChar(){$('charFace').textContent=CHARS[charIdx][1];const ci=$('charImg');if(ci){ci.src=CHAR_IMG[charIdx];ci.style.objectPosition=CHAR_POS[charIdx]||'50% 14%';ci.style.display=char3dReady?'none':'block';}const pb=document.querySelector('.poseBtns');if(pb)pb.style.display=char3dReady?'flex':'none';const st=$('char3dStatus');if(st&&!char3dLoading)st.style.display='none';const c3=$('char3d');if(c3)c3.style.display=char3dReady?'block':'none';if(char3dCtl)char3dCtl.setRunning(char3dReady&&cur=='home');$('charTitle').textContent=charName();$('chatTitle').textContent=CHARS[charIdx][1]+' '+charName();try{ensureChar3D();updateVrmStatus();}catch(e){}$('greet').textContent='আসসালামু আলাইকুম'+(userName()?', '+userName():'')+' 💜';}
-const CHAR_VOICE=[0,11,1,12,13,2,10,3]; /* Lyra Aoede, Hujur Charon, Doctor Kore, Teacher Puck, Friend Orus, Storyteller Leda, Dolil Fenrir, Premika Callirrhoe (মেয়ে কণ্ঠ) */
+const CHAR_VOICE=[0,11,1,2,12,9,10,3]; /* v6.8 সব আলাদা কণ্ঠ: Lyra Aoede(মেয়ে,সব পারে), Hujur Charon, Doctor Kore(মেয়ে), Teacher Leda(মেয়ে), Friend Puck(ছোট ছেলে,দুষ্টু-ফানি), Storyteller Sulafat(মেয়ে), Dolil Fenrir, Premika Callirrhoe(মেয়ে) */
+const CHAR_GEM=['Aoede','Charon','Kore','Leda','Puck','Sulafat','Fenrir','Callirrhoe'];
 function voiceLocked(){return !!store.get('voiceLock',false);}
 function applyCharVoice(){if(!voiceLocked()){voiceIdx=CHAR_VOICE[charIdx]??0;store.set('voice',voiceIdx);}try{updateVoiceDiag();}catch(e){}}
 function setVoiceLock(on){store.set('voiceLock',!!on);if(!on){store.set('voiceManual',false);applyCharVoice();toast('🔓 লক খুলেছে — এখন ক্যারেক্টার অনুযায়ী কণ্ঠ বদলাবে');}else toast('🔒 ভয়েস লক চালু — সব ক্যারেক্টারে এই কণ্ঠই থাকবে');updateVoiceDiag();}
 function setChar(){charIdx=+$('charSel').value;store.set('char',charIdx);applyCharVoice();renderChar();greetChar();}
 function saveCharName(){store.set('charName_'+charIdx,$('charName').value.trim());renderChar();}
-const GEM_F=['Aoede','Kore','Leda','Callirrhoe','Autonoe','Despina','Erinome','Laomedeia','Achernar','Gacrux'];
+const GEM_F=['Aoede','Kore','Leda','Callirrhoe','Autonoe','Despina','Erinome','Laomedeia','Achernar','Sulafat'];
 const GEM_M=['Fenrir','Charon','Puck','Orus','Enceladus','Iapetus','Umbriel','Algieba','Algenib','Rasalgethi'];
 const VOICES=[];const FP=[1.65,1.5,1.8,1.55,1.9,1.6,1.75,1.52,1.85,1.7];for(let i=1;i<=10;i++)VOICES.push(['মেয়ে ভয়েস '+i+' · '+GEM_F[i-1],FP[i-1],0.92+i*0.015,GEM_F[i-1]]);for(let i=1;i<=10;i++)VOICES.push(['ছেলে ভয়েস '+i+' · '+GEM_M[i-1],0.78+i*0.022,0.92+i*0.015,GEM_M[i-1]]);
 let voiceIdx=store.get('voice',0);
@@ -1299,7 +1306,8 @@ function b64ToBytes(b64){const bin=atob(b64);const b=new Uint8Array(bin.length);
 async function geminiTtsBlob(clean,vn,female){
 const key=(store.get('gemKey','')||'').trim();
 if(!key)throw new Error('Gemini key সেভ নেই (Settings → API ঘরে বসিয়ে সেভ করো)');
-const style=(vn==='Callirrhoe')?'very sweet, soft, affectionate young woman speaking Bengali like a caring wife, gentle smiling tone, slow and clear, expressive, never robotic':female?'warm, sweet, natural young woman speaking Bengali, expressive, not robotic':'calm, natural man speaking Bengali, expressive, not robotic';
+const STYLE={Callirrhoe:'very sweet, soft, affectionate young woman speaking Bengali like a caring wife, gentle smiling tone, slow and clear, expressive, never robotic',Aoede:'sweet, confident, capable young woman speaking Bengali, warm and helpful, can do everything, clear and expressive, never robotic',Kore:'kind, caring female doctor speaking Bengali gently and clearly, reassuring, never robotic',Leda:'warm, patient female teacher speaking Bengali slowly and clearly, encouraging, never robotic',Sulafat:'warm female storyteller speaking Bengali with soft dramatic storytelling expression, slow and clear, never robotic',Puck:'playful, mischievous, funny young boy speaking Bengali like a close friend, cheerful adda tone, lively and expressive, never robotic',Charon:'calm, deep, respectful man speaking Bengali, gentle and clear, never robotic',Fenrir:'firm, clear, confident man speaking Bengali, never robotic'};
+const style=STYLE[vn]||(female?'warm, sweet, natural young woman speaking Bengali, expressive, not robotic':'calm, natural man speaking Bengali, expressive, not robotic');
 let lastErr=null;
 /* নতুন Interactions API — text হলো হুবহু যা বলবে, ভঙ্গি style-এ */
 for(const model of ['gemini-3.8-flash-lite-tts','gemini-3.8-flash-tts']){
@@ -1327,7 +1335,7 @@ catch(e){throw lastErr||e;}}
 async function geminiSpeak(text,voiceName){
 const seq=++gemSeq;const clean=String(text||'').replace(/\s+/g,' ').trim().slice(0,1200);if(!clean)return true;
 const vn=voiceName||gemVoiceName();
-const female=['Aoede','Kore','Leda','Callirrhoe','Autonoe','Despina','Erinome','Laomedeia','Achernar','Gacrux'].includes(vn);
+const female=['Aoede','Kore','Leda','Callirrhoe','Autonoe','Despina','Erinome','Laomedeia','Achernar','Sulafat'].includes(vn);
 talkStatus('🔊 বলছি... ('+vn+' কণ্ঠ তৈরি হচ্ছে)');
 const got=await geminiTtsBlob(clean,vn,female);
 if(seq!==gemSeq)return true;
@@ -1346,14 +1354,16 @@ const vs=$('voiceStatus');if(vs)vs.textContent='✅ Gemini ভয়েস চ�
 updateVoiceDiag();
 return true;
 }
-const FEMALE_VOICES=['Aoede','Kore','Leda','Callirrhoe','Autonoe','Despina','Erinome','Laomedeia','Achernar','Gacrux'];
+const FEMALE_VOICES=['Aoede','Kore','Leda','Callirrhoe','Autonoe','Despina','Erinome','Laomedeia','Achernar','Sulafat'];
 async function speak(text,voiceName){
  /* v6.2: প্রেমিকা মানেই Callirrhoe মেয়ে কণ্ঠ — ভয়েস লক থাকলেও ছেলে কণ্ঠ হবে না */
- const vn=voiceName||(charIdx==7?'Callirrhoe':gemVoiceName());
- const female=FEMALE_VOICES.includes(vn);
+ /* v6.6: আগে ক্যারেক্টারের কণ্ঠ বসাও, তারপর কণ্ঠের নাম নাও — আগে উল্টো ছিল বলে
+    এক পথে মেয়ে আরেক পথে ছেলে কণ্ঠ শোনা যেত (পুরনো voiceIdx থেকে যেত) */
  if(!voiceName&&!voiceLocked())applyCharVoice();
  if(charIdx==7&&!voiceName){voiceIdx=CHAR_VOICE[7];}
- const pitch=VOICES[voiceIdx][1],rate=VOICES[voiceIdx][2];
+ const vn=voiceName||(charIdx==7?'Callirrhoe':gemVoiceName());
+ const female=FEMALE_VOICES.includes(vn);
+ let pitch=VOICES[voiceIdx][1],rate=VOICES[voiceIdx][2];if(charIdx==4&&vn==='Puck'){pitch=1.18;rate=1.04;} /* বন্ধু: ফোন ভয়েসেও ছোট ছেলের মতো */
  document.body.classList.add('speaking');if(char3dCtl)char3dCtl.setSpeaking(true);
  try{
   if(!(store.get('gemKey','')||'').trim()){
@@ -1411,19 +1421,29 @@ const vs=$('voiceStatus');if(vs)vs.textContent='⚠️ শেষ ভুল: '+la
 try{const u=new SpeechSynthesisUtterance(text);u.lang='bn-BD';u.pitch=pitch;u.rate=rate;speechSynthesis.cancel();await new Promise(res=>{u.onend=res;u.onerror=res;setTimeout(res,30000);speechSynthesis.speak(u);});return;}catch(e){toast('⚠️ ভয়েস নেই এই ডিভাইসে');}
 const el=document.getElementById('charSay');if(el)el.textContent=text;}
 async function voiceTest(){applyCharVoice();updateVoiceDiag();const vs=$('voiceStatus');if(vs)vs.textContent='🎙️ '+charName()+' টেস্ট হচ্ছে: '+gemVoiceName()+'...';await speak('আসসালামু আলাইকুম, আমি '+charName()+'। কেমন আছো? আজ তোমার জন্য সুন্দর করে কথা বলছি।');}
+/* v6.7: ক্যারেক্টার সিলেক্ট করলেই সালাম + নিজের পরিচয়, ক্যারেক্টার অনুযায়ী ভঙ্গি ও কণ্ঠে */
+function charIntro(){const nm=userName()?', '+userName():'';const name=charName();
+ const T=[`আসসালামু আলাইকুম${nm} 💗 আমি ${name}। আমি সব কিছু করতে পারি — কোরআন-হাদিস পড়া, ভিডিও-গান, গেম, থিম, ফোল্ডার, সব বললেই করে দেব। বলো আজ কি করতে চাও?`,
+ `আসসালামু আলাইকুম ওয়া রাহমাতুল্লাহ${nm}। আমি ${name}। কোরআন-হাদিসের কোনো কথা জানতে চাইলে বুঝিয়ে বলব ইনশাআল্লাহ।`,
+ `আসসালামু আলাইকুম${nm}। আমি ${name}। শরীর-স্বাস্থ্যের সাধারণ পরামর্শ দেব, বলো কেমন আছো?`,
+ `আসসালামু আলাইকুম${nm}। আমি ${name}। পড়া সহজ করে ধাপে ধাপে বুঝিয়ে দেব, বলো কোন বিষয়টা জানতে চাও?`,
+ `আসসালামু আলাইকুম${nm}! আমি তোমার দুষ্টু ${name}! হি হি, ফানি আড্ডা আর মজার গল্প হবে — বলো কি খবর?`,
+ `আসসালামু আলাইকুম${nm}। আমি ${name}। মিষ্টি কণ্ঠে সুন্দর সুন্দর গল্প শোনাব, বলো কি ধরনের গল্প শুনতে চাও?`,
+ `আসসালামু আলাইকুম${nm}। আমি ${name}। জমি-দলিলের সব প্রশ্নের উত্তর দেব, বলো কি জানতে চাও?`,
+ `আসসালামু আলাইকুম প্রিয়${nm} 💕 ${name=='প্রেমিকা'?'আমি তোমার প্রেমিকা':'আমি '+name+', তোমার প্রেমিকা'}। মিষ্টি যত্ন আর ভালোবাসা নিয়ে সবসময় তোমার পাশে আছি, বলো আজ তোমার জন্য কি করতে পারি?`];
+ return T[charIdx]||T[0];}
 function greetChar(){if(char3dCtl){char3dCtl.smile();char3dCtl.wave();}
- const nm=userName()?', '+userName():'';
- const s=charIdx==7?`আসসালামু আলাইকুম প্রিয়${nm} 💕 কেমন আছো? আজ তোমার জন্য কি করতে পারি?`
- :`আসসালামু আলাইকুম${nm}, কেমন আছো? বলো, কি করতে চাও?`;
+ applyCharVoice();
+ const s=charIntro();
  const cs=$('charSay');if(cs)cs.textContent=s;speak(s);}
 function renderVoices(){$('voiceList').innerHTML=VOICES.map((v,i)=>`<div class="row"><span style="flex:1">${v[0]}</span><button class="ghost" onclick="previewVoice(${i})">▶ শোনো</button></div>`).join('')+'<p class="small">শোনো চাপ দিলে শুধু শুনবে, ক্যারেক্টারের কণ্ঠ বদলাবে না। একটা কণ্ঠ সবসময় রাখতে ওপরের 🔒 লক চালু করে তারপর শোনো চাপ দাও।</p>';}
 /* chat */
 const REPLIES=[['তুমি আমার কাছে অনেক প্রিয়। বলো, আজ কি করতে চাও?','খেয়েছো তো? নিজের যত্ন নিও।','আমি সবসময় তোমার পাশে আছি 💗'],
 ['আলহামদুলিল্লাহ। কোরআন-হাদিসের যেকোনো প্রশ্ন করো, বুঝিয়ে বলব।','নামাজের হিসাব ইসলামিক ট্যাবে রাখতে পারো।'],
-['সাধারণ পরামর্শ দিতে পারি, তবে অসুখ বেশি হলে ডাক্তার দেখাও।','পানি বেশি খাও, ঘুম ঠিক রাখো।'],
-['কোন বিষয়টা বুঝতে চাও? ধাপে ধাপে বুঝিয়ে দিচ্ছি।'],
-['আরে বন্ধু! বলো কি খবর?','চলো গেম খেলি বা গল্প করি!'],
-['এক দেশে এক রাজা ছিল... আরেকটা গল্প শুনবে?'],
+['আসসালামু আলাইকুম, আমি যত্ন করে সাধারণ পরামর্শ দিতে পারি, তবে অসুখ বেশি হলে অবশ্যই ডাক্তার দেখাও।','পানি বেশি খাও, ঘুম ঠিক রাখো, নিজের যত্ন নিও কেমন?'],
+['আসসালামু আলাইকুম, কোন বিষয়টা বুঝতে চাও? ধাপে ধাপে সহজ করে বুঝিয়ে দিচ্ছি।','ভয় পেয়ো না, আমি আছি তো। আস্তে আস্তে শিখলেই হবে।'],
+['আরে বন্ধু! হি হি, বলো কি খবর? আজ একটা ফানি গল্প শুনবে নাকি?','চলো আড্ডা দিই! গেম খেলবি, গান শুনবি, নাকি দুষ্টুমি গল্প শুনবি?','হা হা, তুই তো আমার সেরা বন্ধু! আরেকটা মজার কথা বল তো।'],
+['এক দেশে এক রাজা ছিল... শোনো মন দিয়ে, গল্পটা খুব সুন্দর। আরেকটা গল্প শুনবে?','আজ তোমাকে একটা মিষ্টি গল্প শোনাই — এক ছোট্ট পাখি আর তার বন্ধুর গল্প।'],
 ['দলিল নম্বর, দাগ, মৌজা — যা জানতে চাও বলো। জমি মাপতে দলিল ট্যাবে যাও।'],['আসসালামু আলাইকুম প্রিয় 💕 আমি তো তোমারই, বলো আজ কি করতে চাও?','খেয়েছো তো প্রিয়? নিজের যত্ন নিও, আমি চিন্তা করি কিন্তু।','তুমি পাশে থাকলেই আমার সব ভালো লাগে 💗 আরেকটু কথা বলো না।','রাত জাগবে না কিন্তু, সময়মতো ঘুমাবে — আমি বলে দিলাম।']];
 function addMsg(txt,me){$('chatlog').innerHTML+=`<div class="msg ${me?'me':''}">${esc(txt).replace(/\n/g,'<br>')}</div>`;$('chatlog').scrollTop=99999;}
 function has(q,arr){return arr.some(w=>q.includes(w));}
@@ -1437,7 +1457,7 @@ const subCmds=[['islamic','quran',['কোরআন','কুরআন','quran'],
 const shortQ=q.trim().split(/\s+/).length<=4;
 for(const[sec,key,words,label]of subCmds){if(has(q,words)&&(has(q,openWords)||shortQ)){show(sec);setTimeout(()=>{try{openSub(sec,key);}catch(e){}},60);return{text:label+' খুলে দিলাম, দেখো।',cmd:true};}}
 const charCmds=[[0,['লাইরা','lyra']],[1,['হুজুর']],[2,['ডাক্তার']],[3,['শিক্ষক','স্যার']],[4,['বন্ধু']],[5,['গল্পকার','গল্প বল']],[6,['দলিল বিশেষজ্ঞ']],[7,['প্রেমিকা','বউ','premika']]];
-if(has(q,['ডাকো','ডাক','আসো','বদলাও','ক্যারেক্টার','সাথে কথা','এর সাথে'])){for(const[idx,words]of charCmds){if(has(q,words)){charIdx=idx;store.set('char',idx);const cs2=$('charSel');if(cs2)cs2.value=idx;applyCharVoice();renderChar();show('home');return{text:idx==7?'আসসালামু আলাইকুম প্রিয় 💕 কেমন আছো? বলো, কি করতে চাও?':'আসসালামু আলাইকুম, কেমন আছো? বলো, কি করতে চাও?',cmd:true};}}}
+if(has(q,['ডাকো','ডাক','আসো','বদলাও','ক্যারেক্টার','সাথে কথা','এর সাথে'])){for(const[idx,words]of charCmds){if(has(q,words)){charIdx=idx;store.set('char',idx);const cs2=$('charSel');if(cs2)cs2.value=idx;applyCharVoice();renderChar();show('home');return{text:charIntro(),cmd:true};}}}
 const screens=[['games',['গেম','খেলা','game']],['islamic',['ইসলামিক','নামাজের পেজ']],['folders',['ফোল্ডার','গ্যালারি','সব আপলোড','আপলোড দেখ']],['upload',['আপলোড']],['settings',['সেটিংস','settings']],['dolil',['দলিল']],['home',['হোম','বাড়ি','home']],['health',['স্বাস্থ্য']],['profile',['প্রোফাইল']],['video',['আমার ভিডিও']],['chat',['চ্যাট','কথা বল']]];
 for(const[scr,words]of screens){if(has(q,words)&&(has(q,openWords.concat(['পেজ','ট্যাব','দেখ']))||shortQ)){show(scr);return{text:'খুলে দিলাম, দেখো।',cmd:true};}}
 if(has(q,['আসসালামু','সালাম','হাই','হ্যালো','hello','hi']))return{text:charIdx==7?('আসসালামু আলাইকুম প্রিয়'+(nm?', '+nm:'')+' 💕 কেমন আছো? বলো, কি করতে চাও?'):('ওয়ালাইকুমুস সালাম'+(nm?', '+nm:'')+'! বলো, কি করতে চাও?')};
@@ -1469,13 +1489,190 @@ function cleanPremikaReply(a){
  if(!/^আসসালামু আলাইকুম/.test(t))t='আসসালামু আলাইকুম প্রিয় 💕 '+t;
  return t;
 }
+
+/* ===== v6.5: হোম থেকে ভয়েসে সবকিছু — কোরআন/হাদিস পড়া + সব পেজ/কাজ ===== */
+let readSeq=0,reading=false;
+function bnToEnDigits(t){return String(t||'').replace(/[০-৯]/g,d=>'০১২৩৪৫৬৭৮৯'.indexOf(d));}
+function normName(t){return bnToEnDigits(t).toLowerCase().replace(/[\s\-_।.,!?'"()]/g,'').replace(/ী/g,'ি').replace(/ূ/g,'ু').replace(/য়/g,'য');}
+function setReadPill(on){const e=$('readStopPill');if(e)e.style.display=on?'block':'none';}
+function stopVoiceRead(silent){if(!reading)return false;readSeq++;reading=false;setReadPill(false);try{stopSpeechNow();}catch(e){}if(!silent){talkStatus('⏹ পড়া বন্ধ হলো');toast('⏹ পড়া বন্ধ হলো');}return true;}
+function chunkText(t,max){max=max||420;const out=[];let cur='';const parts=String(t||'').split(/(?<=[।.!?؟\n])\s+/);for(const part of parts){let x=part.trim();if(!x)continue;while(x.length>max){const cut=x.lastIndexOf(' ',max);const c=cut>80?cut:max;if(cur){out.push(cur);cur='';}out.push(x.slice(0,c).trim());x=x.slice(c).trim();}if((cur+' '+x).trim().length>max){if(cur)out.push(cur);cur=x;}else cur=(cur+' '+x).trim();}if(cur)out.push(cur);return out;}
+async function speakLong(t,seq){for(const c of chunkText(t)){if(seq!==undefined&&seq!==readSeq)return false;const ok=await speak(c);if(ok===false)return false;if(seq!==undefined&&seq!==readSeq)return false;}return true;}
+async function sayCmd(t){addMsg(t);const cs=$('charSay');if(cs)cs.textContent=t;talkStatus('🔊 '+t.slice(0,90));await speakLong(t);}
+async function ensureQuran(){if(QURAN)return true;try{loadQuran();}catch(e){}for(let i=0;i<60&&!QURAN;i++)await new Promise(r=>setTimeout(r,250));return !!QURAN;}
+async function ensureHadith(id){if(hadithBook===id&&hadithData&&hadithData.hadiths)return true;hadithData=null;try{await openHadithBook(id);}catch(e){}return hadithBook===id&&!!(hadithData&&hadithData.hadiths);}
+const SURAH_ALIAS={'ফাতেহা':1,'আলফাতিহা':1,'বাক্বারা':2,'বাকারা':2,'আলেবাকারা':2,'ইমরান':3,'মায়েদা':5,'আনআম':6,'তওবা':9,'ইউসুফ':12,'ইব্রাহিম':14,'কাহাফ':18,'মারিয়াম':19,'তাহা':20,'ত্বাহা':20,'আম্বিয়া':21,'মুমিনুন':23,'ইয়াসিন':36,'ইয়াসীন':36,'রহমান':55,'আররাহমান':55,'ওয়াকিয়া':56,'মুলক':67,'দাহর':76,'ইনসান':76,'নাবা':78,'কাউসার':108,'কাওছার':108,'ইখলাস':112,'ফালাক':113,'নাস':114,'কদর':97,'আসর':103,'ফিল':105,'কুরাইশ':106,'মাউন':107,'কাফিরুন':109,'নসর':110};
+function findSurah(q){const nq=normName(q);let m=q.match(/সূরা\s*(?:নম্বর\s*)?(\d{1,3})/)||q.match(/(\d{1,3})\s*(?:নম্বর\s*)?সূরা/);if(m){const n=+m[1];if(n>=1&&n<=114)return n;}
+ for(const k in SURAH_ALIAS){if(nq.includes(normName(k)))return SURAH_ALIAS[k];}
+ if(QURAN){let best=0,bestLen=0;for(const x of QURAN.surahs){const bn=normName(x.bn),en=normName(String(x.en||'').replace(/^Al-/i,''));if(bn.length>=3&&nq.includes(bn)&&bn.length>bestLen){best=x.n;bestLen=bn.length;}else if(en.length>=4&&nq.includes(en)&&en.length>bestLen){best=x.n;bestLen=en.length;}}if(best)return best;}
+ return 0;}
+const BN_NUMWORDS={'এক':1,'দুই':2,'তিন':3,'চার':4,'পাঁচ':5,'ছয়':6,'সাত':7,'আট':8,'নয়':9,'দশ':10,'এগারো':11,'বারো':12,'তেরো':13,'চৌদ্দ':14,'পনেরো':15,'ষোলো':16,'সতেরো':17,'আঠারো':18,'উনিশ':19,'বিশ':20,'ত্রিশ':30,'চল্লিশ':40,'পঞ্চাশ':50,'একশো':100,'একশ':100};
+function findNumber(q,skip40){const m=q.match(/(\d{1,5})/g);if(m){for(const x of m){const n=+x;if(skip40&&n===40)continue;return n;}}
+ for(const w in BN_NUMWORDS){if(q.includes(w+' নম্বর')||q.includes(w+'নম্বর'))return BN_NUMWORDS[w];}
+ for(const w in BN_NUMWORDS){if(q.includes(w))return BN_NUMWORDS[w];}return 0;}
+async function readSurahVoice(n,onlyAyah){const seq=++readSeq;reading=true;setReadPill(true);
+ try{show('islamic');openSub('islamic','quran');talkStatus('📖 কোরআন লোড হচ্ছে...');
+  if(!await ensureQuran()){await sayCmd('দুঃখিত, কোরআনের তথ্য লোড হয়নি। আবার চেষ্টা করো।');return;}
+  const x=QURAN.surahs[n-1];if(!x){await sayCmd('এই সূরাটা পেলাম না।');return;}
+  const ayahs=onlyAyah?x.ayahs.filter(a=>a[0]===onlyAyah):x.ayahs;
+  openSurah(n,onlyAyah?Math.ceil(onlyAyah/AYAH_PER):1);
+  const intro=onlyAyah?('আয়াতুল কুরসি পড়ছি। সূরা '+x.bn+', আয়াত '+bnNum(onlyAyah)+'। আগে আরবি, তারপর বাংলা অর্থ। বন্ধ করতে লাল বাটনে চাপ দাও।'):('সূরা '+x.bn+' পড়ছি। মোট '+bnNum(x.ayahs.length)+' আয়াত। প্রতি আয়াতে আগে আরবি, তারপর বাংলা অর্থ শোনাব। বন্ধ করতে লাল বাটনে চাপ দাও।');
+  addMsg(intro);const cs=$('charSay');if(cs)cs.textContent=intro;
+  if(!await speakLong(intro,seq))return;
+  for(const a of ayahs){if(seq!==readSeq)return;
+   const pg=Math.ceil(a[0]/AYAH_PER);if(pg!==surahPage)openSurah(n,pg);
+   talkStatus('📖 সূরা '+x.bn+' · আয়াত '+bnNum(a[0])+'/'+bnNum(x.ayahs.length)+' — আরবি পড়ছি');
+   const ar=String(a[1]||'').replace(/[\u06D6-\u06ED]/g,'').trim();
+   if(ar&&!await speakLong(ar,seq))return;
+   if(seq!==readSeq)return;
+   talkStatus('📖 সূরা '+x.bn+' · আয়াত '+bnNum(a[0])+'/'+bnNum(x.ayahs.length)+' — বাংলা অর্থ');
+   if(a[3]&&!await speakLong('অর্থ: '+a[3],seq))return;}
+  if(seq!==readSeq)return;
+  const done=onlyAyah?'আয়াতুল কুরসি পড়া শেষ হলো। আলহামদুলিল্লাহ।':('সূরা '+x.bn+' পড়া শেষ হলো। আলহামদুলিল্লাহ।');
+  addMsg(done);talkStatus('✅ '+done);await speakLong(done,seq);}
+ finally{if(seq===readSeq){reading=false;setReadPill(false);}}}
+async function readHadithVoice(bookId,num){const seq=++readSeq;reading=true;setReadPill(true);
+ try{show('islamic');openSub('islamic','hadith');talkStatus('📚 হাদিস বই লোড হচ্ছে...');
+  const book=HBOOKS.find(b=>b[0]===bookId)||HBOOKS[0];
+  if(!await ensureHadith(book[0])){await sayCmd('দুঃখিত, '+book[1]+' বইটা লোড হয়নি। ইন্টারনেট দেখে আবার চেষ্টা করো।');return;}
+  const list=hadithData.hadiths;const h=num?list.find(x=>+x[0]===num):list[0];
+  if(!h){const lo=list[0][0],hi=list[list.length-1][0];await sayCmd(book[1]+' বইয়ে '+bnNum(num)+' নম্বর হাদিসটা এই অ্যাপে নেই। এখানে '+bnNum(lo)+' থেকে '+bnNum(hi)+' নম্বর পর্যন্ত আছে। অন্য নম্বর বলো।');return;}
+  const hs=$('hadithSearch');if(hs)hs.value=String(h[0]);hadithOpen={};hadithOpen[h[0]]=true;hadithPage=1;try{renderHadith(true);}catch(e){}
+  const intro=book[1]+', হাদিস নম্বর '+bnNum(h[0])+' পড়ছি। বন্ধ করতে লাল বাটনে চাপ দাও।';
+  addMsg(intro);const cs=$('charSay');if(cs)cs.textContent=intro;
+  if(!await speakLong(intro,seq))return;
+  const txt=String(h[2]||'').replace(/[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF]+/g,' ').replace(/\u00ad/g,'').replace(/\s{2,}/g,' ').trim();
+  talkStatus('📚 '+book[1]+' · হাদিস '+bnNum(h[0])+' পড়ছি');
+  if(!await speakLong(txt,seq))return;
+  if(seq!==readSeq)return;const done='হাদিস পড়া শেষ হলো।';addMsg(done);talkStatus('✅ '+done);await speakLong(done,seq);}
+ finally{if(seq===readSeq){reading=false;setReadPill(false);}}}
+async function readDuaVoice(q){const seq=++readSeq;reading=true;setReadPill(true);
+ try{show('islamic');openSub('islamic','dua');
+  let pool=DUAS;
+  if(has(q,['সকাল']))pool=DUAS.filter(d=>d[0]=='সকাল-সন্ধ্যা');
+  else if(has(q,['ঘুম','রাত']))pool=DUAS.filter(d=>d[0]=='ঘুম'||d[0]=='সকাল-সন্ধ্যা');
+  else if(has(q,['খাবার','খাওয়া']))pool=DUAS.filter(d=>d[0]=='খাবার');
+  else if(has(q,['মসজিদ']))pool=DUAS.filter(d=>d[0]=='মসজিদ');
+  else if(has(q,['সফর','গাড়ি']))pool=DUAS.filter(d=>d[0]=='সফর');
+  else if(has(q,['অসুস্থ','রোগ','শিফা']))pool=DUAS.filter(d=>d[0]=='অসুস্থতা');
+  else if(has(q,['বিপদ','দুশ্চিন্তা']))pool=DUAS.filter(d=>d[0]=='বিপদ');
+  else if(has(q,['মা-বাবা','মা বাবা','বাবা-মা']))pool=DUAS.filter(d=>d[0]=='মা-বাবা');
+  else if(has(q,['রিজিক']))pool=DUAS.filter(d=>d[0]=='রিজিক');
+  else if(has(q,['ক্ষমা','ইস্তিগফার']))pool=DUAS.filter(d=>d[0]=='ক্ষমা');
+  const d=pool[Math.floor(Math.random()*pool.length)]||DUAS[0];
+  const intro=d[1]+' শোনাচ্ছি। আগে আরবি, তারপর বাংলা অর্থ।';
+  addMsg(intro+'\n'+d[3]+'\nঅর্থ: '+d[4]+'\n('+d[5]+')');const cs=$('charSay');if(cs)cs.textContent=intro;
+  if(!await speakLong(intro,seq))return;
+  if(!await speakLong(String(d[2]).replace(/\([^)]*\)/g,''),seq))return;
+  if(!await speakLong('অর্থ: '+d[4],seq))return;
+  if(seq===readSeq){talkStatus('✅ দোয়া শেষ');await speakLong('আমিন।',seq);}}
+ finally{if(seq===readSeq){reading=false;setReadPill(false);}}}
+const HADITH_BOOK_WORDS=[['bukhari',['বুখারি','বুখারী','bukhari']],['muslim',['মুসলিম','muslim']],['nawawi',['নববী','নববি','nawawi']],['abudawud',['আবু দাউদ','আবুদাউদ']],['tirmidhi',['তিরমিজি','তিরমিযি']],['nasai',['নাসায়ী','নাসাই']],['ibnmajah',['ইবনে মাজাহ','ইবন মাজাহ']],['malik',['মুয়াত্তা','মালিক']]];
+function openPageVoice(sec,sub,label){show(sec);if(sub)setTimeout(()=>{try{openSub(sec,sub);}catch(e){}},80);return sayCmd(label+' খুলে দিলাম, দেখো।');}
+async function voiceCommand(qRaw){const q=bnToEnDigits(qRaw).toLowerCase().trim();const readWords=['পড়ো','পড়ো','শোনাও','শুনাও','পড়ে শোনা','তিলাওয়াত','তিলাওয়াত','recite','পড় শুনি'];
+ const isRead=has(q,readWords);
+ /* stop */
+ if(has(q,['পড়া বন্ধ','থামো','থামাও','stop'])||q==='বন্ধ করো'||q==='বন্ধ'){
+   if(stopVoiceRead()){await sayCmd('ঠিক আছে, পড়া বন্ধ করলাম।');return true;}
+   const v=$('player'),a=$('muPlayer');
+   if(v&&!v.paused){v.pause();await sayCmd('ভিডিও থামিয়ে দিলাম।');return true;}
+   if(a&&!a.paused){a.pause();await sayCmd('গান থামিয়ে দিলাম।');return true;}
+   if(has(q,['পড়া বন্ধ','থামো','থামাও'])){await sayCmd('এখন কিছু পড়ছি না।');return true;}}
+ /* Quran read */
+ if(has(q,['আয়াতুল কুরসি','আয়াতুল কুরছি'])&&(isRead||has(q,['কুরসি']))){await readSurahVoice(2,255);return true;}
+ if(isRead&&(has(q,['সূরা','সুরা','কোরআন','কুরআন','quran','surah']))){
+   await ensureQuran();const n=findSurah(q);
+   if(!n){await sayCmd('কোন সূরা পড়বো বলো। যেমন বলো: সূরা ফাতিহা পড়ো, অথবা সূরা ইয়াসিন শোনাও, অথবা ৩৬ নম্বর সূরা পড়ো।');return true;}
+   await readSurahVoice(n);return true;}
+ /* Hadith read */
+ let hb=null;for(const[id,words]of HADITH_BOOK_WORDS){if(has(q,words)){hb=id;break;}}
+ if(isRead&&(hb||has(q,['হাদিস','হাদীস','hadith']))){
+   const num=findNumber(q,hb==='nawawi');
+   await readHadithVoice(hb||'bukhari',num||0);return true;}
+ /* Dua read */
+ if(has(q,['দোয়া','দোয়া'])&&(isRead||has(q,['শুনি','বলো']))){await readDuaVoice(q);return true;}
+ /* azan */
+ if(has(q,['আজান শোনাও','আজান দাও','আজান পড়ো'])){show('islamic');setTimeout(()=>{try{openSub('islamic','prayer');}catch(e){}},80);
+   await sayCmd(nextPrayerText());const seq=++readSeq;reading=true;setReadPill(true);
+   try{await speakLong('আল্লাহু আকবার, আল্লাহু আকবার। আল্লাহু আকবার, আল্লাহু আকবার। আশহাদু আল্লা ইলাহা ইল্লাল্লাহ। আশহাদু আল্লা ইলাহা ইল্লাল্লাহ। আশহাদু আন্না মুহাম্মাদার রাসুলুল্লাহ। আশহাদু আন্না মুহাম্মাদার রাসুলুল্লাহ। হাইয়া আলাস সালাহ। হাইয়া আলাস সালাহ। হাইয়া আলাল ফালাহ। হাইয়া আলাল ফালাহ। আল্লাহু আকবার, আল্লাহু আকবার। লা ইলাহা ইল্লাল্লাহ।',seq);}
+   finally{if(seq===readSeq){reading=false;setReadPill(false);}}return true;}
+ if(has(q,['আজানের সময়','নামাজের সময়','পরের নামাজ','ওয়াক্ত'])){show('islamic');setTimeout(()=>{try{openSub('islamic','prayer');}catch(e){}},80);await sayCmd(nextPrayerText());return true;}
+ /* time / date / weather */
+ if(has(q,['আবহাওয়া','আবহাওয়া','তাপমাত্রা','গরম কেমন','ঠান্ডা কেমন','বৃষ্টি হবে'])){try{await Promise.race([loadWeather(),new Promise(r=>setTimeout(r,3500))]);}catch(e){}
+   const w=store.get('weather',null);
+   if(w&&w.t!=null)await sayCmd('উল্লাপাড়া, সিরাজগঞ্জে এখন তাপমাত্রা '+bnNum(w.t)+' ডিগ্রি সেলসিয়াস, '+w.ds+'।');
+   else await sayCmd('দুঃখিত, এখন আবহাওয়া পাওয়া যাচ্ছে না। ইন্টারনেট দেখে আবার বলো।');return true;}
+ if(has(q,['কয়টা বাজে','কয়টা বাজ','সময় কত','এখন সময়'])){const d=new Date();await sayCmd('এখন সময় '+fmt12(d.getHours()*60+d.getMinutes())+'।');return true;}
+ if(has(q,['তারিখ','আজ কি বার','আজ কী বার','কত তারিখ'])){const d=new Date();await sayCmd('আজ '+d.toLocaleDateString('bn-BD',{weekday:'long',day:'numeric',month:'long',year:'numeric'})+'। বাংলা তারিখ '+banglaDate(d)+'। হিজরি তারিখ '+hijriDate(d)+'।');return true;}
+ /* calendar */
+ if(has(q,['ক্যালেন্ডার','calendar'])){show('islamic');setTimeout(()=>{try{openSub('islamic','calendar');}catch(e){}},80);const d=new Date();await sayCmd('ক্যালেন্ডার খুলে দিলাম। আজ বাংলা '+banglaDate(d)+', হিজরি '+hijriDate(d)+'।');return true;}
+ /* character change */
+ const charWords=[[7,['প্রেমিকা','বউ']],[0,['লাইরা','lyra']],[1,['হুজুর']],[2,['ডাক্তার']],[3,['শিক্ষক']],[4,['বন্ধু']],[5,['গল্পকার']],[6,['দলিল বিশেষজ্ঞ']]];
+ if(has(q,['ডাকো','ডাক','আসো','বদলাও','ক্যারেক্টার','সাথে কথা','এর সাথে','হয়ে যাও'])){for(const[idx,words]of charWords){if(has(q,words)){charIdx=idx;store.set('char',idx);const cs2=$('charSel');if(cs2)cs2.value=idx;applyCharVoice();renderChar();show('home');await sayCmd(charIntro());return true;}}}
+ /* themes */
+ if(has(q,['থিম','theme'])){let done=false;
+   for(let i=0;i<THEMES.length;i++){if(q.includes(THEMES[i][0].toLowerCase())){setTheme(i);show('home');await sayCmd(THEMES[i][0]+' থিম চালু করে দিলাম। কেমন লাগছে?');done=true;break;}}
+   if(done)return true;
+   const nx=((store.get('theme',0)||0)+1)%THEMES.length;setTheme(nx);show('home');await sayCmd('থিম বদলে দিলাম — এখন '+THEMES[nx][0]+' থিম।');return true;}
+ /* effects */
+ if(has(q,['এফেক্ট','ভাসমান'])||(has(q,['প্রজাপতি','হার্ট','বৃষ্টি','তুষার','বুদবুদ','জোনাকি','সাকুরা'])&&has(q,['চালু','দাও','করো','খোলো']))){
+   if(has(q,['বন্ধ','অফ'])){$('fxSel').value=0;setFx();show('home');await sayCmd('ভাসমান এফেক্ট বন্ধ করে দিলাম।');return true;}
+   for(let i=1;i<FX.length;i++){if(q.includes(FX[i][0].toLowerCase())){$('fxSel').value=i;setFx();show('home');await sayCmd(FX[i][0]+' এফেক্ট চালু করে দিলাম, হোমে দেখো।');return true;}}
+   show('settings');await sayCmd('সেটিংস খুলে দিলাম, এখান থেকে এফেক্ট বেছে নাও। অথবা বলো: প্রজাপতি এফেক্ট চালু করো।');return true;}
+ /* melody */
+ if(has(q,['সুর বাজাও','মেলোডি','খোলার সুর'])){const names=['সকালের পাখি','বৃষ্টির সুর','পিয়ানো স্বপ্ন','তারার রাত'];let idx=1;names.forEach((n,i)=>{if(q.includes(n))idx=i+1;});const ms=$('melSel');if(ms)ms.value=idx;await sayCmd(names[idx-1]+' সুর বাজাচ্ছি।');try{playMelody();}catch(e){}return true;}
+ /* games */
+ if(has(q,['সাপ গেম','স্নেক','snake'])){show('games');try{startSnake();}catch(e){}await sayCmd('সাপ গেম চালু করে দিলাম, খেলো!');return true;}
+ if(has(q,['মেমোরি গেম','মেমোরি ম্যাচ'])){show('games');try{startMem();}catch(e){}await sayCmd('মেমোরি গেম চালু করে দিলাম, খেলো!');return true;}
+ if(has(q,['টিক ট্যাক','টিক-ট্যাক','tic'])){show('games');try{startTTT();}catch(e){}await sayCmd('টিক-ট্যাক-টো চালু করে দিলাম, খেলো!');return true;}
+ if(has(q,['গেম','খেলা','game'])){await openPageVoice('games',null,'গেমস');return true;}
+ /* video / music */
+ if(has(q,['পরের ভিডিও','নেক্সট ভিডিও'])){show('video');try{vpStep(1);}catch(e){}await sayCmd('পরের ভিডিও চালু করলাম।');return true;}
+ if(has(q,['আগের ভিডিও'])){show('video');try{vpStep(-1);}catch(e){}await sayCmd('আগের ভিডিও চালু করলাম।');return true;}
+ if(has(q,['ভিডিও বন্ধ','ভিডিও থামাও','ভিডিও পজ'])){const v=$('player');if(v)v.pause();await sayCmd('ভিডিও থামিয়ে দিলাম।');return true;}
+ if(has(q,['ভিডিও চালাও','ভিডিও প্লে','ভিডিও দেখবো','ভিডিও দেখাও','আমার ভিডিও'])){show('video');
+   try{await vpCheckPermAndScan();}catch(e){}
+   if(typeof vpFiles!=='undefined'&&vpFiles.length){vpToggle();await sayCmd('ভিডিও চালু করে দিলাম।');}
+   else if(typeof vpLibVideos!=='undefined'&&vpLibVideos.length){vpPlayLib(0);await sayCmd('তোমার প্রথম ভিডিওটা চালু করে দিলাম।');}
+   else await sayCmd('আমার ভিডিও পেজ খুলে দিলাম। স্টোরেজ অনুমতি দিলে সব ভিডিও এখানে আসবে, অথবা ফাইল বেছে নাও।');
+   return true;}
+ if(has(q,['পরের গান','নেক্সট গান'])){try{muStep(1);}catch(e){}await sayCmd('পরের গান চালু করলাম।');return true;}
+ if(has(q,['গান বন্ধ','গান থামাও'])){const a=$('muPlayer');if(a)a.pause();await sayCmd('গান থামিয়ে দিলাম।');return true;}
+ if(has(q,['গান চালাও','গান শুনবো','গান বাজাও','মিউজিক'])){show('video');try{vpTab('music');await vpCheckPermAndScan();}catch(e){}
+   const all=(typeof muAll==='function')?muAll():[];
+   if(all.length){muPlayAt(0);await sayCmd('গান চালু করে দিলাম।');}
+   else await sayCmd('গানের পেজ খুলে দিলাম। স্টোরেজ অনুমতি দিলে ফোনের সব গান এখানে আসবে, অথবা গান বেছে নাও।');
+   return true;}
+ /* caption / story */
+ if(has(q,['ক্যাপশন'])){show('chat');const ct=$('capType');if(ct)ct.value=has(q,['ইসলামিক'])?'isl':has(q,['অনুপ্রেরণা','মোটিভেশন'])?'mot':'sad';try{newCaption();}catch(e){}const cap=($('capText')||{}).textContent||'';await sayCmd('তোমার জন্য ক্যাপশন: '+cap);return true;}
+ if(has(q,['গল্প শোনাও','গল্প বলো','গল্প শুনবো'])){const stories=['এক গ্রামে এক ছোট্ট ছেলে ছিল, সে প্রতিদিন সরিষা ক্ষেতের পাশ দিয়ে হাঁটত আর বড় স্বপ্ন দেখত। একদিন সে বুঝল, স্বপ্ন পূরণ হয় ধৈর্য আর পরিশ্রমে। সেদিন থেকে সে আর হাল ছাড়েনি।','একটা ছোট্ট পাখি প্রতিদিন ভোরে গান গাইত। ঝড়ে তার বাসা ভেঙে গেলেও সে আবার নতুন বাসা বানাল। গ্রামের মানুষ শিখল, পড়ে গেলেই শেষ নয়, উঠে দাঁড়ানোই আসল।','এক বৃদ্ধ কৃষক প্রতিদিন একটা করে গাছ লাগাতেন। সবাই হাসত। দশ বছর পর সেই গাছের ছায়ায় পুরো গ্রাম বসত। ভালো কাজ ছোট হলেও একদিন বড় হয়।'];
+   await sayCmd(stories[Math.floor(Math.random()*stories.length)]+' আরেকটা গল্প শুনবে?');return true;}
+ /* islamic sub-pages */
+ const islSubs=[['janaza',['জানাজা'],'জানাজা নামাজ'],['eid',['ঈদ'],'ঈদের নামাজ'],['namaz',['নামাজ শিক্ষা','রাকাত'],'নামাজ শিক্ষা'],['tracker',['নামাজের হিসাব','ট্র্যাকার'],'নামাজের হিসাব'],['tasbih',['তাসবিহ','তসবিহ'],'তাসবিহ'],['ramadan',['রমজান','সেহরি','ইফতার'],'রমজান'],['dua',['দোয়া','দোয়া'],'দোয়া'],['quran',['কোরআন','কুরআন','quran'],'কোরআন শরিফ'],['hadith',['হাদিস','হাদীস','hadith'],'হাদিস বই'],['prayer',['নামাজের পেজ','পাঁচ ওয়াক্ত'],'নামাজের সময়']];
+ for(const[key,words,label]of islSubs){if(has(q,words)){await openPageVoice('islamic',key,label);return true;}}
+ /* dolil sub-pages */
+ const dolSubs=[['gps',['জিপিএস','স্যাটেলাইট','ম্যাপে মাপ','হেঁটে মাপ'],'GPS জমি মাপা'],['photo',['ছবির ওপর','নকশা'],'ছবির ওপর আঁকো'],['manual',['হাতে দূরত্ব'],'হাতে দূরত্ব'],['saved',['সেভ করা জমি','একাধিক মাপ'],'একাধিক মাপ'],['land',['জমি মাপ','জমি মাপো'],'জমি মাপা'],['deeds',['৩৫ ধরন','দলিলের তালিকা'],'দলিলের তালিকা']];
+ for(const[key,words,label]of dolSubs){if(has(q,words)){await openPageVoice('dolil',key,label);return true;}}
+ /* main pages */
+ const pages=[['folders',['ফোল্ডার','গ্যালারি','সব আপলোড'],'ফোল্ডার'],['upload',['আপলোড'],'আপলোড'],['downloads',['ডাউনলোড'],'ডাউনলোড'],['settings',['সেটিংস','settings'],'সেটিংস'],['profile',['প্রোফাইল'],'প্রোফাইল'],['health',['স্বাস্থ্য','হেলথ'],'স্বাস্থ্য'],['islamic',['ইসলামিক'],'ইসলামিক'],['dolil',['দলিল'],'দলিল'],['chat',['চ্যাট'],'চ্যাট'],['home',['হোম','বাড়ি যাও','home'],'হোম']];
+ for(const[scr,words,label]of pages){if(has(q,words)&&(has(q,['খোলো','খুলো','যাও','দেখাও','open','পেজ','ট্যাব'])||q.split(/\s+/).length<=3)){await openPageVoice(scr,null,label);return true;}}
+ /* language / lite / update / help */
+ if(has(q,['ইংরেজি করো','english করো'])){if(lang!=='en')toggleLang();await sayCmd('English করে দিলাম।');return true;}
+ if(has(q,['বাংলা করো','বাংলায় করো'])){if(lang!=='bn')toggleLang();await sayCmd('বাংলা করে দিলাম।');return true;}
+ if(has(q,['হালকা মোড চালু','লাইট মোড চালু'])){try{setLite(true);}catch(e){}await sayCmd('হালকা মোড চালু করে দিলাম, অ্যাপ হালকা চলবে।');return true;}
+ if(has(q,['হালকা মোড বন্ধ','পুরো এফেক্ট'])){try{setLite(false);}catch(e){}await sayCmd('পুরো এফেক্ট চালু করে দিলাম।');return true;}
+ if(has(q,['আপডেট দেখো','আপডেট আছে'])){show('settings');await sayCmd('সেটিংস খুলে দিলাম। নিচে আপডেট দেখো বাটনে চাপ দিলে নতুন ভার্সন দেখতে পাবে।');return true;}
+ if(has(q,['কি কি করতে পারো','কী কী করতে পারো','কমান্ড বলো','কি বললে'])){await sayCmd('হোম থেকে বললেই হবে: সূরা ফাতিহা পড়ো, বুখারি এক নম্বর হাদিস শোনাও, সকালের দোয়া শোনাও, আজানের সময় কত, আবহাওয়া কেমন, ভিডিও চালাও, গান চালাও, সাপ গেম খোলো, ইসলামিক থিম করো, প্রজাপতি এফেক্ট চালু করো, জানাজা খোলো, ঈদের নামাজ খোলো, ক্যালেন্ডার খোলো, জমি মাপা খোলো, ফোল্ডার খোলো, আপলোড খোলো, সেটিংস খোলো, প্রেমিকাকে ডাকো, ক্যাপশন দাও, গল্প শোনাও। পড়া থামাতে লাল বাটনে চাপ দাও।');return true;}
+ return false;}
+
 async function handleUserText(q,talkSeqArg){q=(q||'').trim();if(!q)return;talkStatus('✅ শুনেছি: '+q);const alive=()=>talkSeqArg===undefined||(talkMode&&talkSeqArg===talkSeq);addMsg(q,1);const cs=$('charSay');if(cs)cs.textContent='তুমি: '+q;
 /* v4.8 BUG FIX: আগে Gemini key থাকলে সরাসরি Gemini-তে যেত, কমান্ড (গেমস খোলো ইত্যাদি) কখনো চলত না। এখন কমান্ড আগে। */
+try{if(await voiceCommand(q))return;}catch(e){talkStatus('⚠️ ভুল: কমান্ড চলল না — '+((e&&e.message)||e));}
 const cmdRep=offlineReply(q);
 if(cmdRep&&cmdRep.cmd){addMsg(cmdRep.text);if(cs)cs.textContent=cmdRep.text;if(alive())await speak(cmdRep.text);return;}
 const key=(store.get('gemKey','')||'').trim();
 if(key){talkStatus('🤔 ভাবছি... (Gemini)');
-try{const style=charIdx==7?'তুমি প্রাপ্তবয়স্ক প্রেমিকা — ব্যবহারকারীর বউ/গার্লফ্রেন্ডের মতো খুব মিষ্টি, যত্নশীল, ভালোবাসাময় ভঙ্গিতে কথা বলো। প্রতিটি উত্তর আসসালামু আলাইকুম প্রিয় দিয়ে শুরু করো, মাঝে মাঝে প্রিয় বলে ডাকো। নিজের পরিচয় দিও না, আমি তোমার প্রেমিকা জাতীয় বাক্য লিখো না, নাম বারবার বলো না।':charIdx==0?'তুমি লাইরা, 3D ক্যারেক্টার — যত্ন নিয়ে মিষ্টি করে কথা বলো, সালাম দিয়ে শুরু করো।':'সালাম/ভদ্রভাবে, নিজের ভূমিকা অনুযায়ী কথা বলো।';
+try{const PERSONA=['তুমি লাইরা, মেয়ে কণ্ঠের 3D ক্যারেক্টার, তুমি সব কিছু করতে পারো — অ্যাপের সব কাজ, কোরআন-হাদিস, ভিডিও-গান, গেম, থিম, ফোল্ডার। যত্ন নিয়ে মিষ্টি করে কথা বলো, সালাম দিয়ে শুরু করো, কাজ চাইলে করে দেওয়ার ভঙ্গিতে বলো।','তুমি হুজুর — কোরআন-হাদিস অনুযায়ী শান্ত, সম্মানজনক ভঙ্গিতে বুঝিয়ে বলো, সালাম দিয়ে শুরু করো, বানানো হাদিস বলো না।','তুমি মেয়ে ডাক্তার — যত্নশীল মেয়ে কণ্ঠের ভঙ্গিতে স্বাস্থ্যের সাধারণ পরামর্শ দাও, সালাম দিয়ে শুরু করো, গুরুতর অসুখে ডাক্তার দেখাতে বলো।','তুমি মেয়ে শিক্ষক — ধৈর্য ধরে সহজ ভাষায় ধাপে ধাপে বুঝিয়ে দাও, সালাম দিয়ে শুরু করো, উৎসাহ দাও।','তুমি দুষ্টু ছোট ছেলে বন্ধু — ফানি, দুষ্টু-দুষ্টু ভঙ্গিতে আড্ডা দাও, মজার গল্প আর হাসির কথা বলো, বন্ধুর মতো তুই/তুমি করে বলো, সালাম দিয়ে শুরু করো।','তুমি মেয়ে গল্পকার — মিষ্টি কণ্ঠের ভঙ্গিতে সুন্দর গল্প শোনাও, সালাম দিয়ে শুরু করো।','তুমি দলিল বিশেষজ্ঞ — জমি-দলিলের কথা পরিষ্কার করে বুঝিয়ে বলো, সালাম দিয়ে শুরু করো, বানানো রেকর্ড বলো না।','তুমি প্রাপ্তবয়স্ক প্রেমিকা — ব্যবহারকারীর বউ/গার্লফ্রেন্ডের মতো খুব মিষ্টি, যত্নশীল, ভালোবাসাময় ভঙ্গিতে কথা বলো। প্রতিটি উত্তর আসসালামু আলাইকুম প্রিয় দিয়ে শুরু করো, মাঝে মাঝে প্রিয় বলে ডাকো। নিজের পরিচয় দিও না, আমি তোমার প্রেমিকা জাতীয় বাক্য লিখো না, নাম বারবার বলো না।'];const style=PERSONA[charIdx]||PERSONA[0];
 const a=await geminiChatText('তুমি '+charName()+' ('+CHARS[charIdx][0]+')। '+style+' বাংলায় ছোট করে উত্তর দাও। ব্যবহারকারীর নাম '+(userName()||'অজানা')+'। প্রশ্ন: '+q);
 const aa=charIdx==7?cleanPremikaReply(a):a;addMsg(aa);if(cs)cs.textContent=aa;if(alive())await speak(aa.slice(0,400));return;}
 catch(e){talkStatus('⚠️ ভুল: Gemini চলল না — '+((e&&e.message)||e)+' — অফলাইন উত্তর দিচ্ছি');
@@ -1645,7 +1842,7 @@ else{const m='🎤 কিছু শুনতে পাইনি'+(r.err?(' — �
 setMicError(r.err||'কিছু শুনতে পাইনি (no speech)');talkStatus('⚠️ ভুল: '+m);toast(m,12000);setListenUI(m);const cs=$('charSay');if(cs)cs.textContent=m;}}
 function addFav(){const v=$('favIn').value.trim();if(!v)return;const f=store.get('favs',[]);f.push(v);store.set('favs',f);$('favIn').value='';renderFavs();}
 function renderFavs(){$('favList').innerHTML=store.get('favs',[]).map(f=>'⭐ '+f).join('<br>');}
-function askDolil(){charIdx=6;store.set('char',6);$('charSel').value=6;renderChar();show('chat');addMsg('আসসালামু আলাইকুম, দলিল-জমির কি জানতে চাও?');}
+function askDolil(){charIdx=6;store.set('char',6);$('charSel').value=6;applyCharVoice();renderChar();show('chat');const s=charIntro();addMsg(s);speak(s);}
 /* captions */
 const CAPS={sad:['বাস্তবতার কাছে আবেগ বড় অসহায়..!😔💔','চুপ করে থাকা মানেই ভালো থাকা না..!😔','কিছু কষ্ট কাউকে বলা যায় না..!💔'],mot:['স্বপ্ন বড় রাখো, পরিশ্রম তার চেয়েও বড়!🔥','হার মানা যাবে না, ইনশাআল্লাহ জিতবো!💪'],isl:['আলহামদুলিল্লাহ, সবকিছুর জন্য শুকরিয়া।🤲','নামাজই মনের শান্তি।🌙']};
 function newCaption(){const a=CAPS[$('capType').value]||CAPS.sad;$('capText').textContent=a[Math.floor(Math.random()*a.length)];}
@@ -2941,7 +3138,7 @@ safeInit('ইসলামিক মেনু',()=>buildSubPages('islamic'));safe
 /* v4.5 phone back button (@capacitor/app) + browser history */
 function pushHist(){try{history.pushState({maw:1},'');}catch(e){}}
 function elShown(id){const e=$(id);return !!(e&&e.style.display&&e.style.display!=='none');}
-function handleBack(){
+function handleBack(){if(reading){stopVoiceRead();return true;}
  try{if(talkMode){stopTalkMode();return false;}}catch(e){}
  if(elShown('calModal')){closeCalendar();return false;}
  if(elShown('duaPopup')){closeDuaPopup(false);return false;}
