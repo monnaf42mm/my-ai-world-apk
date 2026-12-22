@@ -977,6 +977,30 @@ body.lite .nhHero,body.lite .nhCard,body.lite .nhPray{box-shadow:none}
 .novaWxDay .ic{font-size:32px}.novaWxDay b{font-size:16.5px}.novaWxDay small{display:block;opacity:.85}
 .novaWxDay .tp{margin-left:auto;text-align:right;font-weight:900;font-size:16px;white-space:nowrap}
 body.lite .novaOrb{box-shadow:0 0 26px #a855f7,inset 0 0 30px #e879f966}
+
+/* MYAIWORLD_V95_20261222 app maker */
+.amHero{background:linear-gradient(120deg,#06b6d4,#8b5cf6);border-radius:22px;padding:20px 18px;margin:10px 0;color:#fff}
+.amHero h2{margin:0 0 4px;font-size:25px}.amHero p{margin:0;opacity:.95}
+.amList{display:flex;flex-direction:column;gap:11px;margin:12px 0}
+.amItem{display:flex;align-items:center;gap:13px;width:100%;text-align:left;background:linear-gradient(150deg,rgba(46,28,92,.92),rgba(18,10,48,.95));border:1px solid rgba(255,255,255,.18);color:#fff;border-radius:20px;padding:15px}
+.amNum{flex:none;width:38px;height:38px;border-radius:50%;background:linear-gradient(140deg,#a855f7,#6366f1);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:18px}
+.amItem .ic{font-size:30px;flex:none}.amItem b{font-size:18px;display:block}.amItem small{opacity:.85}
+.amItem .go{margin-left:auto;font-size:22px;color:#c4b5fd}
+.amCalcDisp{background:#0b0620;border:1.5px solid #a855f788;border-radius:18px;padding:18px;text-align:right;font-size:36px;font-weight:900;min-height:44px;word-break:break-all}
+.amCalcGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-top:11px}
+.amCalcGrid button{padding:17px 0;font-size:21px;font-weight:900;border-radius:16px;border:1px solid rgba(255,255,255,.2);background:rgba(38,24,78,.92);color:#fff}
+.amCalcGrid button.op{background:linear-gradient(140deg,#7c3aed,#4f46e5)}
+.amCalcGrid button.eq{background:linear-gradient(140deg,#ec4899,#9333ea)}
+.amTasbih{width:250px;height:250px;margin:18px auto;border-radius:50%;border:0;background:radial-gradient(circle at 35% 28%,#14b8a6,#0f766e 62%,#134e4a);color:#fff;box-shadow:0 14px 36px rgba(13,148,136,.45);display:flex;flex-direction:column;align-items:center;justify-content:center}
+.amTasbih b{font-size:76px;line-height:1}.amTasbih span{font-size:16px;font-weight:700}
+.amChips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:10px 0}
+.amChips button{background:rgba(38,24,78,.92);border:1.5px solid rgba(255,255,255,.25);color:#fff;border-radius:999px;padding:9px 16px;font-weight:900}
+.amChips button.on{border-color:#2dd4bf;background:#134e4a}
+.amSw{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:12px 0}
+.amSw button{height:74px;border-radius:17px;border:2px solid rgba(255,255,255,.35);color:#fff;font-weight:900;font-size:12px;text-shadow:0 1px 4px #000}
+.amQuizOpt{display:block;width:100%;text-align:left;margin:9px 0;padding:15px;border-radius:16px;border:1.5px solid rgba(255,255,255,.25);background:rgba(38,24,78,.92);color:#fff;font-size:17px;font-weight:800}
+.amQuizOpt.good{border-color:#22c55e;background:#14532d}.amQuizOpt.bad{border-color:#ef4444;background:#7f1d1d}
+.amNote{border-bottom:1px solid rgba(255,255,255,.12);padding:11px 2px}
 @media(max-width:380px){.novaStage{height:332px}.novaOrb{width:188px;height:188px}.novaPosMemory,.novaPosHistory{top:124px}}
 </style></head><body><div id="customBg"></div><div id="fx"></div><main>
 <header><div class="brand"><img class="logo" decoding="async" src="logo.webp" alt=""><div><h1>My AI World</h1><div class="sub" id="greet"></div></div></div><button onclick="toggleLang()" id="langbtn">BN | EN</button></header>
@@ -1000,6 +1024,7 @@ body.lite .novaOrb{box-shadow:0 0 26px #a855f7,inset 0 0 30px #e879f966}
 <button onclick="show('live')"><span>🎤</span>কথা বলো<small>নিজের Gemini key লাগবে</small></button>
 <button onclick="show('image')"><span>🖼️</span>ছবি বানাও<small>টাকা লাগতে পারে</small></button>
 <button onclick="show('memory')"><span>🔖</span>মনে রাখো<small class="free">ফ্রি</small></button>
+<button onclick="show('appmaker')"><span>📱</span>অ্যাপ বানাও<small class="free">ফ্রি</small></button>
 </div>
 <div class="novaSec"><span>📅 আজকের কাজ</span><span class="small" id="novaTaskCount"></span></div>
 <div class="novaCard"><div id="novaTaskList"></div>
@@ -1098,6 +1123,83 @@ body.lite .novaOrb{box-shadow:0 0 26px #a855f7,inset 0 0 30px #e879f966}
 <button class="ghost" onclick="novaHistClear()">🗑️ ইতিহাস মুছো</button></div>
 </div></section>
 
+
+
+<section id="s-appmaker" class="screen" data-appmaker="MYAIWORLD_V95_20261222"><div class="novaWrap">
+<div style="margin:8px 0"><button class="ghost" onclick="show('home')">← হোমে ফিরো</button></div>
+<div class="amHero"><h2>এক অ্যাপ, হাজারো আইডিয়া</h2><p>দেখে নাও এই অ্যাপ কি কি বানাতে পারে — একটা একটা করে সাজানো</p></div>
+<p class="small">ছোট টুলগুলো My AI World-এর ভিতরেই চলবে। ফোনের ভিতরে পুরো APK বানানো যায় না — বড় অ্যাপ বানাতে Muse-কে আইডিয়া পাঠাও, ZIP বানিয়ে দেবে।</p>
+<div class="amList">
+<button class="amItem" onclick="show('amcalc')"><span class="amNum">১</span><span class="ic">🧮</span><span><b>ক্যালকুলেটর</b><small>যোগ, বিয়োগ, গুণ, ভাগ</small><br><span class="novaCost free">ফ্রি</span></span><span class="go">›</span></button>
+<button class="amItem" onclick="show('amtodo')"><span class="amNum">২</span><span class="ic">✅</span><span><b>টু-ডু লিস্ট</b><small>কাজ যোগ ও ডিলিট করো</small><br><span class="novaCost free">ফ্রি</span></span><span class="go">›</span></button>
+<button class="amItem" onclick="show('amnotes')"><span class="amNum">৩</span><span class="ic">📝</span><span><b>নোটপ্যাড</b><small>নোট লিখো ও সেভ করো</small><br><span class="novaCost free">ফ্রি</span></span><span class="go">›</span></button>
+<button class="amItem" onclick="show('amtasbih')"><span class="amNum">৪</span><span class="ic">📿</span><span><b>তাসবিহ কাউন্টার</b><small>লক্ষ্য ধরে গণনা করো</small><br><span class="novaCost free">ফ্রি</span></span><span class="go">›</span></button>
+<button class="amItem" onclick="show('amquiz')"><span class="amNum">৫</span><span class="ic">🏆</span><span><b>কুইজ গেম</b><small>প্রশ্নের উত্তর ও লাইভ স্কোর</small><br><span class="novaCost free">ফ্রি</span></span><span class="go">›</span></button>
+<button class="amItem" onclick="show('ampalette')"><span class="amNum">৬</span><span class="ic">🎨</span><span><b>কালার প্যালেট</b><small>অ্যাপের রং পরিবর্তন</small><br><span class="novaCost free">ফ্রি</span></span><span class="go">›</span></button>
+</div>
+<div class="novaCard"><h3>💡 ৭ · নিজের আইডিয়া লেখো</h3>
+<p class="small">তুমি কেমন অ্যাপ বানাতে চাও লিখো। বড় অ্যাপ বানাতে Muse-কে এই আইডিয়া পাঠাও, ZIP বানিয়ে দেবে। <span class="novaCost free">ফ্রি</span></p>
+<textarea id="amIdeaIn" rows="3" placeholder="যেমন: আমার দোকানের হিসাব রাখার অ্যাপ"></textarea>
+<button class="act" onclick="amIdeaAdd()">💾 আইডিয়া সেভ করো</button>
+<div id="amIdeaList" style="margin-top:8px"></div></div>
+</div></section>
+
+<section id="s-amcalc" class="screen"><div class="novaWrap">
+<div style="margin:8px 0"><button class="ghost" onclick="show('appmaker')">← অ্যাপ বানাও</button> <b style="font-size:18px">১ · 🧮 ক্যালকুলেটর</b></div>
+<p class="small"><span class="novaCost free">ফ্রি</span></p>
+<div class="amCalcDisp" id="amCalcDisp">০</div>
+<div class="amCalcGrid" id="amCalcGrid"></div>
+</div></section>
+
+<section id="s-amtodo" class="screen"><div class="novaWrap">
+<div style="margin:8px 0"><button class="ghost" onclick="show('appmaker')">← অ্যাপ বানাও</button> <b style="font-size:18px">২ · ✅ টু-ডু লিস্ট</b></div>
+<p class="small"><span class="novaCost free">ফ্রি</span> · ফোনেই সেভ থাকে</p>
+<div class="novaCard"><div id="amTodoList"></div>
+<div class="row"><input id="amTodoIn" placeholder="নতুন কাজ লিখো" style="flex:1" onkeydown="if(event.key=='Enter')amTodoAdd()"><button class="act" onclick="amTodoAdd()">+ যোগ করো</button></div></div>
+</div></section>
+
+<section id="s-amnotes" class="screen"><div class="novaWrap">
+<div style="margin:8px 0"><button class="ghost" onclick="show('appmaker')">← অ্যাপ বানাও</button> <b style="font-size:18px">৩ · 📝 নোটপ্যাড</b></div>
+<p class="small"><span class="novaCost free">ফ্রি</span> · ফোনেই সেভ থাকে</p>
+<div class="novaCard"><input id="amNoteTitle" placeholder="নোটের নাম">
+<textarea id="amNoteBody" rows="5" placeholder="নোট লিখো"></textarea>
+<button class="act" onclick="amNoteSave()">💾 সেভ করো</button></div>
+<div class="novaCard"><h3>সেভ করা নোট</h3><div id="amNoteList"></div></div>
+</div></section>
+
+<section id="s-amtasbih" class="screen"><div class="novaWrap">
+<div style="margin:8px 0"><button class="ghost" onclick="show('appmaker')">← অ্যাপ বানাও</button> <b style="font-size:18px">৪ · 📿 ডিজিটাল তাসবিহ ও কাউন্টার</b></div>
+<p class="small"><span class="novaCost free">ফ্রি</span></p>
+<div class="novaCard" style="text-align:center"><b>লক্ষ্যমাত্রা: <span id="amTasTargetTx">৩৩</span></b>
+<div class="amChips" id="amTasChips"></div>
+<div class="row" style="justify-content:center"><input id="amTasCustom" type="number" min="1" placeholder="নিজের লক্ষ্য" style="width:130px"><button class="ghost" onclick="amTasSetCustom()">সেট করো</button></div>
+<p class="small" id="amTasMsg"></p></div>
+<button class="amTasbih" onclick="amTasTap(1)"><b id="amTasCount">০</b><span>গণনা করতে চাপ দাও</span></button>
+<div class="row" style="justify-content:center"><button class="act" style="background:#f97316" onclick="amTasTap(-1)">− কমাও</button>
+<button class="act" style="background:#0f766e" onclick="amTasTap(1)">+ বাড়াও</button>
+<button class="act" style="background:#dc2626" onclick="amTasReset()">🔄 পুনরায় শুরু</button></div>
+</div></section>
+
+<section id="s-amquiz" class="screen"><div class="novaWrap">
+<div style="margin:8px 0"><button class="ghost" onclick="show('appmaker')">← অ্যাপ বানাও</button> <b style="font-size:18px">৫ · 🏆 কুইজ গেম</b></div>
+<p class="small"><span class="novaCost free">ফ্রি</span></p>
+<div class="novaCard"><div class="row" style="justify-content:space-between"><b id="amQuizProg"></b><b id="amQuizScore"></b></div>
+<h3 id="amQuizQ" style="line-height:1.6"></h3><div id="amQuizOpts"></div>
+<p class="small" id="amQuizMsg"></p>
+<button class="act" id="amQuizNext" onclick="amQuizNext()" style="display:none">পরের প্রশ্ন ›</button>
+<button class="act" id="amQuizRestart" onclick="amQuizStart()" style="display:none">🔄 আবার খেলো</button></div>
+</div></section>
+
+<section id="s-ampalette" class="screen"><div class="novaWrap">
+<div style="margin:8px 0"><button class="ghost" onclick="show('appmaker')">← অ্যাপ বানাও</button> <b style="font-size:18px">৬ · 🎨 কালার প্যালেট</b></div>
+<p class="small"><span class="novaCost free">ফ্রি</span> · রঙে চাপ দিলে hex কপি হবে</p>
+<div class="amSw" id="amSwList"></div>
+<div class="novaCard"><h3>নিজের রং বেছে নাও</h3>
+<div class="row"><input type="color" id="amColorIn" value="#a855f7" style="width:70px;height:52px">
+<button class="act" onclick="amColorCopy()">📋 hex কপি করো</button>
+<button class="act" onclick="amColorApply()">অ্যাপের রং করো</button></div>
+<p class="small" id="amColorMsg"></p></div>
+</div></section>
 
 <section id="s-character" class="screen">
  <div style="margin:12px"><button class="ghost" onclick="show('home')">← হোমে ফিরো</button> <b style="font-size:18px">🤖 AI ক্যারেক্টার</b></div>
@@ -1708,7 +1810,7 @@ body.lite .novaOrb{box-shadow:0 0 26px #a855f7,inset 0 0 30px #e879f966}
 <p class="small">হোম থেকে মাইকে বললেই সব হবে: "সূরা ফাতিহা পড়ো", "বুখারি ১ নম্বর হাদিস শোনাও", "সকালের দোয়া শোনাও", "আজানের সময় কত", "আবহাওয়া কেমন", "ভিডিও চালাও", "গান চালাও", "সাপ গেম খোলো", "ইসলামিক থিম করো", "প্রজাপতি এফেক্ট চালু করো", "জানাজা খোলো", "ক্যালেন্ডার খোলো", "জমি মাপা খোলো", "ফোল্ডার খোলো", "আপলোড খোলো", "প্রেমিকাকে ডাকো", "ক্যাপশন দাও", "গল্প শোনাও"। পড়া থামাতে লাল "পড়া বন্ধ করো" বাটন।</p></div>
 <div class="card"><h3>🔑 API</h3><input id="gemKey" type="password" autocomplete="off" placeholder="Gemini API key (নিজের, অ্যাপেই থাকবে)"><input id="tgId" type="password" autocomplete="off" placeholder="Telegram api_id"><input id="tgHash" type="password" autocomplete="off" placeholder="Telegram api_hash">
 <button class="act" onclick="saveKeys()" data-t="save"></button><p class="small">key কখনো চ্যাটে দিও না, শুধু অ্যাপে বসাও।</p><p class="small">🤖 <b>আসল AI উত্তর পেতে ফ্রি Gemini key:</b><br>১. ব্রাউজারে <b>aistudio.google.com/apikey</b> খোলো<br>২. Google অ্যাকাউন্টে লগইন করো<br>৩. <b>Create API key</b> চাপ দাও<br>৪. keyটা কপি করে ওপরের ঘরে বসিয়ে সেভ করো<br>key ছাড়াও অফলাইন উত্তর চলবে।</p><button class="ghost" onclick="window.open('https://aistudio.google.com/apikey','_blank')">🔑 ফ্রি Gemini key নাও</button></div>
-<div class="card"><h3>ℹ️ My AI World v9.4</h3><button class="act" onclick="window.open('https://github.com/monnaf42mm/my-ai-world-apk/releases','_blank')" data-t="update"></button></div>
+<div class="card"><h3>ℹ️ My AI World v9.5</h3><button class="act" onclick="window.open('https://github.com/monnaf42mm/my-ai-world-apk/releases','_blank')" data-t="update"></button></div>
 </section>
 </main>
 <div id="calModal"><div class="calHead"><b>📅 ক্যালেন্ডার</b><button class="ghost" onclick="closeCalendar()">✖ বন্ধ</button></div>
@@ -1788,7 +1890,7 @@ let tgChecked=false;
 let focusPref=store.get('focusMode',true);
 function setFocusPref(v){focusPref=!!v;store.set('focusMode',focusPref);applyFocus(cur);toast(focusPref?'🕌 কোরআন-হাদিস-দলিলে থিম বন্ধ থাকবে':'✨ সব পেজে থিম চলবে');}
 function applyFocus(s){const on=focusPref&&(s=='islamic'||s=='dolil');document.body.classList.toggle('focus',on);document.body.classList.toggle('focus-dolil',on&&s=='dolil');const c=$('focusMode');if(c)c.checked=focusPref;if(on){const fx=$('fx');if(fx)fx.innerHTML='';}else if(s=='home'||s=='character'||s=='live'){try{setFx();}catch(e){}}}
-function show(s){if(s!=='video'){try{vpHidePlayer();}catch(e){}}if(!backGuard&&s!==cur)pushHist();cur=s;applyFocus(s);document.body.classList.toggle('offHome',s!=='home'&&s!=='character'&&s!=='live');if((s=='upload'||s=='folders')&&!tgChecked){tgChecked=true;try{tgRefreshStatus(true);}catch(e){}}document.querySelectorAll('.screen').forEach(e=>e.classList.remove('on'));$('s-'+s).classList.add('on');renderNav();window.scrollTo(0,0);if(s=='folders')tgAllUploads(false);if(s=='islamic'){renderPrayer();loadQuran();renderHadithBooks();renderDuas();}if(s=='dolil'){closeSub('dolil');}if(s=='islamic'){closeSub('islamic');}if(char3dCtl)char3dCtl.setRunning(s=='character'&&char3dReady);if(s=='character')ensureChar3D();if(s=='home'){try{novaHomeRender();}catch(e){}}if(s=='oldhome')renderNewHome();if(s=='weather'){try{novaWeather(false);}catch(e){}}if(s=='live'){try{novaLiveRender();}catch(e){}}if(s=='connections'){try{novaProvRender();}catch(e){}}if(s=='memory'){try{novaMemRender();}catch(e){}}if(s=='history'){try{novaHistRender();}catch(e){}}if(s=='image'){try{novaImgModeSet(novaImgMode);}catch(e){}}if(s=='settings'){try{updateMicDiag();}catch(e){}try{updateTtsCacheStatus();}catch(e){}}if(s=='video'){try{vpCheckPermAndScan();}catch(e){}}if(s=='health'){try{renderWellbeing(false);}catch(e){}}try{updateTalkPill();}catch(e){}}
+function show(s){if(s!=='video'){try{vpHidePlayer();}catch(e){}}if(!backGuard&&s!==cur)pushHist();cur=s;applyFocus(s);document.body.classList.toggle('offHome',s!=='home'&&s!=='character'&&s!=='live');if((s=='upload'||s=='folders')&&!tgChecked){tgChecked=true;try{tgRefreshStatus(true);}catch(e){}}document.querySelectorAll('.screen').forEach(e=>e.classList.remove('on'));$('s-'+s).classList.add('on');renderNav();window.scrollTo(0,0);if(s=='folders')tgAllUploads(false);if(s=='islamic'){renderPrayer();loadQuran();renderHadithBooks();renderDuas();}if(s=='dolil'){closeSub('dolil');}if(s=='islamic'){closeSub('islamic');}if(char3dCtl)char3dCtl.setRunning(s=='character'&&char3dReady);if(s=='character')ensureChar3D();if(s=='home'){try{novaHomeRender();}catch(e){}}if(s=='oldhome')renderNewHome();if(s=='weather'){try{novaWeather(false);}catch(e){}}if(s=='live'){try{novaLiveRender();}catch(e){}}if(s=='connections'){try{novaProvRender();}catch(e){}}if(s=='memory'){try{novaMemRender();}catch(e){}}if(s=='history'){try{novaHistRender();}catch(e){}}if(s=='image'){try{novaImgModeSet(novaImgMode);}catch(e){}}if(s=='appmaker'){try{amIdeaRender();}catch(e){}}if(s=='amtodo'){try{amTodoRender();}catch(e){}}if(s=='amnotes'){try{amNoteRender();}catch(e){}}if(s=='amtasbih'){try{amTasRender();}catch(e){}}if(s=='amquiz'&&!amQuizStarted){try{amQuizStart();}catch(e){}}if(s=='ampalette'){try{amPaletteRender();}catch(e){}}if(s=='settings'){try{updateMicDiag();}catch(e){}try{updateTtsCacheStatus();}catch(e){}}if(s=='video'){try{vpCheckPermAndScan();}catch(e){}}if(s=='health'){try{renderWellbeing(false);}catch(e){}}try{updateTalkPill();}catch(e){}}
 function charTap(){if(char3dCtl)charWave();else voiceTalk();}
 function renderHome(){const g=[['character','🤖'],['folders','📁'],['upload','⬆️'],['video','🎬','myVideo'],['health','❤️','health']];
 $('homeGrid').innerHTML=g.map(x=>`<button class="gbtn" onclick="show('${x[0]}')"><span>${x[1]}</span>${t(x[2]||x[0])}</button>`).join('');}
@@ -5565,5 +5667,123 @@ async function novaImgRun(){
    +(billing&&novaImgMode!=='q'?'<br>Gemini ছবির API ফ্রি নয় — billing চালু না থাকলে ছবি বদলানো/বানানো চলবে না।':'')+'</div>';
  }finally{btn.disabled=false;}
 }
-safeInit('Nova হোম v9.4',()=>{novaHomeRender();});
+
+/* ===== v9.5 অ্যাপ বানাও (ordered 1-6 + idea) MYAIWORLD_V95_20261222 ===== */
+const AM_MARKER='MYAIWORLD_V95_20261222';
+function amCopy(txt,msg){if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(()=>toast(msg||'কপি হয়েছে 📋')).catch(()=>toast(txt));else toast(txt);}
+/* 1 calculator */
+let amCalc={a:null,op:null,cur:'0',fresh:true};
+function amCalcShow(){const e=$('amCalcDisp');if(e)e.textContent=novaBn(amCalc.cur);}
+function amCalcGridBuild(){const g=$('amCalcGrid');if(!g||g.children.length)return;
+ const keys=['C','⌫','%','÷','7','8','9','×','4','5','6','−','1','2','3','+','±','0','.','='];
+ g.innerHTML=keys.map(k=>'<button class="'+(k==='='?'eq':('÷×−+%'.includes(k)?'op':''))+'" onclick="amCalcKey(\''+k+'\')">'+novaBn(k)+'</button>').join('');}
+function amCalcCompute(a,b,op){if(op==='+')return a+b;if(op==='−')return a-b;if(op==='×')return a*b;if(op==='÷')return b===0?NaN:a/b;if(op==='%')return a%b;return b;}
+function amCalcKey(k){
+ if(k==='C'){amCalc={a:null,op:null,cur:'0',fresh:true};}
+ else if(k==='⌫'){amCalc.cur=amCalc.cur.length>1?amCalc.cur.slice(0,-1):'0';}
+ else if(k==='±'){amCalc.cur=String(-parseFloat(amCalc.cur)||0);}
+ else if('÷×−+%'.includes(k)){const v=parseFloat(amCalc.cur);
+  if(amCalc.a!=null&&amCalc.op&&!amCalc.fresh){const r=amCalcCompute(amCalc.a,v,amCalc.op);amCalc.a=r;amCalc.cur=isFinite(r)?String(Math.round(r*1e10)/1e10):'ভুল';}
+  else amCalc.a=v;
+  amCalc.op=k;amCalc.fresh=true;}
+ else if(k==='='){if(amCalc.a!=null&&amCalc.op){const r=amCalcCompute(amCalc.a,parseFloat(amCalc.cur),amCalc.op);
+  amCalc.cur=isFinite(r)?String(Math.round(r*1e10)/1e10):'ভুল (০ দিয়ে ভাগ হয় না)';amCalc.a=null;amCalc.op=null;amCalc.fresh=true;}}
+ else{ /* digit or . */
+  if(amCalc.fresh||amCalc.cur==='ভুল'||amCalc.cur.startsWith('ভুল')){amCalc.cur=(k==='.'?'0.':k);amCalc.fresh=false;}
+  else if(k==='.'&&amCalc.cur.includes('.')){}
+  else amCalc.cur=(amCalc.cur==='0'&&k!=='.')?k:amCalc.cur+k;}
+ amCalcShow();}
+/* 2 todo */
+function amTodos(){const x=store.get('amTodos',[]);return Array.isArray(x)?x:[];}
+function amTodoRender(){const el=$('amTodoList');if(!el)return;const l=amTodos();
+ el.innerHTML=l.length?l.map((x,i)=>'<div class="novaTask'+(x.done?' done':'')+'"><input type="checkbox" '+(x.done?'checked':'')+' onchange="amTodoToggle('+i+')"><span class="tx">'+esc(x.t)+'</span><button onclick="amTodoDel('+i+')">✕</button></div>').join('')
+ :'<p class="small">কোনো কাজ নেই — নিচে লিখে যোগ করো।</p>';}
+function amTodoAdd(){const inp=$('amTodoIn'),v=(inp.value||'').trim();if(!v)return;const l=amTodos();l.push({t:v,done:false});store.set('amTodos',l);inp.value='';amTodoRender();}
+function amTodoToggle(i){const l=amTodos();if(l[i])l[i].done=!l[i].done;store.set('amTodos',l);amTodoRender();}
+function amTodoDel(i){const l=amTodos();l.splice(i,1);store.set('amTodos',l);amTodoRender();}
+/* 3 notepad */
+function amNotes(){const x=store.get('amNotes',[]);return Array.isArray(x)?x:[];}
+function amNoteRender(){const el=$('amNoteList');if(!el)return;const l=amNotes();
+ el.innerHTML=l.length?l.map((x,i)=>'<div class="amNote"><b>'+esc(x.title||'নামহীন নোট')+'</b> <small class="small">'+new Date(x.at).toLocaleString('bn-BD')+'</small>'
+ +'<div style="white-space:pre-wrap;margin:5px 0">'+esc(x.body)+'</div>'
+ +'<button class="ghost" onclick="amNoteOpen('+i+')">✏️ খোলো</button> <button class="ghost" onclick="amNoteDel('+i+')">🗑️ মুছো</button></div>').join('')
+ :'<p class="small">এখনো নোট সেভ হয়নি।</p>';}
+function amNoteSave(){const t=($('amNoteTitle').value||'').trim(),b=($('amNoteBody').value||'').trim();
+ if(!b){toast('আগে নোট লিখো');return;}
+ const l=amNotes();l.unshift({title:t,body:b,at:Date.now()});store.set('amNotes',l);
+ $('amNoteTitle').value='';$('amNoteBody').value='';amNoteRender();toast('📝 নোট সেভ হয়েছে');}
+function amNoteOpen(i){const x=amNotes()[i];if(!x)return;$('amNoteTitle').value=x.title||'';$('amNoteBody').value=x.body||'';window.scrollTo(0,0);}
+function amNoteDel(i){const l=amNotes();l.splice(i,1);store.set('amNotes',l);amNoteRender();}
+/* 4 tasbih */
+function amTas(){return store.get('amTasbih',{count:0,target:33});}
+function amTasRender(){const t=amTas();
+ const c=$('amTasCount');if(c)c.textContent=novaBn(t.count);
+ const tx=$('amTasTargetTx');if(tx)tx.textContent=novaBn(t.target);
+ const ch=$('amTasChips');if(ch)ch.innerHTML=[33,99,100].map(n=>'<button class="'+(t.target===n?'on':'')+'" onclick="amTasSetTarget('+n+')">'+novaBn(n)+'</button>').join('');
+ const m=$('amTasMsg');if(m)m.textContent=t.count>=t.target?'🎉 মাশাআল্লাহ! লক্ষ্যমাত্রা অর্জিত হয়েছে!':'';}
+function amTasSetTarget(n){const t=amTas();t.target=n;store.set('amTasbih',t);amTasRender();}
+function amTasSetCustom(){const v=parseInt($('amTasCustom').value,10);if(!v||v<1){toast('ঠিক লক্ষ্য লিখো');return;}amTasSetTarget(v);}
+function amTasTap(d){const t=amTas();t.count=Math.max(0,t.count+d);store.set('amTasbih',t);amTasRender();
+ if(d>0&&t.count===t.target){try{if(navigator.vibrate)navigator.vibrate([120,60,120]);}catch(e){}toast('🎉 মাশাআল্লাহ! লক্ষ্যমাত্রা অর্জিত হয়েছে!');}
+ else if(d>0){try{if(navigator.vibrate)navigator.vibrate(15);}catch(e){}}}
+function amTasReset(){const t=amTas();t.count=0;store.set('amTasbih',t);amTasRender();}
+/* 5 quiz */
+const AM_QUIZ=[
+ ['বাংলাদেশের রাজধানী কোনটি?',['ঢাকা','চট্টগ্রাম','খুলনা','রাজশাহী'],0],
+ ['সূর্য কোন দিকে ওঠে?',['পশ্চিমে','পূর্বে','উত্তরে','দক্ষিণে'],1],
+ ['পানির রাসায়নিক সংকেত কোনটি?',['CO2','O2','H2O','NaCl'],2],
+ ['এক বছরে কয়টি মাস?',['১০টি','১১টি','১২টি','১৩টি'],2],
+ ['কোরআন শরিফে কয়টি সূরা আছে?',['১১০টি','১১৪টি','১২০টি','৯৯টি'],1],
+ ['বাংলাদেশের জাতীয় ফুল কোনটি?',['গোলাপ','জবা','শাপলা','সূর্যমুখী'],2],
+ ['৫ × ৬ = কত?',['২৫','৩০','৩৫','৪০'],1],
+ ['পৃথিবীর সবচেয়ে বড় মহাসাগর কোনটি?',['আটলান্টিক','ভারত','প্রশান্ত','আর্কটিক'],2],
+ ['মানুষের শরীরে হাড় কয়টি (প্রাপ্তবয়স্ক)?',['১০৬টি','২০৬টি','৩০৬টি','৪০৬টি'],1],
+ ['ইসলামের প্রথম খলিফা কে?',['হযরত ওমর (রা.)','হযরত আবু বকর (রা.)','হযরত আলী (রা.)','হযরত উসমান (রা.)'],1]];
+let amQuizStarted=false,amQuizIdx=0,amQuizScoreN=0,amQuizAnswered=false;
+function amQuizStart(){amQuizStarted=true;amQuizIdx=0;amQuizScoreN=0;amQuizShow();}
+function amQuizShow(){amQuizAnswered=false;
+ const r=$('amQuizRestart');if(r)r.style.display='none';
+ const nx=$('amQuizNext');if(nx)nx.style.display='none';
+ const m=$('amQuizMsg');if(m)m.textContent='';
+ if(amQuizIdx>=AM_QUIZ.length){
+  $('amQuizProg').textContent='শেষ';$('amQuizScore').textContent='স্কোর: '+novaBn(amQuizScoreN)+'/'+novaBn(AM_QUIZ.length);
+  $('amQuizQ').textContent=amQuizScoreN>=8?'🏆 দারুণ! তুমি কুইজ চ্যাম্পিয়ন!':amQuizScoreN>=5?'👏 ভালো করেছো!':'💪 আবার চেষ্টা করো, পারবে!';
+  $('amQuizOpts').innerHTML='';if(r)r.style.display='block';return;}
+ const q=AM_QUIZ[amQuizIdx];
+ $('amQuizProg').textContent='প্রশ্ন '+novaBn(amQuizIdx+1)+'/'+novaBn(AM_QUIZ.length);
+ $('amQuizScore').textContent='স্কোর: '+novaBn(amQuizScoreN);
+ $('amQuizQ').textContent=q[0];
+ $('amQuizOpts').innerHTML=q[1].map((o,i)=>'<button class="amQuizOpt" onclick="amQuizPick('+i+',this)">'+novaBn(i+1)+'. '+esc(o)+'</button>').join('');}
+function amQuizPick(i,btn){if(amQuizAnswered)return;amQuizAnswered=true;
+ const q=AM_QUIZ[amQuizIdx],opts=$('amQuizOpts').children;
+ if(opts[q[2]])opts[q[2]].classList.add('good');
+ if(i===q[2]){amQuizScoreN++;$('amQuizMsg').textContent='✅ ঠিক উত্তর!';}
+ else{btn.classList.add('bad');$('amQuizMsg').textContent='❌ ভুল — ঠিক উত্তর সবুজটা।';}
+ $('amQuizScore').textContent='স্কোর: '+novaBn(amQuizScoreN);
+ const nx=$('amQuizNext');nx.style.display='block';nx.textContent=amQuizIdx+1>=AM_QUIZ.length?'ফলাফল দেখো ›':'পরের প্রশ্ন ›';}
+function amQuizNext(){amQuizIdx++;amQuizShow();}
+/* 6 palette */
+const AM_COLORS=['#a855f7','#ec4899','#38bdf8','#22c55e','#f59e0b','#ef4444','#14b8a6','#6366f1','#f97316','#84cc16','#06b6d4','#e879f9'];
+function amPaletteRender(){const el=$('amSwList');if(!el||el.children.length)return;
+ el.innerHTML=AM_COLORS.map(c=>'<button style="background:'+c+'" onclick="amSwPick(\''+c+'\')">'+c+'</button>').join('');}
+function amSwPick(c){const inp=$('amColorIn');if(inp)inp.value=c;amCopy(c,'রঙের hex কপি হয়েছে: '+c);}
+function amColorCopy(){amCopy($('amColorIn').value,'রঙের hex কপি হয়েছে: '+$('amColorIn').value);}
+function amColorApply(){const c=$('amColorIn').value;
+ document.documentElement.style.setProperty('--acc',c);store.set('amAccent',c);
+ const m=$('amColorMsg');if(m)m.textContent='✅ অ্যাপের রং এখন '+c+' (থিম বদলালে থিমের রং আসবে)';
+ toast('🎨 অ্যাপের রং বদলে গেছে');}
+/* 7 ideas */
+function amIdeas(){const x=store.get('amIdeas',[]);return Array.isArray(x)?x:[];}
+function amIdeaRender(){const el=$('amIdeaList');if(!el)return;const l=amIdeas();
+ el.innerHTML=l.length?l.map((x,i)=>'<div class="amNote"><div style="white-space:pre-wrap">💡 '+esc(x.t)+'</div>'
+ +'<small class="small">'+new Date(x.at).toLocaleString('bn-BD')+' · বড় অ্যাপ বানাতে Muse-কে এই আইডিয়া পাঠাও, ZIP বানিয়ে দেবে</small><br>'
+ +'<button class="ghost" onclick="amIdeaCopy('+i+')">📋 কপি করো</button> <button class="ghost" onclick="amIdeaDel('+i+')">🗑️ মুছো</button></div>').join('')
+ :'<p class="small">এখনো আইডিয়া সেভ হয়নি।</p>';}
+function amIdeaAdd(){const inp=$('amIdeaIn'),v=(inp.value||'').trim();if(!v){toast('আগে আইডিয়া লিখো');return;}
+ const l=amIdeas();l.unshift({t:v,at:Date.now()});store.set('amIdeas',l);inp.value='';amIdeaRender();
+ toast('💡 আইডিয়া সেভ হয়েছে — Muse-কে পাঠালেই ZIP বানিয়ে দেবে');}
+function amIdeaCopy(i){const x=amIdeas()[i];if(x)amCopy('আমার অ্যাপের আইডিয়া: '+x.t,'আইডিয়া কপি হয়েছে — Muse-কে পাঠাও 📋');}
+function amIdeaDel(i){const l=amIdeas();l.splice(i,1);store.set('amIdeas',l);amIdeaRender();}
+
+safeInit('Nova হোম v9.5',()=>{novaHomeRender();amCalcGridBuild();amCalcShow();const ac=store.get('amAccent','');if(ac)document.documentElement.style.setProperty('--acc',ac);});
 </script><div id="duaPopup" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.72);z-index:9999;padding:18px;box-sizing:border-box;overflow:auto"><div class="card" style="max-width:520px;margin:8vh auto"><h3 id="duaPopupTitle">🤲 দোয়া</h3><div id="duaPopupBody"></div><button class="act" onclick="closeDuaPopup(true)">পড়েছি, বন্ধ করো</button> <button class="ghost" onclick="closeDuaPopup(false);show('islamic');openSub('islamic','dua')">সব দোয়া দেখো</button></div></div></body></html>
