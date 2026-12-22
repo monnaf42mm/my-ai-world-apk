@@ -999,6 +999,30 @@ body.lite .novaOrb{box-shadow:0 0 26px #a855f7,inset 0 0 30px #e879f966}
 .amNum{flex:none;width:38px;height:38px;border-radius:50%;background:linear-gradient(140deg,#a855f7,#6366f1);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:18px}
 .amItem .ic{font-size:30px;flex:none}.amItem b{font-size:18px;display:block}.amItem small{opacity:.85}
 .amItem .go{margin-left:auto;font-size:22px;color:#c4b5fd}
+/* v10.8 electric + tools MYAIWORLD_V108_20261222 */
+.elSvg{width:100%;height:auto;background:linear-gradient(150deg,rgba(15,23,42,.92),rgba(30,16,72,.92));border:1px solid rgba(196,181,253,.45);border-radius:18px;margin:10px 0}
+.elSteps{line-height:1.85;font-size:15.5px;padding-left:22px;margin:8px 0}
+.elSteps li{margin:6px 0}
+.elWarn{background:rgba(220,38,38,.16);border:1.5px solid #f87171;border-radius:16px;padding:12px 14px;line-height:1.7;margin:10px 0}
+.elTable{width:100%;border-collapse:collapse;margin:10px 0;font-size:14.5px}
+.elTable td,.elTable th{border:1px solid rgba(255,255,255,.25);padding:8px;text-align:left}
+.elTable th{background:rgba(124,58,237,.45)}
+.sciDisp{background:rgba(2,6,23,.9);border:1px solid rgba(196,181,253,.5);border-radius:16px;padding:14px;font-size:26px;font-weight:800;text-align:right;min-height:64px;word-break:break-all;margin:10px 0}
+.sciDisp small{display:block;font-size:14px;color:#a5b4fc;font-weight:600}
+.sciGrid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.sciGrid button{padding:14px 2px;font-size:16px;font-weight:800;border-radius:14px;border:1px solid rgba(255,255,255,.22);background:rgba(46,28,92,.85);color:#fff}
+.sciGrid button.op{background:rgba(124,58,237,.75)}
+.sciGrid button.eq{background:linear-gradient(140deg,#f59e0b,#ec4899)}
+.toolIn{width:100%;box-sizing:border-box;padding:13px;border-radius:14px;border:1px solid rgba(196,181,253,.5);background:rgba(2,6,23,.75);color:#fff;font-size:16px;margin:6px 0}
+.toolSel{padding:12px;border-radius:14px;border:1px solid rgba(196,181,253,.5);background:#1e1048;color:#fff;font-size:15px;margin:6px 0;max-width:100%}
+.graphCv{width:100%;height:auto;background:#020617;border:1px solid rgba(196,181,253,.5);border-radius:16px;margin:10px 0}
+.gateBtns{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.gateBtns button{padding:11px 16px;border-radius:999px;font-weight:900;border:1.5px solid rgba(196,181,253,.55);background:rgba(46,28,92,.85);color:#fff}
+.gateBtns button.on{background:linear-gradient(140deg,#f59e0b,#ec4899)}
+.lamp{width:74px;height:74px;border-radius:50%;margin:12px auto;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:900;background:#334155;color:#94a3b8;border:3px solid rgba(255,255,255,.3)}
+.lamp.on{background:radial-gradient(circle,#fef08a,#f59e0b);color:#713f12;box-shadow:0 0 42px #f59e0baa}
+.bigRes{font-size:24px;font-weight:900;text-align:center;padding:12px;line-height:1.6}
+
 .amCalcDisp{background:#0b0620;border:1.5px solid #a855f788;border-radius:18px;padding:18px;text-align:right;font-size:36px;font-weight:900;min-height:44px;word-break:break-all}
 .amCalcGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-top:11px}
 .amCalcGrid button{padding:17px 0;font-size:21px;font-weight:900;border-radius:16px;border:1px solid rgba(255,255,255,.2);background:rgba(38,24,78,.92);color:#fff}
@@ -1315,6 +1339,7 @@ body.earthFocus .earthRing{width:min(118vw,560px);height:170px;top:50%}
 <button onclick="show('image')"><span class="tile">🖼️</span><span>ছবি বানাও<small>টাকা লাগতে পারে</small></span></button>
 <button onclick="show('memory')"><span class="tile">🔖</span><span>মনে রাখো<small class="free">ফ্রি</small></button>
 <button onclick="show('appmaker')"><span class="tile">📱</span><span>অ্যাপ বানাও<small class="free">ফ্রি</small></span></button>
+<button onclick="show('electric')" style="grid-column:1/-1"><span class="tile">⚡</span><span>কারেন্টের কাজ<small class="free">ফ্রি</small></span></button>
 </div>
 <div class="novaSec" data-space10="MYAIWORLD_V100_20261222"><span>🌌 মহাকাশের ১০টা জিনিস</span></div>
 <div class="amList">
@@ -1482,6 +1507,7 @@ body.earthFocus .earthRing{width:min(118vw,560px);height:170px;top:50%}
 <div class="amHero"><h2>এক অ্যাপ, হাজারো আইডিয়া</h2><p>দেখে নাও এই অ্যাপ কি কি বানাতে পারে — একটা একটা করে সাজানো</p></div>
 <p class="small">ছোট টুলগুলো My AI World-এর ভিতরেই চলবে। ফোনের ভিতরে পুরো APK বানানো যায় না — বড় অ্যাপ বানাতে Muse-কে আইডিয়া পাঠাও, ZIP বানিয়ে দেবে।</p>
 <div class="amList">
+<button class="amItem" onclick="show('electric')"><span class="amNum">⚡</span><span class="ic">🔌</span><span><b>কারেন্টের কাজ</b><small>বোর্ড, ওয়্যারিং, পুরো ঘরের সেটআপ ধাপে ধাপে</small><br><span class="novaCost free">ফ্রি</span></span><span class="go">›</span></button>
 <button class="amItem" onclick="show('amcalc')"><span class="amNum">১</span><span class="ic">🧮</span><span><b>ক্যালকুলেটর</b><small>যোগ, বিয়োগ, গুণ, ভাগ</small><br><span class="novaCost free">ফ্রি</span></span><span class="go">›</span></button>
 <button class="amItem" onclick="show('amtodo')"><span class="amNum">২</span><span class="ic">✅</span><span><b>টু-ডু লিস্ট</b><small>কাজ যোগ ও ডিলিট করো</small><br><span class="novaCost free">ফ্রি</span></span><span class="go">›</span></button>
 <button class="amItem" onclick="show('amnotes')"><span class="amNum">৩</span><span class="ic">📝</span><span><b>নোটপ্যাড</b><small>নোট লিখো ও সেভ করো</small><br><span class="novaCost free">ফ্রি</span></span><span class="go">›</span></button>
@@ -1494,6 +1520,13 @@ body.earthFocus .earthRing{width:min(118vw,560px);height:170px;top:50%}
 <textarea id="amIdeaIn" rows="3" placeholder="যেমন: আমার দোকানের হিসাব রাখার অ্যাপ"></textarea>
 <button class="act" onclick="amIdeaAdd()">💾 আইডিয়া সেভ করো</button>
 <div id="amIdeaList" style="margin-top:8px"></div></div>
+<div class="amList">
+<button class="amItem" onclick="sciBuild();show('amsci')"><span class="amNum">৮</span><span class="ic">🔢</span><span><b>সাইন্টিফিক ক্যালকুলেটর</b><small>991-এর মতো sin cos log √ π, হিসাবের ইতিহাস</small><br><span class="novaCost free">ফ্রি</span></span><span class="go">›</span></button>
+<button class="amItem" onclick="show('amhiper')"><span class="amNum">৯</span><span class="ic">🧠</span><span><b>অ্যাডভান্সড ক্যালকুলেটর</b><small>সমীকরণ সমাধান, ডেরিভেটিভ, ইন্টিগ্রাল</small><br><span class="novaCost free">ফ্রি</span></span><span class="go">›</span></button>
+<button class="amItem" onclick="graphDraw();show('amgraph')"><span class="amNum">১০</span><span class="ic">📈</span><span><b>গ্রাফিং ক্যালকুলেটর</b><small>y = লিখলেই গ্রাফ আঁকবে</small><br><span class="novaCost free">ফ্রি</span></span><span class="go">›</span></button>
+<button class="amItem" onclick="logicRender();show('amlogic')"><span class="amNum">১১</span><span class="ic">🔌</span><span><b>লজিক সার্কিট সিমুলেটর</b><small>AND OR NOT গেট বসিয়ে সার্কিট বানাও</small><br><span class="novaCost free">ফ্রি</span></span><span class="go">›</span></button>
+<button class="amItem" onclick="unitRender();show('amunit')"><span class="amNum">১২</span><span class="ic">🔄</span><span><b>ইউনিট কনভার্টার</b><small>দৈর্ঘ্য, ওজন, তাপ, জমি — বিঘা কাঠা শতাংশ</small><br><span class="novaCost free">ফ্রি</span></span><span class="go">›</span></button>
+</div>
 </div></section>
 
 <section id="s-amcalc" class="screen"><div class="novaWrap">
@@ -1551,6 +1584,147 @@ body.earthFocus .earthRing{width:min(118vw,560px);height:170px;top:50%}
 <button class="act" onclick="amColorCopy()">📋 hex কপি করো</button>
 <button class="act" onclick="amColorApply()">অ্যাপের রং করো</button></div>
 <p class="small" id="amColorMsg"></p></div>
+</div></section>
+
+
+<section id="s-electric" class="screen" data-electric="MYAIWORLD_V108_20261222"><div class="novaWrap">
+<div style="margin:8px 0"><button class="ghost" onclick="show('appmaker')">← অ্যাপ বানাও</button> <b style="font-size:18px">⚡ কারেন্টের কাজ</b></div>
+<p class="small"><span class="novaCost free">ফ্রি</span> · বোর্ড লাগানো থেকে পুরো ঘরের ওয়্যারিং — একটা একটা করে শেখো</p>
+<div class="elWarn" data-no-translate>⚠️ <b>সাবধান:</b> এগুলো শেখার জন্য। বড় কাজে (মিটার, মেইন লাইন, DB বোর্ড, পুরো ঘরের ওয়্যারিং) অভিজ্ঞ ইলেকট্রিশিয়ান দিয়ে করাও। কাজের আগে মেইন বন্ধ করে টেস্টার দিয়ে নিশ্চিত হও।</div>
+<div class="amList"><button class="amItem" onclick="show('elec1')"><span class="amNum">১</span><span class="ic">🦺</span><span><b>নিরাপত্তা আগে</b><small>কাজ শুরুর আগে জীবন বাঁচানোর নিয়ম</small><br><span class="novaCost free">ফ্রি</span></span><span class="go">›</span></button><button class="amItem" onclick="show('elec2')"><span class="amNum">২</span><span class="ic">🔴</span><span><b>তার চেনা</b><small>ফেজ, নিউট্রাল, আর্থ — রঙ আর মাপ</small><br><span class="novaCost free">ফ্রি</span></span><span class="go">›</span></button><button class="amItem" onclick="show('elec3')"><span class="amNum">৩</span><span class="ic">🎛️</span><span><b>বোর্ড লাগানো</b><small>সুইচ বোর্ড, সকেট, লাইটের সংযোগ</small><br><span class="novaCost free">ফ্রি</span></span><span class="go">›</span></button><button class="amItem" onclick="show('elec4')"><span class="amNum">৪</span><span class="ic">🏠</span><span><b>পুরো ঘরের ওয়্যারিং প্ল্যান</b><small>মিটার থেকে প্রতিটা রুম পর্যন্ত</small><br><span class="novaCost free">ফ্রি</span></span><span class="go">›</span></button><button class="amItem" onclick="show('elec5')"><span class="amNum">৫</span><span class="ic">🌀</span><span><b>ফ্যান ও লাইট লাগানো</b><small>সিলিং ফ্যান, হোল্ডার, টিউব লাইট</small><br><span class="novaCost free">ফ্রি</span></span><span class="go">›</span></button><button class="amItem" onclick="show('elec6')"><span class="amNum">৬</span><span class="ic">🔌</span><span><b>সকেট ও পাওয়ার লাইন</b><small>ফ্রিজ, টিভি, আয়রনের লোড হিসাব</small><br><span class="novaCost free">ফ্রি</span></span><span class="go">›</span></button><button class="amItem" onclick="show('elec7')"><span class="amNum">৭</span><span class="ic">🌍</span><span><b>আর্থিং</b><small>শক থেকে বাঁচার মাটির লাইন</small><br><span class="novaCost free">ফ্রি</span></span><span class="go">›</span></button><button class="amItem" onclick="show('elec8')"><span class="amNum">৮</span><span class="ic">🔍</span><span><b>সমস্যা খোঁজা</b><small>লাইন নেই, ট্রিপ, শর্ট সার্কিট</small><br><span class="novaCost free">ফ্রি</span></span><span class="go">›</span></button></div>
+</div></section>
+
+<section id="s-elec1" class="screen"><div class="novaWrap">
+<div style="margin:8px 0"><button class="ghost" onclick="show('electric')">← কারেন্টের কাজ</button> <b style="font-size:18px">১ · 🦺 নিরাপত্তা আগে</b></div>
+<p class="small"><span class="novaCost free">ফ্রি</span> · কাজ শুরুর আগে জীবন বাঁচানোর নিয়ম</p>
+<div data-no-translate><svg class="elSvg" viewBox="0 0 340 190" xmlns="http://www.w3.org/2000/svg" role="img"><rect x="30" y="45" width="90" height="105" rx="10" fill="#1e293b" stroke="#f87171" stroke-width="3"/><rect x="58" y="70" width="34" height="55" rx="6" fill="#dc2626"/><text x="75" y="38" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#fff" font-weight="700">মেইন সুইচ</text><text x="75" y="168" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#cbd5e1">বন্ধ করো (OFF)</text><path d="M130 95 H205" stroke="#facc15" stroke-width="4"/><rect x="205" y="60" width="16" height="75" rx="7" fill="#f59e0b"/><circle cx="213" cy="52" r="9" fill="#fef08a"/><text x="245" y="80" font-family="sans-serif" font-size="13" fill="#fff" font-weight="700">টেস্টার</text><text x="245" y="100" font-family="sans-serif" font-size="11" fill="#cbd5e1">আলো জ্বললে</text><text x="245" y="118" font-family="sans-serif" font-size="11" fill="#cbd5e1">কারেন্ট আছে!</text><text x="170" y="178" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#cbd5e1">ভেজা হাত / ভেজা মেঝেতে কখনো নয়</text></svg><ol class="elSteps"><li>প্রথমে <b>মেইন সুইচ / সার্কিট ব্রেকার বন্ধ</b> করো। পুরো ঘরের কারেন্ট বন্ধ হলো কিনা বাতি জ্বালিয়ে দেখো।</li><li><b>টেস্টার</b> দিয়ে প্রতিটা তার ছুঁয়ে দেখো — টেস্টারের আলো জ্বললে ওই তারে কারেন্ট আছে, হাত দেবে না।</li><li>হাত শুকনো রাখো, রাবারের স্যান্ডেল পরো, ভেজা মেঝেতে দাঁড়িয়ে কাজ করবে না।</li><li>তার কাটা/জোড়ার কাজে <b>ইনসুলেটেড প্লায়ার্স ও স্ক্রু-ড্রাইভার</b> ব্যবহার করো, খালি তারে টেপ ভালো করে পেঁচাও।</li><li>কাজ শেষে সব ঢাকনা লাগিয়ে তারপর মেইন চালু করো। কেউ যেন মাঝপথে মেইন চালু না করে — বাড়ির সবাইকে বলে রাখো।</li></ol>
+<div class="elWarn">⚠️ <b>সাবধানতা:</b> কারেন্ট চোখে দেখা যায় না। সন্দেহ হলেই মেইন বন্ধ করে টেস্টার দিয়ে নিশ্চিত হও। বড় কাজ (মিটার, মেইন লাইন, DB বোর্ড) অভিজ্ঞ ইলেকট্রিশিয়ান দিয়ে করাও।</div></div>
+</div></section>
+
+<section id="s-elec2" class="screen"><div class="novaWrap">
+<div style="margin:8px 0"><button class="ghost" onclick="show('electric')">← কারেন্টের কাজ</button> <b style="font-size:18px">২ · 🔴 তার চেনা</b></div>
+<p class="small"><span class="novaCost free">ফ্রি</span> · ফেজ, নিউট্রাল, আর্থ — রঙ আর মাপ</p>
+<div data-no-translate><svg class="elSvg" viewBox="0 0 340 190" xmlns="http://www.w3.org/2000/svg" role="img"><path d="M20 45 H250" stroke="#ef4444" stroke-width="7"/><text x="262" y="50" font-family="sans-serif" font-size="13" fill="#fff" font-weight="700">ফেজ (লাল)</text><path d="M20 95 H250" stroke="#38bdf8" stroke-width="7"/><text x="262" y="100" font-family="sans-serif" font-size="13" fill="#fff" font-weight="700">নিউট্রাল</text><path d="M20 145 H250" stroke="#22c55e" stroke-width="7"/><path d="M60 145 l14 -9 M120 145 l14 -9 M180 145 l14 -9" stroke="#facc15" stroke-width="5"/><text x="262" y="150" font-family="sans-serif" font-size="13" fill="#fff" font-weight="700">আর্থ</text><text x="20" y="25" font-family="sans-serif" font-size="11" fill="#cbd5e1">ফেজে কারেন্ট আসে · নিউট্রালে ফিরে যায় · আর্থ বাঁচায়</text></svg><ol class="elSteps"><li><b>ফেজ (লাল/বাদামি):</b> এতে কারেন্ট আসে, টেস্টার জ্বলে। সুইচ সবসময় ফেজ তারে লাগাতে হয়।</li><li><b>নিউট্রাল (কালো/নীল):</b> কারেন্ট ফিরে যাওয়ার পথ, সরাসরি লাইট/ফ্যানে যায়।</li><li><b>আর্থ (সবুজ বা সবুজ-হলুদ):</b> ফ্রিজ, ওয়াশিং মেশিনের বডিতে লাগে — শক থেকে বাঁচায়।</li><li>তার মোটা হলে বেশি লোড নিতে পারে, চিকন তারে বেশি লোড দিলে গরম হয়ে আগুন লাগতে পারে।</li></ol><table class="elTable"><tr><th>তারের মাপ</th><th>কোথায় ব্যবহার</th></tr>
+ <tr><td>1.0 / 1.5 mm²</td><td>লাইট, ফ্যানের লাইন</td></tr>
+ <tr><td>2.5 mm²</td><td>সকেট, টিভি, ফ্রিজ</td></tr>
+ <tr><td>4 mm²</td><td>আয়রন, গিজার, ছোট AC</td></tr>
+ <tr><td>6 mm² বা বেশি</td><td>মেইন লাইন, বড় AC</td></tr></table>
+<div class="elWarn">⚠️ <b>সাবধানতা:</b> পুরনো বাড়িতে রঙ উল্টো থাকতে পারে — রঙ দেখেই বিশ্বাস না করে টেস্টার দিয়ে ফেজ চিনে নাও।</div></div>
+</div></section>
+
+<section id="s-elec3" class="screen"><div class="novaWrap">
+<div style="margin:8px 0"><button class="ghost" onclick="show('electric')">← কারেন্টের কাজ</button> <b style="font-size:18px">৩ · 🎛️ বোর্ড লাগানো</b></div>
+<p class="small"><span class="novaCost free">ফ্রি</span> · সুইচ বোর্ড, সকেট, লাইটের সংযোগ</p>
+<div data-no-translate><svg class="elSvg" viewBox="0 0 340 190" xmlns="http://www.w3.org/2000/svg" role="img"><rect x="25" y="35" width="130" height="120" rx="12" fill="#f8fafc"/><rect x="45" y="60" width="38" height="55" rx="6" fill="#e2e8f0" stroke="#64748b"/><rect x="95" y="60" width="38" height="55" rx="6" fill="#e2e8f0" stroke="#64748b"/><circle cx="64" cy="128" r="5" fill="#334155"/><circle cx="114" cy="128" r="5" fill="#334155"/><text x="90" y="25" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#fff" font-weight="700">সুইচ বোর্ড</text><text x="64" y="55" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#cbd5e1">সুইচ</text><text x="114" y="55" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#cbd5e1">সকেট</text><path d="M155 70 H235" stroke="#ef4444" stroke-width="4"/><path d="M235 70 V55" stroke="#ef4444" stroke-width="4"/><circle cx="262" cy="55" r="24" fill="#fef08a"/><text x="262" y="60" text-anchor="middle" font-size="20">💡</text><path d="M155 120 H262 V82" stroke="#38bdf8" stroke-width="4" fill="none"/><text x="196" y="62" font-family="sans-serif" font-size="11" fill="#cbd5e1">ফেজ → সুইচ → লাইট</text><text x="180" y="140" font-family="sans-serif" font-size="11" fill="#cbd5e1">নিউট্রাল → সরাসরি লাইট</text></svg><ol class="elSteps"><li>মেইন বন্ধ করে দেয়ালে বোর্ডের বক্স বসাও, তারগুলো বক্সের ভিতরে ঢুকিয়ে রাখো।</li><li><b>সুইচে ফেজ তার</b> ঢুকবে, সুইচ থেকে আরেক তার লাইট/ফ্যানে যাবে। সুইচ বন্ধ মানে ফেজ কাটা — লাইটে কারেন্ট থাকে না।</li><li><b>নিউট্রাল সরাসরি</b> লাইট/ফ্যানে যাবে, সুইচে যাবে না।</li><li><b>সকেটে</b> ফেজ + নিউট্রাল দুটোই যাবে, তিন পিনের সকেট হলে আর্থ তারও লাগাও।</li><li>স্ক্রু শক্ত করে আটকাও — ঢিলা সংযোগ গরম হয়, স্পার্ক করে। ঢাকনা লাগিয়ে মেইন চালু করে পরীক্ষা করো।</li></ol>
+<div class="elWarn">⚠️ <b>সাবধানতা:</b> সুইচে নিউট্রাল লাগালে সুইচ বন্ধ থাকলেও লাইটের হোল্ডারে কারেন্ট থেকে যায় — বাল্ব বদলাতে গিয়ে শক লাগতে পারে। তাই সুইচে সবসময় ফেজ।</div></div>
+</div></section>
+
+<section id="s-elec4" class="screen"><div class="novaWrap">
+<div style="margin:8px 0"><button class="ghost" onclick="show('electric')">← কারেন্টের কাজ</button> <b style="font-size:18px">৪ · 🏠 পুরো ঘরের ওয়্যারিং প্ল্যান</b></div>
+<p class="small"><span class="novaCost free">ফ্রি</span> · মিটার থেকে প্রতিটা রুম পর্যন্ত</p>
+<div data-no-translate><svg class="elSvg" viewBox="0 0 340 190" xmlns="http://www.w3.org/2000/svg" role="img"><rect x="8" y="70" width="52" height="62" rx="8" fill="#0ea5e9"/><text x="34" y="98" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#fff" font-weight="700">মিটার</text><text x="34" y="116" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#cbd5e1">বাইরে</text><path d="M60 100 H86" stroke="#facc15" stroke-width="5"/><rect x="86" y="62" width="66" height="78" rx="8" fill="#1e293b" stroke="#a855f7" stroke-width="3"/><text x="119" y="92" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#fff" font-weight="700">DB বোর্ড</text><text x="119" y="112" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#cbd5e1">MCB সারি</text><path d="M152 78 H215 M152 100 H215 M152 122 H215" stroke="#ef4444" stroke-width="3.5"/><rect x="215" y="52" width="112" height="40" rx="8" fill="rgba(124,58,237,.55)"/><text x="226" y="77" font-family="sans-serif" font-size="13" fill="#fff" font-weight="700">💡 লাইট + ফ্যান</text><rect x="215" y="98" width="112" height="40" rx="8" fill="rgba(14,165,233,.5)"/><text x="226" y="123" font-family="sans-serif" font-size="13" fill="#fff" font-weight="700">🔌 সকেট লাইন</text><path d="M119 140 V162 H271" stroke="#22c55e" stroke-width="3.5" fill="none"/><text x="180" y="180" font-family="sans-serif" font-size="11" fill="#cbd5e1">আর্থ লাইন সব সকেটে</text></svg><ol class="elSteps"><li>ক্রমটা এমন: <b>মিটার → মেইন সুইচ/MCB → DB বোর্ড → প্রতিটা রুমের লাইন</b>।</li><li>DB বোর্ডে প্রতিটা লাইনের জন্য আলাদা <b>MCB (সার্কিট ব্রেকার)</b> থাকে — এক লাইনে সমস্যা হলে শুধু ওইটাই ট্রিপ করে, পুরো ঘর অন্ধকার হয় না।</li><li><b>লাইট-ফ্যানের লাইন</b> আর <b>সকেটের লাইন আলাদা</b> রাখো। রান্নাঘর, AC, গিজারের জন্য আলাদা মোটা লাইন।</li><li>প্রতিটা রুমে দরজার পাশে সুইচ বোর্ড, খাটের পাশে ও টেবিলের কাছে সকেট রাখলে সুবিধা হয়।</li><li>কাজ শুরুর আগে কাগজে প্ল্যান আঁকো: কোন রুমে কয়টা লাইট, ফ্যান, সকেট — তাহলে তার ও বোর্ডের হিসাব সহজ হয়।</li></ol>
+<div class="elWarn">⚠️ <b>সাবধানতা:</b> মিটার ও মেইন লাইনের কাজ বিদ্যুৎ অফিস/অভিজ্ঞ ইলেকট্রিশিয়ানের — নিজে মিটারে হাত দেবে না, এটা আইনতও নিষেধ।</div></div>
+</div></section>
+
+<section id="s-elec5" class="screen"><div class="novaWrap">
+<div style="margin:8px 0"><button class="ghost" onclick="show('electric')">← কারেন্টের কাজ</button> <b style="font-size:18px">৫ · 🌀 ফ্যান ও লাইট লাগানো</b></div>
+<p class="small"><span class="novaCost free">ফ্রি</span> · সিলিং ফ্যান, হোল্ডার, টিউব লাইট</p>
+<div data-no-translate><svg class="elSvg" viewBox="0 0 340 190" xmlns="http://www.w3.org/2000/svg" role="img"><path d="M170 12 V52" stroke="#94a3b8" stroke-width="7"/><circle cx="170" cy="62" r="17" fill="#64748b"/><ellipse cx="92" cy="58" rx="62" ry="13" fill="#38bdf8" opacity=".85"/><ellipse cx="248" cy="58" rx="62" ry="13" fill="#38bdf8" opacity=".85"/><ellipse cx="170" cy="104" rx="14" ry="34" fill="#38bdf8" opacity=".7"/><path d="M40 160 H130" stroke="#ef4444" stroke-width="4"/><rect x="130" y="142" width="52" height="36" rx="8" fill="#f8fafc"/><text x="156" y="165" text-anchor="middle" font-size="12" fill="#334155" font-weight="700">রেগুলেটর</text><path d="M182 160 H300 V80" stroke="#ef4444" stroke-width="4" fill="none"/><text x="40" y="145" font-family="sans-serif" font-size="11" fill="#cbd5e1">সুইচ থেকে ফেজ</text><path d="M40 182 H300" stroke="#38bdf8" stroke-width="4"/><text x="215" y="175" font-family="sans-serif" font-size="11" fill="#cbd5e1">নিউট্রাল সরাসরি ফ্যানে</text></svg><ol class="elSteps"><li>মেইন বন্ধ করে সিলিংয়ের হুকে ফ্যান ঝুলাও, নাট-বল্টু শক্ত করে আটকাও, সেফটি তার (safety wire) লাগাও।</li><li>ফ্যানের তার: <b>সুইচ/রেগুলেটর থেকে ফেজ</b>, আর <b>নিউট্রাল সরাসরি</b>। ক্যাপাসিটরের তার যেমন আছে তেমনই থাকবে।</li><li>লাইটের হোল্ডারে একই নিয়ম: সুইচ থেকে ফেজ, নিউট্রাল সরাসরি। LED বাল্ব/টিউবে পোলারিটি লাগে না।</li><li>জোড়ার জায়গায় কানেক্টর বা ভালো টেপ ব্যবহার করো, তার যেন ব্লেডে না লাগে।</li><li>মেইন চালু করে ধীরে ধীরে রেগুলেটর বাড়িয়ে দেখো — শব্দ/কাঁপুনি হলে বন্ধ করে আবার পরীক্ষা করো।</li></ol>
+<div class="elWarn">⚠️ <b>সাবধানতা:</b> ফ্যান চলন্ত অবস্থায় হাত দেবে না। হুক ঢিলা থাকলে ফ্যান পড়ে বড় দুর্ঘটনা হয় — হুক শক্ত কিনা আগে ঝুলে পরীক্ষা করো।</div></div>
+</div></section>
+
+<section id="s-elec6" class="screen"><div class="novaWrap">
+<div style="margin:8px 0"><button class="ghost" onclick="show('electric')">← কারেন্টের কাজ</button> <b style="font-size:18px">৬ · 🔌 সকেট ও পাওয়ার লাইন</b></div>
+<p class="small"><span class="novaCost free">ফ্রি</span> · ফ্রিজ, টিভি, আয়রনের লোড হিসাব</p>
+<div data-no-translate><svg class="elSvg" viewBox="0 0 340 190" xmlns="http://www.w3.org/2000/svg" role="img"><rect x="30" y="45" width="105" height="105" rx="14" fill="#f8fafc"/><circle cx="82" cy="78" r="9" fill="#334155"/><circle cx="58" cy="112" r="9" fill="#334155"/><circle cx="106" cy="112" r="9" fill="#334155"/><text x="82" y="38" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#fff" font-weight="700">থ্রি-পিন সকেট</text><text x="82" y="168" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#cbd5e1">ওপরে আর্থ পিন</text><text x="165" y="62" font-family="sans-serif" font-size="13" fill="#fff" font-weight="700">লোড হিসাব:</text><text x="165" y="88" font-family="sans-serif" font-size="11" fill="#cbd5e1">ওয়াট ÷ 220 = অ্যাম্পিয়ার</text><text x="165" y="112" font-family="sans-serif" font-size="11" fill="#cbd5e1">আয়রন 1000W ≈ 4.5A</text><text x="165" y="136" font-family="sans-serif" font-size="11" fill="#cbd5e1">ফ্রিজ 150W ≈ 0.7A</text><text x="165" y="160" font-family="sans-serif" font-size="11" fill="#cbd5e1">AC 1500W ≈ 7A → আলাদা লাইন</text></svg><ol class="elSteps"><li>সকেটে ফেজ, নিউট্রাল আর আর্থ — তিনটাই লাগাও। ফ্রিজ/ওয়াশিং মেশিনের জন্য আর্থ খুব জরুরি।</li><li>লোড হিসাব: <b>অ্যাম্পিয়ার = ওয়াট ÷ 220</b>। আয়রন 1000 ওয়াট ≈ 4.5 অ্যাম্পিয়ার, AC 1500 ওয়াট ≈ 7 অ্যাম্পিয়ার।</li><li>এক সকেট লাইনে অনেক ভারী জিনিস একসাথে চালালে তার গরম হয়, MCB ট্রিপ করে।</li><li>AC, গিজার, ওভেনের জন্য <b>আলাদা মোটা তার (4 mm²) ও আলাদা MCB</b> রাখো।</li><li>মাল্টিপ্লাগে মাল্টিপ্লাগ লাগিয়ে ভারী জিনিস চালাবে না — আগুনের বড় কারণ এটা।</li></ol>
+<div class="elWarn">⚠️ <b>সাবধানতা:</b> সকেট গরম হলে, পোড়া গন্ধ এলে বা স্পার্ক করলে সঙ্গে সঙ্গে ওই লাইন বন্ধ করে ইলেকট্রিশিয়ান ডাকো।</div></div>
+</div></section>
+
+<section id="s-elec7" class="screen"><div class="novaWrap">
+<div style="margin:8px 0"><button class="ghost" onclick="show('electric')">← কারেন্টের কাজ</button> <b style="font-size:18px">৭ · 🌍 আর্থিং</b></div>
+<p class="small"><span class="novaCost free">ফ্রি</span> · শক থেকে বাঁচার মাটির লাইন</p>
+<div data-no-translate><svg class="elSvg" viewBox="0 0 340 190" xmlns="http://www.w3.org/2000/svg" role="img"><rect x="35" y="30" width="85" height="105" rx="10" fill="#0ea5e9"/><text x="77" y="75" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#fff" font-weight="700">ফ্রিজ</text><text x="77" y="98" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#cbd5e1">বডি</text><path d="M120 82 H205 V140" stroke="#22c55e" stroke-width="5" fill="none"/><text x="138" y="70" font-family="sans-serif" font-size="11" fill="#cbd5e1">সবুজ আর্থ তার</text><rect x="0" y="140" width="340" height="50" fill="#44403c"/><path d="M205 140 V182" stroke="#f59e0b" stroke-width="8"/><path d="M182 152 H228 M188 164 H222 M196 176 H214" stroke="#22c55e" stroke-width="4"/><text x="238" y="168" font-family="sans-serif" font-size="11" fill="#cbd5e1">মাটিতে আর্থ রড</text></svg><ol class="elSteps"><li>আর্থিং মানে যন্ত্রের বডি থেকে সবুজ তার দিয়ে মাটির রড পর্যন্ত লাইন — ভিতরে তার ছিঁড়ে বডিতে কারেন্ট এলে সেটা মাটিতে চলে যায়, তুমি শক খাও না।</li><li>বাড়ির পাশে ভেজা মাটিতে <b>আর্থ রড/পাইপ</b> গভীরে পুঁতে তার জোড়া দিতে হয়, মাঝে মাঝে পানি দিলে ভালো কাজ করে।</li><li>DB বোর্ড থেকে আর্থ তার প্রতিটা থ্রি-পিন সকেটে পৌঁছাতে হবে।</li><li>ফ্রিজের বডিতে হাত দিয়ে ঝিনঝিন লাগলে বুঝবে আর্থ নেই বা খারাপ — দ্রুত ঠিক করাও।</li></ol>
+<div class="elWarn">⚠️ <b>সাবধানতা:</b> আর্থ তারকে নিউট্রালের সাথে জোড়া দিয়ে চালানো বিপজ্জনক — আলাদা আর্থ রডই সঠিক নিয়ম।</div></div>
+</div></section>
+
+<section id="s-elec8" class="screen"><div class="novaWrap">
+<div style="margin:8px 0"><button class="ghost" onclick="show('electric')">← কারেন্টের কাজ</button> <b style="font-size:18px">৮ · 🔍 সমস্যা খোঁজা</b></div>
+<p class="small"><span class="novaCost free">ফ্রি</span> · লাইন নেই, ট্রিপ, শর্ট সার্কিট</p>
+<div data-no-translate><svg class="elSvg" viewBox="0 0 340 190" xmlns="http://www.w3.org/2000/svg" role="img"><rect x="25" y="45" width="95" height="110" rx="10" fill="#1e293b" stroke="#f59e0b" stroke-width="3"/><rect x="55" y="70" width="35" height="52" rx="6" fill="#f59e0b"/><text x="72" y="38" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#fff" font-weight="700">MCB ট্রিপ</text><text x="72" y="172" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#cbd5e1">নিচে নেমে গেছে</text><text x="150" y="62" font-family="sans-serif" font-size="13" fill="#fff" font-weight="700">ধাপে ধাপে:</text><text x="150" y="88" font-family="sans-serif" font-size="11" fill="#cbd5e1">১ সব যন্ত্র খুলে ফেলো</text><text x="150" y="112" font-family="sans-serif" font-size="11" fill="#cbd5e1">২ MCB আবার তোলো</text><text x="150" y="136" font-family="sans-serif" font-size="11" fill="#cbd5e1">৩ একটা একটা করে লাগাও</text><text x="150" y="160" font-family="sans-serif" font-size="11" fill="#cbd5e1">৪ যেটায় ট্রিপ — ওটাই খারাপ</text></svg><ol class="elSteps"><li><b>পুরো ঘরে লাইন নেই:</b> মেইন MCB ট্রিপ করেছে কিনা, পাশের বাড়িতে লাইন আছে কিনা দেখো।</li><li><b>এক রুমে লাইন নেই:</b> DB বোর্ডে ওই রুমের MCB নেমে গেছে কিনা দেখো।</li><li><b>MCB বারবার ট্রিপ:</b> সব যন্ত্র খুলে MCB তোলো, তারপর একটা একটা করে লাগাও — যেটা লাগালেই ট্রিপ, ওই যন্ত্র/লাইনেই শর্ট।</li><li><b>শর্ট সার্কিট</b> মানে ফেজ-নিউট্রাল সরাসরি লেগে যাওয়া — স্পার্ক, পোড়া গন্ধ হয়। ওই লাইন বন্ধ রেখে ইলেকট্রিশিয়ান ডাকো।</li><li>বাল্ব জ্বলছে না কিন্তু ফ্যান চলছে — বাল্ব/হোল্ডার খারাপ হতে পারে, আগে বাল্ব বদলে দেখো।</li></ol>
+<div class="elWarn">⚠️ <b>সাবধানতা:</b> MCB ট্রিপ করলে জোর করে ধরে রাখবে না, তারের বদলে মোটা তার/কয়েন দিয়ে ফিউজ বানাবে না — MCB-ই তোমাকে আগুন থেকে বাঁচাচ্ছে।</div></div>
+</div></section>
+
+<section id="s-amsci" class="screen" data-tools108="MYAIWORLD_V108_20261222"><div class="novaWrap">
+<div style="margin:8px 0"><button class="ghost" onclick="show('appmaker')">← অ্যাপ বানাও</button> <b style="font-size:18px">৮ · 🔢 সাইন্টিফিক ক্যালকুলেটর</b></div>
+<p class="small"><span class="novaCost free">ফ্রি</span> · 991-এর মতো নিজের সংস্করণ, বিজ্ঞাপন নেই · sin/cos ডিগ্রিতে</p>
+<div class="sciDisp"><small id="sciHistTx"></small><span id="sciDisp">0</span></div>
+<div class="sciGrid" id="sciGrid"></div>
+<div class="novaCard"><h3>হিসাবের ইতিহাস</h3><div id="sciHistList"><p class="small">এখনো হিসাব হয়নি</p></div>
+<button class="ghost" onclick="sciHistClear()">ইতিহাস মুছো</button></div>
+</div></section>
+
+<section id="s-amhiper" class="screen"><div class="novaWrap">
+<div style="margin:8px 0"><button class="ghost" onclick="show('appmaker')">← অ্যাপ বানাও</button> <b style="font-size:18px">৯ · 🧠 অ্যাডভান্সড ক্যালকুলেটর</b></div>
+<p class="small"><span class="novaCost free">ফ্রি</span> · HiPER-এর মতো নিজের সংস্করণ, বিজ্ঞাপন নেই</p>
+<div class="novaCard"><h3>দ্বিঘাত সমীকরণ ax² + bx + c = 0</h3>
+<div class="row"><input class="toolIn" id="hipA" type="number" placeholder="a" style="flex:1"><input class="toolIn" id="hipB" type="number" placeholder="b" style="flex:1"><input class="toolIn" id="hipC" type="number" placeholder="c" style="flex:1"></div>
+<button class="act" onclick="hipQuad()">সমাধান করো</button><div class="bigRes" id="hipQuadRes"></div></div>
+<div class="novaCard"><h3>দুই সমীকরণ একসাথে</h3>
+<p class="small">a₁x + b₁y = c₁ এবং a₂x + b₂y = c₂</p>
+<div class="row"><input class="toolIn" id="hipA1" type="number" placeholder="a₁" style="flex:1"><input class="toolIn" id="hipB1" type="number" placeholder="b₁" style="flex:1"><input class="toolIn" id="hipC1" type="number" placeholder="c₁" style="flex:1"></div>
+<div class="row"><input class="toolIn" id="hipA2" type="number" placeholder="a₂" style="flex:1"><input class="toolIn" id="hipB2" type="number" placeholder="b₂" style="flex:1"><input class="toolIn" id="hipC2" type="number" placeholder="c₂" style="flex:1"></div>
+<button class="act" onclick="hipLin()">সমাধান করো</button><div class="bigRes" id="hipLinRes"></div></div>
+<div class="novaCard"><h3>ডেরিভেটিভ ও ইন্টিগ্রাল (সংখ্যায়)</h3>
+<input class="toolIn" id="hipFx" placeholder="f(x) লিখো, যেমন x^2+3x" value="x^2">
+<div class="row"><input class="toolIn" id="hipX" type="number" placeholder="x-এর মান" value="2" style="flex:1">
+<input class="toolIn" id="hipLo" type="number" placeholder="থেকে" value="0" style="flex:1">
+<input class="toolIn" id="hipHi" type="number" placeholder="পর্যন্ত" value="3" style="flex:1"></div>
+<button class="act" onclick="hipCalc()">হিসাব করো</button><div class="bigRes" id="hipRes"></div>
+<canvas class="graphCv" id="hipCv" width="640" height="400"></canvas></div>
+</div></section>
+
+<section id="s-amgraph" class="screen"><div class="novaWrap">
+<div style="margin:8px 0"><button class="ghost" onclick="show('appmaker')">← অ্যাপ বানাও</button> <b style="font-size:18px">১০ · 📈 গ্রাফিং ক্যালকুলেটর</b></div>
+<p class="small"><span class="novaCost free">ফ্রি</span> · নিজের সংস্করণ, বিজ্ঞাপন নেই</p>
+<div class="novaCard"><label>y =</label>
+<input class="toolIn" id="graphFx" value="x^2-4" placeholder="যেমন sin(x), x^3, 2x+1">
+<div class="row"><select class="toolSel" id="graphRange" onchange="graphDraw()">
+<option value="5">x: −৫ থেকে ৫</option><option value="10" selected>x: −১০ থেকে ১০</option><option value="20">x: −২০ থেকে ২০</option></select>
+<button class="act" onclick="graphDraw()">গ্রাফ আঁকো</button></div>
+<div class="gateBtns">
+<button onclick="graphPreset('sin(x)')">sin(x)</button><button onclick="graphPreset('cos(x)')">cos(x)</button>
+<button onclick="graphPreset('x^2')">x²</button><button onclick="graphPreset('x^3')">x³</button>
+<button onclick="graphPreset('sqrt(x)')">√x</button><button onclick="graphPreset('1/x')">1/x</button>
+<button onclick="graphPreset('2^x')">2^x</button></div>
+<canvas class="graphCv" id="graphCv" width="640" height="480"></canvas>
+<p class="small" id="graphMsg"></p></div>
+</div></section>
+
+<section id="s-amlogic" class="screen"><div class="novaWrap">
+<div style="margin:8px 0"><button class="ghost" onclick="show('appmaker')">← অ্যাপ বানাও</button> <b style="font-size:18px">১১ · 🔌 লজিক সার্কিট সিমুলেটর</b></div>
+<p class="small"><span class="novaCost free">ফ্রি</span> · নিজের সংস্করণ, বিজ্ঞাপন নেই</p>
+<div class="novaCard"><h3>ইনপুট বেছে নাও</h3>
+<div class="gateBtns"><button id="lgA" onclick="logicToggle('A')">A = 0</button>
+<button id="lgB" onclick="logicToggle('B')">B = 0</button></div>
+<h3>গেট বেছে নাও</h3><div class="gateBtns" id="lgGates"></div>
+<div class="lamp" id="lgLamp">0</div><div class="bigRes" id="lgOutTx"></div>
+<button class="act" onclick="logicAddStage()">➕ এই গেট সার্কিটে যোগ করো</button>
+<button class="ghost" onclick="logicClearStages()">সার্কিট মুছো</button>
+<div id="lgStages"></div></div>
+<div class="novaCard"><h3>সত্যক সারণি (Truth Table)</h3><div id="lgTruth"></div></div>
+</div></section>
+
+<section id="s-amunit" class="screen"><div class="novaWrap">
+<div style="margin:8px 0"><button class="ghost" onclick="show('appmaker')">← অ্যাপ বানাও</button> <b style="font-size:18px">১২ · 🔄 ইউনিট কনভার্টার</b></div>
+<p class="small"><span class="novaCost free">ফ্রি</span> · নিজের সংস্করণ, বিজ্ঞাপন নেই</p>
+<div class="novaCard">
+<select class="toolSel" id="unitCat" onchange="unitCatChange()" style="width:100%"></select>
+<input class="toolIn" id="unitVal" type="number" value="1" oninput="unitCalc()">
+<div class="row"><select class="toolSel" id="unitFrom" onchange="unitCalc()" style="flex:1"></select>
+<span style="font-size:22px">→</span>
+<select class="toolSel" id="unitTo" onchange="unitCalc()" style="flex:1"></select></div>
+<button class="ghost" onclick="unitSwap()">⇄ উল্টো করো</button>
+<div class="bigRes" id="unitRes"></div></div>
 </div></section>
 
 <section id="s-character" class="screen">
@@ -6253,6 +6427,152 @@ async function novaImgRun(){
  }finally{btn.disabled=false;}
 }
 
+
+/* ===== v10.8 কারেন্টের কাজ + ৫ টুল ===== */
+const ELEC_MARKER='MYAIWORLD_V108_20261222';
+function fmtNum(v){if(!isFinite(v))return 'ভুল';const r=Math.round(v*1e10)/1e10;return String(r);}
+function exprEval(expr,xVal){
+ let s=String(expr||'').trim().toLowerCase().replace(/×/g,'*').replace(/÷/g,'/').replace(/−/g,'-').replace(/π/g,'pi').replace(/√/g,'sqrt').replace(/\^/g,'**');
+ if(!s)throw new Error('empty');
+ if(!/^[0-9a-z+\-*/().\s*]+$/.test(s))throw new Error('bad');
+ const names=s.match(/[a-z]+/g)||[];
+ const allowed={sin:1,cos:1,tan:1,asin:1,acos:1,atan:1,log:1,ln:1,sqrt:1,abs:1,pi:1,e:1,x:1};
+ for(const n of names){if(!allowed[n])throw new Error('bad name '+n);}
+ s=s.replace(/(\d|\))(\()/g,'$1*$2').replace(/(\))(\d)/g,'$1*$2')
+    .replace(/(\d)(pi|e|x|sin|cos|tan|log|ln|sqrt|abs)/g,'$1*$2')
+    .replace(/(pi|e|x)(\d|\()/g,'$1*$2');
+ const D=Math.PI/180;
+ const fn=new Function('x','sin','cos','tan','asin','acos','atan','log','ln','sqrt','abs','pi','e',
+   '"use strict";return ('+s+');');
+ return fn(xVal==null?0:xVal,
+   v=>Math.sin(v*D),v=>Math.cos(v*D),v=>Math.tan(v*D),
+   v=>Math.asin(v)/D,v=>Math.acos(v)/D,v=>Math.atan(v)/D,
+   v=>Math.log10(v),v=>Math.log(v),v=>Math.sqrt(v),v=>Math.abs(v),Math.PI,Math.E);
+}
+/* 8 scientific calculator */
+let sciExpr='',sciHist=[];
+try{sciHist=JSON.parse(localStorage.getItem('sciHist')||'[]');}catch(e){sciHist=[];}
+function sciBuild(){const g=$('sciGrid');if(!g||g.children.length){sciShow();return;}
+ const keys=['C','⌫','(',')','÷','sin','cos','tan','π','×','log','ln','√','x²','−','7','8','9','e','+','4','5','6','^','%','1','2','3','0','.','='];
+ g.innerHTML=keys.map(k=>'<button class="'+(k==='='?'eq':('÷×−+^%'.includes(k)?'op':''))+'" onclick="sciKey(\''+k+'\')">'+k+'</button>').join('');
+ sciShow();sciHistRender();}
+function sciShow(){const d=$('sciDisp');if(d)d.textContent=sciExpr||'0';}
+function sciKey(k){
+ if(k==='C')sciExpr='';
+ else if(k==='⌫')sciExpr=sciExpr.slice(0,-1);
+ else if(k==='='){try{const v=exprEval(sciExpr.replace(/%/g,'/100'));
+   const line=sciExpr+' = '+fmtNum(v);sciHist.unshift(line);sciHist=sciHist.slice(0,30);
+   try{localStorage.setItem('sciHist',JSON.stringify(sciHist));}catch(e){}
+   const ht=$('sciHistTx');if(ht)ht.textContent=line;sciExpr=fmtNum(v);sciHistRender();}
+  catch(e){sciExpr='ভুল';}}
+ else if(k==='x²')sciExpr+='^2';
+ else if(['sin','cos','tan','log','ln','√'].includes(k))sciExpr+=k+'(';
+ else sciExpr+=k;
+ sciShow();}
+function sciHistRender(){const e=$('sciHistList');if(!e)return;
+ e.innerHTML=sciHist.length?sciHist.map(x=>'<p style="margin:5px 0">'+esc(x)+'</p>').join(''):'<p class="small">এখনো হিসাব হয়নি</p>';}
+function sciHistClear(){sciHist=[];try{localStorage.removeItem('sciHist');}catch(e){}sciHistRender();}
+/* 9 advanced */
+function hipQuad(){const a=parseFloat($('hipA').value),b=parseFloat($('hipB').value),c=parseFloat($('hipC').value),o=$('hipQuadRes');
+ if([a,b,c].some(isNaN)){o.textContent='a, b, c তিনটাই লিখো';return;}
+ if(a===0){o.textContent=b===0?'সমাধান নেই':'x = '+fmtNum(-c/b);return;}
+ const d=b*b-4*a*c;
+ if(d<0){o.textContent='বাস্তব সমাধান নেই (D = '+fmtNum(d)+')';return;}
+ o.innerHTML='x₁ = '+fmtNum((-b+Math.sqrt(d))/(2*a))+'<br>x₂ = '+fmtNum((-b-Math.sqrt(d))/(2*a));}
+function hipLin(){const g=id=>parseFloat($(id).value);
+ const a1=g('hipA1'),b1=g('hipB1'),c1=g('hipC1'),a2=g('hipA2'),b2=g('hipB2'),c2=g('hipC2'),o=$('hipLinRes');
+ if([a1,b1,c1,a2,b2,c2].some(isNaN)){o.textContent='সবগুলো সংখ্যা লিখো';return;}
+ const d=a1*b2-a2*b1;
+ if(d===0){o.textContent='একটাই সমাধান নেই (রেখা দুটো সমান্তরাল/একই)';return;}
+ o.innerHTML='x = '+fmtNum((c1*b2-c2*b1)/d)+'<br>y = '+fmtNum((a1*c2-a2*c1)/d);}
+function hipCalc(){const fx=$('hipFx').value,x=parseFloat($('hipX').value),lo=parseFloat($('hipLo').value),hi=parseFloat($('hipHi').value),o=$('hipRes');
+ try{const h=1e-5,der=(exprEval(fx,x+h)-exprEval(fx,x-h))/(2*h);
+  let sum=0;const n=2000,step=(hi-lo)/n;
+  for(let i=0;i<=n;i++){const w=(i===0||i===n)?1:(i%2?4:2);sum+=w*exprEval(fx,lo+i*step);}
+  const integ=sum*step/3;
+  o.innerHTML='f('+fmtNum(x)+') = '+fmtNum(exprEval(fx,x))+'<br>f′('+fmtNum(x)+') ≈ '+fmtNum(der)+
+   '<br>∫ '+fmtNum(lo)+' থেকে '+fmtNum(hi)+' ≈ '+fmtNum(integ);
+  drawGraph($('hipCv'),fx,Math.max(5,Math.abs(hi),Math.abs(lo)));}
+ catch(e){o.textContent='ভুল — f(x) ঠিক করে লিখো, যেমন x^2+3x';}}
+/* 10 graphing */
+function drawGraph(cv,fx,range){if(!cv)return;const ctx=cv.getContext('2d'),W=cv.width,H=cv.height;
+ ctx.clearRect(0,0,W,H);ctx.fillStyle='#020617';ctx.fillRect(0,0,W,H);
+ const X=v=>W/2+v/range*(W/2),Y=v=>H/2-v/range*(H/2);
+ ctx.strokeStyle='rgba(148,163,184,.25)';ctx.lineWidth=1;
+ for(let i=-range;i<=range;i++){ctx.beginPath();ctx.moveTo(X(i),0);ctx.lineTo(X(i),H);ctx.stroke();
+  ctx.beginPath();ctx.moveTo(0,Y(i));ctx.lineTo(W,Y(i));ctx.stroke();}
+ ctx.strokeStyle='#e2e8f0';ctx.lineWidth=2;
+ ctx.beginPath();ctx.moveTo(0,H/2);ctx.lineTo(W,H/2);ctx.stroke();
+ ctx.beginPath();ctx.moveTo(W/2,0);ctx.lineTo(W/2,H);ctx.stroke();
+ ctx.fillStyle='#cbd5e1';ctx.font='16px sans-serif';
+ ctx.fillText('x',W-22,H/2-8);ctx.fillText('y',W/2+8,20);
+ ctx.fillText(String(range),W-34,H/2+20);ctx.fillText(String(-range),6,H/2+20);
+ ctx.strokeStyle='#f472b6';ctx.lineWidth=3;ctx.beginPath();let pen=false,ok=0;
+ for(let px=0;px<=W;px++){const xv=(px-W/2)/(W/2)*range;let yv;
+  try{yv=exprEval(fx,xv);}catch(e){yv=NaN;}
+  if(!isFinite(yv)||Math.abs(yv)>range*1.4){pen=false;continue;}
+  ok++;if(!pen){ctx.moveTo(px,Y(yv));pen=true;}else ctx.lineTo(px,Y(yv));}
+ ctx.stroke();return ok;}
+function graphDraw(){const fx=($('graphFx')||{}).value||'x^2',r=parseFloat(($('graphRange')||{}).value||10);
+ const ok=drawGraph($('graphCv'),fx,r);const m=$('graphMsg');
+ if(m)m.textContent=ok?('y = '+fx+' — গোলাপি রেখাটাই গ্রাফ'):'ভুল — যেমন লিখো: x^2-4, sin(x), 2x+1';}
+function graphPreset(fx){$('graphFx').value=fx;graphDraw();}
+/* 11 logic gates */
+const GATES={AND:(a,b)=>a&b,OR:(a,b)=>a|b,NOT:a=>a?0:1,NAND:(a,b)=>(a&b)?0:1,NOR:(a,b)=>(a|b)?0:1,XOR:(a,b)=>a^b,XNOR:(a,b)=>a===b?1:0};
+let lgA=0,lgB=0,lgGate='AND',lgStages=[];
+function logicToggle(w){if(w==='A')lgA=lgA?0:1;else lgB=lgB?0:1;logicRender();}
+function logicGate(g){lgGate=g;logicRender();}
+function logicOut(){return GATES[lgGate](lgA,lgB);}
+function logicRender(){const g=$('lgGates');if(!g)return;
+ g.innerHTML=Object.keys(GATES).map(k=>'<button class="'+(k===lgGate?'on':'')+'" onclick="logicGate(\''+k+'\')">'+k+'</button>').join('');
+ $('lgA').textContent='A = '+lgA;$('lgB').textContent='B = '+lgB;
+ $('lgA').className=lgA?'on':'';$('lgB').className=lgB?'on':'';
+ const out=logicOut(),lamp=$('lgLamp');
+ lamp.textContent=out;lamp.className='lamp'+(out?' on':'');
+ $('lgOutTx').textContent=lgGate==='NOT'?('NOT '+lgA+' = '+out):(lgA+' '+lgGate+' '+lgB+' = '+out);
+ let rows='';
+ if(lgGate==='NOT'){rows='<tr><th>A</th><th>আউটপুট</th></tr>'+[0,1].map(a=>'<tr><td>'+a+'</td><td>'+GATES.NOT(a)+'</td></tr>').join('');}
+ else{rows='<tr><th>A</th><th>B</th><th>আউটপুট</th></tr>';
+  for(const a of[0,1])for(const b of[0,1])rows+='<tr><td>'+a+'</td><td>'+b+'</td><td>'+GATES[lgGate](a,b)+'</td></tr>';}
+ $('lgTruth').innerHTML='<table class="elTable">'+rows+'</table>';
+ logicStagesRender();}
+function logicStagesRender(){const e=$('lgStages');if(!e)return;
+ if(!lgStages.length){e.innerHTML='<p class="small">সার্কিটে এখনো গেট যোগ হয়নি — গেট বেছে “যোগ করো” চাপ দাও, একটার আউটপুট পরেরটায় যাবে।</p>';return;}
+ let sig=lgA,html='<h3>আমার সার্কিট</h3><p>A = '+lgA+'</p>';
+ lgStages.forEach((g,i)=>{const inp=sig;sig=g==='NOT'?GATES.NOT(sig):GATES[g](sig,lgB);
+  html+='<p>'+(i+1)+'. '+inp+' '+g+(g==='NOT'?'':' '+lgB)+' = <b>'+sig+'</b></p>';});
+ html+='<p>শেষ আউটপুট: <b>'+sig+'</b> '+(sig?'💡 জ্বলবে':'⚫ জ্বলবে না')+'</p>';
+ e.innerHTML=html;}
+function logicAddStage(){lgStages.push(lgGate);logicStagesRender();toast('গেট যোগ হয়েছে 🔌');}
+function logicClearStages(){lgStages=[];logicStagesRender();}
+/* 12 unit converter */
+const UNITS={
+ 'দৈর্ঘ্য':[['মিটার',1],['কিলোমিটার',1000],['সেন্টিমিটার',0.01],['মিলিমিটার',0.001],['ইঞ্চি',0.0254],['ফুট',0.3048],['গজ',0.9144],['মাইল',1609.344]],
+ 'ওজন':[['কেজি',1],['গ্রাম',0.001],['টন',1000],['পাউন্ড',0.453592],['সের',0.9331],['মন',37.3242]],
+ 'তাপমাত্রা':[['সেলসিয়াস (°C)','C'],['ফারেনহাইট (°F)','F'],['কেলভিন (K)','K']],
+ 'জমি / ক্ষেত্রফল':[['বর্গফুট',1],['বর্গমিটার',10.7639],['শতাংশ',435.6],['কাঠা',720],['বিঘা',14400],['একর',43560],['হেক্টর',107639]],
+ 'গতি':[['কিমি/ঘণ্টা',1],['মিটার/সেকেন্ড',3.6],['মাইল/ঘণ্টা',1.609344]]
+};
+function unitRender(){const c=$('unitCat');if(!c||c.children.length){unitCalc();return;}
+ c.innerHTML=Object.keys(UNITS).map(k=>'<option>'+k+'</option>').join('');unitCatChange();}
+function unitCatChange(){let cat=$('unitCat').value;if(!UNITS[cat]){cat=Object.keys(UNITS)[0];$('unitCat').value=cat;}const opts=UNITS[cat].map(u=>'<option>'+u[0]+'</option>').join('');
+ $('unitFrom').innerHTML=opts;$('unitTo').innerHTML=opts;
+ if(UNITS[cat].length>1)$('unitTo').selectedIndex=1;unitCalc();}
+function unitSwap(){const a=$('unitFrom').selectedIndex;$('unitFrom').selectedIndex=$('unitTo').selectedIndex;
+ $('unitTo').selectedIndex=a;unitCalc();}
+function unitCalc(){const cat=($('unitCat')||{}).value;if(!cat)return;
+ const v=parseFloat($('unitVal').value),o=$('unitRes');
+ let from=$('unitFrom').value,to=$('unitTo').value;
+ if(!UNITS[cat].some(u=>u[0]===from))from=UNITS[cat][0][0];
+ if(!UNITS[cat].some(u=>u[0]===to))to=UNITS[cat][1][0];
+ if(isNaN(v)){o.textContent='সংখ্যা লিখো';return;}
+ let r;
+ if(cat==='তাপমাত্রা'){const f=UNITS[cat].find(u=>u[0]===from)[1],t=UNITS[cat].find(u=>u[0]===to)[1];
+  const c=f==='C'?v:f==='F'?(v-32)*5/9:v-273.15;
+  r=t==='C'?c:t==='F'?c*9/5+32:c+273.15;}
+ else{const f=UNITS[cat].find(u=>u[0]===from)[1],t=UNITS[cat].find(u=>u[0]===to)[1];r=v*f/t;}
+ o.textContent=fmtNum(v)+' '+from+' = '+fmtNum(r)+' '+to;}
+
 /* ===== v9.5 অ্যাপ বানাও (ordered 1-6 + idea) MYAIWORLD_V95_20261222 ===== */
 const AM_MARKER='MYAIWORLD_V95_20261222';
 function amCopy(txt,msg){if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(()=>toast(msg||'কপি হয়েছে 📋')).catch(()=>toast(txt));else toast(txt);}
@@ -6519,7 +6839,7 @@ safeInit('Nova হোম v9.5',()=>{try{novaPowerApply();}catch(e){}novaHomeRend
 </script><div id="duaPopup" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.72);z-index:9999;padding:18px;box-sizing:border-box;overflow:auto"><div class="card" style="max-width:520px;margin:8vh auto"><h3 id="duaPopupTitle">🤲 দোয়া</h3><div id="duaPopupBody"></div><button class="act" onclick="closeDuaPopup(true)">পড়েছি, বন্ধ করো</button> <button class="ghost" onclick="closeDuaPopup(false);show('islamic');openSub('islamic','dua')">সব দোয়া দেখো</button></div></div>
 <script>
 /* MYAIWORLD_V105_20261222 language system */
-const I18N_EN={"আসসালামু আলাইকুম": "Assalamu Alaikum", "তোমার মহাবিশ্ব, তোমার কল্পনা।": "Your universe, your imagination.", "পৃথিবীতে চাপ দাও — মেঘ ঘুরিয়ে ভিতরে যাবে": "Tap Earth — clouds swirl and zoom inside", "আঁকা পৃথিবী, আসল স্যাটেলাইট ম্যাপ নয়": "Drawn Earth, not a real satellite map", "মহাকাশ থেকে পৃথিবী": "Earth from space", "মেঘ ঘুরিয়ে ভিতরে যাচ্ছি…": "Swirling through clouds…", "মাটি আর শহরের আলো কাছে": "Land and city lights closer", "পৃথিবীর ভিতরের আলো": "Inner glow of Earth", "৭ দিনের আবহাওয়া · ফ্রি": "7-day weather · Free", "আজ তোমাকে কীভাবে": "How can I", "আজ তোমাকে": "How can I", "কীভাবে": "help you", "সাহায্য": "help", "করতে পারি?": "you today?", "উল্লাপাড়া": "Ullapara", "সিরাজগঞ্জ": "Sirajganj", "আবহাওয়া লোড হচ্ছে…": "Loading weather…", "৭ দিনের আবহাওয়া": "7-day weather", "দিনের আবহাওয়া": "-day weather", "আবহাওয়া": "Weather", "ফ্রি": "Free", "AI প্রস্তুত আছে • ট্যাপ করে কথা বলো": "AI is ready • Tap to talk", "কথা বলো": "Talk", "নিজের Gemini key লাগবে": "Own Gemini key needed", "নিজের key লাগবে": "Own key needed", "ছবি বানাও": "Create image", "টাকা লাগতে পারে": "May cost money", "মনে রাখো": "Remember", "অ্যাপ বানাও": "Make an app", "মহাকাশের ১০টা জিনিস": "10 space things", "উল্কা বৃষ্টি": "Meteor shower", "আকাশে চাপ দিলেও উল্কা ছুটবে": "Tap the sky to launch a meteor", "গ্রহ ঘোরাও": "Spin the planets", "টেনে গ্রহ বদলাও, আজকের গ্রহ": "Drag to change planet, planet of the day", "চাঁদের ধাপ": "Moon phase", "আজ চাঁদ কেমন দেখাবে": "How the moon looks today", "তারার নাম": "Star names", "জ্বলজ্বলে তারায় চাপ দাও": "Tap a bright star", "মহাকাশ যাত্রা": "Space journey", "১০ সেকেন্ড তারার ভিতর দিয়ে ছোটো": "10 seconds flying through stars", "ধূমকেতু": "Comet", "লেজওয়ালা ধূমকেতু, চাপ দিলে তথ্য": "Comet with a tail, tap for facts", "কৃষ্ণগহ্বর": "Black hole", "টেনে আলোর বলয় ঘোরাও": "Drag to spin the light ring", "মহাকাশ স্টেশন": "Space station", "আকাশে ভেসে যাওয়া স্টেশন": "Station floating across the sky", "নক্ষত্রপুঞ্জ আঁকা": "Draw a constellation", "তারা ছুঁয়ে সপ্তর্ষি আঁকো": "Touch stars to draw Ursa Major", "দিনের মহাকাশ ছবি": "Space picture of the day", "প্রতিদিন নতুন মহাকাশ দৃশ্য": "A new space scene every day", "আজকের কাজ": "Today's tasks", "যোগ করো": "Add", "কাজ ফোনেই সেভ থাকে": "tasks stay saved on the phone", "সব ফিচার": "All features", "লাইরা": "Lyra", "প্রেমিকা": "Premika", "ফোল্ডার": "Folders", "আপলোড": "Upload", "আমার ভিডিও": "My Video", "গেমস": "Games", "ইসলামিক": "Islamic", "দলিল": "Dolil", "ডাউনলোড": "Downloads", "স্বাস্থ্য": "Health", "প্রোফাইল": "Profile", "আগের হোম": "Old home", "নতুন হোমে ফিরো": "Back to new home", "হোমে ফিরো": "Back home", "আমার ক্লাউড": "My Cloud", "সব ফাইল থাকুক নিরাপদে।": "Keep all files safe.", "ফাইল দেখুন": "View files", "ক্যারেক্টার": "Character", "শোনাও": "Listen", "থিম বসাও": "Set theme", "দুঃখের": "Sad", "অনুপ্রেরণা": "Motivation", "ভালোবাসা": "Love", "সব ধরনের": "All types", "আজকের ক্যাপশন": "Today's caption", "আরেকটা দাও": "Give another", "কপি": "Copy", "মোট স্টোরেজ": "Total storage", "হিসাব হচ্ছে…": "Calculating…", "ফাইল": "Files", "ছবি": "Image", "ভিডিও": "Video", "গান": "Music", "আমার ফোল্ডারসমূহ": "My folders", "সব দেখুন": "See all", "আজকের নামাজের সময়": "Today's prayer times", "পরবর্তী নামাজ": "Next prayer", "সময়সূচি দেখুন": "See schedule", "লোড হচ্ছে…": "Loading…", "আবার লোড করো": "Reload", "বাটন চেপে কথা বলো": "Press the button to talk", "শুনছি / ভাবছি / বলছি — অবস্থা এখানে দেখাবে": "Listening / thinking / speaking — status shows here", "মেয়ে কণ্ঠ": "Female voice", "মিষ্টি ও প্রাকৃতিক": "Sweet and natural", "ছেলে কণ্ঠ": "Male voice", "গভীর ও স্পষ্ট": "Deep and clear", "মাঝখানে বললে থামবে": "stops if you speak in between", "কথা বলার সময় মাইক চাপ দিলে AI থেমে শুনবে": "Tap the mic while AI speaks and it will stop and listen", "সবসময় Hey শোনা নেই — বাটন চেপে ডাকতে হবে।": "No always-on Hey listening — press the button to call.", "ব্যাটারি ও প্রাইভেসি বাঁচাতে এভাবেই কাজ করে।": "It works this way to save battery and privacy.", "কথা (transcript)": "Conversation (transcript)", "এখনো কথা হয়নি। মাইকে চাপ দিয়ে বলো, অথবা নিচে লিখো।": "No conversation yet. Tap the mic and speak, or type below.", "পাঠাও": "Send", "কোনটা আগে চলবে": "which runs first", "দিয়ে ক্রম বদলাও — ওপরে থাকলে আগে ব্যবহার হবে, না চললে পরেরটা। key শুধু অ্যাপের ভিতরে (এই ফোনে) থাকবে, চ্যাটে কখনো দিও না।": "to change the order — the top one is used first, then the next. Keys stay only inside the app (this phone), never give them in chat.", "key শুধু অ্যাপের ভিতরে থাকবে": "Keys stay only inside the app", "কোথাও পাঠানো হবে না, শুধু ওই সার্ভিসে উত্তর চাইতে যাবে।": "They are not sent anywhere except to that service to ask for a reply.", "ফোন নিয়ন্ত্রণ — বন্ধ": "Phone control — off", "এই ফিচার এখন চালু নয়": "This feature is not on yet", "Notification পড়া — নেই": "Notification reading — none", "ছবি বেছে নাও (নতুন ছবি বানাতে ছবি লাগবে না)": "Choose an image (not needed to create a new one)", "ছবি নিয়ে প্রশ্ন": "Ask about image", "ছবি বদলাও": "Edit image", "টাকা লাগতে পারে — Gemini ছবির API ফ্রি নয়, billing লাগতে পারে": "May cost money — Gemini image API is not free, billing may be needed", "নতুন ছবি বানাও": "Create new image", "চালাও": "Run", "মনে রাখা কথা ফোনেই সেভ থাকে": "memories stay saved on the phone", "মনে রাখা কথা": "Memories", "Live voice-এর কথা এখানে থাকবে": "Live voice conversations stay here", "ইতিহাস মুছো": "Clear history", "ডানে-বামে টানো, গ্রহে চাপ দিলে তথ্য": "drag left-right, tap a planet for facts", "আগের": "Previous", "পরের": "Next", "আজকের তারিখ থেকে হিসাব করা": "calculated from today's date", "হোমের আকাশেও জ্বলজ্বলে তারায় চাপ দেওয়া যায়": "you can tap bright stars in the home sky too", "আঙুল টেনে আলোর বলয় ঘোরাও": "drag to spin the light ring", "কৃষ্ণগহ্বর কি?": "What is a black hole?", "আন্তর্জাতিক মহাকাশ স্টেশন (ISS)": "International Space Station (ISS)", "হোমের আকাশে ওড়াও": "Fly it in the home sky", "জ্বলজ্বলে তারাগুলো একটার পর একটা ছোঁও": "touch the bright stars one by one", "সপ্তর্ষি আঁকো": "Draw Ursa Major", "প্রথম তারাটা ছোঁও।": "Touch the first star.", "আবার শুরু": "Start again", "অ্যাপের ভিতরে বানানো দৃশ্য, প্রতিদিন বদলায়": "scene made inside the app, changes daily", "আরেকটা দৃশ্য": "Another scene", "বন্ধ করো": "Close", "শব্দ বন্ধ": "Sound off", "ফিরো": "Back", "এক অ্যাপ, হাজারো আইডিয়া": "One app, thousands of ideas", "দেখে নাও এই অ্যাপ কি কি বানাতে পারে — একটা একটা করে সাজানো": "See what this app can make — arranged one by one", "ক্যালকুলেটর": "Calculator", "যোগ, বিয়োগ, গুণ, ভাগ": "Add, subtract, multiply, divide", "টু-ডু লিস্ট": "To-do list", "কাজ যোগ ও ডিলিট করো": "Add and delete tasks", "নোটপ্যাড": "Notepad", "নোট লিখো ও সেভ করো": "Write and save notes", "তাসবিহ কাউন্টার": "Tasbih counter", "লক্ষ্য ধরে গণনা করো": "Count toward a target", "কুইজ গেম": "Quiz game", "প্রশ্নের উত্তর ও লাইভ স্কোর": "Answer questions, live score", "কালার প্যালেট": "Color palette", "অ্যাপের রং পরিবর্তন": "Change the app color", "নিজের আইডিয়া লেখো": "Write your own idea", "আইডিয়া সেভ করো": "Save idea", "ফোনেই সেভ থাকে": "saved on the phone", "সেভ করো": "Save", "সেভ করা নোট": "Saved notes", "ডিজিটাল তাসবিহ ও কাউন্টার": "Digital tasbih and counter", "লক্ষ্যমাত্রা": "Target", "সেট করো": "Set", "গণনা করতে চাপ দাও": "Tap to count", "কমাও": "Decrease", "বাড়াও": "Increase", "পুনরায় শুরু": "Restart", "পরের প্রশ্ন": "Next question", "আবার খেলো": "Play again", "রঙে চাপ দিলে hex কপি হবে": "tap a color to copy its hex", "নিজের রং বেছে নাও": "Choose your own color", "hex কপি করো": "Copy hex", "অ্যাপের রং করো": "Make it the app color", "ক্যারেক্টার লোড হচ্ছে…": "Character loading…", "বসা": "Sitting", "দাঁড়ানো": "Standing", "সালাম": "Salam", "সব আপলোড": "All uploads", "রিফ্রেশ": "Refresh", "ফোল্ডার ট্যাব খুললেই লোড হবে": "Loads when you open the Folders tab", "লগইন": "Login", "অবস্থা চেক হয়নি": "Status not checked", "কোড পাঠাও / লগইন করো": "Send code / Log in", "কোড দিলাম": "I entered the code", "পাসওয়ার্ড দিলাম": "I entered the password", "বাতিল": "Cancel", "লগআউট": "Logout", "সেটিংস": "Settings", "হোম": "Home", "চ্যাট": "Chat", "ইতিহাস": "History", "থিম": "Theme", "পাওয়ার / এফেক্টের শক্তি": "Power / effects strength", "কম পাওয়ার": "Low power", "মাঝারি": "Medium", "বেশি পাওয়ার": "High power", "পাওয়ার": "Power", "বন্ধ": "Off", "সবচেয়ে হালকা": "Lightest", "হালকা মোড": "Lite mode", "নামাজের সময়": "Prayer times", "নামাজ": "Prayer", "কোরআন": "Quran", "হাদিস": "Hadith", "দোয়া": "Dua", "তাসবিহ": "Tasbih", "রমজান ও ঈদ": "Ramadan and Eid", "ক্যালেন্ডার": "Calendar", "জমি মাপা": "Land measure", "খোলো": "Open", "মুছো": "Delete", "নতুন কাজ লিখো": "Write a new task", "নোটের নাম": "Note title", "নোট লিখো": "Write a note", "নামহীন নোট": "Untitled note", "শুনছি": "Listening", "ভাবছি": "Thinking", "বলছি": "Speaking", "ভুল": "Error", "সেভ হয়েছে": "Saved", "চালু": "On", "নেই": "None", "আছে": "Available", "দেখো": "View", "বেছে নাও": "Choose", "লিখো": "Write", "খুঁজো": "Search", "শুরু": "Start", "শেষ": "End", "আজ": "Today", "কাল": "Tomorrow", "দিন": "days", "ঘণ্টা": "hours", "মিনিট": "minutes", "সেকেন্ড": "seconds", "সকাল": "Morning", "দুপুর": "Noon", "বিকাল": "Afternoon", "সন্ধ্যা": "Evening", "রাত": "Night", "শুভ": "Good", "প্রস্তুত": "ready", "তথ্য": "facts", "গ্রহ": "Planet", "তারা": "Star", "চাঁদ": "Moon", "মহাকাশ": "Space", "আকাশ": "sky", "রং": "color", "নাম": "name", "কাজ": "task", "নোট": "note", "আইডিয়া": "idea", "প্রশ্ন": "question", "উত্তর": "answer", "স্কোর": "score", "লক্ষ্য": "target", "গণনা": "count", "শব্দ": "sound", "ভয়েস": "voice", "কণ্ঠ": "voice", "মেয়ে": "female", "ছেলে": "male", "নিজের": "own", "লাগবে": "needed", "চাপ দাও": "tap", "টানো": "drag", "ঘোরাও": "spin", "বদলাও": "change", "করো": "do", "হবে": "will be", "থাকবে": "will stay", "যাবে": "can", "পারো": "you can", "দাও": "give", "নাও": "take", "ভাষা / Language": "Language / ভাষা", "ভাষা বেছে নাও — সব জায়গায় সঙ্গে সঙ্গে বদলে যাবে। Choose a language — it changes everywhere at once.": "Choose a language — it changes everywhere at once.", "ফ্রি · Free": "Free", "পবিত্র কোরআন — ১১৪ সূরা": "The Holy Quran — 114 surahs", "ইন্টারনেট ছাড়াই": "Without internet", "পড়ুন, শুনুন, আমল করুন — পুরো কোরআন অ্যাপেই সেভ আছে 🌙": "Read, listen and practice — the whole Quran is saved in the app 🌙", "হাদিসের বই": "Hadith books", "অফলাইন লাইব্রেরি": "Offline library", "জানাজা নামাজ — নিয়ম ও দোয়া": "Janaza prayer — rules and duas", "ঈদের নামাজ — ঈদুল ফিতর ও ঈদুল আজহা": "Eid prayer — Eid al-Fitr and Eid al-Adha", "নামাজ শিক্ষা — রাকাত, সূরা, নিয়ম ও দোয়া": "Prayer learning — rakats, surahs, rules and duas", "দোয়া — প্রতিদিনের দোয়া": "Duas — daily duas", "নামাজ ট্র্যাকার": "Prayer tracker", "আজকের নামাজ": "Today's prayers", "উচ্চারণ:": "Pronunciation (Bengali):", "অর্থ:": "Meaning (Bengali):", "উৎস:": "Source:", "মহাকাশের তারা, গ্লো আর ঘূর্ণির গতি কমানো-বাড়ানো যাবে। স্লাইডার টানলেই সঙ্গে সঙ্গে বদলাবে।": "Decrease or increase the space stars, glow and orbit speed. Drag the slider and it changes at once.", "মাঝারি — এখনকার প্রিমিয়াম লুক।": "Medium — the current premium look.", "সৎ কথা: HD / 4K / 8K মানে এফেক্টের মানের ধাপ — ফোনের স্ক্রিনের রেজোলিউশন বদলায় না।": "Honestly: HD / 4K / 8K are effects quality levels — your phone screen resolution does not change.", "ব্যাটারি বাঁচবে, হালকা চলবে।": "Saves battery, runs light.", "সবচেয়ে সুন্দর, ব্যাটারি একটু বেশি যাবে।": "Most beautiful, uses a little more battery."};
+const I18N_EN={"কারেন্টের কাজ": "Electric work", "নিরাপত্তা আগে": "Safety first", "তার চেনা": "Know the wires", "বোর্ড লাগানো": "Fitting a board", "পুরো ঘরের ওয়্যারিং প্ল্যান": "Whole-house wiring plan", "ফ্যান ও লাইট লাগানো": "Fitting fan and light", "সকেট ও পাওয়ার লাইন": "Sockets and power lines", "আর্থিং": "Earthing", "সমস্যা খোঁজা": "Finding faults", "সাইন্টিফিক ক্যালকুলেটর": "Scientific Calculator", "অ্যাডভান্সড ক্যালকুলেটর": "Advanced Calculator", "গ্রাফিং ক্যালকুলেটর": "Graphing Calculator", "লজিক সার্কিট সিমুলেটর": "Logic Circuit Simulator", "ইউনিট কনভার্টার": "Unit Converter", "হিসাবের ইতিহাস": "Calculation history", "সমাধান করো": "Solve", "গ্রাফ আঁকো": "Draw graph", "ইনপুট বেছে নাও": "Choose inputs", "গেট বেছে নাও": "Choose a gate", "সত্যক সারণি (Truth Table)": "Truth Table", "আসসালামু আলাইকুম": "Assalamu Alaikum", "তোমার মহাবিশ্ব, তোমার কল্পনা।": "Your universe, your imagination.", "পৃথিবীতে চাপ দাও — মেঘ ঘুরিয়ে ভিতরে যাবে": "Tap Earth — clouds swirl and zoom inside", "আঁকা পৃথিবী, আসল স্যাটেলাইট ম্যাপ নয়": "Drawn Earth, not a real satellite map", "মহাকাশ থেকে পৃথিবী": "Earth from space", "মেঘ ঘুরিয়ে ভিতরে যাচ্ছি…": "Swirling through clouds…", "মাটি আর শহরের আলো কাছে": "Land and city lights closer", "পৃথিবীর ভিতরের আলো": "Inner glow of Earth", "৭ দিনের আবহাওয়া · ফ্রি": "7-day weather · Free", "আজ তোমাকে কীভাবে": "How can I", "আজ তোমাকে": "How can I", "কীভাবে": "help you", "সাহায্য": "help", "করতে পারি?": "you today?", "উল্লাপাড়া": "Ullapara", "সিরাজগঞ্জ": "Sirajganj", "আবহাওয়া লোড হচ্ছে…": "Loading weather…", "৭ দিনের আবহাওয়া": "7-day weather", "দিনের আবহাওয়া": "-day weather", "আবহাওয়া": "Weather", "ফ্রি": "Free", "AI প্রস্তুত আছে • ট্যাপ করে কথা বলো": "AI is ready • Tap to talk", "কথা বলো": "Talk", "নিজের Gemini key লাগবে": "Own Gemini key needed", "নিজের key লাগবে": "Own key needed", "ছবি বানাও": "Create image", "টাকা লাগতে পারে": "May cost money", "মনে রাখো": "Remember", "অ্যাপ বানাও": "Make an app", "মহাকাশের ১০টা জিনিস": "10 space things", "উল্কা বৃষ্টি": "Meteor shower", "আকাশে চাপ দিলেও উল্কা ছুটবে": "Tap the sky to launch a meteor", "গ্রহ ঘোরাও": "Spin the planets", "টেনে গ্রহ বদলাও, আজকের গ্রহ": "Drag to change planet, planet of the day", "চাঁদের ধাপ": "Moon phase", "আজ চাঁদ কেমন দেখাবে": "How the moon looks today", "তারার নাম": "Star names", "জ্বলজ্বলে তারায় চাপ দাও": "Tap a bright star", "মহাকাশ যাত্রা": "Space journey", "১০ সেকেন্ড তারার ভিতর দিয়ে ছোটো": "10 seconds flying through stars", "ধূমকেতু": "Comet", "লেজওয়ালা ধূমকেতু, চাপ দিলে তথ্য": "Comet with a tail, tap for facts", "কৃষ্ণগহ্বর": "Black hole", "টেনে আলোর বলয় ঘোরাও": "Drag to spin the light ring", "মহাকাশ স্টেশন": "Space station", "আকাশে ভেসে যাওয়া স্টেশন": "Station floating across the sky", "নক্ষত্রপুঞ্জ আঁকা": "Draw a constellation", "তারা ছুঁয়ে সপ্তর্ষি আঁকো": "Touch stars to draw Ursa Major", "দিনের মহাকাশ ছবি": "Space picture of the day", "প্রতিদিন নতুন মহাকাশ দৃশ্য": "A new space scene every day", "আজকের কাজ": "Today's tasks", "যোগ করো": "Add", "কাজ ফোনেই সেভ থাকে": "tasks stay saved on the phone", "সব ফিচার": "All features", "লাইরা": "Lyra", "প্রেমিকা": "Premika", "ফোল্ডার": "Folders", "আপলোড": "Upload", "আমার ভিডিও": "My Video", "গেমস": "Games", "ইসলামিক": "Islamic", "দলিল": "Dolil", "ডাউনলোড": "Downloads", "স্বাস্থ্য": "Health", "প্রোফাইল": "Profile", "আগের হোম": "Old home", "নতুন হোমে ফিরো": "Back to new home", "হোমে ফিরো": "Back home", "আমার ক্লাউড": "My Cloud", "সব ফাইল থাকুক নিরাপদে।": "Keep all files safe.", "ফাইল দেখুন": "View files", "ক্যারেক্টার": "Character", "শোনাও": "Listen", "থিম বসাও": "Set theme", "দুঃখের": "Sad", "অনুপ্রেরণা": "Motivation", "ভালোবাসা": "Love", "সব ধরনের": "All types", "আজকের ক্যাপশন": "Today's caption", "আরেকটা দাও": "Give another", "কপি": "Copy", "মোট স্টোরেজ": "Total storage", "হিসাব হচ্ছে…": "Calculating…", "ফাইল": "Files", "ছবি": "Image", "ভিডিও": "Video", "গান": "Music", "আমার ফোল্ডারসমূহ": "My folders", "সব দেখুন": "See all", "আজকের নামাজের সময়": "Today's prayer times", "পরবর্তী নামাজ": "Next prayer", "সময়সূচি দেখুন": "See schedule", "লোড হচ্ছে…": "Loading…", "আবার লোড করো": "Reload", "বাটন চেপে কথা বলো": "Press the button to talk", "শুনছি / ভাবছি / বলছি — অবস্থা এখানে দেখাবে": "Listening / thinking / speaking — status shows here", "মেয়ে কণ্ঠ": "Female voice", "মিষ্টি ও প্রাকৃতিক": "Sweet and natural", "ছেলে কণ্ঠ": "Male voice", "গভীর ও স্পষ্ট": "Deep and clear", "মাঝখানে বললে থামবে": "stops if you speak in between", "কথা বলার সময় মাইক চাপ দিলে AI থেমে শুনবে": "Tap the mic while AI speaks and it will stop and listen", "সবসময় Hey শোনা নেই — বাটন চেপে ডাকতে হবে।": "No always-on Hey listening — press the button to call.", "ব্যাটারি ও প্রাইভেসি বাঁচাতে এভাবেই কাজ করে।": "It works this way to save battery and privacy.", "কথা (transcript)": "Conversation (transcript)", "এখনো কথা হয়নি। মাইকে চাপ দিয়ে বলো, অথবা নিচে লিখো।": "No conversation yet. Tap the mic and speak, or type below.", "পাঠাও": "Send", "কোনটা আগে চলবে": "which runs first", "দিয়ে ক্রম বদলাও — ওপরে থাকলে আগে ব্যবহার হবে, না চললে পরেরটা। key শুধু অ্যাপের ভিতরে (এই ফোনে) থাকবে, চ্যাটে কখনো দিও না।": "to change the order — the top one is used first, then the next. Keys stay only inside the app (this phone), never give them in chat.", "key শুধু অ্যাপের ভিতরে থাকবে": "Keys stay only inside the app", "কোথাও পাঠানো হবে না, শুধু ওই সার্ভিসে উত্তর চাইতে যাবে।": "They are not sent anywhere except to that service to ask for a reply.", "ফোন নিয়ন্ত্রণ — বন্ধ": "Phone control — off", "এই ফিচার এখন চালু নয়": "This feature is not on yet", "Notification পড়া — নেই": "Notification reading — none", "ছবি বেছে নাও (নতুন ছবি বানাতে ছবি লাগবে না)": "Choose an image (not needed to create a new one)", "ছবি নিয়ে প্রশ্ন": "Ask about image", "ছবি বদলাও": "Edit image", "টাকা লাগতে পারে — Gemini ছবির API ফ্রি নয়, billing লাগতে পারে": "May cost money — Gemini image API is not free, billing may be needed", "নতুন ছবি বানাও": "Create new image", "চালাও": "Run", "মনে রাখা কথা ফোনেই সেভ থাকে": "memories stay saved on the phone", "মনে রাখা কথা": "Memories", "Live voice-এর কথা এখানে থাকবে": "Live voice conversations stay here", "ইতিহাস মুছো": "Clear history", "ডানে-বামে টানো, গ্রহে চাপ দিলে তথ্য": "drag left-right, tap a planet for facts", "আগের": "Previous", "পরের": "Next", "আজকের তারিখ থেকে হিসাব করা": "calculated from today's date", "হোমের আকাশেও জ্বলজ্বলে তারায় চাপ দেওয়া যায়": "you can tap bright stars in the home sky too", "আঙুল টেনে আলোর বলয় ঘোরাও": "drag to spin the light ring", "কৃষ্ণগহ্বর কি?": "What is a black hole?", "আন্তর্জাতিক মহাকাশ স্টেশন (ISS)": "International Space Station (ISS)", "হোমের আকাশে ওড়াও": "Fly it in the home sky", "জ্বলজ্বলে তারাগুলো একটার পর একটা ছোঁও": "touch the bright stars one by one", "সপ্তর্ষি আঁকো": "Draw Ursa Major", "প্রথম তারাটা ছোঁও।": "Touch the first star.", "আবার শুরু": "Start again", "অ্যাপের ভিতরে বানানো দৃশ্য, প্রতিদিন বদলায়": "scene made inside the app, changes daily", "আরেকটা দৃশ্য": "Another scene", "বন্ধ করো": "Close", "শব্দ বন্ধ": "Sound off", "ফিরো": "Back", "এক অ্যাপ, হাজারো আইডিয়া": "One app, thousands of ideas", "দেখে নাও এই অ্যাপ কি কি বানাতে পারে — একটা একটা করে সাজানো": "See what this app can make — arranged one by one", "ক্যালকুলেটর": "Calculator", "যোগ, বিয়োগ, গুণ, ভাগ": "Add, subtract, multiply, divide", "টু-ডু লিস্ট": "To-do list", "কাজ যোগ ও ডিলিট করো": "Add and delete tasks", "নোটপ্যাড": "Notepad", "নোট লিখো ও সেভ করো": "Write and save notes", "তাসবিহ কাউন্টার": "Tasbih counter", "লক্ষ্য ধরে গণনা করো": "Count toward a target", "কুইজ গেম": "Quiz game", "প্রশ্নের উত্তর ও লাইভ স্কোর": "Answer questions, live score", "কালার প্যালেট": "Color palette", "অ্যাপের রং পরিবর্তন": "Change the app color", "নিজের আইডিয়া লেখো": "Write your own idea", "আইডিয়া সেভ করো": "Save idea", "ফোনেই সেভ থাকে": "saved on the phone", "সেভ করো": "Save", "সেভ করা নোট": "Saved notes", "ডিজিটাল তাসবিহ ও কাউন্টার": "Digital tasbih and counter", "লক্ষ্যমাত্রা": "Target", "সেট করো": "Set", "গণনা করতে চাপ দাও": "Tap to count", "কমাও": "Decrease", "বাড়াও": "Increase", "পুনরায় শুরু": "Restart", "পরের প্রশ্ন": "Next question", "আবার খেলো": "Play again", "রঙে চাপ দিলে hex কপি হবে": "tap a color to copy its hex", "নিজের রং বেছে নাও": "Choose your own color", "hex কপি করো": "Copy hex", "অ্যাপের রং করো": "Make it the app color", "ক্যারেক্টার লোড হচ্ছে…": "Character loading…", "বসা": "Sitting", "দাঁড়ানো": "Standing", "সালাম": "Salam", "সব আপলোড": "All uploads", "রিফ্রেশ": "Refresh", "ফোল্ডার ট্যাব খুললেই লোড হবে": "Loads when you open the Folders tab", "লগইন": "Login", "অবস্থা চেক হয়নি": "Status not checked", "কোড পাঠাও / লগইন করো": "Send code / Log in", "কোড দিলাম": "I entered the code", "পাসওয়ার্ড দিলাম": "I entered the password", "বাতিল": "Cancel", "লগআউট": "Logout", "সেটিংস": "Settings", "হোম": "Home", "চ্যাট": "Chat", "ইতিহাস": "History", "থিম": "Theme", "পাওয়ার / এফেক্টের শক্তি": "Power / effects strength", "কম পাওয়ার": "Low power", "মাঝারি": "Medium", "বেশি পাওয়ার": "High power", "পাওয়ার": "Power", "বন্ধ": "Off", "সবচেয়ে হালকা": "Lightest", "হালকা মোড": "Lite mode", "নামাজের সময়": "Prayer times", "নামাজ": "Prayer", "কোরআন": "Quran", "হাদিস": "Hadith", "দোয়া": "Dua", "তাসবিহ": "Tasbih", "রমজান ও ঈদ": "Ramadan and Eid", "ক্যালেন্ডার": "Calendar", "জমি মাপা": "Land measure", "খোলো": "Open", "মুছো": "Delete", "নতুন কাজ লিখো": "Write a new task", "নোটের নাম": "Note title", "নোট লিখো": "Write a note", "নামহীন নোট": "Untitled note", "শুনছি": "Listening", "ভাবছি": "Thinking", "বলছি": "Speaking", "ভুল": "Error", "সেভ হয়েছে": "Saved", "চালু": "On", "নেই": "None", "আছে": "Available", "দেখো": "View", "বেছে নাও": "Choose", "লিখো": "Write", "খুঁজো": "Search", "শুরু": "Start", "শেষ": "End", "আজ": "Today", "কাল": "Tomorrow", "দিন": "days", "ঘণ্টা": "hours", "মিনিট": "minutes", "সেকেন্ড": "seconds", "সকাল": "Morning", "দুপুর": "Noon", "বিকাল": "Afternoon", "সন্ধ্যা": "Evening", "রাত": "Night", "শুভ": "Good", "প্রস্তুত": "ready", "তথ্য": "facts", "গ্রহ": "Planet", "তারা": "Star", "চাঁদ": "Moon", "মহাকাশ": "Space", "আকাশ": "sky", "রং": "color", "নাম": "name", "কাজ": "task", "নোট": "note", "আইডিয়া": "idea", "প্রশ্ন": "question", "উত্তর": "answer", "স্কোর": "score", "লক্ষ্য": "target", "গণনা": "count", "শব্দ": "sound", "ভয়েস": "voice", "কণ্ঠ": "voice", "মেয়ে": "female", "ছেলে": "male", "নিজের": "own", "লাগবে": "needed", "চাপ দাও": "tap", "টানো": "drag", "ঘোরাও": "spin", "বদলাও": "change", "করো": "do", "হবে": "will be", "থাকবে": "will stay", "যাবে": "can", "পারো": "you can", "দাও": "give", "নাও": "take", "ভাষা / Language": "Language / ভাষা", "ভাষা বেছে নাও — সব জায়গায় সঙ্গে সঙ্গে বদলে যাবে। Choose a language — it changes everywhere at once.": "Choose a language — it changes everywhere at once.", "ফ্রি · Free": "Free", "পবিত্র কোরআন — ১১৪ সূরা": "The Holy Quran — 114 surahs", "ইন্টারনেট ছাড়াই": "Without internet", "পড়ুন, শুনুন, আমল করুন — পুরো কোরআন অ্যাপেই সেভ আছে 🌙": "Read, listen and practice — the whole Quran is saved in the app 🌙", "হাদিসের বই": "Hadith books", "অফলাইন লাইব্রেরি": "Offline library", "জানাজা নামাজ — নিয়ম ও দোয়া": "Janaza prayer — rules and duas", "ঈদের নামাজ — ঈদুল ফিতর ও ঈদুল আজহা": "Eid prayer — Eid al-Fitr and Eid al-Adha", "নামাজ শিক্ষা — রাকাত, সূরা, নিয়ম ও দোয়া": "Prayer learning — rakats, surahs, rules and duas", "দোয়া — প্রতিদিনের দোয়া": "Duas — daily duas", "নামাজ ট্র্যাকার": "Prayer tracker", "আজকের নামাজ": "Today's prayers", "উচ্চারণ:": "Pronunciation (Bengali):", "অর্থ:": "Meaning (Bengali):", "উৎস:": "Source:", "মহাকাশের তারা, গ্লো আর ঘূর্ণির গতি কমানো-বাড়ানো যাবে। স্লাইডার টানলেই সঙ্গে সঙ্গে বদলাবে।": "Decrease or increase the space stars, glow and orbit speed. Drag the slider and it changes at once.", "মাঝারি — এখনকার প্রিমিয়াম লুক।": "Medium — the current premium look.", "সৎ কথা: HD / 4K / 8K মানে এফেক্টের মানের ধাপ — ফোনের স্ক্রিনের রেজোলিউশন বদলায় না।": "Honestly: HD / 4K / 8K are effects quality levels — your phone screen resolution does not change.", "ব্যাটারি বাঁচবে, হালকা চলবে।": "Saves battery, runs light.", "সবচেয়ে সুন্দর, ব্যাটারি একটু বেশি যাবে।": "Most beautiful, uses a little more battery."};
 const I18N_KEYS=Object.keys(I18N_EN).sort((a,b)=>b.length-a.length);
 const I18N_ORIG=new WeakMap();let i18nObs=null;
 function i18nSkip(el){return !el||el.closest&&el.closest('[lang=ar],.janAr,.janBn,.janMean,.ayah,#amTodoList,#amNoteList,#amIdeaList,#chatLog,#msgs,.msg,[data-no-translate],script,style,textarea');}
