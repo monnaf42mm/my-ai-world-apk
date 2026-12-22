@@ -1237,7 +1237,54 @@ body.pw-low .earthZoomCtl button,body.pw-low .earthZoomLabel{backdrop-filter:non
 body{padding-bottom:150px}
 .novaQuick{margin-bottom:20px}
 @media(max-width:380px){.earth{width:224px;height:224px}.novaWxBubble{width:110px;height:110px}.earthZoomLabel{left:118px}}
-</style></head><body><div id="spaceStars" aria-hidden="true"></div><div id="customBg"></div><div id="fx"></div><main>
+
+/* v10.6 Earth focus MYAIWORLD_V106_20261222 : rich nebula, parallax layers, focus mode */
+/* richer background: layered nebula + milky way band + distant galaxies, not plain watery */
+body::before{background:
+ radial-gradient(560px 380px at 84% 2%,rgba(217,70,239,.40),transparent 66%),
+ radial-gradient(520px 360px at 6% 30%,rgba(56,189,248,.30),transparent 66%),
+ radial-gradient(460px 340px at 92% 88%,rgba(236,72,153,.26),transparent 66%),
+ radial-gradient(420px 300px at 18% 92%,rgba(45,212,191,.18),transparent 66%),
+ radial-gradient(300px 220px at 55% 55%,rgba(129,140,248,.20),transparent 70%)}
+#spaceStars{background:
+ radial-gradient(720px 460px at 66% 20%,rgba(217,70,239,.36),transparent 66%),
+ radial-gradient(640px 440px at 30% 42%,rgba(56,189,248,.28),transparent 66%),
+ radial-gradient(580px 420px at 70% 74%,rgba(236,72,153,.24),transparent 66%),
+ radial-gradient(480px 340px at 22% 84%,rgba(45,212,191,.18),transparent 66%),
+ radial-gradient(360px 260px at 48% 12%,rgba(251,191,36,.12),transparent 70%),
+ linear-gradient(115deg,transparent 38%,rgba(165,180,252,.14) 47%,rgba(255,255,255,.20) 51%,rgba(240,171,252,.16) 55%,transparent 64%),
+ radial-gradient(2px 2px at 20% 30%,#fff,transparent),radial-gradient(1.6px 1.6px at 70% 60%,#e0e7ff,transparent),
+ radial-gradient(2.2px 2.2px at 84% 22%,#fde68a,transparent),radial-gradient(1.5px 1.5px at 40% 80%,#fff,transparent);
+ background-size:auto,auto,auto,auto,auto,auto,340px 340px,260px 260px,420px 420px,300px 300px}
+#spaceDeep,#spaceNear{position:fixed;inset:-12%;z-index:0;pointer-events:none;will-change:background-position,transform}
+#spaceDeep{background:
+ radial-gradient(3px 3px at 12% 22%,rgba(255,255,255,.95),transparent 60%),
+ radial-gradient(2px 2px at 78% 14%,rgba(186,230,253,.9),transparent 60%),
+ radial-gradient(2.6px 2.6px at 58% 68%,rgba(240,171,252,.9),transparent 60%),
+ radial-gradient(90px 34px at 82% 78%,rgba(196,181,253,.34),transparent 70%),
+ radial-gradient(70px 26px at 16% 62%,rgba(125,211,252,.30),transparent 70%);
+ background-size:280px 280px,220px 220px,320px 320px,900px 900px,800px 800px;opacity:.85}
+#spaceNear{background:
+ radial-gradient(4px 4px at 24% 36%,#fff,transparent 55%),
+ radial-gradient(3px 3px at 66% 18%,#fde68a,transparent 55%),
+ radial-gradient(3.6px 3.6px at 88% 54%,#bae6fd,transparent 55%),
+ radial-gradient(2.6px 2.6px at 42% 84%,#fbcfe8,transparent 55%);
+ background-size:460px 460px,380px 380px,540px 540px,420px 420px;filter:drop-shadow(0 0 6px rgba(196,181,253,.9))}
+body.pw-low #spaceNear{opacity:.45}body.pw-off #spaceDeep,body.pw-off #spaceNear{opacity:.22}
+body.pw-high #spaceDeep{opacity:1}body.pw-high #spaceNear{filter:drop-shadow(0 0 10px rgba(240,171,252,1))}
+body.focus #spaceDeep,body.focus #spaceNear{display:none}
+/* focus button + focus mode: only Earth + space */
+.earthFocusBtn{display:flex;align-items:center;gap:8px;margin:8px auto 4px;padding:11px 22px;border-radius:999px;color:#fff;font-size:15.5px;font-weight:900;background:linear-gradient(120deg,rgba(76,29,149,.72),rgba(2,132,199,.55));border:1.5px solid rgba(186,230,253,.9);box-shadow:0 0 26px rgba(56,189,248,.55),inset 0 1px 0 rgba(255,255,255,.45);backdrop-filter:blur(10px)}
+.earthFocusBtn small{color:#86efac;font-size:12px}
+#earthFocusExit{display:none;position:fixed;right:16px;top:16px;z-index:300;width:48px;height:48px;border-radius:50%;color:#fff;font-size:20px;font-weight:900;background:rgba(20,12,56,.62);border:1.5px solid rgba(221,214,254,.9);backdrop-filter:blur(10px);box-shadow:0 0 22px rgba(139,92,246,.7)}
+body.earthFocus{overflow:hidden;padding-bottom:0}
+body.earthFocus header,body.earthFocus nav,body.earthFocus .novaClock,body.earthFocus .novaGreet,body.earthFocus .novaTitle,body.earthFocus .earthSlogan,body.earthFocus .novaReady,body.earthFocus .novaSec,body.earthFocus .novaQuick,body.earthFocus .amList,body.earthFocus .novaWxBubble,body.earthFocus .earthZoomCtl,body.earthFocus .earthZoomLabel,body.earthFocus .spMoonBtn,body.earthFocus .spNamedStar,body.earthFocus .earthBrain,body.earthFocus .earthFocusBtn{display:none!important}
+body.earthFocus #earthFocusExit{display:block}
+body.earthFocus .novaStage{position:fixed;inset:0;height:100dvh;z-index:250;margin:0}
+body.earthFocus .earth{width:min(86vw,430px);height:min(86vw,430px);top:50%}
+body.earthFocus .earthRing{width:min(118vw,560px);height:170px;top:50%}
+@media(max-width:380px){body.earthFocus .earth{width:min(88vw,360px);height:min(88vw,360px)}}
+</style></head><body><div id="spaceStars" aria-hidden="true"></div><div id="spaceDeep" aria-hidden="true"></div><div id="spaceNear" aria-hidden="true"></div><button id="earthFocusExit" aria-label="ফোকাস থেকে ফিরো" onclick="earthFocusToggle(false)">✕</button><div id="customBg"></div><div id="fx"></div><main>
 <header><div class="brand"><img class="logo" decoding="async" src="logo.webp" alt=""><div><h1>My AI World</h1><div class="sub" id="greet"></div></div></div><button onclick="toggleLang()" id="langbtn">BN | EN</button></header>
 
 <section id="s-home" class="screen on" data-nova="MYAIWORLD_V100_20261222">
@@ -1260,6 +1307,7 @@ body{padding-bottom:150px}
 <div class="zoomClouds" id="zoomClouds" aria-hidden="true"></div><div class="earthZoomCtl"><button id="earthZoomIn" aria-label="জুম বাড়াও" onclick="earthZoomStep(1)">+</button><button id="earthZoomLess" aria-label="জুম কমাও" onclick="earthZoomStep(-1)">−</button><button id="earthZoomOut" aria-label="জুম থেকে ফিরো" onclick="earthZoomReset()">✕</button></div><div class="earthZoomLabel" id="earthZoomLabel" data-no-translate>🌍 পৃথিবীতে চাপ দাও — মেঘ ঘুরিয়ে ভিতরে যাবে<small>আঁকা পৃথিবী, আসল স্যাটেলাইট ম্যাপ নয় · ফ্রি</small></div><button class="novaWxBubble" data-no-translate onclick="show('weather')" aria-label="উল্লাপাড়া আবহাওয়া, ৭ দিনের আবহাওয়া"><span class="ic" id="novaWxIc">🌤️</span><b id="novaWxT">--°C</b><span class="place" id="novaWxPlace">উল্লাপাড়া</span><small id="novaWxD">আবহাওয়া লোড হচ্ছে…</small><small class="free" id="novaWxFree">৭ দিনের আবহাওয়া · ফ্রি</small></button>
 </div>
 <div class="earthSlogan" data-no-translate><b id="earthSloganB">তোমার মহাবিশ্ব, তোমার কল্পনা।</b><span>EXPLORE · LEARN · CREATE</span></div>
+<button class="earthFocusBtn" id="earthFocusBtn" data-earthfocus="MYAIWORLD_V106_20261222" data-no-translate onclick="earthFocusToggle(true)">🌍 শুধু পৃথিবী <small>ফ্রি</small></button>
 <div class="novaReady" id="novaReady" data-no-translate>AI প্রস্তুত আছে • ট্যাপ করে কথা বলো</div>
 <div class="novaSec"><span>Quick actions</span></div>
 <div class="novaQuick">
@@ -5759,7 +5807,7 @@ function novaBn(n){try{return bnNum(n);}catch(e){return String(n).replace(/\d/g,
 const NOVA_ORBIT_MARKER='MYAIWORLD_V97_20261222';
 /* ===== v9.8 মহাকাশ প্রিমিয়াম MYAIWORLD_V98_20261222 ===== */
 const NOVA_SPACE_MARKER='MYAIWORLD_V98_20261222';
-const NOVA_POWER_MARKER='MYAIWORLD_V99_20261222'; /* v9.9 পাওয়ার HD/4K/8K */
+const NOVA_POWER_MARKER='MYAIWORLD_V99_20261222';const NOVA_EARTH_FOCUS_MARKER='MYAIWORLD_V106_20261222'; /* v9.9 পাওয়ার HD/4K/8K */
 function novaPowerGet(){let v=parseInt(store.get('novaPower',50),10);if(isNaN(v))v=50;return Math.max(0,Math.min(100,v));}
 function novaPowerFactor(){return 0.2+(novaPowerGet()/100)*1.6;} /* ৫০=1.0 স্বাভাবিক, ০=ধীর, ১০০=দ্রুত */
 function novaPowerName(v){return v<=0?'বন্ধ':v<=35?'HD কম':v<=75?'4K মাঝারি':'8K বেশি';}
@@ -5790,6 +5838,9 @@ function novaStars(){const box=document.getElementById('spaceStars');if(!box||bo
 let novaOrbitRAF=0,novaOrbitAngle=145,novaOrbitLast=0;
 let novaDragOn=false,novaDragMoved=false,novaDragLastA=0,novaDragVel=360/26000,novaSuppressClick=false;
 let earthTilt=0,earthTiltVel=0,earthDragX=0,earthDragY=0,earthDragT=0; /* v10.3 3D up/down tilt */
+let earthSpin=145,earthSpinVel=360/26000,earthAutoDir=1; /* MYAIWORLD_V106_20261222 surface spin, inertia follows drag direction */
+let novaBgX=0,novaBgY=0,novaBgVX=0,novaBgVY=0; /* parallax layers */
+function earthFocusToggle(on){document.body.classList.toggle('earthFocus',!!on);if(on){try{window.scrollTo(0,0);}catch(e){}}novaOrbitPlace();}
 let earthZoom=1,earthZoomTarget=1,earthSwirlA=0,earthLastTap=0;const EARTH_ZOOM_MAX=3.2; /* v10.4 tap zoom */
 function earthZoomStage(z){const en=(typeof lang!=='undefined'&&lang==='en');if(en)return z<1.35?'🌍 Earth from space':z<1.95?'☁️ Swirling through clouds…':z<2.65?'🌆 Land and city lights closer':'✨ Inner glow of Earth';return z<1.35?'🌍 মহাকাশ থেকে পৃথিবী':z<1.95?'☁️ মেঘ ঘুরিয়ে ভিতরে যাচ্ছি…':z<2.65?'🌆 মাটি আর শহরের আলো কাছে':'✨ পৃথিবীর ভিতরের আলো';}
 function earthZoomStep(d){earthZoomTarget=Math.max(1,Math.min(EARTH_ZOOM_MAX,earthZoomTarget+d*.55));novaOrbitPlace();}
@@ -5802,7 +5853,7 @@ function novaOrbitPlace(){
  const tiltRad=earthTilt*Math.PI/180,ry=58*Math.max(.28,Math.cos(tiltRad))+Math.abs(Math.sin(tiltRad))*22;
  const ringTilt=-14*Math.PI/180;
  st.querySelectorAll('[data-orbit]').forEach(b=>{
-  const a=(novaOrbitAngle+parseFloat(b.dataset.orbit))*Math.PI/180;
+  const a=(earthSpin*.6+parseFloat(b.dataset.orbit))*Math.PI/180;
   const ex=Math.cos(a)*rx,ey=Math.sin(a)*ry;
   const x=ex*Math.cos(ringTilt)-ey*Math.sin(ringTilt);
   const y=ex*Math.sin(ringTilt)+ey*Math.cos(ringTilt)-18;
@@ -5811,7 +5862,7 @@ function novaOrbitPlace(){
   b.style.zIndex=Math.sin(a)>0?8:3;
   b.style.opacity=((.78+depth*.22)*Math.max(.12,1-(earthZoom-1)*.42)).toFixed(2);
  });
- document.querySelectorAll('.earthTiltAll').forEach(tiltEl=>{tiltEl.style.transform='rotateX('+earthTilt.toFixed(2)+'deg) scale('+earthZoom.toFixed(3)+')';}); /* v10.5 tilt ring only */
+ document.querySelectorAll('.earthTiltAll').forEach(tiltEl=>{tiltEl.style.transform='rotateX('+earthTilt.toFixed(2)+'deg) rotateZ('+(earthSpin*.04).toFixed(2)+'deg) scale('+earthZoom.toFixed(3)+')';}); /* v10.6 tilt+spin ring, Earth round */
  const eb=document.getElementById('earthBall');if(eb)eb.style.transform='translate(-50%,-50%) scale('+earthZoom.toFixed(3)+')'; /* Earth stays round */
  const zp=(earthZoom-1)/(EARTH_ZOOM_MAX-1);
  const sw=document.getElementById('earthSwirl');if(sw){sw.style.opacity=Math.min(.95,zp*1.5).toFixed(2);sw.style.transform='rotate('+earthSwirlA.toFixed(1)+'deg) scale('+(1+zp*.55).toFixed(3)+')';}
@@ -5821,11 +5872,12 @@ function novaOrbitPlace(){
  const sl=document.querySelector('.earthSlogan');if(sl)sl.style.opacity=Math.max(.15,1-zp).toFixed(2);
  const zo=document.getElementById('earthZoomOut');if(zo)zo.style.display=earthZoomTarget>1.05?'block':'none';
  const zl=document.getElementById('earthZoomLabel');if(zl){const en=(typeof lang!=='undefined'&&lang==='en');const pct=Math.round(earthZoom*100);zl.innerHTML=(earthZoomTarget>1.05?earthZoomStage(earthZoom)+' · '+(en?pct:novaBn(pct))+'%':(en?'🌍 Tap Earth — clouds swirl and zoom inside':'🌍 পৃথিবীতে চাপ দাও — মেঘ ঘুরিয়ে ভিতরে যাবে'))+'<small>'+(en?'Drawn Earth, not a real satellite map · Free':'আঁকা পৃথিবী, আসল স্যাটেলাইট ম্যাপ নয় · ফ্রি')+'</small>';}
- const shift=-((novaOrbitAngle%360)/360)*252;
+ const shift=-(((earthSpin%360)+360)%360)/360*252,vy=(earthTilt*.55).toFixed(1);
  const land=document.getElementById('earthLand'),lights=document.getElementById('earthLights'),clouds=document.getElementById('earthClouds');
- if(land)land.style.transform='translateX('+shift.toFixed(1)+'px)';
- if(lights)lights.style.transform='translateX('+shift.toFixed(1)+'px)';
- if(clouds)clouds.style.transform='translateX('+(shift*1.12).toFixed(1)+'px)';
+ if(land)land.style.transform='translate('+shift.toFixed(1)+'px,'+vy+'px)';
+ if(lights)lights.style.transform='translate('+shift.toFixed(1)+'px,'+vy+'px)';
+ if(clouds)clouds.style.transform='translate('+(shift*1.14).toFixed(1)+'px,'+(earthTilt*.8).toFixed(1)+'px)';
+ const fb=document.getElementById('earthFocusBtn');if(fb){const en2=(typeof lang!=='undefined'&&lang==='en');const t=en2?'🌍 Earth only <small>Free</small>':'🌍 শুধু পৃথিবী <small>ফ্রি</small>';if(fb.innerHTML!==t)fb.innerHTML=t;}
 }
 function novaOrbitTick(t){
  novaOrbitRAF=requestAnimationFrame(novaOrbitTick);
@@ -5838,12 +5890,15 @@ function novaOrbitTick(t){
   const reduced=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
   if(reduced&&Math.abs(novaDragVel)<=NOVA_AUTO_VEL*1.01){novaDragVel=0;}
   else{
-   novaOrbitAngle=(novaOrbitAngle+novaDragVel*dt)%360;
-   /* momentum settles back to slow auto-rotate */
-   novaDragVel+=(novaAutoVel()-novaDragVel)*Math.min(1,dt/900);
+   /* v10.6 inertia follows fling direction, settles to slow auto in same direction */
+   earthSpin=(earthSpin+earthSpinVel*dt)%360;novaOrbitAngle=earthSpin;
+   const auto=novaAutoVel()*earthAutoDir;
+   earthSpinVel+=(auto-earthSpinVel)*Math.min(1,dt/1100);novaDragVel=earthSpinVel;
    earthTilt=Math.max(-38,Math.min(38,earthTilt+earthTiltVel*dt));
    earthTiltVel*=Math.pow(.12,dt/1000);
    if(Math.abs(earthTiltVel)<.0004)earthTiltVel=0;
+   novaBgX+=novaBgVX*dt;novaBgY+=novaBgVY*dt;
+   novaBgVX*=Math.pow(.10,dt/1000);novaBgVY*=Math.pow(.10,dt/1000);novaBgApply();
    novaOrbitPlace();
   }
  }
@@ -5872,10 +5927,14 @@ function novaOrbitStart(){
    const dx=e.clientX-earthDragX,dy=e.clientY-earthDragY;
    earthDragX=e.clientX;earthDragY=e.clientY;
    if(Math.abs(dx)+Math.abs(dy)>1.2)novaDragMoved=true;
-   const rot=dx*.42;
-   novaOrbitAngle=(novaOrbitAngle+rot)%360;
-   novaDragVel=Math.max(-.9,Math.min(.9,rot/dt));
-   novaBgAngle=(novaBgAngle+dx*.10)%360;novaBgApply();
+   const rot=dx*.55;
+   earthSpin=(earthSpin+rot)%360;novaOrbitAngle=earthSpin;
+   earthSpinVel=Math.max(-1.1,Math.min(1.1,rot/dt));novaDragVel=earthSpinVel;
+   if(Math.abs(rot)>.4)earthAutoDir=rot>0?1:-1;
+   novaBgAngle=(novaBgAngle+dx*.06)%360;
+   novaBgX+=dx*.55;novaBgY+=dy*.55;
+   novaBgVX=Math.max(-1.4,Math.min(1.4,(dx*.55)/dt));novaBgVY=Math.max(-1.4,Math.min(1.4,(dy*.55)/dt));
+   novaBgApply();
    earthTilt=Math.max(-38,Math.min(38,earthTilt-dy*.34));
    earthTiltVel=Math.max(-.45,Math.min(.45,(-dy*.34)/dt));
    novaOrbitPlace();
@@ -5886,10 +5945,10 @@ function novaOrbitStart(){
    if(!novaDragOn)return;novaDragOn=false;
    if(novaDragMoved){novaSuppressClick=true;setTimeout(()=>{novaSuppressClick=false;},250);}
    else{
-    novaDragVel=novaAutoVel();
+    earthSpinVel=novaAutoVel()*earthAutoDir;novaDragVel=earthSpinVel;
     if(e&&e.target&&e.target.closest&&e.target.closest('#earthBall')){
      const now=performance.now();
-     if(now-earthLastTap<380){earthLastTap=0;earthZoomReset();}
+     if(now-earthLastTap<380){earthLastTap=0;if(document.body.classList.contains('earthFocus'))earthFocusToggle(false);else earthZoomReset();}
      else{earthLastTap=now;earthZoomStep(1);}
     }
    }
@@ -5904,7 +5963,9 @@ function novaOrbitStart(){
 
 /* v9.8 পেছনের মহাকাশ হাতে টেনে ঘোরে — সব জায়গায়, স্ক্রল নষ্ট না করে */
 let novaBgAngle=0,novaBgVel=0.0008,novaBgDrag=null;
-function novaBgApply(){const b=document.getElementById('spaceStars');if(b)b.style.transform='translate(-50%,-50%) rotate('+novaBgAngle.toFixed(2)+'deg)';}
+function novaBgApply(){const b=document.getElementById('spaceStars');if(b)b.style.transform='translate(-50%,-50%) translate('+(novaBgX*.22).toFixed(1)+'px,'+(novaBgY*.22).toFixed(1)+'px) rotate('+novaBgAngle.toFixed(2)+'deg)';
+ const d=document.getElementById('spaceDeep');if(d)d.style.backgroundPosition=(novaBgX*.55).toFixed(1)+'px '+(novaBgY*.55).toFixed(1)+'px';
+ const n=document.getElementById('spaceNear');if(n)n.style.backgroundPosition=(novaBgX*1.25).toFixed(1)+'px '+(novaBgY*1.25).toFixed(1)+'px';}
 function novaBgTick(dt){
  if(!novaBgDrag){
   const reduced=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -5931,10 +5992,10 @@ function novaBgBind(){
    d.lock=true;
   }
   const step=e.clientX-d.lastX;d.lastX=e.clientX;
-  const rot=step*0.22;
-  novaBgAngle=(novaBgAngle+rot)%360;novaBgApply();
+  const rot=step*0.30;
+  novaBgAngle=(novaBgAngle+rot*.4)%360;novaBgX+=step*.55;novaBgVX=Math.max(-1.4,Math.min(1.4,step*.55/16));novaBgApply();
   novaBgVel=Math.max(-0.35,Math.min(0.35,rot/16));
-  if(typeof cur!=='undefined'&&cur==='home'){novaOrbitAngle=(novaOrbitAngle+rot)%360;novaDragVel=Math.max(-0.9,Math.min(0.9,rot/16));novaOrbitPlace();}
+  if(typeof cur!=='undefined'&&cur==='home'){earthSpin=(earthSpin+rot)%360;novaOrbitAngle=earthSpin;earthSpinVel=Math.max(-1.1,Math.min(1.1,rot/16));if(Math.abs(rot)>.4)earthAutoDir=rot>0?1:-1;novaDragVel=earthSpinVel;novaOrbitPlace();}
  },{passive:true});
  const end=e=>{if(novaBgDrag&&e.pointerId===novaBgDrag.id)novaBgDrag=null;};
  document.addEventListener('pointerup',end,{passive:true});
