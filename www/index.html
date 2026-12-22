@@ -1,4 +1,5 @@
-<!DOCTYPE html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>My AI World</title><link rel="preload" href="fonts/noto-naskh-arabic.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/amiri-quran.woff2" as="font" type="font/woff2" crossorigin>
+<!DOCTYPE html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>My AI World</title><!-- MYAIWORLD_V101_20261222 -->
+<!-- MYAIWORLD_V101_20261222 --><link rel="preload" href="fonts/noto-naskh-arabic.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/amiri-quran.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{--bg:linear-gradient(160deg,#120826,#2b1055 55%,#0b2a4a);--card:rgba(255,255,255,.08);--acc:#c084fc;--acc2:#38bdf8}
@@ -942,6 +943,16 @@ body.lite .nhHero,body.lite .nhCard,body.lite .nhPray{box-shadow:none}
 .novaOrbBtn .c{display:flex;align-items:center;justify-content:center;width:58px;height:58px;margin:0 auto 4px;font-size:25px;border-radius:50%;background:rgba(30,16,72,.88);border:1.5px solid #a855f7;box-shadow:0 0 18px #a855f766}
 .novaOrbBtn small{display:block;font-size:10.5px;font-weight:700;color:#86efac;margin-top:2px}
 .novaOrbBtn small.key{color:#fcd34d}
+
+/* MYAIWORLD_V97_20261222 orbit icons only + hand drag + bottom nav fix */
+.novaStage{touch-action:none;cursor:grab}
+.novaStage:active{cursor:grabbing}
+.novaOrbBtn{width:62px;height:62px;padding:0;background:rgba(30,16,72,.92);border:1.5px solid #a855f7;border-radius:50%;box-shadow:0 0 18px #a855f766}
+.novaOrbBtn .c{width:100%;height:100%;margin:0;font-size:27px;background:none;border:0;box-shadow:none}
+nav{grid-template-columns:repeat(5,minmax(0,1fr))!important;background:rgba(8,3,28,.97)!important}
+nav button{font-size:11.5px}
+body{padding-bottom:96px}
+.novaWrap{padding-bottom:124px}
 /* orbit positions set by JS v9.6 */
 .novaReady{text-align:center;color:#d8b4fe;font-size:13.5px;margin:2px 0 10px}
 .novaSec{display:flex;justify-content:space-between;align-items:center;margin:14px 2px 8px;font-size:18px;font-weight:900}
@@ -1004,29 +1015,143 @@ body.lite .novaOrb{box-shadow:0 0 26px #a855f7,inset 0 0 30px #e879f966}
 .amQuizOpt.good{border-color:#22c55e;background:#14532d}.amQuizOpt.bad{border-color:#ef4444;background:#7f1d1d}
 .amNote{border-bottom:1px solid rgba(255,255,255,.12);padding:11px 2px}
 @media(max-width:380px){.novaStage{height:330px}.novaOrb{width:150px;height:150px}.novaOrbitRing{width:262px;height:224px}}
-</style></head><body><div id="customBg"></div><div id="fx"></div><main>
+
+/* MYAIWORLD_V98_20261222 space premium home like preview */
+body{background:radial-gradient(900px 620px at 88% -8%,#3b1470 0%,transparent 55%),radial-gradient(760px 560px at -18% 30%,#123a7a 0%,transparent 55%),radial-gradient(680px 520px at 105% 78%,#5b1049 0%,transparent 52%),linear-gradient(180deg,#030014 0%,#0a0630 42%,#12042e 72%,#030014 100%)}
+body::before{background:radial-gradient(520px 340px at 82% 4%,rgba(192,38,211,.34),transparent 66%),radial-gradient(460px 320px at 8% 34%,rgba(56,189,248,.24),transparent 66%),radial-gradient(420px 300px at 92% 86%,rgba(236,72,153,.20),transparent 66%),linear-gradient(115deg,transparent 42%,rgba(165,180,252,.10) 50%,rgba(240,171,252,.13) 55%,transparent 64%)}
+#spaceStars{position:fixed;left:50%;top:50%;width:170vmax;height:170vmax;transform:translate(-50%,-50%);z-index:0;pointer-events:none;overflow:hidden;background:radial-gradient(620px 420px at 64% 24%,rgba(192,38,211,.30),transparent 66%),radial-gradient(560px 400px at 34% 44%,rgba(56,189,248,.22),transparent 66%),radial-gradient(520px 380px at 68% 72%,rgba(236,72,153,.18),transparent 66%),linear-gradient(115deg,transparent 44%,rgba(165,180,252,.10) 50%,rgba(240,171,252,.13) 55%,transparent 62%);will-change:transform}
+body{touch-action:pan-y}
+#spaceStars i{position:absolute;border-radius:50%;background:#fff;animation:twinkle 3.2s ease-in-out infinite}
+#spaceStars::before{content:'';position:absolute;right:29%;top:15.5%;width:238px;height:238px;border-radius:50%;background:radial-gradient(circle at 34% 32%,#e0e7ff,#8b9fd8 34%,#3d4a7d 62%,#141b3d 88%);box-shadow:-22px 18px 64px rgba(129,140,248,.5),inset -34px -18px 58px rgba(2,6,23,.82);opacity:.92}
+#spaceStars::after{content:'';position:absolute;left:34.5%;top:42.5%;width:58px;height:58px;border-radius:50%;background:radial-gradient(circle at 35% 32%,#e2e8f0,#7d8db3 45%,#232c52 88%);box-shadow:10px 8px 30px rgba(129,140,248,.45),inset -14px -8px 24px rgba(2,6,23,.85);opacity:.85}
+@keyframes twinkle{0%,100%{opacity:.25}50%{opacity:1}}
+body.focus #spaceStars{display:none}
+body.lite #spaceStars i{animation:none;opacity:.7}
+@media(prefers-reduced-motion:reduce){#spaceStars i{animation:none}}
+header{padding-top:16px}
+.logo{border:1.5px solid rgba(240,171,252,.85);box-shadow:0 0 20px rgba(217,70,239,.75),0 0 42px rgba(99,102,241,.45)}
+h1{font-size:25px;background:linear-gradient(90deg,#fff 30%,#e879f9 58%,#38bdf8);-webkit-background-clip:text;background-clip:text}
+.sub{color:#c7d2fe}
+#langbtn{background:linear-gradient(120deg,rgba(124,58,237,.55),rgba(30,16,72,.55));border:1.5px solid rgba(196,181,253,.75);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 0 18px rgba(139,92,246,.55),inset 0 1px 0 rgba(255,255,255,.35);padding:9px 17px}
+#langbtn b{color:#fff;text-decoration:none;background:linear-gradient(120deg,#8b5cf6,#d946ef);border-radius:999px;padding:3px 11px;box-shadow:0 0 14px rgba(217,70,239,.7)}
+.novaGreet{font-size:15.5px;color:#e9d5ff;text-shadow:0 2px 12px rgba(0,0,0,.7)}
+.novaTitle{font-size:34px;line-height:1.28;text-shadow:0 4px 26px rgba(0,0,0,.75)}
+.novaTitle .grad{background:linear-gradient(90deg,#c084fc,#ec4899 55%,#38bdf8);-webkit-background-clip:text;background-clip:text;color:transparent}
+.novaWx{background:linear-gradient(125deg,rgba(88,60,180,.34),rgba(20,24,80,.42) 55%,rgba(12,8,48,.5));border:1.5px solid rgba(196,181,253,.55);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-radius:24px;box-shadow:0 14px 38px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.32),0 0 24px rgba(139,92,246,.28);padding:15px 16px}
+.novaWx .ic{display:flex;align-items:center;justify-content:center;width:50px;height:50px;flex:none;font-size:27px;border-radius:50%;background:radial-gradient(circle at 34% 28%,rgba(240,171,252,.85),rgba(124,58,237,.75) 62%,rgba(49,46,129,.9));box-shadow:0 0 20px rgba(192,38,211,.65),inset 0 1px 0 rgba(255,255,255,.5)}
+.novaWx .go{color:#e9d5ff;background:rgba(30,16,72,.55);border:1px solid rgba(196,181,253,.5);border-radius:999px;padding:7px 12px;font-size:12.5px;line-height:1.35;text-align:center}
+.novaStage{height:372px}
+.novaOrbitRing{width:min(88vw,330px);height:252px;border:1.5px dashed rgba(196,181,253,.5);box-shadow:0 0 26px rgba(139,92,246,.25),inset 0 0 30px rgba(99,102,241,.16);transform:translate(-50%,-50%) rotate(-9deg)}
+.novaOrb{width:196px;height:196px;background:radial-gradient(circle at 38% 34%,#fff7ed 0%,#fbcfe8 12%,#e879f9 30%,#9333ea 52%,#3730a3 76%,#0b0630 96%);box-shadow:0 0 52px rgba(217,70,239,.85),0 0 118px rgba(99,102,241,.65),0 0 170px rgba(236,72,153,.4),inset 0 0 54px rgba(240,171,252,.75),inset -26px -20px 54px rgba(2,6,23,.72)}
+.novaOrb::before{inset:-40px -58px;border:2.5px solid rgba(196,181,253,.75);border-top-color:#38bdf8;border-bottom-color:#ec4899;box-shadow:0 0 26px rgba(139,92,246,.8)}
+.novaOrb::after{inset:4px;background:radial-gradient(circle at 42% 38%,rgba(255,255,255,.9),transparent 34%),conic-gradient(from 20deg,transparent,rgba(56,189,248,.65),transparent,rgba(236,72,153,.7),transparent,rgba(240,171,252,.55),transparent);filter:blur(3px)}
+.novaOrbBtn{width:66px;height:66px;background:radial-gradient(circle at 34% 26%,rgba(240,171,252,.5),rgba(76,29,149,.55) 58%,rgba(15,10,50,.72));border:1.5px solid rgba(221,214,254,.85);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 0 24px rgba(168,85,247,.8),0 0 46px rgba(99,102,241,.4),inset 0 1px 0 rgba(255,255,255,.55)}
+.novaOrbBtn .c{font-size:29px;text-shadow:0 0 14px rgba(240,171,252,.95)}
+.novaReady{color:#ddd6fe;text-shadow:0 2px 10px rgba(0,0,0,.7)}
+.novaSec{font-size:19px;text-shadow:0 3px 16px rgba(0,0,0,.7)}
+.novaSec::after{content:'';flex:1;height:1.5px;margin-left:14px;background:linear-gradient(90deg,rgba(232,121,249,.75),transparent)}
+.novaQuick button{display:flex;align-items:center;gap:11px;text-align:left;background:linear-gradient(130deg,rgba(109,40,217,.42),rgba(24,18,74,.58) 60%,rgba(12,8,48,.66));border:1.5px solid rgba(196,181,253,.5);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:22px;padding:14px 13px;box-shadow:0 12px 32px rgba(0,0,0,.48),inset 0 1px 0 rgba(255,255,255,.3),0 0 20px rgba(139,92,246,.25);font-size:16.5px}
+.novaQuick button .tile{display:flex;align-items:center;justify-content:center;width:48px;height:48px;flex:none;font-size:24px;border-radius:15px;background:linear-gradient(140deg,#a855f7,#6366f1 62%,#38bdf8);box-shadow:0 0 18px rgba(168,85,247,.75),inset 0 1px 0 rgba(255,255,255,.55);margin:0}
+.novaQuick button:nth-child(2) .tile{background:linear-gradient(140deg,#ec4899,#9333ea 62%,#38bdf8)}
+.novaQuick button small{font-size:11px;margin-top:3px}
+.novaCard,.novaAll button,.amItem{background:linear-gradient(145deg,rgba(88,60,180,.34),rgba(18,12,56,.6));border:1px solid rgba(196,181,253,.42);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 12px 32px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.24)}
+.card{background:linear-gradient(150deg,rgba(109,40,217,.30),rgba(255,255,255,.05) 55%,rgba(8,6,40,.34));border-color:rgba(196,181,253,.45);box-shadow:0 12px 34px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.28),0 0 22px rgba(139,92,246,.22)}
+nav{left:10px;right:10px;bottom:10px;border-radius:30px;border:1.5px solid rgba(196,181,253,.55);background:linear-gradient(160deg,rgba(76,29,149,.5),rgba(10,6,40,.78));backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 -4px 34px rgba(0,0,0,.55),0 0 30px rgba(139,92,246,.4),inset 0 1px 0 rgba(255,255,255,.32);padding:2px 6px calc(2px + env(safe-area-inset-bottom))}
+nav button{color:#c7d2fe;font-size:12px}
+nav button span{filter:none;opacity:1;text-shadow:0 0 13px rgba(196,181,253,.9)}
+nav button.navup span{width:62px;height:62px;margin:-30px auto 2px;background:radial-gradient(circle at 34% 26%,#fbcfe8,#c026d3 46%,#6d28d9 78%,#312e81);border:2.5px solid rgba(240,171,252,.95);box-shadow:0 0 30px rgba(217,70,239,.95),0 0 62px rgba(99,102,241,.65),0 10px 24px rgba(0,0,0,.55)}
+body{padding-bottom:112px}.novaWrap{padding-bottom:140px}
+@media(max-width:380px){.novaTitle{font-size:30px}.novaStage{height:348px}.novaOrb{width:176px;height:176px}.novaOrbitRing{width:288px;height:236px}}
+
+/* MYAIWORLD_V99_20261222 power control HD/4K/8K */
+:root{--pwNeb:1;--pwBright:1;--pwTwinkle:3.2s;--pwGlow:1}
+#spaceStars{opacity:var(--pwNeb)}
+#spaceStars i{animation-duration:var(--pwTwinkle)}
+.novaOrb{filter:brightness(var(--pwBright))}
+.novaOrbBtn{filter:brightness(var(--pwBright))}
+body.pw-off #spaceStars i,body.pw-low #spaceStars i{animation:none;opacity:.65}
+body.pw-off .novaOrb,body.pw-off .novaOrb::before,body.pw-off .novaOrb::after{animation:none}
+body.pw-low .novaWx,body.pw-low .novaQuick button,body.pw-low .novaCard,body.pw-low .novaAll button,body.pw-low .amItem,body.pw-low nav,body.pw-low .novaOrbBtn{backdrop-filter:none;-webkit-backdrop-filter:none}
+body.pw-low .novaOrb{box-shadow:0 0 24px rgba(217,70,239,.55),inset 0 0 30px rgba(240,171,252,.5)}
+body.pw-high #spaceStars i{box-shadow:0 0 9px #e9d5ff,0 0 3px #fff}
+body.pw-high .novaOrb{box-shadow:0 0 70px rgba(217,70,239,1),0 0 160px rgba(99,102,241,.85),0 0 220px rgba(236,72,153,.55),inset 0 0 70px rgba(240,171,252,.9),inset -26px -20px 54px rgba(2,6,23,.72)}
+.pwPresets{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0}
+.pwPresets button{padding:12px 4px;border-radius:16px;border:1.5px solid rgba(196,181,253,.5);background:rgba(38,24,78,.85);color:#fff;font-weight:900;font-size:15px}
+.pwPresets button small{display:block;font-size:11px;font-weight:700;color:#c7d2fe;margin-top:2px}
+.pwPresets button.on{border-color:#f0abfc;background:linear-gradient(140deg,#7c3aed,#c026d3);box-shadow:0 0 18px rgba(217,70,239,.7)}
+.pwPresets button.on small{color:#fff}
+#pwSlider{width:100%;height:34px;accent-color:#d946ef}
+.pwVal{font-size:20px;font-weight:900;text-align:center}
+
+/* MYAIWORLD_V100_20261222 space unique 10 */
+.spMoonBtn{position:absolute;right:6px;top:2px;width:58px;height:58px;border-radius:50%;border:1.5px solid rgba(240,249,255,.8);background:radial-gradient(circle at 36% 32%,#fff,#e2e8f0 45%,#94a3b8 78%,#475569);box-shadow:0 0 26px rgba(226,232,240,.85),inset -14px -8px 24px rgba(2,6,23,.55);z-index:5;overflow:hidden;padding:0}
+.spMoonBtn i{position:absolute;inset:0;border-radius:50%;background:rgba(3,0,20,.88)}
+.spNamedStar{position:absolute;width:34px;height:34px;border:0;background:transparent;color:#fff;font-size:22px;text-shadow:0 0 12px #fff,0 0 26px #c4b5fd;z-index:5;padding:0;animation:twinkle 2.6s ease-in-out infinite}
+.spMeteor,.spComet{position:fixed;z-index:40;pointer-events:auto;border:0;background:transparent;padding:14px;cursor:pointer}
+.spMeteor i,.spComet i{display:block;height:3px;border-radius:99px;background:linear-gradient(90deg,#fff,rgba(165,243,252,.85),transparent);box-shadow:0 0 14px #a5f3fc;transform:rotate(-32deg);transform-origin:left center}
+.spMeteor i{width:130px}.spComet i{width:190px;height:5px;background:linear-gradient(90deg,#fff,#f0abfc,rgba(56,189,248,.5),transparent);box-shadow:0 0 24px #e879f9}
+.spISS{position:fixed;z-index:39;border:0;background:transparent;font-size:34px;padding:10px;filter:drop-shadow(0 0 12px #bae6fd);cursor:pointer}
+.spFact{position:fixed;left:14px;right:14px;bottom:104px;z-index:80;background:linear-gradient(150deg,rgba(76,29,149,.92),rgba(10,6,40,.95));border:1.5px solid rgba(196,181,253,.7);border-radius:20px;padding:16px;box-shadow:0 18px 44px rgba(0,0,0,.6);display:none}
+.spFact b{font-size:19px}.spFact p{margin:6px 0;line-height:1.65}
+.spPlanetStage{height:300px;display:flex;align-items:center;justify-content:center;position:relative;touch-action:pan-y;overflow:hidden}
+.spPlanet{width:190px;height:190px;border-radius:50%;border:0;position:relative;box-shadow:0 0 54px rgba(168,85,247,.75),inset -34px -22px 54px rgba(2,6,23,.75),inset 14px 12px 34px rgba(255,255,255,.35);transition:transform .35s}
+.spPlanetRing{position:absolute;left:50%;top:50%;width:300px;height:74px;border:7px solid rgba(253,224,171,.75);border-radius:50%;transform:translate(-50%,-50%) rotate(-14deg);pointer-events:none;box-shadow:0 0 22px rgba(253,224,171,.6)}
+.spMoonBig{width:210px;height:210px;margin:20px auto;border-radius:50%;position:relative;overflow:hidden;background:radial-gradient(circle at 36% 32%,#fff,#e2e8f0 45%,#94a3b8 78%,#475569);box-shadow:0 0 54px rgba(226,232,240,.8),inset -30px -18px 50px rgba(2,6,23,.5)}
+.spMoonBig i{position:absolute;inset:0;border-radius:50%;background:rgba(3,0,20,.9)}
+.spBHStage{height:330px;display:flex;align-items:center;justify-content:center;touch-action:none;position:relative}
+.spBH{width:150px;height:150px;border-radius:50%;background:#000;box-shadow:0 0 0 3px rgba(255,255,255,.75),0 0 44px rgba(251,146,60,.95),0 0 110px rgba(217,70,239,.65);position:relative;z-index:2}
+.spBHRing{position:absolute;left:50%;top:50%;width:320px;height:320px;margin:-160px 0 0 -160px;border-radius:50%;background:conic-gradient(from 0deg,transparent,#f59e0b,#ec4899,#38bdf8,transparent,#f59e0b,transparent);-webkit-mask:radial-gradient(circle,transparent 88px,#000 92px,#000 132px,transparent 140px);mask:radial-gradient(circle,transparent 88px,#000 92px,#000 132px,transparent 140px);filter:blur(1px) brightness(1.25)}
+.spConst{width:100%;height:340px;background:radial-gradient(400px 260px at 50% 40%,rgba(88,60,180,.4),transparent),rgba(3,0,20,.55);border:1px solid rgba(196,181,253,.45);border-radius:22px;touch-action:manipulation}
+.spConst circle{fill:#fff;filter:drop-shadow(0 0 6px #c4b5fd);cursor:pointer}
+.spConst circle.on{fill:#fde68a}.spConst line{stroke:#f0abfc;stroke-width:2.5;filter:drop-shadow(0 0 6px #e879f9)}
+.spApod{height:300px;border-radius:24px;position:relative;overflow:hidden;border:1.5px solid rgba(196,181,253,.55);box-shadow:0 16px 40px rgba(0,0,0,.55)}
+.spApod b{position:absolute;left:16px;right:16px;bottom:14px;font-size:22px;text-shadow:0 3px 16px #000}
+#spWarp{position:fixed;inset:0;z-index:200;background:#01000d;display:none}
+#spWarp canvas{width:100%;height:100%;display:block}
+.spWarpBar{position:absolute;left:14px;right:14px;bottom:26px;display:flex;gap:10px;align-items:center;justify-content:center;color:#fff;font-weight:900}
+.spWarpBar button{padding:12px 18px;border-radius:999px;border:1.5px solid rgba(196,181,253,.8);background:rgba(30,16,72,.85);color:#fff;font-weight:900}
+body.focus .spMeteor,body.focus .spComet,body.focus .spISS{display:none!important}
+body.pw-off .spNamedStar{animation:none}
+</style></head><body><div id="spaceStars" aria-hidden="true"></div><div id="customBg"></div><div id="fx"></div><main>
 <header><div class="brand"><img class="logo" decoding="async" src="logo.webp" alt=""><div><h1>My AI World</h1><div class="sub" id="greet"></div></div></div><button onclick="toggleLang()" id="langbtn">BN | EN</button></header>
 
-<section id="s-home" class="screen on" data-nova="MYAIWORLD_V96_20261222">
+<section id="s-home" class="screen on" data-nova="MYAIWORLD_V100_20261222">
 <div class="novaWrap">
 <div class="novaGreet" id="novaGreet">আসসালামু আলাইকুম 💜</div>
-<div class="novaTitle">আজ তোমাকে কীভাবে<br>সাহায্য করতে পারি?</div>
+<div class="novaTitle">আজ তোমাকে<br>কীভাবে <span class="grad">সাহায্য</span> করতে পারি?</div>
 <button class="novaWx" onclick="show('weather')"><span class="ic" id="novaWxIc">🌤️</span><span><b>উল্লাপাড়া · <span id="novaWxT">--°C</span></b><small id="novaWxD">আবহাওয়া লোড হচ্ছে…</small></span><span class="go">৭ দিনের<br>আবহাওয়া ›<br><small style="color:#86efac">ফ্রি</small></span></button>
 <div class="novaStage" id="novaStage">
 <div class="novaOrbitRing"></div>
+<button class="spMoonBtn" id="spMoonBtn" aria-label="চাঁদের ধাপ" onclick="spMoonRender();show('spmoon')"><i id="spMoonShadow"></i></button>
+<button class="spNamedStar" style="left:12px;top:38px" aria-label="লুব্ধক তারা" onclick="spStarFact(0)">✦</button>
+<button class="spNamedStar" style="right:44px;bottom:52px" aria-label="ধ্রুবতারা" onclick="spStarFact(1)">✦</button>
+<button class="spNamedStar" style="left:34px;bottom:26px" aria-label="অভিজিৎ তারা" onclick="spStarFact(3)">✦</button>
 <div class="novaOrb"></div>
-<button class="novaOrbBtn" data-orbit="-90" onclick="show('chat')"><span class="c">💬</span>Chat<small class="key">নিজের key লাগবে</small></button>
-<button class="novaOrbBtn" data-orbit="180" onclick="show('memory')"><span class="c">🧠</span>Memory<small>ফ্রি</small></button>
-<button class="novaOrbBtn" data-orbit="0" onclick="show('history')"><span class="c">🕘</span>History<small>ফ্রি</small></button>
-<button class="novaOrbBtn" data-orbit="90" onclick="show('settings')"><span class="c">⚙️</span>Settings<small>ফ্রি</small></button>
+<button class="novaOrbBtn" data-orbit="-90" aria-label="Chat" onclick="show('chat')"><span class="c">💬</span></button>
+<button class="novaOrbBtn" data-orbit="180" aria-label="Memory" onclick="show('memory')"><span class="c">🧠</span></button>
+<button class="novaOrbBtn" data-orbit="0" aria-label="History" onclick="show('history')"><span class="c">🕘</span></button>
+<button class="novaOrbBtn" data-orbit="90" aria-label="Settings" onclick="show('settings')"><span class="c">⚙️</span></button>
 </div>
 <div class="novaReady">AI প্রস্তুত আছে • ট্যাপ করে কথা বলো</div>
 <div class="novaSec"><span>Quick actions</span></div>
 <div class="novaQuick">
-<button onclick="show('live')"><span>🎤</span>কথা বলো<small>নিজের Gemini key লাগবে</small></button>
-<button onclick="show('image')"><span>🖼️</span>ছবি বানাও<small>টাকা লাগতে পারে</small></button>
-<button onclick="show('memory')"><span>🔖</span>মনে রাখো<small class="free">ফ্রি</small></button>
-<button onclick="show('appmaker')"><span>📱</span>অ্যাপ বানাও<small class="free">ফ্রি</small></button>
+<button onclick="show('live')"><span class="tile">💬</span><span>কথা বলো<small>নিজের Gemini key লাগবে</small></span></button>
+<button onclick="show('image')"><span class="tile">🖼️</span><span>ছবি বানাও<small>টাকা লাগতে পারে</small></span></button>
+<button onclick="show('memory')"><span class="tile">🔖</span><span>মনে রাখো<small class="free">ফ্রি</small></button>
+<button onclick="show('appmaker')"><span class="tile">📱</span><span>অ্যাপ বানাও<small class="free">ফ্রি</small></span></button>
+</div>
+<div class="novaSec" data-space10="MYAIWORLD_V100_20261222"><span>🌌 মহাকাশের ১০টা জিনিস</span></div>
+<div class="amList">
+<button class="amItem" onclick="spMeteorShower()"><span class="amNum">১</span><span class="ic">🌠</span><span><b>উল্কা বৃষ্টি</b><small>আকাশে চাপ দিলেও উল্কা ছুটবে</small><br><span class="novaCost free">ফ্রি</span></span><span class="go">›</span></button>
+<button class="amItem" onclick="spPlanetRender();show('spplanet')"><span class="amNum">২</span><span class="ic">🪐</span><span><b>গ্রহ ঘোরাও</b><small>টেনে গ্রহ বদলাও, আজকের গ্রহ</small><br><span class="novaCost free">ফ্রি</span></span><span class="go">›</span></button>
+<button class="amItem" onclick="spMoonRender();show('spmoon')"><span class="amNum">৩</span><span class="ic">🌙</span><span><b>চাঁদের ধাপ</b><small>আজ চাঁদ কেমন দেখাবে</small><br><span class="novaCost free">ফ্রি</span></span><span class="go">›</span></button>
+<button class="amItem" onclick="show('spstar')"><span class="amNum">৪</span><span class="ic">⭐</span><span><b>তারার নাম</b><small>জ্বলজ্বলে তারায় চাপ দাও</small><br><span class="novaCost free">ফ্রি</span></span><span class="go">›</span></button>
+<button class="amItem" onclick="spWarp()"><span class="amNum">৫</span><span class="ic">🚀</span><span><b>মহাকাশ যাত্রা</b><small>১০ সেকেন্ড তারার ভিতর দিয়ে ছোটো</small><br><span class="novaCost free">ফ্রি</span></span><span class="go">›</span></button>
+<button class="amItem" onclick="spComet(true)"><span class="amNum">৬</span><span class="ic">☄️</span><span><b>ধূমকেতু</b><small>লেজওয়ালা ধূমকেতু, চাপ দিলে তথ্য</small><br><span class="novaCost free">ফ্রি</span></span><span class="go">›</span></button>
+<button class="amItem" onclick="show('spblackhole')"><span class="amNum">৭</span><span class="ic">🕳️</span><span><b>কৃষ্ণগহ্বর</b><small>টেনে আলোর বলয় ঘোরাও</small><br><span class="novaCost free">ফ্রি</span></span><span class="go">›</span></button>
+<button class="amItem" onclick="show('spiss')"><span class="amNum">৮</span><span class="ic">🛰️</span><span><b>মহাকাশ স্টেশন</b><small>আকাশে ভেসে যাওয়া স্টেশন</small><br><span class="novaCost free">ফ্রি</span></span><span class="go">›</span></button>
+<button class="amItem" onclick="spConstRender();show('spconst')"><span class="amNum">৯</span><span class="ic">✨</span><span><b>নক্ষত্রপুঞ্জ আঁকা</b><small>তারা ছুঁয়ে সপ্তর্ষি আঁকো</small><br><span class="novaCost free">ফ্রি</span></span><span class="go">›</span></button>
+<button class="amItem" onclick="spApodRender();show('spapod')"><span class="amNum">১০</span><span class="ic">🔭</span><span><b>দিনের মহাকাশ ছবি</b><small>প্রতিদিন নতুন মহাকাশ দৃশ্য</small><br><span class="novaCost free">ফ্রি</span></span><span class="go">›</span></button>
 </div>
 <div class="novaSec"><span>📅 আজকের কাজ</span><span class="small" id="novaTaskCount"></span></div>
 <div class="novaCard"><div id="novaTaskList"></div>
@@ -1126,6 +1251,55 @@ body.lite .novaOrb{box-shadow:0 0 26px #a855f7,inset 0 0 30px #e879f966}
 </div></section>
 
 
+
+
+<section id="s-spplanet" class="screen"><div class="novaWrap">
+<div style="margin:8px 0"><button class="ghost" onclick="show('home')">← হোমে ফিরো</button> <b style="font-size:18px">২ · 🪐 গ্রহ ঘোরাও</b></div>
+<p class="small"><span class="novaCost free">ফ্রি</span> · ডানে-বামে টানো, গ্রহে চাপ দিলে তথ্য</p>
+<div class="novaCard" id="spPlanetDay"></div>
+<div class="spPlanetStage" id="spPlanetStage"><div class="spPlanetRing" id="spPlanetRing" style="display:none"></div><button class="spPlanet" id="spPlanetBtn" onclick="spPlanetFact()"></button></div>
+<div class="novaCard"><h3 id="spPlanetName"></h3><p id="spPlanetFact"></p>
+<div class="row" style="justify-content:center"><button class="ghost" onclick="spPlanetMove(-1)">← আগের</button><button class="ghost" onclick="spPlanetMove(1)">পরের →</button></div></div>
+</div></section>
+<section id="s-spmoon" class="screen"><div class="novaWrap">
+<div style="margin:8px 0"><button class="ghost" onclick="show('home')">← হোমে ফিরো</button> <b style="font-size:18px">৩ · 🌙 চাঁদের ধাপ</b></div>
+<p class="small"><span class="novaCost free">ফ্রি</span> · আজকের তারিখ থেকে হিসাব করা</p>
+<div class="spMoonBig"><i id="spMoonBigShadow"></i></div>
+<div class="novaCard" id="spMoonInfo"></div>
+</div></section>
+<section id="s-spstar" class="screen"><div class="novaWrap">
+<div style="margin:8px 0"><button class="ghost" onclick="show('home')">← হোমে ফিরো</button> <b style="font-size:18px">৪ · ⭐ তারার নাম</b></div>
+<p class="small"><span class="novaCost free">ফ্রি</span> · হোমের আকাশেও জ্বলজ্বলে তারায় চাপ দেওয়া যায়</p>
+<div class="amList" id="spStarList"></div>
+</div></section>
+<section id="s-spblackhole" class="screen"><div class="novaWrap">
+<div style="margin:8px 0"><button class="ghost" onclick="show('home')">← হোমে ফিরো</button> <b style="font-size:18px">৭ · 🕳️ কৃষ্ণগহ্বর</b></div>
+<p class="small"><span class="novaCost free">ফ্রি</span> · আঙুল টেনে আলোর বলয় ঘোরাও</p>
+<div class="spBHStage" id="spBHStage"><div class="spBHRing" id="spBHRing"></div><div class="spBH"></div></div>
+<div class="novaCard"><h3>কৃষ্ণগহ্বর কি?</h3><p>সহজ করে বললে, কৃষ্ণগহ্বর হলো মহাকাশের এমন এক জায়গা যেখানে টান (মাধ্যাকর্ষণ) এত বেশি যে আলোও বেরিয়ে আসতে পারে না। চারপাশে ঘুরতে থাকা গরম গ্যাসের আলোর বলয়টাই আমরা দেখি।</p><p class="small">এটা আসল ছবি নয়, বোঝার জন্য বানানো দৃশ্য।</p></div>
+</div></section>
+<section id="s-spiss" class="screen"><div class="novaWrap">
+<div style="margin:8px 0"><button class="ghost" onclick="show('home')">← হোমে ফিরো</button> <b style="font-size:18px">৮ · 🛰️ মহাকাশ স্টেশন</b></div>
+<p class="small"><span class="novaCost free">ফ্রি</span></p>
+<div class="novaCard"><h3>আন্তর্জাতিক মহাকাশ স্টেশন (ISS)</h3><p>মানুষের বানানো সবচেয়ে বড় মহাকাশ স্টেশন। পৃথিবীর প্রায় ৪০০ কিলোমিটার ওপরে ঘোরে, প্রায় ৯০ মিনিটে পৃথিবীকে একবার ঘুরে আসে। ভিতরে নভোচারীরা থাকেন ও গবেষণা করেন।</p><p>সন্ধ্যা বা ভোরে আকাশ পরিষ্কার থাকলে খালি চোখে উজ্জ্বল তারা মতো ছুটতে দেখা যেতে পারে।</p><p class="small">সৎ কথা: অ্যাপে যেটা ভেসে যায় সেটা সাজানো দৃশ্য — স্টেশনের আসল লাইভ অবস্থান এখানে দেখানো হয় না।</p>
+<button class="act" onclick="show('home');setTimeout(()=>spISSFly(true),300)">🛰️ হোমের আকাশে ওড়াও</button></div>
+</div></section>
+<section id="s-spconst" class="screen"><div class="novaWrap">
+<div style="margin:8px 0"><button class="ghost" onclick="show('home')">← হোমে ফিরো</button> <b style="font-size:18px">৯ · ✨ নক্ষত্রপুঞ্জ আঁকা</b></div>
+<p class="small"><span class="novaCost free">ফ্রি</span> · জ্বলজ্বলে তারাগুলো একটার পর একটা ছোঁও</p>
+<svg class="spConst" id="spConstSvg" viewBox="0 0 360 340"></svg>
+<div class="novaCard"><h3 id="spConstName">সপ্তর্ষি আঁকো</h3><p id="spConstMsg">প্রথম তারাটা ছোঁও।</p>
+<button class="ghost" onclick="spConstRender()">🔄 আবার শুরু</button></div>
+</div></section>
+<section id="s-spapod" class="screen"><div class="novaWrap">
+<div style="margin:8px 0"><button class="ghost" onclick="show('home')">← হোমে ফিরো</button> <b style="font-size:18px">১০ · 🔭 দিনের মহাকাশ ছবি</b></div>
+<p class="small"><span class="novaCost free">ফ্রি</span> · অ্যাপের ভিতরে বানানো দৃশ্য, প্রতিদিন বদলায়</p>
+<div class="spApod" id="spApodBox"><b id="spApodTitle"></b></div>
+<div class="novaCard"><p id="spApodCap"></p><p class="small">সৎ কথা: এগুলো অ্যাপে বানানো মহাকাশ দৃশ্য, NASA-র লাইভ ছবি নয়।</p>
+<button class="act" onclick="spApodNext()">➡️ আরেকটা দৃশ্য</button></div>
+</div></section>
+<div class="spFact" id="spFact"><b id="spFactT"></b><p id="spFactP"></p><button class="act" onclick="document.getElementById('spFact').style.display='none'">বন্ধ করো</button></div>
+<div id="spWarp"><canvas id="spWarpCv"></canvas><div class="spWarpBar"><span>🚀 মহাকাশ যাত্রা</span><button id="spWarpSnd" onclick="spWarpSoundToggle()">🔇 শব্দ বন্ধ</button><button onclick="spWarpStop()">✕ ফিরো</button></div></div>
 
 <section id="s-appmaker" class="screen" data-appmaker="MYAIWORLD_V95_20261222"><div class="novaWrap">
 <div style="margin:8px 0"><button class="ghost" onclick="show('home')">← হোমে ফিরো</button></div>
@@ -1747,6 +1921,24 @@ body.lite .novaOrb{box-shadow:0 0 26px #a855f7,inset 0 0 30px #e879f966}
 <div class="row"><button class="act" onclick="ctSave()">💾 নাম দিয়ে সেভ করো</button><button class="ghost" onclick="ctClear()">✖ নিজের থিম বন্ধ</button></div>
 <div id="ctList"></div></div>
 <div class="card"><h3>🪶 হালকা মোড / Lite mode</h3><label class="row small"><input type="checkbox" id="liteMode" style="width:auto" onchange="setLite(this.checked)"> হালকা মোড চালু (অ্যাপ দ্রুত চলবে, লুক প্রিমিয়ামই থাকবে)</label><p class="small">বন্ধ করলে সব ব্লার-গ্লো এফেক্ট পুরো চলবে, তবে ফোন ভারী লাগতে পারে।</p></div>
+<div class="card" data-lang101="MYAIWORLD_V101_20261222"><h3>🌐 ভাষা / Language</h3>
+<p class="small">ভাষা বেছে নাও — সব জায়গায় সঙ্গে সঙ্গে বদলে যাবে। Choose a language — it changes everywhere at once.</p>
+<div class="row"><button id="langBtnBn" class="act" onclick="setLang('bn')">বাংলা</button><button id="langBtnEn" class="ghost" onclick="setLang('en')">English</button></div>
+<p class="small">Quran stays in Arabic. Pronunciation and meaning are Bengali only in this app, so those stay Bengali and are labelled as such.</p>
+<div class="novaCost">ফ্রি · Free</div></div>
+<div class="card" data-power="MYAIWORLD_V99_20261222"><h3>⚡ পাওয়ার / এফেক্টের শক্তি</h3>
+<p class="small">মহাকাশের তারা, গ্লো আর ঘূর্ণির গতি কমানো-বাড়ানো যাবে। স্লাইডার টানলেই সঙ্গে সঙ্গে বদলাবে।</p>
+<div class="pwPresets">
+<button id="pwBtn0" onclick="novaPowerPreset(0)">বন্ধ<small>সবচেয়ে হালকা</small></button>
+<button id="pwBtn20" onclick="novaPowerPreset(20)">HD<small>কম পাওয়ার</small></button>
+<button id="pwBtn50" onclick="novaPowerPreset(50)">4K<small>মাঝারি</small></button>
+<button id="pwBtn100" onclick="novaPowerPreset(100)">8K<small>বেশি পাওয়ার</small></button>
+</div>
+<div class="pwVal">⚡ পাওয়ার: <span id="pwVal">৫০</span> · <span id="pwName">4K মাঝারি</span></div>
+<input type="range" id="pwSlider" min="0" max="100" step="1" value="50" oninput="novaPowerSet(this.value)">
+<p class="small" id="pwDesc">মাঝারি — এখনকার প্রিমিয়াম লুক।</p>
+<p class="small">সৎ কথা: HD / 4K / 8K মানে এফেক্টের মানের ধাপ — ফোনের স্ক্রিনের রেজোলিউশন বদলায় না। <b>HD (কম)</b> = ব্যাটারি বাঁচবে, হালকা চলবে। <b>8K (বেশি)</b> = সবচেয়ে সুন্দর, ব্যাটারি একটু বেশি যাবে।</p>
+<div class="novaCost">ফ্রি</div></div>
 <div class="card"><h3>🕌 কোরআন-হাদিস-দলিলে থিম বন্ধ</h3><label class="row small"><input type="checkbox" id="focusMode" style="width:auto" onchange="setFocusPref(this.checked)"> ইসলামিক / দলিল পেজে সব থিম এফেক্ট বন্ধ থাকবে</label><p class="small">চালু থাকলে ওই পেজগুলোতে প্রজাপতি, হার্ট, গ্লো, অ্যানিমেশন, সুর — সব বন্ধ, শান্ত সাদামাটা পেজ। অন্য পেজে গেলে আগের থিম ফিরে আসবে।</p></div>
 <div class="card"><h3>🫧 অ্যাপের বাইরে ভাসমান ক্যারেক্টার</h3>
 <label class="row small"><input type="checkbox" id="floatChar" style="width:auto" onchange="setFloating(this.checked)"> ক্যারেক্টার অন্য অ্যাপের ওপরে ভাসবে</label>
@@ -1876,14 +2068,14 @@ function mawReportErr(where,e){const msg=String((e&&e.message)||e||'unknown');wi
 window.addEventListener('error',ev=>{mawReportErr('অ্যাপ',ev.message||ev.error);});
 window.addEventListener('unhandledrejection',ev=>{mawReportErr('অ্যাপ',ev.reason);});
 function safeInit(name,fn){try{const r=fn();if(r&&typeof r.catch==='function')r.catch(e=>mawReportErr(name,e));return r;}catch(e){mawReportErr(name,e);}}
-const T={bn:{home:'হোম',folders:'ফোল্ডার',upload:'আপলোড',games:'গেমস',islamic:'ইসলামিক',dolil:'দলিল',settings:'সেটিংস',myVideo:'আমার ভিডিও',downloads:'ডাউনলোড',health:'স্বাস্থ্য',theme:'থিম',profile:'প্রোফাইল',chat:'কথা বলো',talk:'কথা বলো',character:'AI ক্যারেক্টার',charSel:'ক্যারেক্টার বেছে নাও',caption:'আজকের ক্যাপশন',another:'আরেকটা দাও',copy:'কপি',create:'বানাও',private:'প্রাইভেট ফোল্ডার',setPin:'PIN সেট',open:'খোলো',dest:'কোথায় আপলোড হবে',folder:'ফোল্ডার',addQueue:'তালিকায় যোগ করো',moreGames:'আরো গেমস',prayer:'নামাজের সময়',tracker:'নামাজের হিসাব (আজ)',save:'সেভ করো',land:'জমি মাপা',calc:'হিসাব করো',effect:'ভাসমান এফেক্ট',melody:'খোলার সুর',voices:'ভয়েস (১০ মেয়ে + ১০ ছেলে)',update:'আপডেট দেখো',tapTalk:'বলতে ট্যাপ করো',listening:'আমি শুনছি...',history:'History',memory:'Memory',live:'Live voice',connections:'Connections',image:'ছবি',weather:'আবহাওয়া',oldhome:'আগের হোম'},
+const T={bn:{home:'হোম',folders:'ফোল্ডার',upload:'আপলোড',games:'গেমস',islamic:'ইসলামিক',dolil:'দলিল',settings:'সেটিংস',myVideo:'আমার ভিডিও',downloads:'ডাউনলোড',health:'স্বাস্থ্য',theme:'থিম',profile:'প্রোফাইল',chat:'কথা বলো',talk:'কথা বলো',character:'AI ক্যারেক্টার',charSel:'ক্যারেক্টার বেছে নাও',caption:'আজকের ক্যাপশন',another:'আরেকটা দাও',copy:'কপি',create:'বানাও',private:'প্রাইভেট ফোল্ডার',setPin:'PIN সেট',open:'খোলো',dest:'কোথায় আপলোড হবে',folder:'ফোল্ডার',addQueue:'তালিকায় যোগ করো',moreGames:'আরো গেমস',prayer:'নামাজের সময়',tracker:'নামাজের হিসাব (আজ)',save:'সেভ করো',land:'জমি মাপা',calc:'হিসাব করো',effect:'ভাসমান এফেক্ট',melody:'খোলার সুর',voices:'ভয়েস (১০ মেয়ে + ১০ ছেলে)',update:'আপডেট দেখো',tapTalk:'বলতে ট্যাপ করো',listening:'আমি শুনছি...',history:'ইতিহাস',memory:'Memory',live:'Live voice',connections:'Connections',image:'ছবি',weather:'আবহাওয়া',oldhome:'আগের হোম'},
 en:{home:'Home',folders:'Folders',upload:'Upload',games:'Games',islamic:'Islamic',dolil:'Dolil',settings:'Settings',myVideo:'My Video',downloads:'Downloads',health:'Health',theme:'Themes',profile:'Profile',chat:'Chat',talk:'Talk',character:'AI Character',charSel:'Choose character',caption:"Today's caption",another:'Another',copy:'Copy',create:'Create',private:'Private folder',setPin:'Set PIN',open:'Open',dest:'Upload destination',folder:'Folder',addQueue:'Add to queue',moreGames:'More games',prayer:'Prayer times',tracker:"Prayer tracker (today)",save:'Save',land:'Land measure',calc:'Calculate',effect:'Floating effects',melody:'Opening melody',voices:'Voices (10F + 10M)',update:'Check update',tapTalk:'Tap to talk',listening:'I am listening...',history:'History',memory:'Memory',live:'Live voice',connections:'Connections',image:'Image',weather:'Weather',oldhome:'Old home'}};
 const t=k=>T[lang][k]||k;
 function applyLang(){safeInit('ভাষা',()=>{document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));$('langbtn').innerHTML=lang=='bn'?'<b>BN</b> <i>|</i> EN':'BN <i>|</i> <b>EN</b>';});safeInit('নেভিগেশন',renderNav);safeInit('হোম',renderHome);safeInit('ক্যারেক্টার',renderChar);safeInit('কথা বলা বাটন',()=>setTalkUI());safeInit('ঘড়ি',updateDateHeader);}
 function toggleLang(){lang=lang=='bn'?'en':'bn';store.set('lang',lang);applyLang();if(curSurah&&QURAN)renderSurahPage();}
 const NAV=[['home','🏠'],['chat','💬'],['live','🎤'],['history','🕘'],['settings','⚙️']]; /* v9.4 Nova bottom nav */
 let cur='home';let backGuard=false,lastBackAt=0;
-function renderNav(){$('nav').innerHTML=NAV.map(n=>n[0]=='live'?`<button class="navup ${cur=='live'?'on':''}" onclick="show('live');setTimeout(()=>{try{novaLiveMic()}catch(e){}},400)"><span>🎤</span></button>`:`<button class="${cur==n[0]?'on':''}" onclick="show('${n[0]}')"><span>${n[1]}</span>${n[0]=='chat'?'Chat':t(n[0])}</button>`).join('');}
+function renderNav(){$('nav').innerHTML=NAV.map(n=>n[0]=='live'?`<button class="navup ${cur=='live'?'on':''}" onclick="show('live');setTimeout(()=>{try{novaLiveMic()}catch(e){}},400)"><span>🎤</span></button>`:`<button class="${cur==n[0]?'on':''}" onclick="show('${n[0]}')"><span>${n[1]}</span>${n[0]=='chat'?(lang=='bn'?'চ্যাট':'Chat'):t(n[0])}</button>`).join('');}
 let lite=store.get('lite',true);
 function applyLite(){document.body.classList.toggle('lite',lite);const c=$('liteMode');if(c)c.checked=lite;}
 function setLite(v){lite=!!v;store.set('lite',lite);applyLite();setFx();if(char3dCtl)char3dCtl.setLite(lite);toast(lite?'🪶 হালকা মোড চালু — অ্যাপ হালকা চলবে':'✨ পুরো এফেক্ট চালু');}
@@ -1892,7 +2084,7 @@ let tgChecked=false;
 let focusPref=store.get('focusMode',true);
 function setFocusPref(v){focusPref=!!v;store.set('focusMode',focusPref);applyFocus(cur);toast(focusPref?'🕌 কোরআন-হাদিস-দলিলে থিম বন্ধ থাকবে':'✨ সব পেজে থিম চলবে');}
 function applyFocus(s){const on=focusPref&&(s=='islamic'||s=='dolil');document.body.classList.toggle('focus',on);document.body.classList.toggle('focus-dolil',on&&s=='dolil');const c=$('focusMode');if(c)c.checked=focusPref;if(on){const fx=$('fx');if(fx)fx.innerHTML='';}else if(s=='home'||s=='character'||s=='live'){try{setFx();}catch(e){}}}
-function show(s){if(s!=='video'){try{vpHidePlayer();}catch(e){}}if(!backGuard&&s!==cur)pushHist();cur=s;applyFocus(s);document.body.classList.toggle('offHome',s!=='home'&&s!=='character'&&s!=='live');if((s=='upload'||s=='folders')&&!tgChecked){tgChecked=true;try{tgRefreshStatus(true);}catch(e){}}document.querySelectorAll('.screen').forEach(e=>e.classList.remove('on'));$('s-'+s).classList.add('on');renderNav();window.scrollTo(0,0);if(s=='folders')tgAllUploads(false);if(s=='islamic'){renderPrayer();loadQuran();renderHadithBooks();renderDuas();}if(s=='dolil'){closeSub('dolil');}if(s=='islamic'){closeSub('islamic');}if(char3dCtl)char3dCtl.setRunning(s=='character'&&char3dReady);if(s=='character')ensureChar3D();if(s=='home'){try{novaHomeRender();}catch(e){}}if(s=='oldhome')renderNewHome();if(s=='weather'){try{novaWeather(false);}catch(e){}}if(s=='live'){try{novaLiveRender();}catch(e){}}if(s=='connections'){try{novaProvRender();}catch(e){}}if(s=='memory'){try{novaMemRender();}catch(e){}}if(s=='history'){try{novaHistRender();}catch(e){}}if(s=='image'){try{novaImgModeSet(novaImgMode);}catch(e){}}if(s=='appmaker'){try{amIdeaRender();}catch(e){}}if(s=='amtodo'){try{amTodoRender();}catch(e){}}if(s=='amnotes'){try{amNoteRender();}catch(e){}}if(s=='amtasbih'){try{amTasRender();}catch(e){}}if(s=='amquiz'&&!amQuizStarted){try{amQuizStart();}catch(e){}}if(s=='ampalette'){try{amPaletteRender();}catch(e){}}if(s=='settings'){try{updateMicDiag();}catch(e){}try{updateTtsCacheStatus();}catch(e){}}if(s=='video'){try{vpCheckPermAndScan();}catch(e){}}if(s=='health'){try{renderWellbeing(false);}catch(e){}}try{updateTalkPill();}catch(e){}}
+function show(s){if(s!=='video'){try{vpHidePlayer();}catch(e){}}if(!backGuard&&s!==cur)pushHist();cur=s;applyFocus(s);document.body.classList.toggle('offHome',s!=='home'&&s!=='character'&&s!=='live');if((s=='upload'||s=='folders')&&!tgChecked){tgChecked=true;try{tgRefreshStatus(true);}catch(e){}}document.querySelectorAll('.screen').forEach(e=>e.classList.remove('on'));$('s-'+s).classList.add('on');renderNav();window.scrollTo(0,0);if(s=='folders')tgAllUploads(false);if(s=='islamic'){renderPrayer();loadQuran();renderHadithBooks();renderDuas();}if(s=='dolil'){closeSub('dolil');}if(s=='islamic'){closeSub('islamic');}if(char3dCtl)char3dCtl.setRunning(s=='character'&&char3dReady);if(s=='character')ensureChar3D();if(s=='home'){try{novaHomeRender();}catch(e){}}if(s=='oldhome')renderNewHome();if(s=='weather'){try{novaWeather(false);}catch(e){}}if(s=='live'){try{novaLiveRender();}catch(e){}}if(s=='connections'){try{novaProvRender();}catch(e){}}if(s=='memory'){try{novaMemRender();}catch(e){}}if(s=='history'){try{novaHistRender();}catch(e){}}if(s=='image'){try{novaImgModeSet(novaImgMode);}catch(e){}}if(s=='appmaker'){try{amIdeaRender();}catch(e){}}if(s=='amtodo'){try{amTodoRender();}catch(e){}}if(s=='amnotes'){try{amNoteRender();}catch(e){}}if(s=='amtasbih'){try{amTasRender();}catch(e){}}if(s=='amquiz'&&!amQuizStarted){try{amQuizStart();}catch(e){}}if(s=='ampalette'){try{amPaletteRender();}catch(e){}}if(s=='settings'){try{novaPowerRender();}catch(e){}try{updateMicDiag();}catch(e){}try{updateTtsCacheStatus();}catch(e){}}if(s=='video'){try{vpCheckPermAndScan();}catch(e){}}if(s=='health'){try{renderWellbeing(false);}catch(e){}}try{updateTalkPill();}catch(e){}}
 function charTap(){if(char3dCtl)charWave();else voiceTalk();}
 function renderHome(){const g=[['character','🤖'],['folders','📁'],['upload','⬆️'],['video','🎬','myVideo'],['health','❤️','health']];
 $('homeGrid').innerHTML=g.map(x=>`<button class="gbtn" onclick="show('${x[0]}')"><span>${x[1]}</span>${t(x[2]||x[0])}</button>`).join('');}
@@ -5435,12 +5627,45 @@ async function saveBedtime(){
 const NOVA_MARKER='MYAIWORLD_V94_20261222';
 function novaBn(n){try{return bnNum(n);}catch(e){return String(n).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]);}}
 
-/* ===== v9.6 ঘূর্ণি হোম: বল ঘোরে, ৪টা বাটন চারদিকে ঘোরে MYAIWORLD_V96_20261222 ===== */
-const NOVA_ORBIT_MARKER='MYAIWORLD_V96_20261222';
-let novaOrbitRAF=0,novaOrbitAngle=0,novaOrbitLast=0,novaOrbitHold=false;
+/* ===== v9.7 শুধু আইকন ঘোরে, হাতে টেনেও ঘোরে MYAIWORLD_V97_20261222 ===== */
+const NOVA_ORBIT_MARKER='MYAIWORLD_V97_20261222';
+/* ===== v9.8 মহাকাশ প্রিমিয়াম MYAIWORLD_V98_20261222 ===== */
+const NOVA_SPACE_MARKER='MYAIWORLD_V98_20261222';
+const NOVA_POWER_MARKER='MYAIWORLD_V99_20261222'; /* v9.9 পাওয়ার HD/4K/8K */
+function novaPowerGet(){let v=parseInt(store.get('novaPower',50),10);if(isNaN(v))v=50;return Math.max(0,Math.min(100,v));}
+function novaPowerFactor(){return 0.2+(novaPowerGet()/100)*1.6;} /* ৫০=1.0 স্বাভাবিক, ০=ধীর, ১০০=দ্রুত */
+function novaPowerName(v){return v<=0?'বন্ধ':v<=35?'HD কম':v<=75?'4K মাঝারি':'8K বেশি';}
+function novaPowerDesc(v){return v<=0?'বন্ধ — তারা/ঝিকমিক নেই, সবচেয়ে হালকা, ব্যাটারি বাঁচবে। হাতে টেনে ঘোরানো তবু চলবে।':v<=35?'HD কম — কম তারা, গ্লো কম, ধীর ঘূর্ণি। ব্যাটারি বাঁচবে, হালকা চলবে।':v<=75?'4K মাঝারি — এখনকার প্রিমিয়াম লুক।':'8K বেশি — সবচেয়ে বেশি তারা, উজ্জ্বল নীহারিকা-গ্লো, দ্রুত ঝিকমিক-ঘূর্ণি। সবচেয়ে সুন্দর, ব্যাটারি একটু বেশি যাবে।';}
+function novaPowerApply(){
+ const v=novaPowerGet(),r=document.documentElement.style;
+ r.setProperty('--pwNeb',(0.35+(v/100)*1.3).toFixed(2));
+ r.setProperty('--pwBright',(0.7+(v/100)*0.6).toFixed(2));
+ r.setProperty('--pwTwinkle',(6-(v/100)*4.2).toFixed(1)+'s');
+ document.body.classList.toggle('pw-off',v<=0);
+ document.body.classList.toggle('pw-low',v>0&&v<=35);
+ document.body.classList.toggle('pw-high',v>75);
+ const box=document.getElementById('spaceStars');if(box)delete box.dataset.done;
+ novaStars();
+ novaPowerRender();
+}
+function novaPowerRender(){
+ const v=novaPowerGet(),sl=document.getElementById('pwSlider');
+ if(sl&&parseInt(sl.value,10)!==v)sl.value=v;
+ const val=document.getElementById('pwVal');if(val)val.textContent=novaBn(v);
+ const nm=document.getElementById('pwName');if(nm)nm.textContent=novaPowerName(v);
+ const ds=document.getElementById('pwDesc');if(ds)ds.textContent=novaPowerDesc(v);
+ [0,20,50,100].forEach(x=>{const b=document.getElementById('pwBtn'+x);if(b)b.classList.toggle('on',v===x);});
+}
+function novaPowerSet(v){v=Math.max(0,Math.min(100,parseInt(v,10)||0));store.set('novaPower',v);novaPowerApply();}
+function novaPowerPreset(v){novaPowerSet(v);toast('⚡ পাওয়ার: '+novaPowerName(v)+' ('+novaBn(v)+')');}
+function novaStars(){const box=document.getElementById('spaceStars');if(!box||box.dataset.done)return;box.dataset.done='1';const count=Math.round(novaPowerGet()*2.6);let h='';for(let i=0;i<count;i++){const sz=(Math.random()*2+0.8).toFixed(1);h+='<i style="left:'+(Math.random()*100).toFixed(1)+'%;top:'+(Math.random()*100).toFixed(1)+'%;width:'+sz+'px;height:'+sz+'px;animation-delay:'+(Math.random()*3).toFixed(1)+'s;box-shadow:0 0 6px #c4b5fd"></i>';}box.innerHTML=h;}
+let novaOrbitRAF=0,novaOrbitAngle=0,novaOrbitLast=0;
+let novaDragOn=false,novaDragMoved=false,novaDragLastA=0,novaDragVel=360/26000,novaSuppressClick=false;
+const NOVA_AUTO_VEL=360/26000; /* deg per ms, slow auto */
+function novaAutoVel(){return NOVA_AUTO_VEL*novaPowerFactor();}
 function novaOrbitPlace(){
  const st=document.getElementById('novaStage');if(!st)return;
- const w=st.clientWidth||360,rx=Math.max(104,Math.min(146,w/2-52)),ry=112;
+ const w=st.clientWidth||360,rx=Math.max(104,Math.min(146,w/2-46)),ry=118;
  st.querySelectorAll('[data-orbit]').forEach(b=>{
   const a=(novaOrbitAngle+parseFloat(b.dataset.orbit))*Math.PI/180;
   const x=Math.cos(a)*rx,y=Math.sin(a)*ry;
@@ -5450,21 +5675,95 @@ function novaOrbitPlace(){
 }
 function novaOrbitTick(t){
  novaOrbitRAF=requestAnimationFrame(novaOrbitTick);
- if(document.hidden||novaOrbitHold||typeof cur!=='undefined'&&cur!=='home'){novaOrbitLast=t;return;}
- if(novaOrbitLast)novaOrbitAngle=(novaOrbitAngle+(t-novaOrbitLast)*360/26000)%360;
- novaOrbitLast=t;novaOrbitPlace();
+ const dt=novaOrbitLast?Math.min(80,t-novaOrbitLast):16;novaOrbitLast=t;
+ if(!document.hidden){try{novaBgTick(dt);}catch(e){}}
+ if(document.hidden||typeof cur!=='undefined'&&cur!=='home'){return;}
+ if(!novaDragOn){
+  const reduced=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduced&&Math.abs(novaDragVel)<=NOVA_AUTO_VEL*1.01){novaDragVel=0;}
+  else{
+   novaOrbitAngle=(novaOrbitAngle+novaDragVel*dt)%360;
+   /* momentum settles back to slow auto-rotate */
+   novaDragVel+=(novaAutoVel()-novaDragVel)*Math.min(1,dt/900);
+   novaOrbitPlace();
+  }
+ }
+}
+function novaPointerAngle(st,e){
+ const r=st.getBoundingClientRect();
+ return Math.atan2(e.clientY-(r.top+r.height/2),e.clientX-(r.left+r.width/2))*180/Math.PI;
 }
 function novaOrbitStart(){
  const st=document.getElementById('novaStage');if(!st)return;
  novaOrbitPlace();
- if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
  if(!st.dataset.orbitBound){st.dataset.orbitBound='1';
-  st.addEventListener('pointerdown',()=>{novaOrbitHold=true;});
-  ['pointerup','pointercancel','pointerleave'].forEach(ev=>st.addEventListener(ev,()=>{novaOrbitHold=false;}));
+  st.addEventListener('pointerdown',e=>{
+   novaDragOn=true;novaDragMoved=false;novaDragLastA=novaPointerAngle(st,e);
+   try{st.setPointerCapture(e.pointerId);}catch(err){}
+  });
+  st.addEventListener('pointermove',e=>{
+   if(!novaDragOn)return;
+   const a=novaPointerAngle(st,e);
+   let d=a-novaDragLastA;
+   while(d>180)d-=360;while(d<-180)d+=360;
+   novaDragLastA=a;
+   if(Math.abs(d)>0.4)novaDragMoved=true;
+   novaOrbitAngle=(novaOrbitAngle+d)%360;
+   novaDragVel=Math.max(-0.9,Math.min(0.9,d/16));
+   novaOrbitPlace();
+  });
+  const endDrag=()=>{
+   if(!novaDragOn)return;novaDragOn=false;
+   if(novaDragMoved){novaSuppressClick=true;setTimeout(()=>{novaSuppressClick=false;},250);}
+   else novaDragVel=novaAutoVel();
+  };
+  ['pointerup','pointercancel'].forEach(ev=>st.addEventListener(ev,endDrag));
+  st.addEventListener('click',e=>{
+   if(novaSuppressClick){e.preventDefault();e.stopPropagation();novaSuppressClick=false;}
+  },true);
  }
  if(!novaOrbitRAF){novaOrbitLast=0;novaOrbitRAF=requestAnimationFrame(novaOrbitTick);}
 }
-function novaHomeRender(){try{novaOrbitStart();}catch(e){}
+
+/* v9.8 পেছনের মহাকাশ হাতে টেনে ঘোরে — সব জায়গায়, স্ক্রল নষ্ট না করে */
+let novaBgAngle=0,novaBgVel=0.0008,novaBgDrag=null;
+function novaBgApply(){const b=document.getElementById('spaceStars');if(b)b.style.transform='translate(-50%,-50%) rotate('+novaBgAngle.toFixed(2)+'deg)';}
+function novaBgTick(dt){
+ if(!novaBgDrag){
+  const reduced=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(!reduced&&!document.body.classList.contains('focus')){
+   novaBgAngle=(novaBgAngle+novaBgVel*dt)%360;
+   novaBgVel+=((0.0008*novaPowerFactor())-novaBgVel)*Math.min(1,dt/1400); /* inertia settles to slow drift */
+   novaBgApply();
+  }
+ }
+}
+function novaBgBind(){
+ if(document.body.dataset.bgBound)return;document.body.dataset.bgBound='1';
+ document.addEventListener('pointerdown',e=>{
+  if(document.body.classList.contains('focus'))return;
+  if(e.target.closest('button,input,select,textarea,a,nav,header,.novaStage,#char3d,canvas,video'))return;
+  novaBgDrag={x:e.clientX,y:e.clientY,lastX:e.clientX,lock:false,id:e.pointerId};
+ },{passive:true});
+ document.addEventListener('pointermove',e=>{
+  const d=novaBgDrag;if(!d||e.pointerId!==d.id)return;
+  const dx=e.clientX-d.x,dy=e.clientY-d.y;
+  if(!d.lock){
+   if(Math.abs(dy)>Math.abs(dx)&&Math.abs(dy)>10){novaBgDrag=null;return;} /* vertical = page scroll */
+   if(Math.abs(dx)<10)return;
+   d.lock=true;
+  }
+  const step=e.clientX-d.lastX;d.lastX=e.clientX;
+  const rot=step*0.22;
+  novaBgAngle=(novaBgAngle+rot)%360;novaBgApply();
+  novaBgVel=Math.max(-0.35,Math.min(0.35,rot/16));
+  if(typeof cur!=='undefined'&&cur==='home'){novaOrbitAngle=(novaOrbitAngle+rot)%360;novaDragVel=Math.max(-0.9,Math.min(0.9,rot/16));novaOrbitPlace();}
+ },{passive:true});
+ const end=e=>{if(novaBgDrag&&e.pointerId===novaBgDrag.id)novaBgDrag=null;};
+ document.addEventListener('pointerup',end,{passive:true});
+ document.addEventListener('pointercancel',end,{passive:true});
+}
+function novaHomeRender(){try{novaPowerApply();novaBgBind();novaBgApply();spHomeInit();}catch(e){}try{novaOrbitStart();}catch(e){}
  const d=new Date(),h=d.getHours();
  const gr=h<4?'শুভ রাত্রি':h<12?'শুভ সকাল':h<15?'শুভ দুপুর':h<17.5?'শুভ বিকেল':h<20?'শুভ সন্ধ্যা':'শুভ রাত্রি';
  const g=$('novaGreet');if(g)g.textContent='আসসালামু আলাইকুম'+(userName()?', '+userName():'')+' 💜 · '+gr;
@@ -5817,5 +6116,179 @@ function amIdeaAdd(){const inp=$('amIdeaIn'),v=(inp.value||'').trim();if(!v){toa
 function amIdeaCopy(i){const x=amIdeas()[i];if(x)amCopy('আমার অ্যাপের আইডিয়া: '+x.t,'আইডিয়া কপি হয়েছে — Muse-কে পাঠাও 📋');}
 function amIdeaDel(i){const l=amIdeas();l.splice(i,1);store.set('amIdeas',l);amIdeaRender();}
 
-safeInit('Nova হোম v9.5',()=>{novaHomeRender();amCalcGridBuild();amCalcShow();const ac=store.get('amAccent','');if(ac)document.documentElement.style.setProperty('--acc',ac);});
-</script><div id="duaPopup" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.72);z-index:9999;padding:18px;box-sizing:border-box;overflow:auto"><div class="card" style="max-width:520px;margin:8vh auto"><h3 id="duaPopupTitle">🤲 দোয়া</h3><div id="duaPopupBody"></div><button class="act" onclick="closeDuaPopup(true)">পড়েছি, বন্ধ করো</button> <button class="ghost" onclick="closeDuaPopup(false);show('islamic');openSub('islamic','dua')">সব দোয়া দেখো</button></div></div></body></html>
+
+/* ===== v10.0 মহাকাশের ১০টা ইউনিক জিনিস ===== */
+const NOVA_SPACE10_MARKER='MYAIWORLD_V100_20261222';
+function spCalm(){return document.body.classList.contains('focus')||(typeof cur!=='undefined'&&cur!=='home');}
+function spReduced(){return window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;}
+function spFact(t,p){const b=$('spFact');if(!b)return;$('spFactT').textContent=t;$('spFactP').textContent=p;b.style.display='block';clearTimeout(spFact._t);spFact._t=setTimeout(()=>b.style.display='none',9000);}
+/* ১ উল্কা বৃষ্টি */
+function spMeteorOne(x,y){if(spCalm()||novaPowerGet()<=0)return;const m=document.createElement('button');m.className='spMeteor';m.setAttribute('aria-label','উল্কা');m.innerHTML='<i></i>';
+ m.style.left=(x!=null?x:Math.random()*innerWidth*.75)+'px';m.style.top=(y!=null?y:Math.random()*innerHeight*.35)+'px';
+ m.onclick=()=>spFact('🌠 উল্কা','মহাকাশের ছোট পাথর পৃথিবীর বাতাসে ঢুকে জ্বলে ওঠে — সেটাই উল্কা, যাকে আমরা “তারা খসা” বলি।');
+ document.body.appendChild(m);const dx=-(240+Math.random()*220),dy=150+Math.random()*130;
+ m.animate([{transform:'translate(0,0)',opacity:0},{opacity:1,offset:.15},{transform:'translate('+dx+'px,'+dy+'px)',opacity:0}],{duration:1300,easing:'ease-out'}).onfinish=()=>m.remove();}
+function spMeteorShower(){if(novaPowerGet()<=0){toast('⚡ পাওয়ার বন্ধ আছে — সেটিংসে HD/4K/8K চালু করো');return;}
+ const n=novaPowerGet()>75?9:novaPowerGet()>35?6:3;for(let i=0;i<n;i++)setTimeout(()=>spMeteorOne(),i*260);toast('🌠 উল্কা বৃষ্টি!');}
+/* ৬ ধূমকেতু */
+function spComet(manual){if(spCalm()||novaPowerGet()<=0){if(manual)toast('⚡ পাওয়ার বন্ধ আছে — সেটিংসে চালু করো');return;}
+ if(document.querySelector('.spComet'))return;const c=document.createElement('button');c.className='spComet';c.setAttribute('aria-label','ধূমকেতু');c.innerHTML='<i></i>';
+ c.style.left=(innerWidth*.85)+'px';c.style.top=(60+Math.random()*140)+'px';
+ c.onclick=()=>spFact('☄️ ধূমকেতু','ধূমকেতু বরফ আর ধুলোর বল। সূর্যের কাছে এলে গরমে বরফ গলে লম্বা লেজ তৈরি হয়। হ্যালির ধূমকেতু প্রায় ৭৬ বছর পরপর ফিরে আসে।');
+ document.body.appendChild(c);
+ c.animate([{transform:'translate(0,0)',opacity:0},{opacity:1,offset:.12},{transform:'translate('+(-innerWidth*1.05)+'px,'+(innerHeight*.42)+'px)',opacity:0}],{duration:6500,easing:'linear'}).onfinish=()=>c.remove();
+ if(manual)toast('☄️ ধূমকেতু আসছে — চাপ দিলে তথ্য');}
+/* ৮ মহাকাশ স্টেশন */
+function spISSFly(manual){if(spCalm()||novaPowerGet()<=0){if(manual)toast('⚡ পাওয়ার বন্ধ আছে');return;}
+ if(document.querySelector('.spISS'))return;const e=document.createElement('button');e.className='spISS';e.textContent='🛰️';e.setAttribute('aria-label','মহাকাশ স্টেশন');
+ e.style.left='-70px';e.style.top=(90+Math.random()*180)+'px';
+ e.onclick=()=>spFact('🛰️ মহাকাশ স্টেশন','আন্তর্জাতিক মহাকাশ স্টেশন পৃথিবীর প্রায় ৪০০ কিলোমিটার ওপরে ঘোরে, ৯০ মিনিটে একবার পৃথিবী ঘুরে আসে। এটা সাজানো দৃশ্য, আসল লাইভ অবস্থান নয়।');
+ document.body.appendChild(e);
+ e.animate([{transform:'translate(0,0)'},{transform:'translate('+(innerWidth+160)+'px,'+(40+Math.random()*70)+'px)'}],{duration:26000,easing:'linear'}).onfinish=()=>e.remove();}
+/* ৩ চাঁদের ধাপ */
+function spMoonData(){const syn=29.53058867,known=Date.UTC(2000,0,6,18,14)/864e5,age=((Date.now()/864e5-known)%syn+syn)%syn;
+ const illum=(1-Math.cos(2*Math.PI*age/syn))/2;
+ const names=['অমাবস্যা','বর্ধমান চাঁদ (কাস্তের মতো)','প্রথম চতুর্থাংশ (অর্ধেক)','বর্ধমান পূর্ণের দিকে','পূর্ণিমা','ক্ষীয়মাণ পূর্ণের পর','শেষ চতুর্থাংশ (অর্ধেক)','ক্ষীয়মাণ কাস্তে'];
+ const idx=Math.floor(((age/syn)*8)+.5)%8;
+ return{age:age,illum:illum,name:names[idx],toFull:((syn/2-age)%syn+syn)%syn};}
+function spMoonShadow(el,d){if(!el)return;const x=(d.age<14.77?1:-1)*(1-d.illum)*100;el.style.transform='translateX('+x.toFixed(0)+'%)';el.style.opacity=d.illum>.97?'0':'1';}
+function spMoonRender(){const d=spMoonData();spMoonShadow($('spMoonShadow'),d);spMoonShadow($('spMoonBigShadow'),d);
+ const i=$('spMoonInfo');if(i)i.innerHTML='<h3>🌙 আজ: '+d.name+'</h3><p>চাঁদের বয়স প্রায় <b>'+novaBn(d.age.toFixed(1))+' দিন</b> · আলোকিত অংশ প্রায় <b>'+novaBn(Math.round(d.illum*100))+'%</b></p><p>পরের পূর্ণিমা প্রায় <b>'+novaBn(Math.ceil(d.toFull))+' দিন</b> পরে।</p><p class="small">তারিখ থেকে হিসাব করা, তাই সামান্য এদিক-ওদিক হতে পারে।</p>';}
+/* ২ গ্রহ */
+const SP_PLANETS=[
+['বুধ','radial-gradient(circle at 36% 32%,#e7e5e4,#a8a29e 55%,#57534e)',0,'সূর্যের সবচেয়ে কাছের আর সবচেয়ে ছোট গ্রহ। এক বছর মাত্র ৮৮ দিনের!'],
+['শুক্র','radial-gradient(circle at 36% 32%,#fef3c7,#f59e0b 55%,#92400e)',0,'সবচেয়ে গরম গ্রহ। সকাল-সন্ধ্যায় আকাশে খুব উজ্জ্বল দেখায়, তাই “শুকতারা” বলা হয়।'],
+['পৃথিবী','radial-gradient(circle at 36% 32%,#bae6fd,#2563eb 45%,#166534 78%,#052e16)',0,'আমাদের বাড়ি। জানা মতে প্রাণ আছে শুধু এই গ্রহেই।'],
+['মঙ্গল','radial-gradient(circle at 36% 32%,#fed7aa,#ea580c 55%,#7c2d12)',0,'লাল গ্রহ। এখানে সৌরজগতের সবচেয়ে বড় আগ্নেয়গিরি অলিম্পাস মন্স আছে।'],
+['বৃহস্পতি','radial-gradient(circle at 36% 32%,#fef3c7,#d97706 40%,#92400e 70%,#451a03)',0,'সবচেয়ে বড় গ্রহ — পৃথিবীর মতো ১,৩০০টা এর ভিতরে ঢুকে যাবে।'],
+['শনি','radial-gradient(circle at 36% 32%,#fef9c3,#eab308 55%,#854d0e)',1,'বরফ আর পাথরের সুন্দর বলয় (রিং) দিয়ে ঘেরা গ্রহ।'],
+['ইউরেনাস','radial-gradient(circle at 36% 32%,#cffafe,#22d3ee 55%,#155e75)',0,'এই গ্রহটা একপাশে শুয়ে ঘোরে, যেন গড়িয়ে চলেছে।'],
+['নেপচুন','radial-gradient(circle at 36% 32%,#bfdbfe,#2563eb 55%,#172554)',0,'সবচেয়ে দূরের গ্রহ, আর সবচেয়ে জোরে বাতাস বয়ে এখানে।']];
+let spPlanetIdx=new Date().getDate()%8;
+function spPlanetRender(){const p=SP_PLANETS[spPlanetIdx],b=$('spPlanetBtn');if(!b)return;
+ b.style.background=p[1];b.setAttribute('aria-label',p[0]);
+ $('spPlanetRing').style.display=p[2]?'block':'none';
+ $('spPlanetName').textContent='🪐 '+p[0];$('spPlanetFact').textContent=p[3];
+ const day=SP_PLANETS[new Date().getDate()%8];
+ $('spPlanetDay').innerHTML='⭐ <b>আজকের গ্রহ: '+day[0]+'</b><br><small class="small">'+day[3]+'</small>';
+ const st=$('spPlanetStage');
+ if(st&&!st.dataset.bound){st.dataset.bound='1';let x0=null;
+  st.addEventListener('pointerdown',e=>x0=e.clientX);
+  st.addEventListener('pointerup',e=>{if(x0==null)return;const dx=e.clientX-x0;x0=null;if(Math.abs(dx)>42)spPlanetMove(dx<0?1:-1);});}}
+function spPlanetMove(d){spPlanetIdx=(spPlanetIdx+d+8)%8;const b=$('spPlanetBtn');if(b){b.style.transform='scale(.86) rotate('+(d*14)+'deg)';setTimeout(()=>b.style.transform='',180);}spPlanetRender();}
+function spPlanetFact(){const p=SP_PLANETS[spPlanetIdx];spFact('🪐 '+p[0],p[3]);}
+/* ৪ তারা */
+const SP_STARS=[
+['লুব্ধক (Sirius)','রাতের আকাশের সবচেয়ে উজ্জ্বল তারা। পৃথিবী থেকে প্রায় ৮.৬ আলোকবর্ষ দূরে।'],
+['ধ্রুবতারা (Polaris)','উত্তর দিকে প্রায় স্থির থাকে বলে পথ চিনতে কাজে লাগে।'],
+['বেটেলজিউস (Betelgeuse)','কালপুরুষের কাঁধের লাল দৈত্য তারা, সূর্যের চেয়ে শত শত গুণ বড়।'],
+['অভিজিৎ (Vega)','গ্রীষ্মের আকাশের উজ্জ্বল নীলচে-সাদা তারা।'],
+['শ্রবণা (Altair)','ঈগল নক্ষত্রপুঞ্জের উজ্জ্বল তারা, খুব দ্রুত নিজের অক্ষে ঘোরে।']];
+function spStarFact(i){const s=SP_STARS[i];if(s)spFact('⭐ '+s[0],s[1]);}
+function spStarRender(){const l=$('spStarList');if(!l||l.dataset.done)return;l.dataset.done='1';
+ l.innerHTML=SP_STARS.map((s,i)=>'<button class="amItem" onclick="spStarFact('+i+')"><span class="amNum">'+novaBn(i+1)+'</span><span class="ic">⭐</span><span><b>'+s[0]+'</b><small>'+s[1]+'</small><br><span class="novaCost free">ফ্রি</span></span><span class="go">›</span></button>').join('');}
+/* ৫ মহাকাশ যাত্রা warp */
+let spWarpRAF=0,spWarpEnd=0,spWarpSndOn=false,spWarpAudio=null;
+function spWarp(){if(document.body.classList.contains('focus'))return;const w=$('spWarp');if(!w)return;w.style.display='block';
+ const cv=$('spWarpCv'),ctx=cv.getContext('2d');cv.width=innerWidth;cv.height=innerHeight;
+ const n=novaPowerGet()>75?340:novaPowerGet()>35?220:110,cx=cv.width/2,cy=cv.height/2;
+ const stars=Array.from({length:n},()=>({a:Math.random()*Math.PI*2,r:Math.random()*Math.max(cx,cy),s:.6+Math.random()*2.4}));
+ spWarpEnd=Date.now()+10000;cancelAnimationFrame(spWarpRAF);
+ const tick=()=>{ctx.fillStyle='rgba(1,0,13,.34)';ctx.fillRect(0,0,cv.width,cv.height);
+  stars.forEach(st=>{const px=cx+Math.cos(st.a)*st.r,py=cy+Math.sin(st.a)*st.r;st.r+=st.s*(2+st.r/26);
+   if(st.r>Math.max(cx,cy)*1.25){st.r=Math.random()*30;st.a=Math.random()*Math.PI*2;}
+   const qx=cx+Math.cos(st.a)*st.r,qy=cy+Math.sin(st.a)*st.r;
+   ctx.strokeStyle='rgba(224,242,254,'+Math.min(1,st.r/260)+')';ctx.lineWidth=Math.min(3.4,st.r/130+.5);
+   ctx.beginPath();ctx.moveTo(px,py);ctx.lineTo(qx,qy);ctx.stroke();});
+  if(Date.now()<spWarpEnd&&w.style.display!=='none')spWarpRAF=requestAnimationFrame(tick);else spWarpStop();};
+ tick();if(spWarpSndOn)spWarpSoundStart();}
+function spWarpStop(){cancelAnimationFrame(spWarpRAF);const w=$('spWarp');if(w)w.style.display='none';spWarpSoundStop();}
+function spWarpSoundToggle(){spWarpSndOn=!spWarpSndOn;const b=$('spWarpSnd');if(b)b.textContent=spWarpSndOn?'🔊 শব্দ চালু':'🔇 শব্দ বন্ধ';
+ if(spWarpSndOn)spWarpSoundStart();else spWarpSoundStop();}
+function spWarpSoundStart(){try{spWarpSoundStop();const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+ const ac=new AC(),o=ac.createOscillator(),g=ac.createGain();o.type='sawtooth';
+ o.frequency.setValueAtTime(60,ac.currentTime);o.frequency.exponentialRampToValueAtTime(420,ac.currentTime+9);
+ g.gain.setValueAtTime(.0001,ac.currentTime);g.gain.exponentialRampToValueAtTime(.05,ac.currentTime+1.2);
+ g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+9.8);o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+10);
+ spWarpAudio=ac;}catch(e){}}
+function spWarpSoundStop(){try{if(spWarpAudio)spWarpAudio.close();}catch(e){}spWarpAudio=null;}
+/* ৭ কৃষ্ণগহ্বর drag */
+let spBHAngle=0;
+function spBHBind(){const st=$('spBHStage');if(!st||st.dataset.bound)return;st.dataset.bound='1';let last=null;
+ st.addEventListener('pointerdown',e=>{last=e.clientX;try{st.setPointerCapture(e.pointerId);}catch(err){}});
+ st.addEventListener('pointermove',e=>{if(last==null)return;spBHAngle+=(e.clientX-last)*1.6;last=e.clientX;
+  $('spBHRing').style.transform='rotate('+spBHAngle+'deg)';});
+ ['pointerup','pointercancel'].forEach(ev=>st.addEventListener(ev,()=>last=null));}
+/* ৯ নক্ষত্রপুঞ্জ */
+const SP_CONST=[[52,238],[104,214],[152,196],[198,188],[228,150],[282,132],[318,168]];
+let spConstStep=0;
+function spConstRender(){spConstStep=0;const svg=$('spConstSvg');if(!svg)return;
+ let h='';for(let i=0;i<46;i++)h+='<circle cx="'+(Math.random()*360).toFixed(0)+'" cy="'+(Math.random()*340).toFixed(0)+'" r="1.3" opacity=".55"/>';
+ h+='<g id="spConstLines"></g>'+SP_CONST.map((p,i)=>'<circle data-ci="'+i+'" cx="'+p[0]+'" cy="'+p[1]+'" r="10" onclick="spConstTap('+i+')"/>').join('');
+ svg.innerHTML=h;$('spConstName').textContent='সপ্তর্ষি আঁকো';
+ $('spConstMsg').textContent='প্রথম তারাটা ছোঁও (বাঁদিকের নিচেরটা)।';}
+function spConstTap(i){if(i!==spConstStep){toast('⭐ পরের তারাটা ছোঁও — ক্রমে আঁকো');return;}
+ const svg=$('spConstSvg'),c=svg.querySelector('[data-ci="'+i+'"]');if(c)c.classList.add('on');
+ if(i>0){const a=SP_CONST[i-1],b=SP_CONST[i],ln=document.createElementNS('http://www.w3.org/2000/svg','line');
+  ln.setAttribute('x1',a[0]);ln.setAttribute('y1',a[1]);ln.setAttribute('x2',b[0]);ln.setAttribute('y2',b[1]);
+  $('spConstLines').appendChild(ln);}
+ spConstStep++;
+ if(spConstStep>=SP_CONST.length){$('spConstName').textContent='✨ সপ্তর্ষি (Big Dipper)';
+  $('spConstMsg').textContent='হয়ে গেছে! সাতটা তারা মিলে সপ্তর্ষি — আকাশে বড় হাতার মতো দেখায়।';
+  if(navigator.vibrate)navigator.vibrate(60);}
+ else $('spConstMsg').textContent='ভালো! '+novaBn(spConstStep)+'/৭ তারা হয়েছে, পরেরটা ছোঁও।';}
+/* ১০ দিনের মহাকাশ ছবি (বানানো দৃশ্য) */
+const SP_APOD=[
+['নীহারিকার মেঘ','radial-gradient(420px 300px at 70% 26%,rgba(236,72,153,.85),transparent 65%),radial-gradient(380px 280px at 24% 70%,rgba(56,189,248,.75),transparent 65%),linear-gradient(160deg,#1e1b4b,#030014)','গ্যাস আর ধুলোর বিশাল মেঘ — এখানেই নতুন তারা জন্ম নেয়।'],
+['বলয়ওয়ালা গ্রহ','radial-gradient(circle at 50% 42%,#fef9c3,#eab308 26%,#854d0e 42%,transparent 43%),linear-gradient(160deg,#111827,#030014)','শনির মতো বলয় বরফ আর পাথরের টুকরো দিয়ে তৈরি।'],
+['আকাশগঙ্গা','linear-gradient(115deg,transparent 36%,rgba(165,180,252,.75) 48%,rgba(240,171,252,.85) 54%,transparent 68%),linear-gradient(180deg,#020617,#1e1b4b)','আমাদের ছায়াপথ আকাশগঙ্গা — শত শত বিলিয়ন তারা আছে এতে।'],
+['লাল গ্রহ মঙ্গল','radial-gradient(circle at 50% 46%,#fed7aa,#ea580c 34%,#7c2d12 52%,transparent 53%),linear-gradient(160deg,#1c0a00,#030014)','মঙ্গলে একসময় নদী বয়ে যেত বলে বিজ্ঞানীরা মনে করেন।'],
+['সূর্যোদয় মহাকাশ থেকে','radial-gradient(520px 240px at 50% 108%,#fde68a,#f59e0b 42%,transparent 72%),linear-gradient(180deg,#030014,#172554)','মহাকাশ স্টেশন থেকে সূর্যোদয় দেখা যায় দিনে প্রায় ১৬ বার!'],
+['চাঁদের পাহাড়','radial-gradient(circle at 38% 34%,#fff,#cbd5e1 40%,#64748b 62%,transparent 63%),linear-gradient(160deg,#0f172a,#030014)','চাঁদের গর্তগুলো উল্কা পড়ে তৈরি হয়েছে কোটি কোটি বছর ধরে।'],
+['দূরের ছায়াপথ','radial-gradient(300px 130px at 50% 46%,rgba(255,255,255,.95),rgba(196,181,253,.65) 42%,transparent 72%),linear-gradient(160deg,#030014,#2e1065)','প্রতিটা ছায়াপথে বিলিয়ন বিলিয়ন তারা থাকে।']];
+let spApodIdx=new Date().getDate()%SP_APOD.length;
+function spApodRender(){const a=SP_APOD[spApodIdx],box=$('spApodBox');if(!box)return;
+ box.style.background=a[1];$('spApodTitle').textContent='🔭 '+a[0];$('spApodCap').textContent=a[2];}
+function spApodNext(){spApodIdx=(spApodIdx+1)%SP_APOD.length;spApodRender();}
+/* ambient + sky tap */
+let spAmbientOn=false;
+function spHomeInit(){try{spMoonRender();spStarRender();spBHBind();}catch(e){}
+ if(spAmbientOn)return;spAmbientOn=true;
+ setInterval(()=>{if(spCalm()||spReduced()||novaPowerGet()<=0||document.hidden)return;
+  const r=Math.random();if(r<.55)spMeteorOne();else if(r<.72)spComet(false);else if(r<.86)spISSFly(false);},9000);
+ const st=$('novaStage');
+ if(st&&!st.dataset.skyTap){st.dataset.skyTap='1';
+  st.addEventListener('click',e=>{if(e.target===st||e.target.classList.contains('novaOrbitRing')||e.target.classList.contains('novaOrb'))
+   setTimeout(()=>spMeteorOne(e.clientX-60,e.clientY-10),60);});}}
+
+safeInit('Nova হোম v9.5',()=>{try{novaPowerApply();}catch(e){}novaHomeRender();amCalcGridBuild();amCalcShow();const ac=store.get('amAccent','');if(ac)document.documentElement.style.setProperty('--acc',ac);});
+</script><div id="duaPopup" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.72);z-index:9999;padding:18px;box-sizing:border-box;overflow:auto"><div class="card" style="max-width:520px;margin:8vh auto"><h3 id="duaPopupTitle">🤲 দোয়া</h3><div id="duaPopupBody"></div><button class="act" onclick="closeDuaPopup(true)">পড়েছি, বন্ধ করো</button> <button class="ghost" onclick="closeDuaPopup(false);show('islamic');openSub('islamic','dua')">সব দোয়া দেখো</button></div></div>
+<script>
+/* MYAIWORLD_V101_20261222 language system */
+const I18N_EN={"আসসালামু আলাইকুম": "Assalamu Alaikum", "আজ তোমাকে": "How can I", "কীভাবে": "help you", "সাহায্য": "today", "করতে পারি?": "", "উল্লাপাড়া": "Ullapara", "সিরাজগঞ্জ": "Sirajganj", "আবহাওয়া লোড হচ্ছে…": "Loading weather…", "৭ দিনের আবহাওয়া": "7-day weather", "দিনের আবহাওয়া": "-day weather", "আবহাওয়া": "Weather", "ফ্রি": "Free", "AI প্রস্তুত আছে • ট্যাপ করে কথা বলো": "AI is ready • Tap to talk", "কথা বলো": "Talk", "নিজের Gemini key লাগবে": "Own Gemini key needed", "নিজের key লাগবে": "Own key needed", "ছবি বানাও": "Create image", "টাকা লাগতে পারে": "May cost money", "মনে রাখো": "Remember", "অ্যাপ বানাও": "Make an app", "মহাকাশের ১০টা জিনিস": "10 space things", "উল্কা বৃষ্টি": "Meteor shower", "আকাশে চাপ দিলেও উল্কা ছুটবে": "Tap the sky to launch a meteor", "গ্রহ ঘোরাও": "Spin the planets", "টেনে গ্রহ বদলাও, আজকের গ্রহ": "Drag to change planet, planet of the day", "চাঁদের ধাপ": "Moon phase", "আজ চাঁদ কেমন দেখাবে": "How the moon looks today", "তারার নাম": "Star names", "জ্বলজ্বলে তারায় চাপ দাও": "Tap a bright star", "মহাকাশ যাত্রা": "Space journey", "১০ সেকেন্ড তারার ভিতর দিয়ে ছোটো": "10 seconds flying through stars", "ধূমকেতু": "Comet", "লেজওয়ালা ধূমকেতু, চাপ দিলে তথ্য": "Comet with a tail, tap for facts", "কৃষ্ণগহ্বর": "Black hole", "টেনে আলোর বলয় ঘোরাও": "Drag to spin the light ring", "মহাকাশ স্টেশন": "Space station", "আকাশে ভেসে যাওয়া স্টেশন": "Station floating across the sky", "নক্ষত্রপুঞ্জ আঁকা": "Draw a constellation", "তারা ছুঁয়ে সপ্তর্ষি আঁকো": "Touch stars to draw Ursa Major", "দিনের মহাকাশ ছবি": "Space picture of the day", "প্রতিদিন নতুন মহাকাশ দৃশ্য": "A new space scene every day", "আজকের কাজ": "Today's tasks", "যোগ করো": "Add", "কাজ ফোনেই সেভ থাকে": "tasks stay saved on the phone", "সব ফিচার": "All features", "লাইরা": "Lyra", "প্রেমিকা": "Premika", "ফোল্ডার": "Folders", "আপলোড": "Upload", "আমার ভিডিও": "My Video", "গেমস": "Games", "ইসলামিক": "Islamic", "দলিল": "Dolil", "ডাউনলোড": "Downloads", "স্বাস্থ্য": "Health", "প্রোফাইল": "Profile", "আগের হোম": "Old home", "নতুন হোমে ফিরো": "Back to new home", "হোমে ফিরো": "Back home", "আমার ক্লাউড": "My Cloud", "সব ফাইল থাকুক নিরাপদে।": "Keep all files safe.", "ফাইল দেখুন": "View files", "ক্যারেক্টার": "Character", "শোনাও": "Listen", "থিম বসাও": "Set theme", "দুঃখের": "Sad", "অনুপ্রেরণা": "Motivation", "ভালোবাসা": "Love", "সব ধরনের": "All types", "আজকের ক্যাপশন": "Today's caption", "আরেকটা দাও": "Give another", "কপি": "Copy", "মোট স্টোরেজ": "Total storage", "হিসাব হচ্ছে…": "Calculating…", "ফাইল": "Files", "ছবি": "Image", "ভিডিও": "Video", "গান": "Music", "আমার ফোল্ডারসমূহ": "My folders", "সব দেখুন": "See all", "আজকের নামাজের সময়": "Today's prayer times", "পরবর্তী নামাজ": "Next prayer", "সময়সূচি দেখুন": "See schedule", "লোড হচ্ছে…": "Loading…", "আবার লোড করো": "Reload", "বাটন চেপে কথা বলো": "Press the button to talk", "শুনছি / ভাবছি / বলছি — অবস্থা এখানে দেখাবে": "Listening / thinking / speaking — status shows here", "মেয়ে কণ্ঠ": "Female voice", "মিষ্টি ও প্রাকৃতিক": "Sweet and natural", "ছেলে কণ্ঠ": "Male voice", "গভীর ও স্পষ্ট": "Deep and clear", "মাঝখানে বললে থামবে": "stops if you speak in between", "কথা বলার সময় মাইক চাপ দিলে AI থেমে শুনবে": "Tap the mic while AI speaks and it will stop and listen", "সবসময় Hey শোনা নেই — বাটন চেপে ডাকতে হবে।": "No always-on Hey listening — press the button to call.", "ব্যাটারি ও প্রাইভেসি বাঁচাতে এভাবেই কাজ করে।": "It works this way to save battery and privacy.", "কথা (transcript)": "Conversation (transcript)", "এখনো কথা হয়নি। মাইকে চাপ দিয়ে বলো, অথবা নিচে লিখো।": "No conversation yet. Tap the mic and speak, or type below.", "পাঠাও": "Send", "কোনটা আগে চলবে": "which runs first", "দিয়ে ক্রম বদলাও — ওপরে থাকলে আগে ব্যবহার হবে, না চললে পরেরটা। key শুধু অ্যাপের ভিতরে (এই ফোনে) থাকবে, চ্যাটে কখনো দিও না।": "to change the order — the top one is used first, then the next. Keys stay only inside the app (this phone), never give them in chat.", "key শুধু অ্যাপের ভিতরে থাকবে": "Keys stay only inside the app", "কোথাও পাঠানো হবে না, শুধু ওই সার্ভিসে উত্তর চাইতে যাবে।": "They are not sent anywhere except to that service to ask for a reply.", "ফোন নিয়ন্ত্রণ — বন্ধ": "Phone control — off", "এই ফিচার এখন চালু নয়": "This feature is not on yet", "Notification পড়া — নেই": "Notification reading — none", "ছবি বেছে নাও (নতুন ছবি বানাতে ছবি লাগবে না)": "Choose an image (not needed to create a new one)", "ছবি নিয়ে প্রশ্ন": "Ask about image", "ছবি বদলাও": "Edit image", "টাকা লাগতে পারে — Gemini ছবির API ফ্রি নয়, billing লাগতে পারে": "May cost money — Gemini image API is not free, billing may be needed", "নতুন ছবি বানাও": "Create new image", "চালাও": "Run", "মনে রাখা কথা ফোনেই সেভ থাকে": "memories stay saved on the phone", "মনে রাখা কথা": "Memories", "Live voice-এর কথা এখানে থাকবে": "Live voice conversations stay here", "ইতিহাস মুছো": "Clear history", "ডানে-বামে টানো, গ্রহে চাপ দিলে তথ্য": "drag left-right, tap a planet for facts", "আগের": "Previous", "পরের": "Next", "আজকের তারিখ থেকে হিসাব করা": "calculated from today's date", "হোমের আকাশেও জ্বলজ্বলে তারায় চাপ দেওয়া যায়": "you can tap bright stars in the home sky too", "আঙুল টেনে আলোর বলয় ঘোরাও": "drag to spin the light ring", "কৃষ্ণগহ্বর কি?": "What is a black hole?", "আন্তর্জাতিক মহাকাশ স্টেশন (ISS)": "International Space Station (ISS)", "হোমের আকাশে ওড়াও": "Fly it in the home sky", "জ্বলজ্বলে তারাগুলো একটার পর একটা ছোঁও": "touch the bright stars one by one", "সপ্তর্ষি আঁকো": "Draw Ursa Major", "প্রথম তারাটা ছোঁও।": "Touch the first star.", "আবার শুরু": "Start again", "অ্যাপের ভিতরে বানানো দৃশ্য, প্রতিদিন বদলায়": "scene made inside the app, changes daily", "আরেকটা দৃশ্য": "Another scene", "বন্ধ করো": "Close", "শব্দ বন্ধ": "Sound off", "ফিরো": "Back", "এক অ্যাপ, হাজারো আইডিয়া": "One app, thousands of ideas", "দেখে নাও এই অ্যাপ কি কি বানাতে পারে — একটা একটা করে সাজানো": "See what this app can make — arranged one by one", "ক্যালকুলেটর": "Calculator", "যোগ, বিয়োগ, গুণ, ভাগ": "Add, subtract, multiply, divide", "টু-ডু লিস্ট": "To-do list", "কাজ যোগ ও ডিলিট করো": "Add and delete tasks", "নোটপ্যাড": "Notepad", "নোট লিখো ও সেভ করো": "Write and save notes", "তাসবিহ কাউন্টার": "Tasbih counter", "লক্ষ্য ধরে গণনা করো": "Count toward a target", "কুইজ গেম": "Quiz game", "প্রশ্নের উত্তর ও লাইভ স্কোর": "Answer questions, live score", "কালার প্যালেট": "Color palette", "অ্যাপের রং পরিবর্তন": "Change the app color", "নিজের আইডিয়া লেখো": "Write your own idea", "আইডিয়া সেভ করো": "Save idea", "ফোনেই সেভ থাকে": "saved on the phone", "সেভ করো": "Save", "সেভ করা নোট": "Saved notes", "ডিজিটাল তাসবিহ ও কাউন্টার": "Digital tasbih and counter", "লক্ষ্যমাত্রা": "Target", "সেট করো": "Set", "গণনা করতে চাপ দাও": "Tap to count", "কমাও": "Decrease", "বাড়াও": "Increase", "পুনরায় শুরু": "Restart", "পরের প্রশ্ন": "Next question", "আবার খেলো": "Play again", "রঙে চাপ দিলে hex কপি হবে": "tap a color to copy its hex", "নিজের রং বেছে নাও": "Choose your own color", "hex কপি করো": "Copy hex", "অ্যাপের রং করো": "Make it the app color", "ক্যারেক্টার লোড হচ্ছে…": "Character loading…", "বসা": "Sitting", "দাঁড়ানো": "Standing", "সালাম": "Salam", "সব আপলোড": "All uploads", "রিফ্রেশ": "Refresh", "ফোল্ডার ট্যাব খুললেই লোড হবে": "Loads when you open the Folders tab", "লগইন": "Login", "অবস্থা চেক হয়নি": "Status not checked", "কোড পাঠাও / লগইন করো": "Send code / Log in", "কোড দিলাম": "I entered the code", "পাসওয়ার্ড দিলাম": "I entered the password", "বাতিল": "Cancel", "লগআউট": "Logout", "সেটিংস": "Settings", "হোম": "Home", "চ্যাট": "Chat", "ইতিহাস": "History", "থিম": "Theme", "পাওয়ার / এফেক্টের শক্তি": "Power / effects strength", "কম পাওয়ার": "Low power", "মাঝারি": "Medium", "বেশি পাওয়ার": "High power", "পাওয়ার": "Power", "বন্ধ": "Off", "সবচেয়ে হালকা": "Lightest", "হালকা মোড": "Lite mode", "নামাজের সময়": "Prayer times", "নামাজ": "Prayer", "কোরআন": "Quran", "হাদিস": "Hadith", "দোয়া": "Dua", "তাসবিহ": "Tasbih", "রমজান ও ঈদ": "Ramadan and Eid", "ক্যালেন্ডার": "Calendar", "জমি মাপা": "Land measure", "খোলো": "Open", "মুছো": "Delete", "নতুন কাজ লিখো": "Write a new task", "নোটের নাম": "Note title", "নোট লিখো": "Write a note", "নামহীন নোট": "Untitled note", "শুনছি": "Listening", "ভাবছি": "Thinking", "বলছি": "Speaking", "ভুল": "Error", "সেভ হয়েছে": "Saved", "চালু": "On", "নেই": "None", "আছে": "Available", "দেখো": "View", "বেছে নাও": "Choose", "লিখো": "Write", "খুঁজো": "Search", "শুরু": "Start", "শেষ": "End", "আজ": "Today", "কাল": "Tomorrow", "দিন": "days", "ঘণ্টা": "hours", "মিনিট": "minutes", "সেকেন্ড": "seconds", "সকাল": "Morning", "দুপুর": "Noon", "বিকাল": "Afternoon", "সন্ধ্যা": "Evening", "রাত": "Night", "শুভ": "Good", "প্রস্তুত": "ready", "তথ্য": "facts", "গ্রহ": "Planet", "তারা": "Star", "চাঁদ": "Moon", "মহাকাশ": "Space", "আকাশ": "sky", "রং": "color", "নাম": "name", "কাজ": "task", "নোট": "note", "আইডিয়া": "idea", "প্রশ্ন": "question", "উত্তর": "answer", "স্কোর": "score", "লক্ষ্য": "target", "গণনা": "count", "শব্দ": "sound", "ভয়েস": "voice", "কণ্ঠ": "voice", "মেয়ে": "female", "ছেলে": "male", "নিজের": "own", "লাগবে": "needed", "চাপ দাও": "tap", "টানো": "drag", "ঘোরাও": "spin", "বদলাও": "change", "করো": "do", "হবে": "will be", "থাকবে": "will stay", "যাবে": "can", "পারো": "you can", "দাও": "give", "নাও": "take", "ভাষা / Language": "Language / ভাষা", "ভাষা বেছে নাও — সব জায়গায় সঙ্গে সঙ্গে বদলে যাবে। Choose a language — it changes everywhere at once.": "Choose a language — it changes everywhere at once.", "ফ্রি · Free": "Free", "পবিত্র কোরআন — ১১৪ সূরা": "The Holy Quran — 114 surahs", "ইন্টারনেট ছাড়াই": "Without internet", "পড়ুন, শুনুন, আমল করুন — পুরো কোরআন অ্যাপেই সেভ আছে 🌙": "Read, listen and practice — the whole Quran is saved in the app 🌙", "হাদিসের বই": "Hadith books", "অফলাইন লাইব্রেরি": "Offline library", "জানাজা নামাজ — নিয়ম ও দোয়া": "Janaza prayer — rules and duas", "ঈদের নামাজ — ঈদুল ফিতর ও ঈদুল আজহা": "Eid prayer — Eid al-Fitr and Eid al-Adha", "নামাজ শিক্ষা — রাকাত, সূরা, নিয়ম ও দোয়া": "Prayer learning — rakats, surahs, rules and duas", "দোয়া — প্রতিদিনের দোয়া": "Duas — daily duas", "নামাজ ট্র্যাকার": "Prayer tracker", "আজকের নামাজ": "Today's prayers", "উচ্চারণ:": "Pronunciation (Bengali):", "অর্থ:": "Meaning (Bengali):", "উৎস:": "Source:", "মহাকাশের তারা, গ্লো আর ঘূর্ণির গতি কমানো-বাড়ানো যাবে। স্লাইডার টানলেই সঙ্গে সঙ্গে বদলাবে।": "Decrease or increase the space stars, glow and orbit speed. Drag the slider and it changes at once.", "মাঝারি — এখনকার প্রিমিয়াম লুক।": "Medium — the current premium look.", "সৎ কথা: HD / 4K / 8K মানে এফেক্টের মানের ধাপ — ফোনের স্ক্রিনের রেজোলিউশন বদলায় না।": "Honestly: HD / 4K / 8K are effects quality levels — your phone screen resolution does not change.", "ব্যাটারি বাঁচবে, হালকা চলবে।": "Saves battery, runs light.", "সবচেয়ে সুন্দর, ব্যাটারি একটু বেশি যাবে।": "Most beautiful, uses a little more battery."};
+const I18N_KEYS=Object.keys(I18N_EN).sort((a,b)=>b.length-a.length);
+const I18N_ORIG=new WeakMap();let i18nObs=null;
+function i18nSkip(el){return !el||el.closest&&el.closest('[lang=ar],.janAr,.janBn,.janMean,.ayah,#amTodoList,#amNoteList,#amIdeaList,#chatLog,#msgs,.msg,[data-no-translate],script,style,textarea');}
+function i18nText(txt){let out=txt;for(const k of I18N_KEYS){if(out.includes(k))out=out.split(k).join(I18N_EN[k]);}out=out.replace(/[০-৯]/g,d=>'0123456789'['০১২৩৪৫৬৭৮৯'.indexOf(d)]);return out;}
+function i18nNode(node){
+ if(node.nodeType===3){const p=node.parentElement;if(i18nSkip(p))return;
+  if(/[ঀ-৿]/.test(node.nodeValue))I18N_ORIG.set(node,node.nodeValue);
+  if(lang==='en'){const orig=I18N_ORIG.get(node);if(orig)node.nodeValue=i18nText(orig);}
+  else{const orig=I18N_ORIG.get(node);if(orig&&node.nodeValue!==orig)node.nodeValue=orig;}
+  return;}
+ if(node.nodeType!==1||i18nSkip(node))return;
+ ['placeholder','title','aria-label'].forEach(a=>{const v=node.getAttribute&&node.getAttribute(a);if(v&&/[ঀ-৿]/.test(v)){node.dataset['i18n_'+a]=v;}const orig=node.dataset&&node.dataset['i18n_'+a];if(orig)node.setAttribute(a,lang==='en'?i18nText(orig):orig);});
+ node.childNodes.forEach(i18nNode);
+}
+function i18nApply(){if(i18nObs)i18nObs.disconnect();try{i18nNode(document.body);document.documentElement.lang=lang;
+ const b=$('langBtnBn'),e=$('langBtnEn');if(b)b.className=lang==='bn'?'act':'ghost';if(e)e.className=lang==='en'?'act':'ghost';
+}catch(err){} if(i18nObs)i18nObs.observe(document.body,{childList:true,subtree:true,characterData:true});}
+function setLang(l){lang=(l==='en')?'en':'bn';store.set('lang',lang);applyLang();}
+const _applyLang101=applyLang;
+applyLang=function(){_applyLang101();i18nApply();};
+toggleLang=function(){setLang(lang==='bn'?'en':'bn');};
+i18nObs=new MutationObserver(ms=>{if(lang!=='en')return;if(i18nObs)i18nObs.disconnect();try{ms.forEach(m=>{if(m.type==='characterData')i18nNode(m.target);m.addedNodes&&m.addedNodes.forEach(i18nNode);});}catch(e){} i18nObs.observe(document.body,{childList:true,subtree:true,characterData:true});});
+document.addEventListener('DOMContentLoaded',()=>setTimeout(i18nApply,50));
+setTimeout(i18nApply,80);
+</script>
+</body></html>
