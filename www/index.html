@@ -922,28 +922,30 @@ body.lite .nhHero,body.lite .nhCard,body.lite .nhPray{box-shadow:none}
 .wbHist div{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid rgba(21,34,56,.07)}
 
 /* MYAIWORLD_V94_20261222 Nova home */
-.novaWrap{padding:2px 12px 8px}
+/* MYAIWORLD_V96_20261222 orbit home */
+.novaWrap{padding:2px 12px 104px}
 .novaGreet{font-size:15px;color:#d8b4fe;margin:8px 2px 0}
 .novaTitle{font-size:27px;font-weight:900;line-height:1.25;margin:2px 2px 8px}
 .novaWx{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:linear-gradient(120deg,rgba(56,189,248,.22),rgba(168,85,247,.22));border:1.5px solid #38bdf888;color:#fff;border-radius:20px;padding:13px 15px;margin:6px 0 4px}
 .novaWx .ic{font-size:34px}.novaWx b{font-size:19px;display:block}.novaWx small{opacity:.88;font-size:13px}
 .novaWx .go{margin-left:auto;font-weight:900;color:#7dd3fc;white-space:nowrap}
-.novaStage{position:relative;height:360px;margin:8px 0 2px}
-.novaOrb{position:absolute;left:50%;top:50%;width:212px;height:212px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle at 32% 28%,#f5d0fe,#c084fc 30%,#7c3aed 58%,#1e1b4b 88%);box-shadow:0 0 44px #a855f7,0 0 96px #6366f188,inset 0 0 44px #e879f988;animation:novaSpin 9s linear infinite}
+.novaStage{position:relative;height:344px;margin:4px 0 0;touch-action:pan-y}
+.novaOrbitRing{position:absolute;left:50%;top:50%;width:292px;height:236px;transform:translate(-50%,-50%);border:1.5px dashed rgba(168,85,247,.45);border-radius:50%;pointer-events:none}
+.novaOrb{position:absolute;left:50%;top:50%;width:166px;height:166px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle at 32% 28%,#f5d0fe,#c084fc 30%,#7c3aed 58%,#1e1b4b 88%);box-shadow:0 0 44px #a855f7,0 0 96px #6366f188,inset 0 0 44px #e879f988;animation:novaSpin 9s linear infinite}
 .novaOrb::before{content:'';position:absolute;inset:-26px;border-radius:50%;border:2px solid #a855f766;border-top-color:#38bdf8;transform:rotateX(68deg);animation:novaRing 5s linear infinite}
-.novaOrb::after{content:'';position:absolute;inset:22px;border-radius:50%;background:radial-gradient(circle at 38% 30%,rgba(255,255,255,.75),transparent 42%),conic-gradient(from 0deg,transparent,#38bdf866,transparent,#ec489966,transparent);filter:blur(2px)}
+.novaOrb::after{content:'';position:absolute;inset:10px;animation:novaSwirl 7s linear infinite;border-radius:50%;background:radial-gradient(circle at 38% 30%,rgba(255,255,255,.75),transparent 42%),conic-gradient(from 0deg,transparent,#38bdf866,transparent,#ec489966,transparent);filter:blur(2px)}
 @keyframes novaSpin{to{filter:hue-rotate(28deg)}}
+@keyframes novaSwirl{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.novaOrb,.novaOrb::before,.novaOrb::after{animation:none}}
 @keyframes novaRing{to{transform:rotateX(68deg) rotateZ(360deg)}}
-.novaOrbBtn{position:absolute;width:86px;background:none;border:0;color:#fff;font-weight:800;font-size:14px;text-align:center;z-index:3}
+.novaOrbBtn{position:absolute;left:50%;top:50%;width:92px;padding:2px 0 5px;background:rgba(10,5,32,.72);border:1px solid rgba(168,85,247,.35);border-radius:20px;color:#fff;font-weight:800;font-size:14px;text-align:center;z-index:3;text-shadow:0 1px 4px #000;will-change:transform}
 .novaOrbBtn .c{display:flex;align-items:center;justify-content:center;width:58px;height:58px;margin:0 auto 4px;font-size:25px;border-radius:50%;background:rgba(30,16,72,.88);border:1.5px solid #a855f7;box-shadow:0 0 18px #a855f766}
 .novaOrbBtn small{display:block;font-size:10.5px;font-weight:700;color:#86efac;margin-top:2px}
 .novaOrbBtn small.key{color:#fcd34d}
-.novaPosChat{left:50%;top:0;transform:translateX(-50%)}
-.novaPosMemory{left:0;top:138px}.novaPosHistory{right:0;top:138px}
-.novaPosSettings{left:50%;bottom:0;transform:translateX(-50%)}
+/* orbit positions set by JS v9.6 */
 .novaReady{text-align:center;color:#d8b4fe;font-size:13.5px;margin:2px 0 10px}
 .novaSec{display:flex;justify-content:space-between;align-items:center;margin:14px 2px 8px;font-size:18px;font-weight:900}
-.novaQuick{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.novaQuick{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
 .novaQuick button{background:linear-gradient(150deg,rgba(88,28,135,.85),rgba(30,16,72,.92));border:1px solid #a855f788;color:#fff;border-radius:18px;padding:13px 6px;font-weight:800;font-size:14.5px}
 .novaQuick button span{display:block;font-size:23px;margin-bottom:5px}
 .novaQuick button small{display:block;font-size:10.5px;color:#fcd34d;margin-top:3px}
@@ -1001,22 +1003,22 @@ body.lite .novaOrb{box-shadow:0 0 26px #a855f7,inset 0 0 30px #e879f966}
 .amQuizOpt{display:block;width:100%;text-align:left;margin:9px 0;padding:15px;border-radius:16px;border:1.5px solid rgba(255,255,255,.25);background:rgba(38,24,78,.92);color:#fff;font-size:17px;font-weight:800}
 .amQuizOpt.good{border-color:#22c55e;background:#14532d}.amQuizOpt.bad{border-color:#ef4444;background:#7f1d1d}
 .amNote{border-bottom:1px solid rgba(255,255,255,.12);padding:11px 2px}
-@media(max-width:380px){.novaStage{height:332px}.novaOrb{width:188px;height:188px}.novaPosMemory,.novaPosHistory{top:124px}}
+@media(max-width:380px){.novaStage{height:330px}.novaOrb{width:150px;height:150px}.novaOrbitRing{width:262px;height:224px}}
 </style></head><body><div id="customBg"></div><div id="fx"></div><main>
 <header><div class="brand"><img class="logo" decoding="async" src="logo.webp" alt=""><div><h1>My AI World</h1><div class="sub" id="greet"></div></div></div><button onclick="toggleLang()" id="langbtn">BN | EN</button></header>
 
-<section id="s-home" class="screen on" data-nova="MYAIWORLD_V94_20261222">
+<section id="s-home" class="screen on" data-nova="MYAIWORLD_V96_20261222">
 <div class="novaWrap">
 <div class="novaGreet" id="novaGreet">আসসালামু আলাইকুম 💜</div>
 <div class="novaTitle">আজ তোমাকে কীভাবে<br>সাহায্য করতে পারি?</div>
-<button class="novaWx" onclick="show('weather')"><span class="ic" id="novaWxIc">🌤️</span><span><b>উল্লাপাড়া · <span id="novaWxT">--°C</span></b><small id="novaWxD">আবহাওয়া লোড হচ্ছে…</small></span><span class="go">৭ দিনের<br>আবহাওয়া ›</span></button>
-<div class="small" style="text-align:right"><span class="novaCost free">ফ্রি</span></div>
-<div class="novaStage">
+<button class="novaWx" onclick="show('weather')"><span class="ic" id="novaWxIc">🌤️</span><span><b>উল্লাপাড়া · <span id="novaWxT">--°C</span></b><small id="novaWxD">আবহাওয়া লোড হচ্ছে…</small></span><span class="go">৭ দিনের<br>আবহাওয়া ›<br><small style="color:#86efac">ফ্রি</small></span></button>
+<div class="novaStage" id="novaStage">
+<div class="novaOrbitRing"></div>
 <div class="novaOrb"></div>
-<button class="novaOrbBtn novaPosChat" onclick="show('chat')"><span class="c">💬</span>Chat<small class="key">নিজের key লাগবে</small></button>
-<button class="novaOrbBtn novaPosMemory" onclick="show('memory')"><span class="c">🧠</span>Memory<small>ফ্রি</small></button>
-<button class="novaOrbBtn novaPosHistory" onclick="show('history')"><span class="c">🕘</span>History<small>ফ্রি</small></button>
-<button class="novaOrbBtn novaPosSettings" onclick="show('settings')"><span class="c">⚙️</span>Settings<small>ফ্রি</small></button>
+<button class="novaOrbBtn" data-orbit="-90" onclick="show('chat')"><span class="c">💬</span>Chat<small class="key">নিজের key লাগবে</small></button>
+<button class="novaOrbBtn" data-orbit="180" onclick="show('memory')"><span class="c">🧠</span>Memory<small>ফ্রি</small></button>
+<button class="novaOrbBtn" data-orbit="0" onclick="show('history')"><span class="c">🕘</span>History<small>ফ্রি</small></button>
+<button class="novaOrbBtn" data-orbit="90" onclick="show('settings')"><span class="c">⚙️</span>Settings<small>ফ্রি</small></button>
 </div>
 <div class="novaReady">AI প্রস্তুত আছে • ট্যাপ করে কথা বলো</div>
 <div class="novaSec"><span>Quick actions</span></div>
@@ -5432,7 +5434,37 @@ async function saveBedtime(){
    MYAIWORLD_V94_20261222 */
 const NOVA_MARKER='MYAIWORLD_V94_20261222';
 function novaBn(n){try{return bnNum(n);}catch(e){return String(n).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]);}}
-function novaHomeRender(){
+
+/* ===== v9.6 ঘূর্ণি হোম: বল ঘোরে, ৪টা বাটন চারদিকে ঘোরে MYAIWORLD_V96_20261222 ===== */
+const NOVA_ORBIT_MARKER='MYAIWORLD_V96_20261222';
+let novaOrbitRAF=0,novaOrbitAngle=0,novaOrbitLast=0,novaOrbitHold=false;
+function novaOrbitPlace(){
+ const st=document.getElementById('novaStage');if(!st)return;
+ const w=st.clientWidth||360,rx=Math.max(104,Math.min(146,w/2-52)),ry=112;
+ st.querySelectorAll('[data-orbit]').forEach(b=>{
+  const a=(novaOrbitAngle+parseFloat(b.dataset.orbit))*Math.PI/180;
+  const x=Math.cos(a)*rx,y=Math.sin(a)*ry;
+  b.style.transform='translate(-50%,-50%) translate('+x.toFixed(1)+'px,'+y.toFixed(1)+'px)';
+  b.style.zIndex=y>40?4:3;
+ });
+}
+function novaOrbitTick(t){
+ novaOrbitRAF=requestAnimationFrame(novaOrbitTick);
+ if(document.hidden||novaOrbitHold||typeof cur!=='undefined'&&cur!=='home'){novaOrbitLast=t;return;}
+ if(novaOrbitLast)novaOrbitAngle=(novaOrbitAngle+(t-novaOrbitLast)*360/26000)%360;
+ novaOrbitLast=t;novaOrbitPlace();
+}
+function novaOrbitStart(){
+ const st=document.getElementById('novaStage');if(!st)return;
+ novaOrbitPlace();
+ if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ if(!st.dataset.orbitBound){st.dataset.orbitBound='1';
+  st.addEventListener('pointerdown',()=>{novaOrbitHold=true;});
+  ['pointerup','pointercancel','pointerleave'].forEach(ev=>st.addEventListener(ev,()=>{novaOrbitHold=false;}));
+ }
+ if(!novaOrbitRAF){novaOrbitLast=0;novaOrbitRAF=requestAnimationFrame(novaOrbitTick);}
+}
+function novaHomeRender(){try{novaOrbitStart();}catch(e){}
  const d=new Date(),h=d.getHours();
  const gr=h<4?'শুভ রাত্রি':h<12?'শুভ সকাল':h<15?'শুভ দুপুর':h<17.5?'শুভ বিকেল':h<20?'শুভ সন্ধ্যা':'শুভ রাত্রি';
  const g=$('novaGreet');if(g)g.textContent='আসসালামু আলাইকুম'+(userName()?', '+userName():'')+' 💜 · '+gr;
