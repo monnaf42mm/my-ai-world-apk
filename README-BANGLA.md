@@ -1,3 +1,10 @@
+# My AI World v9.4 — Nova home
+
+- নতুন হোম: ঘূর্ণি বল, Chat/Memory/History/Settings, Quick actions, আজকের কাজ, সব ফিচার।
+- Live voice, Connections (Groq/Gemini/OpenAI), ছবির পেজ, ৭ দিনের আবহাওয়া (উল্লাপাড়া) আলাদা পেজে।
+- আগের হোমের কার্ড “আগের হোম” পেজে আছে, কিছু মুছেনি। লাইরা আর প্রেমিকা আলাদা।
+- Commit message: `Nova home v9.4`
+
 # My AI World v1.0 — Termux + GitHub দিয়ে APK বানানো
 
 ## ধাপ ১: GitHub-এ রিপো বানাও

@@ -118,7 +118,7 @@ public class FloatingService extends Service {
         PendingIntent pending = PendingIntent.getActivity(this, 0, open, piFlags);
         Notification notification = new NotificationCompat.Builder(this, channelId)
             .setContentTitle("My AI World")
-            .setContentText("ক্যারেক্টার ভাসছে — ট্যাপ করলেই কথা শুনবে")
+            .setContentText("ঘূর্ণি বল ভাসছে — ট্যাপ করলেই Live voice খুলবে")
             .setSmallIcon(android.R.drawable.ic_dialog_info)
             .setContentIntent(pending)
             .setOngoing(true)
@@ -130,21 +130,32 @@ public class FloatingService extends Service {
         }
     }
 
+    // v9.4: floating glowing orb (Nova) instead of character photo.
+    // Same service, same tap-to-talk behaviour; only the picture changed.
     private Bitmap loadRoundCharacter() {
         try {
-            InputStream in = getAssets().open("public/character.webp");
-            Bitmap src = BitmapFactory.decodeStream(in);
-            in.close();
-            if (src == null) return null;
-            int size = Math.min(src.getWidth(), src.getHeight());
-            int x = (src.getWidth() - size) / 2;
-            Bitmap square = Bitmap.createBitmap(src, x, 0, size, size);
+            int size = 256;
             Bitmap out = Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888);
             Canvas canvas = new Canvas(out);
             Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
-            canvas.drawOval(new RectF(0, 0, size, size), paint);
-            paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.SRC_IN));
-            canvas.drawBitmap(square, new Rect(0, 0, size, size), new Rect(0, 0, size, size), paint);
+            android.graphics.RadialGradient grad = new android.graphics.RadialGradient(
+                size * 0.36f, size * 0.30f, size * 0.72f,
+                new int[] { Color.parseColor("#f5d0fe"), Color.parseColor("#c084fc"),
+                            Color.parseColor("#7c3aed"), Color.parseColor("#1e1b4b") },
+                new float[] { 0f, 0.35f, 0.68f, 1f },
+                android.graphics.Shader.TileMode.CLAMP);
+            paint.setShader(grad);
+            canvas.drawCircle(size / 2f, size / 2f, size / 2f - 4, paint);
+            paint.setShader(null);
+            paint.setStyle(Paint.Style.STROKE);
+            paint.setStrokeWidth(7f);
+            paint.setColor(Color.parseColor("#38bdf8"));
+            canvas.drawArc(new RectF(14, size * 0.30f, size - 14, size * 0.72f), 15, 150, false, paint);
+            paint.setColor(Color.parseColor("#ec4899"));
+            canvas.drawArc(new RectF(14, size * 0.30f, size - 14, size * 0.72f), 195, 150, false, paint);
+            paint.setStyle(Paint.Style.FILL);
+            paint.setColor(Color.argb(190, 255, 255, 255));
+            canvas.drawCircle(size * 0.36f, size * 0.30f, size * 0.10f, paint);
             return out;
         } catch (Exception e) {
             return null;
@@ -156,7 +167,7 @@ public class FloatingService extends Service {
             float density = getResources().getDisplayMetrics().density;
             if (bubbleRing != null) {
                 bubbleRing.setStroke((int) ((talking ? 4 : 3) * density),
-                    Color.parseColor(talking ? "#dc2626" : "#ec4899"));
+                    Color.parseColor(talking ? "#dc2626" : "#a855f7"));
             }
             if (micBadge != null) {
                 GradientDrawable bg = new GradientDrawable();
@@ -205,7 +216,7 @@ public class FloatingService extends Service {
         bubbleRing = ring;
         ring.setShape(GradientDrawable.OVAL);
         ring.setColor(Color.TRANSPARENT);
-        ring.setStroke((int) (3 * density), Color.parseColor("#ec4899"));
+        ring.setStroke((int) (3 * density), Color.parseColor("#a855f7"));
         image.setBackground(ring);
         image.setPadding((int) (3 * density), (int) (3 * density), (int) (3 * density), (int) (3 * density));
         bubble.addView(image, new FrameLayout.LayoutParams(bubbleSize, bubbleSize));

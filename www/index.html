@@ -920,10 +920,113 @@ body.lite .nhHero,body.lite .nhCard,body.lite .nhPray{box-shadow:none}
 .wbRow input[type=number],.wbRow input[type=time]{flex:1;min-width:110px}
 .wbHist{font-size:14px}
 .wbHist div{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid rgba(21,34,56,.07)}
+
+/* MYAIWORLD_V94_20261222 Nova home */
+.novaWrap{padding:2px 12px 8px}
+.novaGreet{font-size:15px;color:#d8b4fe;margin:8px 2px 0}
+.novaTitle{font-size:27px;font-weight:900;line-height:1.25;margin:2px 2px 8px}
+.novaWx{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:linear-gradient(120deg,rgba(56,189,248,.22),rgba(168,85,247,.22));border:1.5px solid #38bdf888;color:#fff;border-radius:20px;padding:13px 15px;margin:6px 0 4px}
+.novaWx .ic{font-size:34px}.novaWx b{font-size:19px;display:block}.novaWx small{opacity:.88;font-size:13px}
+.novaWx .go{margin-left:auto;font-weight:900;color:#7dd3fc;white-space:nowrap}
+.novaStage{position:relative;height:360px;margin:8px 0 2px}
+.novaOrb{position:absolute;left:50%;top:50%;width:212px;height:212px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle at 32% 28%,#f5d0fe,#c084fc 30%,#7c3aed 58%,#1e1b4b 88%);box-shadow:0 0 44px #a855f7,0 0 96px #6366f188,inset 0 0 44px #e879f988;animation:novaSpin 9s linear infinite}
+.novaOrb::before{content:'';position:absolute;inset:-26px;border-radius:50%;border:2px solid #a855f766;border-top-color:#38bdf8;transform:rotateX(68deg);animation:novaRing 5s linear infinite}
+.novaOrb::after{content:'';position:absolute;inset:22px;border-radius:50%;background:radial-gradient(circle at 38% 30%,rgba(255,255,255,.75),transparent 42%),conic-gradient(from 0deg,transparent,#38bdf866,transparent,#ec489966,transparent);filter:blur(2px)}
+@keyframes novaSpin{to{filter:hue-rotate(28deg)}}
+@keyframes novaRing{to{transform:rotateX(68deg) rotateZ(360deg)}}
+.novaOrbBtn{position:absolute;width:86px;background:none;border:0;color:#fff;font-weight:800;font-size:14px;text-align:center;z-index:3}
+.novaOrbBtn .c{display:flex;align-items:center;justify-content:center;width:58px;height:58px;margin:0 auto 4px;font-size:25px;border-radius:50%;background:rgba(30,16,72,.88);border:1.5px solid #a855f7;box-shadow:0 0 18px #a855f766}
+.novaOrbBtn small{display:block;font-size:10.5px;font-weight:700;color:#86efac;margin-top:2px}
+.novaOrbBtn small.key{color:#fcd34d}
+.novaPosChat{left:50%;top:0;transform:translateX(-50%)}
+.novaPosMemory{left:0;top:138px}.novaPosHistory{right:0;top:138px}
+.novaPosSettings{left:50%;bottom:0;transform:translateX(-50%)}
+.novaReady{text-align:center;color:#d8b4fe;font-size:13.5px;margin:2px 0 10px}
+.novaSec{display:flex;justify-content:space-between;align-items:center;margin:14px 2px 8px;font-size:18px;font-weight:900}
+.novaQuick{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.novaQuick button{background:linear-gradient(150deg,rgba(88,28,135,.85),rgba(30,16,72,.92));border:1px solid #a855f788;color:#fff;border-radius:18px;padding:13px 6px;font-weight:800;font-size:14.5px}
+.novaQuick button span{display:block;font-size:23px;margin-bottom:5px}
+.novaQuick button small{display:block;font-size:10.5px;color:#fcd34d;margin-top:3px}
+.novaQuick button small.free{color:#86efac}
+.novaCard{background:linear-gradient(150deg,rgba(46,28,92,.9),rgba(18,10,48,.94));border:1px solid rgba(255,255,255,.18);border-radius:20px;padding:14px;margin:10px 0}
+.novaTask{display:flex;align-items:center;gap:10px;padding:9px 2px;border-bottom:1px solid rgba(255,255,255,.1)}
+.novaTask input{width:22px;height:22px;flex:none}.novaTask .tx{flex:1}.novaTask.done .tx{text-decoration:line-through;opacity:.55}
+.novaTask button{background:none;border:0;color:#fda4af;font-size:17px}
+.novaAll{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+.novaAll button{background:rgba(38,24,78,.88);border:1px solid rgba(255,255,255,.16);color:#fff;border-radius:17px;padding:11px 2px;font-size:12px;font-weight:700}
+.novaAll button span{display:block;font-size:22px;margin-bottom:4px}
+.novaCost{font-size:11.5px;font-weight:800;color:#fcd34d}.novaCost.free{color:#86efac}
+.novaLiveOrb{width:190px;height:190px;margin:16px auto 6px;position:relative}
+.novaWave{display:flex;align-items:center;justify-content:center;gap:3px;height:44px;margin:4px 18px}
+.novaWave i{width:4px;height:34px;border-radius:3px;background:linear-gradient(180deg,#f0abfc,#38bdf8);animation:eq 1s ease-in-out infinite}
+.novaState{text-align:center;font-weight:900;font-size:17px;margin:6px}
+.novaVoice2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+.novaVoice2 button{background:rgba(38,24,78,.9);border:1.5px solid rgba(255,255,255,.2);color:#fff;border-radius:18px;padding:14px;font-size:16px;font-weight:900;text-align:left}
+.novaVoice2 button.on{border-color:#e879f9;background:linear-gradient(140deg,#581c87,#312e81);box-shadow:0 0 18px #a855f766}
+.novaVoice2 small{display:block;font-weight:600;opacity:.85;margin-top:3px}
+.novaWarn{background:rgba(120,53,15,.45);border:1.5px solid #f59e0b88;border-radius:17px;padding:12px 14px;margin:10px 0;font-weight:700;line-height:1.55}
+.novaMicBig{display:block;width:96px;height:96px;margin:14px auto 4px;border-radius:50%;border:3px solid #f9a8d4;background:radial-gradient(circle at 34% 28%,#fbcfe8,#ec4899 48%,#831843);color:#fff;font-size:38px;box-shadow:0 0 30px #ec4899}
+.novaProv{background:linear-gradient(150deg,rgba(46,28,92,.92),rgba(18,10,48,.95));border:1px solid #a855f766;border-radius:20px;padding:14px;margin:11px 0}
+.novaProv h3{margin:0 0 4px;font-size:19px}.novaNum{display:inline-flex;width:30px;height:30px;border-radius:9px;background:linear-gradient(140deg,#a855f7,#6366f1);align-items:center;justify-content:center;font-weight:900;margin-right:8px}
+.novaProv .mv{float:right}.novaProv .mv button{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);color:#fff;border-radius:10px;padding:6px 10px;margin-left:5px;font-weight:900}
+.novaOff{opacity:.55}
+.novaImgBtn{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:linear-gradient(140deg,rgba(88,28,135,.85),rgba(30,16,72,.94));border:1.5px solid #a855f788;color:#fff;border-radius:19px;padding:15px;margin:9px 0;font-size:17px;font-weight:900}
+.novaImgBtn.on{border-color:#e879f9;box-shadow:0 0 18px #a855f777}
+.novaImgBtn small{display:block;margin-top:3px}
+.novaWxDay{display:flex;align-items:center;gap:12px;background:linear-gradient(140deg,rgba(30,58,95,.9),rgba(46,28,92,.9));border:1px solid rgba(255,255,255,.16);border-radius:18px;padding:13px 15px;margin:9px 0}
+.novaWxDay .ic{font-size:32px}.novaWxDay b{font-size:16.5px}.novaWxDay small{display:block;opacity:.85}
+.novaWxDay .tp{margin-left:auto;text-align:right;font-weight:900;font-size:16px;white-space:nowrap}
+body.lite .novaOrb{box-shadow:0 0 26px #a855f7,inset 0 0 30px #e879f966}
+@media(max-width:380px){.novaStage{height:332px}.novaOrb{width:188px;height:188px}.novaPosMemory,.novaPosHistory{top:124px}}
 </style></head><body><div id="customBg"></div><div id="fx"></div><main>
 <header><div class="brand"><img class="logo" decoding="async" src="logo.webp" alt=""><div><h1>My AI World</h1><div class="sub" id="greet"></div></div></div><button onclick="toggleLang()" id="langbtn">BN | EN</button></header>
 
-<section id="s-home" class="screen on">
+<section id="s-home" class="screen on" data-nova="MYAIWORLD_V94_20261222">
+<div class="novaWrap">
+<div class="novaGreet" id="novaGreet">আসসালামু আলাইকুম 💜</div>
+<div class="novaTitle">আজ তোমাকে কীভাবে<br>সাহায্য করতে পারি?</div>
+<button class="novaWx" onclick="show('weather')"><span class="ic" id="novaWxIc">🌤️</span><span><b>উল্লাপাড়া · <span id="novaWxT">--°C</span></b><small id="novaWxD">আবহাওয়া লোড হচ্ছে…</small></span><span class="go">৭ দিনের<br>আবহাওয়া ›</span></button>
+<div class="small" style="text-align:right"><span class="novaCost free">ফ্রি</span></div>
+<div class="novaStage">
+<div class="novaOrb"></div>
+<button class="novaOrbBtn novaPosChat" onclick="show('chat')"><span class="c">💬</span>Chat<small class="key">নিজের key লাগবে</small></button>
+<button class="novaOrbBtn novaPosMemory" onclick="show('memory')"><span class="c">🧠</span>Memory<small>ফ্রি</small></button>
+<button class="novaOrbBtn novaPosHistory" onclick="show('history')"><span class="c">🕘</span>History<small>ফ্রি</small></button>
+<button class="novaOrbBtn novaPosSettings" onclick="show('settings')"><span class="c">⚙️</span>Settings<small>ফ্রি</small></button>
+</div>
+<div class="novaReady">AI প্রস্তুত আছে • ট্যাপ করে কথা বলো</div>
+<div class="novaSec"><span>Quick actions</span></div>
+<div class="novaQuick">
+<button onclick="show('live')"><span>🎤</span>কথা বলো<small>নিজের Gemini key লাগবে</small></button>
+<button onclick="show('image')"><span>🖼️</span>ছবি বানাও<small>টাকা লাগতে পারে</small></button>
+<button onclick="show('memory')"><span>🔖</span>মনে রাখো<small class="free">ফ্রি</small></button>
+</div>
+<div class="novaSec"><span>📅 আজকের কাজ</span><span class="small" id="novaTaskCount"></span></div>
+<div class="novaCard"><div id="novaTaskList"></div>
+<div class="row"><input id="novaTaskIn" placeholder="নতুন কাজ লিখো" style="flex:1" onkeydown="if(event.key=='Enter')novaTaskAdd()"><button class="act" onclick="novaTaskAdd()">+ যোগ করো</button></div>
+<div class="small"><span class="novaCost free">ফ্রি</span> · কাজ ফোনেই সেভ থাকে</div></div>
+<div class="novaSec"><span>সব ফিচার</span></div>
+<div class="novaAll">
+<button onclick="show('character')"><span>🤖</span>লাইরা 3D</button>
+<button onclick="show('folders')"><span>📁</span>ফোল্ডার</button>
+<button onclick="show('upload')"><span>⬆️</span>আপলোড</button>
+<button onclick="show('video')"><span>🎬</span>আমার ভিডিও</button>
+<button onclick="show('games')"><span>🎮</span>গেমস</button>
+<button onclick="show('islamic')"><span>🕌</span>ইসলামিক</button>
+<button onclick="show('dolil')"><span>📜</span>দলিল</button>
+<button onclick="show('downloads')"><span>⬇️</span>ডাউনলোড</button>
+<button onclick="show('health')"><span>❤️</span>স্বাস্থ্য</button>
+<button onclick="show('profile')"><span>👤</span>প্রোফাইল</button>
+<button onclick="show('connections')"><span>🔗</span>Connections</button>
+<button onclick="show('weather')"><span>🌦️</span>৭ দিনের আবহাওয়া</button>
+<button onclick="show('oldhome')"><span>🏠</span>আগের হোম</button>
+</div>
+<p class="small" style="margin:10px 2px">আগের হোমের ক্যাপশন, স্টোরেজ, ফোল্ডার আর নামাজের কার্ড “আগের হোম” পেজে আছে — কিছুই মুছেনি। লাইরা আর প্রেমিকা আগের মতোই আলাদা।</p>
+</div>
+</section>
+<section id="s-oldhome" class="screen">
+<div style="margin:12px"><button class="ghost" onclick="show('home')">← নতুন হোমে ফিরো</button> <b style="font-size:18px">🏠 আগের হোম</b></div>
+
  <div class="nhTime" id="nhTime"></div>
  <div class="nhSearch"><input id="nhSearchIn" placeholder="🔍 ফাইল, ফোল্ডার বা ছবি খুঁজুন..." onkeydown="if(event.key=='Enter')nhSearch()"><button onclick="nhSearch()" aria-label="খুঁজুন">🎛️</button></div>
  <div class="nhHero"><img src="character.webp" alt=""><div class="nhKicker" id="nhKicker">☁️ আমার ক্লাউড</div><h2 id="nhGreet">আসসালামু আলাইকুম</h2><p id="nhSub">সব ফাইল থাকুক নিরাপদে।</p><div class="nhBtns"><button onclick="show('folders')">ফাইল দেখুন →</button><button class="alt" onclick="show('character')">🤖 AI ক্যারেক্টার</button></div></div>
@@ -933,7 +1036,68 @@ body.lite .nhHero,body.lite .nhCard,body.lite .nhPray{box-shadow:none}
  <div class="nhCard"><div style="display:flex;justify-content:space-between;align-items:center"><h3>আমার ফোল্ডারসমূহ</h3><button class="ghost" style="color:#0b5fa5" onclick="show('folders')">সব দেখুন &gt;</button></div><div class="nhFoldRow" id="nhFoldRow"></div></div>
  <div class="nhPray"><h3>🕐 আজকের নামাজের সময় · উল্লাপাড়া</h3><div class="np" id="nhNextPray">পরবর্তী নামাজ: —</div><p id="nhNextSub" style="margin:4px 0 12px;font-weight:700"></p><button onclick="show('islamic');setTimeout(()=>{try{openSub('islamic','prayer')}catch(e){}},80)">সময়সূচি দেখুন &gt;</button></div>
  <div class="grid" id="homeGrid"></div>
+
 </section>
+<section id="s-weather" class="screen"><div class="novaWrap">
+<div style="margin:8px 0"><button class="ghost" onclick="show('home')">← হোমে ফিরো</button></div>
+<h2 style="margin:4px 2px">🌦️ ৭ দিনের আবহাওয়া</h2>
+<p class="small">উল্লাপাড়া, সিরাজগঞ্জ · <span class="novaCost free">ফ্রি</span> · Open-Meteo</p>
+<div class="novaCard" id="novaWxNow">লোড হচ্ছে…</div>
+<div id="novaWxList"></div>
+<p class="small" id="novaWxMsg"></p>
+<button class="act" onclick="novaWeather(true)">🔄 আবার লোড করো</button>
+</div></section>
+<section id="s-live" class="screen"><div class="novaWrap">
+<div style="margin:8px 0"><button class="ghost" onclick="show('home')">← হোমে ফিরো</button> <b style="font-size:18px">🎙️ Live voice</b> <span class="online"><i></i>LIVE</span></div>
+<div class="novaLiveOrb"><div class="novaOrb" style="width:190px;height:190px"></div></div>
+<div class="novaWave" id="novaWave"></div>
+<div class="novaState" id="novaLiveState">বাটন চেপে কথা বলো</div>
+<p class="small" style="text-align:center" id="novaLiveSub">শুনছি / ভাবছি / বলছি — অবস্থা এখানে দেখাবে</p>
+<div class="novaVoice2">
+<button id="novaVF" onclick="novaSetGender('f')">🎵 মেয়ে কণ্ঠ<small>মিষ্টি ও প্রাকৃতিক</small></button>
+<button id="novaVM" onclick="novaSetGender('m')">🎵 ছেলে কণ্ঠ<small>গভীর ও স্পষ্ট</small></button>
+</div>
+<div class="novaCard"><label class="row" style="justify-content:space-between"><span><b>Barge-in — মাঝখানে বললে থামবে</b><br><small class="small">কথা বলার সময় মাইক চাপ দিলে AI থেমে শুনবে</small></span><input type="checkbox" id="novaBarge" style="width:26px;height:26px" onchange="novaSetBarge(this.checked)"></label></div>
+<div class="novaWarn">⚠️ সবসময় Hey শোনা নেই — বাটন চেপে ডাকতে হবে।<br><small>ব্যাটারি ও প্রাইভেসি বাঁচাতে এভাবেই কাজ করে।</small></div>
+<button class="novaMicBig" id="novaMicBtn" onclick="novaLiveMic()">🎤</button>
+<p class="small" style="text-align:center">বাটন চেপে কথা বলো · <span class="novaCost">নিজের Gemini key লাগবে</span></p>
+<div class="novaCard"><h3>কথা (transcript)</h3><div id="novaTranscript"><p class="small">এখনো কথা হয়নি। মাইকে চাপ দিয়ে বলো, অথবা নিচে লিখো।</p></div>
+<div class="row"><input id="novaLiveIn" placeholder="লিখেও বলতে পারো" style="flex:1" onkeydown="if(event.key=='Enter')novaLiveTyped()"><button class="act" onclick="novaLiveTyped()">পাঠাও</button></div></div>
+</div></section>
+<section id="s-connections" class="screen"><div class="novaWrap">
+<div style="margin:8px 0"><button class="ghost" onclick="show('home')">← হোমে ফিরো</button></div>
+<h2 style="margin:4px 2px">Connections — কোনটা আগে চলবে</h2>
+<p class="small">⬆️⬇️ দিয়ে ক্রম বদলাও — ওপরে থাকলে আগে ব্যবহার হবে, না চললে পরেরটা। key শুধু অ্যাপের ভিতরে (এই ফোনে) থাকবে, চ্যাটে কখনো দিও না।</p>
+<div id="novaProvList"></div>
+<div class="novaCard">🛡️ <b>key শুধু অ্যাপের ভিতরে থাকবে</b><br><small class="small">কোথাও পাঠানো হবে না, শুধু ওই সার্ভিসে উত্তর চাইতে যাবে।</small></div>
+<div class="novaCard novaOff"><b>📱 ফোন নিয়ন্ত্রণ — বন্ধ</b><br><small class="small">এই ফিচার এখন চালু নয়</small></div>
+<div class="novaCard novaOff"><b>🔔 Notification পড়া — নেই</b><br><small class="small">এই ফিচার এখন চালু নয়</small></div>
+</div></section>
+<section id="s-image" class="screen"><div class="novaWrap">
+<div style="margin:8px 0"><button class="ghost" onclick="show('home')">← হোমে ফিরো</button> <b style="font-size:18px">🖼️ ছবি</b></div>
+<div class="novaCard"><input type="file" id="novaImgFile" accept="image/*" onchange="novaImgPick(this)">
+<img id="novaImgPrev" style="display:none;width:100%;border-radius:16px;margin-top:8px" alt="">
+<p class="small">ছবি বেছে নাও (নতুন ছবি বানাতে ছবি লাগবে না)</p></div>
+<button class="novaImgBtn" id="novaModeQ" onclick="novaImgModeSet('q')"><span>❓</span><span>ছবি নিয়ে প্রশ্ন<small class="novaCost">নিজের Gemini key লাগবে</small></span></button>
+<button class="novaImgBtn" id="novaModeE" onclick="novaImgModeSet('e')"><span>✨</span><span>ছবি বদলাও<small class="novaCost">টাকা লাগতে পারে — Gemini ছবির API ফ্রি নয়, billing লাগতে পারে</small></span></button>
+<button class="novaImgBtn" id="novaModeG" onclick="novaImgModeSet('g')"><span>🎨</span><span>নতুন ছবি বানাও<small class="novaCost">টাকা লাগতে পারে — Gemini ছবির API ফ্রি নয়, billing লাগতে পারে</small></span></button>
+<div class="novaCard"><input id="novaImgPrompt" placeholder="কি জানতে / বদলাতে / বানাতে চাও লিখো">
+<button class="act" id="novaImgRun" onclick="novaImgRun()">▶ চালাও</button>
+<div id="novaImgOut" style="margin-top:10px"></div></div>
+</div></section>
+<section id="s-memory" class="screen"><div class="novaWrap">
+<div style="margin:8px 0"><button class="ghost" onclick="show('home')">← হোমে ফিরো</button> <b style="font-size:18px">🧠 Memory</b></div>
+<p class="small"><span class="novaCost free">ফ্রি</span> · মনে রাখা কথা ফোনেই সেভ থাকে</p>
+<div class="novaCard"><h3>⭐ মনে রাখা কথা</h3><div id="novaMemList"></div>
+<div class="row"><input id="novaMemIn" placeholder="মনে রাখার কথা লিখো" style="flex:1" onkeydown="if(event.key=='Enter')novaMemAdd()"><button class="act" onclick="novaMemAdd()">মনে রাখো</button></div></div>
+</div></section>
+<section id="s-history" class="screen"><div class="novaWrap">
+<div style="margin:8px 0"><button class="ghost" onclick="show('home')">← হোমে ফিরো</button> <b style="font-size:18px">🕘 History</b></div>
+<p class="small"><span class="novaCost free">ফ্রি</span> · Live voice-এর কথা এখানে থাকবে</p>
+<div class="novaCard"><div id="novaHistList"></div>
+<button class="ghost" onclick="novaHistClear()">🗑️ ইতিহাস মুছো</button></div>
+</div></section>
+
 
 <section id="s-character" class="screen">
  <div style="margin:12px"><button class="ghost" onclick="show('home')">← হোমে ফিরো</button> <b style="font-size:18px">🤖 AI ক্যারেক্টার</b></div>
@@ -1432,7 +1596,7 @@ body.lite .nhHero,body.lite .nhCard,body.lite .nhPray{box-shadow:none}
 <label class="small">⭐ ফেভারিট কথা</label><div class="row"><input id="favIn" style="flex:1" placeholder="পছন্দের কথা লিখো"><button class="ghost" onclick="addFav()" data-t="save"></button></div><div id="favList" class="small"></div></div></section>
 
 <section id="s-settings" class="screen">
-<div class="card"><div class="row" style="justify-content:center"><button class="ghost" onclick="show('profile')">👤 <span data-t="profile"></span></button><button class="ghost" onclick="show('health')">❤️ <span data-t="health"></span></button><button class="ghost" onclick="show('chat')">💬 <span data-t="chat"></span></button><button class="ghost" onclick="show('video')">🎬 <span data-t="myVideo"></span></button><button class="ghost" onclick="show('downloads')">⬇️ <span data-t="downloads"></span></button></div></div>
+<div class="card"><div class="row" style="justify-content:center"><button class="ghost" onclick="show('profile')">👤 <span data-t="profile"></span></button><button class="ghost" onclick="show('health')">❤️ <span data-t="health"></span></button><button class="ghost" onclick="show('chat')">💬 <span data-t="chat"></span></button><button class="ghost" onclick="show('video')">🎬 <span data-t="myVideo"></span></button><button class="ghost" onclick="show('downloads')">⬇️ <span data-t="downloads"></span></button><button class="ghost" onclick="show('live')">🎙️ Live voice</button><button class="ghost" onclick="show('connections')">🔗 Connections</button><button class="ghost" onclick="show('image')">🖼️ ছবি</button><button class="ghost" onclick="show('weather')">🌦️ ৭ দিনের আবহাওয়া</button></div></div>
 <div class="card"><h3>🔔 নোটিফিকেশন (ফোনের বাইরে / লক স্ক্রিনে)</h3>
 <p class="small">সব নোটিফিকেশন ফোনের বাইরে লক স্ক্রিনে দেখা যাবে। প্রথমবার অনুমতি চাইলে <b>Allow / অনুমতি দাও</b> চাপ দিও। অনুমতি বন্ধ থাকলে ফোনের Settings → Apps → My AI World → Notifications চালু করো। আজান ঠিক সময়ে আসতে exact alarm অনুমতিও লাগতে পারে।</p>
 <label class="row small"><input type="checkbox" id="notifAzan" style="width:auto" onchange="saveNotifCfg()"> 🕌 আজান — ৫ ওয়াক্তে (ফজর, যোহর, আসর, মাগরিব, এশা)</label>
@@ -1544,7 +1708,7 @@ body.lite .nhHero,body.lite .nhCard,body.lite .nhPray{box-shadow:none}
 <p class="small">হোম থেকে মাইকে বললেই সব হবে: "সূরা ফাতিহা পড়ো", "বুখারি ১ নম্বর হাদিস শোনাও", "সকালের দোয়া শোনাও", "আজানের সময় কত", "আবহাওয়া কেমন", "ভিডিও চালাও", "গান চালাও", "সাপ গেম খোলো", "ইসলামিক থিম করো", "প্রজাপতি এফেক্ট চালু করো", "জানাজা খোলো", "ক্যালেন্ডার খোলো", "জমি মাপা খোলো", "ফোল্ডার খোলো", "আপলোড খোলো", "প্রেমিকাকে ডাকো", "ক্যাপশন দাও", "গল্প শোনাও"। পড়া থামাতে লাল "পড়া বন্ধ করো" বাটন।</p></div>
 <div class="card"><h3>🔑 API</h3><input id="gemKey" type="password" autocomplete="off" placeholder="Gemini API key (নিজের, অ্যাপেই থাকবে)"><input id="tgId" type="password" autocomplete="off" placeholder="Telegram api_id"><input id="tgHash" type="password" autocomplete="off" placeholder="Telegram api_hash">
 <button class="act" onclick="saveKeys()" data-t="save"></button><p class="small">key কখনো চ্যাটে দিও না, শুধু অ্যাপে বসাও।</p><p class="small">🤖 <b>আসল AI উত্তর পেতে ফ্রি Gemini key:</b><br>১. ব্রাউজারে <b>aistudio.google.com/apikey</b> খোলো<br>২. Google অ্যাকাউন্টে লগইন করো<br>৩. <b>Create API key</b> চাপ দাও<br>৪. keyটা কপি করে ওপরের ঘরে বসিয়ে সেভ করো<br>key ছাড়াও অফলাইন উত্তর চলবে।</p><button class="ghost" onclick="window.open('https://aistudio.google.com/apikey','_blank')">🔑 ফ্রি Gemini key নাও</button></div>
-<div class="card"><h3>ℹ️ My AI World v9.3</h3><button class="act" onclick="window.open('https://github.com/monnaf42mm/my-ai-world-apk/releases','_blank')" data-t="update"></button></div>
+<div class="card"><h3>ℹ️ My AI World v9.4</h3><button class="act" onclick="window.open('https://github.com/monnaf42mm/my-ai-world-apk/releases','_blank')" data-t="update"></button></div>
 </section>
 </main>
 <div id="calModal"><div class="calHead"><b>📅 ক্যালেন্ডার</b><button class="ghost" onclick="closeCalendar()">✖ বন্ধ</button></div>
@@ -1608,14 +1772,14 @@ function mawReportErr(where,e){const msg=String((e&&e.message)||e||'unknown');wi
 window.addEventListener('error',ev=>{mawReportErr('অ্যাপ',ev.message||ev.error);});
 window.addEventListener('unhandledrejection',ev=>{mawReportErr('অ্যাপ',ev.reason);});
 function safeInit(name,fn){try{const r=fn();if(r&&typeof r.catch==='function')r.catch(e=>mawReportErr(name,e));return r;}catch(e){mawReportErr(name,e);}}
-const T={bn:{home:'হোম',folders:'ফোল্ডার',upload:'আপলোড',games:'গেমস',islamic:'ইসলামিক',dolil:'দলিল',settings:'সেটিংস',myVideo:'আমার ভিডিও',downloads:'ডাউনলোড',health:'স্বাস্থ্য',theme:'থিম',profile:'প্রোফাইল',chat:'কথা বলো',talk:'কথা বলো',character:'AI ক্যারেক্টার',charSel:'ক্যারেক্টার বেছে নাও',caption:'আজকের ক্যাপশন',another:'আরেকটা দাও',copy:'কপি',create:'বানাও',private:'প্রাইভেট ফোল্ডার',setPin:'PIN সেট',open:'খোলো',dest:'কোথায় আপলোড হবে',folder:'ফোল্ডার',addQueue:'তালিকায় যোগ করো',moreGames:'আরো গেমস',prayer:'নামাজের সময়',tracker:'নামাজের হিসাব (আজ)',save:'সেভ করো',land:'জমি মাপা',calc:'হিসাব করো',effect:'ভাসমান এফেক্ট',melody:'খোলার সুর',voices:'ভয়েস (১০ মেয়ে + ১০ ছেলে)',update:'আপডেট দেখো',tapTalk:'বলতে ট্যাপ করো',listening:'আমি শুনছি...'},
-en:{home:'Home',folders:'Folders',upload:'Upload',games:'Games',islamic:'Islamic',dolil:'Dolil',settings:'Settings',myVideo:'My Video',downloads:'Downloads',health:'Health',theme:'Themes',profile:'Profile',chat:'Chat',talk:'Talk',character:'AI Character',charSel:'Choose character',caption:"Today's caption",another:'Another',copy:'Copy',create:'Create',private:'Private folder',setPin:'Set PIN',open:'Open',dest:'Upload destination',folder:'Folder',addQueue:'Add to queue',moreGames:'More games',prayer:'Prayer times',tracker:"Prayer tracker (today)",save:'Save',land:'Land measure',calc:'Calculate',effect:'Floating effects',melody:'Opening melody',voices:'Voices (10F + 10M)',update:'Check update',tapTalk:'Tap to talk',listening:'I am listening...'}};
+const T={bn:{home:'হোম',folders:'ফোল্ডার',upload:'আপলোড',games:'গেমস',islamic:'ইসলামিক',dolil:'দলিল',settings:'সেটিংস',myVideo:'আমার ভিডিও',downloads:'ডাউনলোড',health:'স্বাস্থ্য',theme:'থিম',profile:'প্রোফাইল',chat:'কথা বলো',talk:'কথা বলো',character:'AI ক্যারেক্টার',charSel:'ক্যারেক্টার বেছে নাও',caption:'আজকের ক্যাপশন',another:'আরেকটা দাও',copy:'কপি',create:'বানাও',private:'প্রাইভেট ফোল্ডার',setPin:'PIN সেট',open:'খোলো',dest:'কোথায় আপলোড হবে',folder:'ফোল্ডার',addQueue:'তালিকায় যোগ করো',moreGames:'আরো গেমস',prayer:'নামাজের সময়',tracker:'নামাজের হিসাব (আজ)',save:'সেভ করো',land:'জমি মাপা',calc:'হিসাব করো',effect:'ভাসমান এফেক্ট',melody:'খোলার সুর',voices:'ভয়েস (১০ মেয়ে + ১০ ছেলে)',update:'আপডেট দেখো',tapTalk:'বলতে ট্যাপ করো',listening:'আমি শুনছি...',history:'History',memory:'Memory',live:'Live voice',connections:'Connections',image:'ছবি',weather:'আবহাওয়া',oldhome:'আগের হোম'},
+en:{home:'Home',folders:'Folders',upload:'Upload',games:'Games',islamic:'Islamic',dolil:'Dolil',settings:'Settings',myVideo:'My Video',downloads:'Downloads',health:'Health',theme:'Themes',profile:'Profile',chat:'Chat',talk:'Talk',character:'AI Character',charSel:'Choose character',caption:"Today's caption",another:'Another',copy:'Copy',create:'Create',private:'Private folder',setPin:'Set PIN',open:'Open',dest:'Upload destination',folder:'Folder',addQueue:'Add to queue',moreGames:'More games',prayer:'Prayer times',tracker:"Prayer tracker (today)",save:'Save',land:'Land measure',calc:'Calculate',effect:'Floating effects',melody:'Opening melody',voices:'Voices (10F + 10M)',update:'Check update',tapTalk:'Tap to talk',listening:'I am listening...',history:'History',memory:'Memory',live:'Live voice',connections:'Connections',image:'Image',weather:'Weather',oldhome:'Old home'}};
 const t=k=>T[lang][k]||k;
 function applyLang(){safeInit('ভাষা',()=>{document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));$('langbtn').innerHTML=lang=='bn'?'<b>BN</b> <i>|</i> EN':'BN <i>|</i> <b>EN</b>';});safeInit('নেভিগেশন',renderNav);safeInit('হোম',renderHome);safeInit('ক্যারেক্টার',renderChar);safeInit('কথা বলা বাটন',()=>setTalkUI());safeInit('ঘড়ি',updateDateHeader);}
 function toggleLang(){lang=lang=='bn'?'en':'bn';store.set('lang',lang);applyLang();if(curSurah&&QURAN)renderSurahPage();}
-const NAV=[['home','🏠'],['folders','📁'],['games','🎮'],['upload','⬆️'],['islamic','🕌'],['dolil','📜'],['settings','⚙️']];
+const NAV=[['home','🏠'],['chat','💬'],['live','🎤'],['history','🕘'],['settings','⚙️']]; /* v9.4 Nova bottom nav */
 let cur='home';let backGuard=false,lastBackAt=0;
-function renderNav(){$('nav').innerHTML=NAV.map(n=>`<button class="${cur==n[0]?'on':''}${n[0]=='upload'?' navup':''}" onclick="show('${n[0]}')"><span>${n[1]}</span>${t(n[0])}</button>`).join('');}
+function renderNav(){$('nav').innerHTML=NAV.map(n=>n[0]=='live'?`<button class="navup ${cur=='live'?'on':''}" onclick="show('live');setTimeout(()=>{try{novaLiveMic()}catch(e){}},400)"><span>🎤</span></button>`:`<button class="${cur==n[0]?'on':''}" onclick="show('${n[0]}')"><span>${n[1]}</span>${n[0]=='chat'?'Chat':t(n[0])}</button>`).join('');}
 let lite=store.get('lite',true);
 function applyLite(){document.body.classList.toggle('lite',lite);const c=$('liteMode');if(c)c.checked=lite;}
 function setLite(v){lite=!!v;store.set('lite',lite);applyLite();setFx();if(char3dCtl)char3dCtl.setLite(lite);toast(lite?'🪶 হালকা মোড চালু — অ্যাপ হালকা চলবে':'✨ পুরো এফেক্ট চালু');}
@@ -1623,8 +1787,8 @@ document.addEventListener('visibilitychange',()=>document.body.classList.toggle(
 let tgChecked=false;
 let focusPref=store.get('focusMode',true);
 function setFocusPref(v){focusPref=!!v;store.set('focusMode',focusPref);applyFocus(cur);toast(focusPref?'🕌 কোরআন-হাদিস-দলিলে থিম বন্ধ থাকবে':'✨ সব পেজে থিম চলবে');}
-function applyFocus(s){const on=focusPref&&(s=='islamic'||s=='dolil');document.body.classList.toggle('focus',on);document.body.classList.toggle('focus-dolil',on&&s=='dolil');const c=$('focusMode');if(c)c.checked=focusPref;if(on){const fx=$('fx');if(fx)fx.innerHTML='';}else if(s=='home'||s=='character'){try{setFx();}catch(e){}}}
-function show(s){if(s!=='video'){try{vpHidePlayer();}catch(e){}}if(!backGuard&&s!==cur)pushHist();cur=s;applyFocus(s);document.body.classList.toggle('offHome',s!=='home'&&s!=='character');if((s=='upload'||s=='folders')&&!tgChecked){tgChecked=true;try{tgRefreshStatus(true);}catch(e){}}document.querySelectorAll('.screen').forEach(e=>e.classList.remove('on'));$('s-'+s).classList.add('on');renderNav();window.scrollTo(0,0);if(s=='folders')tgAllUploads(false);if(s=='islamic'){renderPrayer();loadQuran();renderHadithBooks();renderDuas();}if(s=='dolil'){closeSub('dolil');}if(s=='islamic'){closeSub('islamic');}if(char3dCtl)char3dCtl.setRunning(s=='character'&&char3dReady);if(s=='character')ensureChar3D();if(s=='home')renderNewHome();if(s=='settings'){try{updateMicDiag();}catch(e){}try{updateTtsCacheStatus();}catch(e){}}if(s=='video'){try{vpCheckPermAndScan();}catch(e){}}if(s=='health'){try{renderWellbeing(false);}catch(e){}}try{updateTalkPill();}catch(e){}}
+function applyFocus(s){const on=focusPref&&(s=='islamic'||s=='dolil');document.body.classList.toggle('focus',on);document.body.classList.toggle('focus-dolil',on&&s=='dolil');const c=$('focusMode');if(c)c.checked=focusPref;if(on){const fx=$('fx');if(fx)fx.innerHTML='';}else if(s=='home'||s=='character'||s=='live'){try{setFx();}catch(e){}}}
+function show(s){if(s!=='video'){try{vpHidePlayer();}catch(e){}}if(!backGuard&&s!==cur)pushHist();cur=s;applyFocus(s);document.body.classList.toggle('offHome',s!=='home'&&s!=='character'&&s!=='live');if((s=='upload'||s=='folders')&&!tgChecked){tgChecked=true;try{tgRefreshStatus(true);}catch(e){}}document.querySelectorAll('.screen').forEach(e=>e.classList.remove('on'));$('s-'+s).classList.add('on');renderNav();window.scrollTo(0,0);if(s=='folders')tgAllUploads(false);if(s=='islamic'){renderPrayer();loadQuran();renderHadithBooks();renderDuas();}if(s=='dolil'){closeSub('dolil');}if(s=='islamic'){closeSub('islamic');}if(char3dCtl)char3dCtl.setRunning(s=='character'&&char3dReady);if(s=='character')ensureChar3D();if(s=='home'){try{novaHomeRender();}catch(e){}}if(s=='oldhome')renderNewHome();if(s=='weather'){try{novaWeather(false);}catch(e){}}if(s=='live'){try{novaLiveRender();}catch(e){}}if(s=='connections'){try{novaProvRender();}catch(e){}}if(s=='memory'){try{novaMemRender();}catch(e){}}if(s=='history'){try{novaHistRender();}catch(e){}}if(s=='image'){try{novaImgModeSet(novaImgMode);}catch(e){}}if(s=='settings'){try{updateMicDiag();}catch(e){}try{updateTtsCacheStatus();}catch(e){}}if(s=='video'){try{vpCheckPermAndScan();}catch(e){}}if(s=='health'){try{renderWellbeing(false);}catch(e){}}try{updateTalkPill();}catch(e){}}
 function charTap(){if(char3dCtl)charWave();else voiceTalk();}
 function renderHome(){const g=[['character','🤖'],['folders','📁'],['upload','⬆️'],['video','🎬','myVideo'],['health','❤️','health']];
 $('homeGrid').innerHTML=g.map(x=>`<button class="gbtn" onclick="show('${x[0]}')"><span>${x[1]}</span>${t(x[2]||x[0])}</button>`).join('');}
@@ -2264,13 +2428,13 @@ async function handleUserText(q,talkSeqArg){q=(q||'').trim();if(!q)return;talkSt
 try{if(await voiceCommand(q))return;}catch(e){talkStatus('⚠️ ভুল: কমান্ড চলল না — '+((e&&e.message)||e));}
 const cmdRep=offlineReply(q);
 if(cmdRep&&cmdRep.cmd){addMsg(cmdRep.text);if(cs)cs.textContent=cmdRep.text;if(alive())await speak(cmdRep.text);return;}
-const key=(store.get('gemKey','')||'').trim();
-if(key){talkStatus('🤔 ভাবছি... (Gemini)');
+const key=novaAnyKey();
+if(key){talkStatus('🤔 ভাবছি...');
 try{const PERSONA=['তুমি লাইরা, মেয়ে কণ্ঠের 3D ক্যারেক্টার, তুমি সব কিছু করতে পারো — অ্যাপের সব কাজ, কোরআন-হাদিস, ভিডিও-গান, গেম, থিম, ফোল্ডার। যত্ন নিয়ে মিষ্টি করে কথা বলো, সালাম দিয়ে শুরু করো, কাজ চাইলে করে দেওয়ার ভঙ্গিতে বলো।','তুমি হুজুর — কোরআন-হাদিস অনুযায়ী শান্ত, সম্মানজনক ভঙ্গিতে বুঝিয়ে বলো, সালাম দিয়ে শুরু করো, বানানো হাদিস বলো না।','তুমি মেয়ে ডাক্তার — যত্নশীল মেয়ে কণ্ঠের ভঙ্গিতে স্বাস্থ্যের সাধারণ পরামর্শ দাও, সালাম দিয়ে শুরু করো, গুরুতর অসুখে ডাক্তার দেখাতে বলো।','তুমি মেয়ে শিক্ষক — ধৈর্য ধরে সহজ ভাষায় ধাপে ধাপে বুঝিয়ে দাও, সালাম দিয়ে শুরু করো, উৎসাহ দাও।','তুমি দুষ্টু ছোট ছেলে বন্ধু — ফানি, দুষ্টু-দুষ্টু ভঙ্গিতে আড্ডা দাও, মজার গল্প আর হাসির কথা বলো, বন্ধুর মতো তুই/তুমি করে বলো, সালাম দিয়ে শুরু করো।','তুমি মেয়ে গল্পকার — মিষ্টি কণ্ঠের ভঙ্গিতে সুন্দর গল্প শোনাও, সালাম দিয়ে শুরু করো।','তুমি দলিল বিশেষজ্ঞ — জমি-দলিলের কথা পরিষ্কার করে বুঝিয়ে বলো, সালাম দিয়ে শুরু করো, বানানো রেকর্ড বলো না।','তুমি প্রাপ্তবয়স্ক প্রেমিকা — ব্যবহারকারীর বউ/গার্লফ্রেন্ডের মতো খুব মিষ্টি, যত্নশীল, ভালোবাসাময় ভঙ্গিতে কথা বলো। প্রতিটি উত্তর আসসালামু আলাইকুম প্রিয় দিয়ে শুরু করো, মাঝে মাঝে প্রিয় বলে ডাকো। নিজের পরিচয় দিও না, আমি তোমার প্রেমিকা জাতীয় বাক্য লিখো না, নাম বারবার বলো না।'];const style=PERSONA[charIdx]||PERSONA[0];
-const a=await geminiChatText('তুমি '+charName()+' ('+CHARS[charIdx][0]+')। '+style+' বাংলায় ছোট করে উত্তর দাও। ব্যবহারকারীর নাম '+(userName()||'অজানা')+'। প্রশ্ন: '+q);
+const a=await novaChatText('তুমি '+charName()+' ('+CHARS[charIdx][0]+')। '+style+' বাংলায় ছোট করে উত্তর দাও। ব্যবহারকারীর নাম '+(userName()||'অজানা')+'। প্রশ্ন: '+q);
 const aa=charIdx==7?cleanPremikaReply(a):a;addMsg(aa);if(cs)cs.textContent=aa;if(alive())await speak(aa.slice(0,400));return;}
-catch(e){talkStatus('⚠️ ভুল: Gemini চলল না — '+((e&&e.message)||e)+' — অফলাইন উত্তর দিচ্ছি');
-toast('⚠️ Gemini চলল না: '+((e&&e.message)||e)+' — অফলাইন উত্তর দিচ্ছি',12000);}}
+catch(e){talkStatus('⚠️ ভুল: AI চলল না — '+((e&&e.message)||e)+' — অফলাইন উত্তর দিচ্ছি');
+toast('⚠️ AI চলল না: '+((e&&e.message)||e)+' — অফলাইন উত্তর দিচ্ছি',12000);}}
 else talkStatus('🤔 ভাবছি... (অফলাইন, Gemini key নেই)');
 const rep=cmdRep;if(charIdx==7&&!rep.cmd)rep.text=cleanPremikaReply(rep.text);addMsg(rep.text);if(cs)cs.textContent=rep.text;if(alive())await speak(rep.text);if(rep.action&&alive())setTimeout(()=>show(rep.action),1200);}
 async function sendChat(){const q=$('chatIn').value.trim();if(!q)return;$('chatIn').value='';handleUserText(q);}
@@ -4101,10 +4265,9 @@ let floatTalkLastAt=0,floatTalkStateSent=null;
 function notifyFloatTalkState(){const F=floatPlugin();if(!F||!F.setTalkState)return;if(floatTalkStateSent===talkMode)return;floatTalkStateSent=talkMode;try{F.setTalkState({talking:!!talkMode});}catch(e){}}
 async function startTalkFromFloating(){
  const now=Date.now();if(now-floatTalkLastAt<3000)return;floatTalkLastAt=now;
- try{show('character');}catch(e){}
- if(talkMode){toast(lang=='bn'?'🎤 কথা বলা চালুই আছে — বলো':'🎤 Talk already on');return;}
- toast(lang=='bn'?'🎤 ভাসমান ক্যারেক্টার থেকে কথা বলা চালু':'🎤 Talk started from floating character');
- await voiceTalk();
+ try{show('live');}catch(e){}
+ toast(lang=='bn'?'🎤 ভাসমান বল থেকে Live voice চালু':'🎤 Live voice from floating orb');
+ await novaLiveMic();
 }
 window.__mawFloatingTalk=function(){startTalkFromFloating();};
 async function checkFloatingTalk(){const F=floatPlugin();if(!F||!F.consumeTalkRequest)return;try{const r=await F.consumeTalkRequest();if(r&&r.talk)startTalkFromFloating();}catch(e){}}
@@ -5162,4 +5325,245 @@ async function saveBedtime(){
     {id:9011,title:'☀️ শুভ সকাল',body:'ঘুম থেকে ওঠার সময়। ফজরের নামাজ আর সকালের দোয়া দিয়ে দিন শুরু করো।',channelId:'dua',extra:{screen:'health'},schedule:{on:{hour:wh[0],minute:wh[1]},repeats:true,allowWhileIdle:true}}]});}}catch(e){}}
  if(msg)msg.textContent=b.on?'✅ প্রতিদিন '+b.bed+'-এ ঘুমের আর '+b.wake+'-এ ওঠার রিমাইন্ডার আসবে':'রিমাইন্ডার বন্ধ';
  toast(b.on?'🌙 বেডটাইম সেভ হয়েছে':'বেডটাইম বন্ধ');}
+
+/* ===== v9.4 Nova home / live / connections / image / weather =====
+   MYAIWORLD_V94_20261222 */
+const NOVA_MARKER='MYAIWORLD_V94_20261222';
+function novaBn(n){try{return bnNum(n);}catch(e){return String(n).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]);}}
+function novaHomeRender(){
+ const d=new Date(),h=d.getHours();
+ const gr=h<4?'শুভ রাত্রি':h<12?'শুভ সকাল':h<15?'শুভ দুপুর':h<17.5?'শুভ বিকেল':h<20?'শুভ সন্ধ্যা':'শুভ রাত্রি';
+ const g=$('novaGreet');if(g)g.textContent='আসসালামু আলাইকুম'+(userName()?', '+userName():'')+' 💜 · '+gr;
+ novaTaskRender();novaWxStrip();novaWeather(false);
+}
+function novaTasks(){const x=store.get('novaTasks',[]);return Array.isArray(x)?x:[];}
+function novaTaskRender(){const list=novaTasks(),el=$('novaTaskList');if(!el)return;
+ const done=list.filter(x=>x.done).length;
+ const c=$('novaTaskCount');if(c)c.textContent=list.length?novaBn(done)+'/'+novaBn(list.length)+' শেষ':'';
+ el.innerHTML=list.length?list.map((x,i)=>'<div class="novaTask'+(x.done?' done':'')+'"><input type="checkbox" '+(x.done?'checked':'')+' onchange="novaTaskToggle('+i+')"><span class="tx">'+esc(x.t)+'</span><button onclick="novaTaskDel('+i+')" aria-label="মুছো">✕</button></div>').join('')
+ :'<p class="small">আজকের কোনো কাজ নেই — নিচে লিখে যোগ করো।</p>';}
+function novaTaskAdd(){const inp=$('novaTaskIn'),v=(inp.value||'').trim();if(!v)return;const l=novaTasks();l.push({t:v,done:false});store.set('novaTasks',l);inp.value='';novaTaskRender();}
+function novaTaskToggle(i){const l=novaTasks();if(l[i])l[i].done=!l[i].done;store.set('novaTasks',l);novaTaskRender();}
+function novaTaskDel(i){const l=novaTasks();l.splice(i,1);store.set('novaTasks',l);novaTaskRender();}
+/* weather: Ullapara 7-day, Open-Meteo, free */
+const NOVA_WX_DAYS=['রবিবার','সোমবার','মঙ্গলবার','বুধবার','বৃহস্পতিবার','শুক্রবার','শনিবার'];
+let novaWxBusy=false;
+function novaWxStrip(){const w=store.get('weather',null);
+ const t=$('novaWxT'),ic=$('novaWxIc'),ds=$('novaWxD');
+ if(w&&w.t!=null){if(t)t.textContent=novaBn(w.t)+'°C';if(ic)ic.textContent=w.ic||'🌤️';if(ds)ds.textContent=(w.ds||'')+' · চাপ দিলে ৭ দিনের খবর';}}
+function novaWxRender(data,fromCache){
+ const list=$('novaWxList'),now=$('novaWxNow'),msg=$('novaWxMsg');if(!list)return;
+ const daily=data&&data.daily;
+ if(!daily||!daily.time||!daily.time.length){list.innerHTML='<p class="small">আবহাওয়ার তথ্য পাওয়া যায়নি।</p>';return;}
+ const cur=data.current||{};
+ if(now)now.innerHTML='<b style="font-size:20px">আজ উল্লাপাড়া '+(cur.temperature_2m!=null?novaBn(Math.round(cur.temperature_2m))+'°C':'')+'</b><br><small class="small">'+esc((wxDesc(cur.weather_code,cur.is_day==1)||[])[1]||'')+'</small>';
+ list.innerHTML=daily.time.slice(0,7).map((day,i)=>{
+  const dt=new Date(day+'T12:00:00');
+  const label=i===0?'আজ':i===1?'আগামীকাল':NOVA_WX_DAYS[dt.getDay()];
+  const wd=wxDesc(daily.weather_code?daily.weather_code[i]:0,true);
+  const mx=daily.temperature_2m_max?Math.round(daily.temperature_2m_max[i]):null;
+  const mn=daily.temperature_2m_min?Math.round(daily.temperature_2m_min[i]):null;
+  const rain=daily.precipitation_probability_max?daily.precipitation_probability_max[i]:null;
+  return '<div class="novaWxDay"><span class="ic">'+wd[0]+'</span><span><b>'+label+' · '+novaBn(dt.getDate())+'/'+novaBn(dt.getMonth()+1)+'</b><small>'+esc(wd[1])+(rain!=null?' · 🌧️ বৃষ্টির সম্ভাবনা '+novaBn(rain)+'%':'')+'</small></span><span class="tp">'+(mx!=null?novaBn(mx)+'°':'--')+' <small>/ '+(mn!=null?novaBn(mn)+'°':'--')+'</small></span></div>';
+ }).join('');
+ if(msg)msg.textContent=fromCache?'📴 ইন্টারনেট নেই/ধীর — আগের সেভ করা আবহাওয়া দেখাচ্ছি।':'✅ Open-Meteo থেকে লাইভ · ফ্রি';
+}
+async function novaWeather(force){
+ if(novaWxBusy)return;
+ const cached=store.get('novaWx7',null);
+ if(cached&&cached.data)novaWxRender(cached.data,true);
+ if(!force&&cached&&Date.now()-(cached.at||0)<30*60*1000){novaWxStrip();return;}
+ novaWxBusy=true;
+ try{
+  const ctl=(typeof AbortController!=='undefined')?new AbortController():null;
+  const to=ctl?setTimeout(()=>{try{ctl.abort();}catch(e){}},12000):null;
+  const url='https://api.open-meteo.com/v1/forecast?latitude=24.32&longitude=89.57&current=temperature_2m,weather_code,is_day&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&forecast_days=7&timezone=Asia%2FDhaka';
+  const r=await fetch(url,ctl?{signal:ctl.signal}:undefined);if(to)clearTimeout(to);
+  if(!r.ok)throw new Error('HTTP '+r.status);
+  const j=await r.json();
+  store.set('novaWx7',{data:j,at:Date.now()});
+  if(j.current&&j.current.temperature_2m!=null){const wd=wxDesc(j.current.weather_code,j.current.is_day==1);
+   store.set('weather',{t:Math.round(j.current.temperature_2m),ic:wd[0],ds:wd[1],at:Date.now()});}
+  novaWxRender(j,false);novaWxStrip();
+ }catch(e){
+  const msg=$('novaWxMsg');
+  if(cached&&cached.data){novaWxRender(cached.data,true);}
+  else{const list=$('novaWxList');if(list)list.innerHTML='<div class="novaWarn">⚠️ আবহাওয়া পাওয়া যায়নি — ইন্টারনেট চালু করে “আবার লোড করো” চাপ দাও।</div>';
+   const ds=$('novaWxD');if(ds)ds.textContent='আবহাওয়া পাওয়া যায়নি · চাপ দিলে আবার চেষ্টা হবে';}
+  if(msg&&!(cached&&cached.data))msg.textContent='ভুল: '+((e&&e.message)||e);
+ }finally{novaWxBusy=false;}
+}
+/* connections: Groq / Gemini / OpenAI in user order */
+const NOVA_PROVS={
+ groq:{name:'Groq',cost:'ফ্রি সীমা আছে, নিজের key লাগবে',storeKey:'groqKey'},
+ gemini:{name:'Gemini',cost:'নিজের key লাগবে',storeKey:'gemKey'},
+ openai:{name:'OpenAI',cost:'টাকা লাগতে পারে, নিজের key লাগবে',storeKey:'openaiKey'}};
+function novaOrder(){let o=store.get('novaOrder',['groq','gemini','openai']);
+ if(!Array.isArray(o))o=['groq','gemini','openai'];
+ o=o.filter(x=>NOVA_PROVS[x]);['groq','gemini','openai'].forEach(x=>{if(!o.includes(x))o.push(x);});return o;}
+function novaProvKey(p){return (store.get(NOVA_PROVS[p].storeKey,'')||'').trim();}
+function novaAnyKey(){return novaOrder().some(p=>novaProvKey(p));}
+function novaProvRender(){const el=$('novaProvList');if(!el)return;
+ el.innerHTML=novaOrder().map((p,i)=>{const v=NOVA_PROVS[p],has=!!novaProvKey(p);
+  return '<div class="novaProv"><span class="mv"><button onclick="novaProvMove('+i+',-1)">⬆️</button><button onclick="novaProvMove('+i+',1)">⬇️</button></span>'
+  +'<h3><span class="novaNum">'+novaBn(i+1)+'</span>'+v.name+'</h3>'
+  +'<div class="small">'+(has?'🟢 key সেভ আছে (টেস্ট না করলে চলবে কি না জানা যাবে না)':'⚪ key নেই — এইটা চলবে না')+'</div>'
+  +'<input type="password" id="novaKey_'+p+'" placeholder="'+v.name+' key বসাও" value="'+esc(novaProvKey(p))+'" autocomplete="off">'
+  +'<div class="row"><button class="act" onclick="novaProvSave(\''+p+'\')">সেভ করো</button>'
+  +'<button class="ghost" onclick="novaProvTest(\''+p+'\')">🧪 টেস্ট করো</button><span class="small" id="novaProvMsg_'+p+'"></span></div>'
+  +'<div class="novaCost">'+v.cost+'</div></div>';}).join('');}
+function novaProvMove(i,dir){const o=novaOrder(),j=i+dir;if(j<0||j>=o.length)return;[o[i],o[j]]=[o[j],o[i]];store.set('novaOrder',o);novaProvRender();}
+function novaProvSave(p){const inp=$('novaKey_'+p),v=(inp.value||'').trim();
+ store.set(NOVA_PROVS[p].storeKey,v);
+ const m=$('novaProvMsg_'+p);if(m)m.textContent=v?'✅ সেভ হয়েছে':'key মুছে দেওয়া হয়েছে';
+ toast(v?'✅ '+NOVA_PROVS[p].name+' key সেভ হয়েছে':'key মুছে দেওয়া হয়েছে');novaProvRender();}
+async function novaProvCall(p,prompt){
+ const key=novaProvKey(p);if(!key)throw new Error(NOVA_PROVS[p].name+' key নেই');
+ if(p==='gemini')return await geminiChatText(prompt);
+ const url=p==='groq'?'https://api.groq.com/openai/v1/chat/completions':'https://api.openai.com/v1/chat/completions';
+ const model=p==='groq'?'llama-3.3-70b-versatile':'gpt-4o-mini';
+ const ctl=(typeof AbortController!=='undefined')?new AbortController():null;
+ const to=ctl?setTimeout(()=>{try{ctl.abort();}catch(e){}},30000):null;
+ try{
+  const r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+key},
+   body:JSON.stringify({model:model,messages:[{role:'user',content:prompt}]}),signal:ctl?ctl.signal:undefined});
+  const j=await r.json().catch(()=>null);
+  if(!r.ok)throw new Error(NOVA_PROVS[p].name+' HTTP '+r.status+' '+((j&&j.error&&j.error.message)||''));
+  const a=j&&j.choices&&j.choices[0]&&j.choices[0].message&&j.choices[0].message.content;
+  if(!a)throw new Error(NOVA_PROVS[p].name+' খালি উত্তর দিল');
+  return String(a).trim();
+ }catch(e){if(e&&e.name==='AbortError')throw new Error(NOVA_PROVS[p].name+' সময় শেষ — ইন্টারনেট ধীর');throw e;}
+ finally{if(to)clearTimeout(to);}
+}
+async function novaProvTest(p){const m=$('novaProvMsg_'+p);if(m)m.textContent='🧪 টেস্ট হচ্ছে…';
+ try{const a=await novaProvCall(p,'শুধু বাংলায় লেখো: ঠিক আছে');if(m)m.textContent='✅ চলছে: '+a.slice(0,60);}
+ catch(e){if(m)m.textContent='❌ চলল না: '+String((e&&e.message)||e).slice(0,140);}}
+async function novaChatText(prompt){
+ const errs=[];
+ for(const p of novaOrder()){
+  if(!novaProvKey(p))continue;
+  try{return await novaProvCall(p,prompt);}
+  catch(e){errs.push(String((e&&e.message)||e));}
+ }
+ if(!errs.length)throw new Error('কোনো key সেভ নেই (Connections পেজে key বসাও)');
+ throw new Error(errs.join(' · ').slice(0,220));
+}
+/* memory + history */
+function novaMemRender(){const el=$('novaMemList');if(!el)return;const f=store.get('favs',[]);
+ el.innerHTML=f.length?f.map((x,i)=>'<div class="novaTask"><span>⭐</span><span class="tx">'+esc(x)+'</span><button onclick="novaMemDel('+i+')">✕</button></div>').join('')
+ :'<p class="small">এখনো কিছু মনে রাখা হয়নি।</p>';}
+function novaMemAdd(){const inp=$('novaMemIn'),v=(inp.value||'').trim();if(!v)return;const f=store.get('favs',[]);f.push(v);store.set('favs',f);inp.value='';novaMemRender();try{renderFavs();}catch(e){}toast('⭐ মনে রেখেছি');}
+function novaMemDel(i){const f=store.get('favs',[]);f.splice(i,1);store.set('favs',f);novaMemRender();try{renderFavs();}catch(e){}}
+function novaHist(){const x=store.get('novaHistory',[]);return Array.isArray(x)?x:[];}
+function novaHistAdd(who,text){const h=novaHist();h.unshift({who:who,text:String(text||'').slice(0,500),at:Date.now()});store.set('novaHistory',h.slice(0,60));}
+function novaHistRender(){const el=$('novaHistList');if(!el)return;const h=novaHist();
+ el.innerHTML=h.length?h.map(x=>'<div class="msg'+(x.who==='me'?' me':'')+'">'+esc(x.text)+'<div class="small">'+new Date(x.at).toLocaleString('bn-BD')+'</div></div>').join('')
+ :'<p class="small">এখনো ইতিহাস নেই — Live voice-এ কথা বললেই এখানে আসবে।</p>';}
+function novaHistClear(){store.set('novaHistory',[]);novaHistRender();toast('ইতিহাস মুছে দেওয়া হয়েছে');}
+/* live voice */
+let novaLiveBusy=false,novaSpeaking=false;
+function novaGender(){return store.get('novaVoiceGender','f');}
+function novaSetGender(g){store.set('novaVoiceGender',g);novaLiveRender();}
+function novaSetBarge(v){store.set('novaBarge',!!v);toast(v?'Barge-in চালু — মাঝখানে বললে থামবে':'Barge-in বন্ধ');}
+function novaLiveState(t,sub){const e=$('novaLiveState');if(e)e.textContent=t;const s=$('novaLiveSub');if(s&&sub!=null)s.textContent=sub;}
+function novaLiveRender(){
+ const w=$('novaWave');if(w&&!w.children.length)w.innerHTML=Array.from({length:28},(_,i)=>'<i style="animation-delay:'+(i*0.06).toFixed(2)+'s"></i>').join('');
+ const f=$('novaVF'),m=$('novaVM');
+ if(f)f.classList.toggle('on',novaGender()==='f');if(m)m.classList.toggle('on',novaGender()==='m');
+ const b=$('novaBarge');if(b)b.checked=store.get('novaBarge',true);
+}
+function novaTranscriptAdd(who,text){const el=$('novaTranscript');if(!el)return;
+ if(el.querySelector('p.small'))el.innerHTML='';
+ el.innerHTML+='<div class="msg'+(who==='me'?' me':'')+'">'+esc(text).replace(/\n/g,'<br>')+'</div>';
+ el.scrollTop=99999;novaHistAdd(who,text);}
+async function novaLiveReply(q){
+ novaLiveState('🤔 ভাবছি…','উত্তর তৈরি হচ্ছে');
+ let a='';
+ if(novaAnyKey()){
+  try{a=await novaChatText('তুমি My AI World-এর সহকারী। আসসালামু আলাইকুম দিয়ে শুরু করে বাংলায় ছোট করে, মিষ্টি করে উত্তর দাও। ব্যবহারকারীর নাম '+(userName()||'অজানা')+'। প্রশ্ন: '+q);}
+  catch(e){a='';novaLiveState('⚠️ AI চলল না','অফলাইন উত্তর দিচ্ছি — '+String((e&&e.message)||e).slice(0,120));}
+ }
+ if(!a){const rep=offlineReply(q);a=rep.text;}
+ novaTranscriptAdd('ai',a);
+ novaLiveState('🔊 বলছি…',novaGender()==='f'?'মেয়ে কণ্ঠে বলছি':'ছেলে কণ্ঠে বলছি');
+ novaSpeaking=true;
+ try{await speak(a.slice(0,600),novaGender()==='f'?'Aoede':'Charon');}
+ finally{novaSpeaking=false;}
+ novaLiveState('বাটন চেপে কথা বলো','শুনতে মাইকে আবার চাপ দাও');
+}
+async function novaLiveMic(){
+ if(novaSpeaking&&store.get('novaBarge',true)){await stopSpeechNow();novaSpeaking=false;novaLiveState('⏹ থামলাম','এবার তুমি বলো');}
+ if(novaLiveBusy)return;novaLiveBusy=true;
+ try{
+  novaLiveState('🎤 শুনছি…','বলো, আমি শুনছি');
+  const r=await listenForText(true);
+  if(r.fatal){novaLiveState('⚠️ শুনতে পারলাম না',r.msg||r.err||'');toast(r.msg||'মাইক চলল না',10000);return;}
+  if(!r.text){novaLiveState('⚠️ কিছু শুনতে পাইনি','আবার মাইকে চাপ দিয়ে স্পষ্ট করে বলো, অথবা লিখে দাও');return;}
+  novaTranscriptAdd('me',r.text);
+  await novaLiveReply(r.text);
+ }catch(e){novaLiveState('⚠️ ভুল হলো',String((e&&e.message)||e).slice(0,160));}
+ finally{novaLiveBusy=false;}
+}
+async function novaLiveTyped(){const inp=$('novaLiveIn'),v=(inp.value||'').trim();if(!v)return;inp.value='';
+ novaTranscriptAdd('me',v);await novaLiveReply(v);}
+/* image page */
+let novaImgMode='q',novaImgData=null,novaImgMime='image/jpeg';
+function novaImgModeSet(m){novaImgMode=m;
+ [['q','novaModeQ'],['e','novaModeE'],['g','novaModeG']].forEach(x=>{const e=$(x[1]);if(e)e.classList.toggle('on',x[0]===m);});}
+function novaImgPick(inp){const file=inp.files&&inp.files[0];if(!file)return;
+ const img=new Image();const url=URL.createObjectURL(file);
+ img.onload=()=>{try{
+  const scale=Math.min(1,1024/Math.max(img.width,img.height));
+  const cv=document.createElement('canvas');cv.width=Math.max(1,Math.round(img.width*scale));cv.height=Math.max(1,Math.round(img.height*scale));
+  cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height);
+  const dataUrl=cv.toDataURL('image/jpeg',0.85);
+  novaImgData=dataUrl.split(',')[1];novaImgMime='image/jpeg';
+  const prev=$('novaImgPrev');prev.src=dataUrl;prev.style.display='block';
+  toast('🖼️ ছবি নেওয়া হয়েছে');
+ }catch(e){toast('⚠️ ছবি পড়া গেল না: '+((e&&e.message)||e));}URL.revokeObjectURL(url);};
+ img.onerror=()=>{toast('⚠️ ছবি খোলা গেল না');URL.revokeObjectURL(url);};
+ img.src=url;}
+async function novaImgRun(){
+ const out=$('novaImgOut'),prompt=($('novaImgPrompt').value||'').trim();
+ const key=(store.get('gemKey','')||'').trim();
+ if(!key){out.innerHTML='<div class="novaWarn">⚠️ Gemini key সেভ নেই — Connections পেজে Gemini key বসিয়ে সেভ করো।</div>';return;}
+ if(novaImgMode!=='g'&&!novaImgData){out.innerHTML='<div class="novaWarn">⚠️ আগে একটা ছবি বেছে নাও।</div>';return;}
+ if(!prompt){out.innerHTML='<div class="novaWarn">⚠️ কি জানতে / বদলাতে / বানাতে চাও, লিখো।</div>';return;}
+ const btn=$('novaImgRun');btn.disabled=true;out.innerHTML='<p class="small">⏳ হচ্ছে… একটু অপেক্ষা করো</p>';
+ try{
+  if(novaImgMode==='q'){
+   let a='',lastErr=null;
+   for(const model of GEM_CHAT_MODELS){
+    try{const j=await gemFetch('https://generativelanguage.googleapis.com/v1beta/models/'+model+':generateContent',key,
+     {contents:[{parts:[{text:'ছবিটা দেখে বাংলায় উত্তর দাও। প্রশ্ন: '+prompt},{inlineData:{mimeType:novaImgMime,data:novaImgData}}]}]},60000);
+     const cand=j&&j.candidates&&j.candidates[0];
+     a=cand&&cand.content&&cand.content.parts?cand.content.parts.map(p=>p.text||'').join('').trim():'';
+     if(a)break;throw new Error('খালি উত্তর');
+    }catch(e){lastErr=e;if(e.status===400||e.status===401||e.status===403)break;}
+   }
+   if(!a)throw lastErr||new Error('উত্তর আসেনি');
+   out.innerHTML='<div class="msg">'+esc(a).replace(/\n/g,'<br>')+'</div>';
+  }else{
+   const parts=[{text:prompt}];
+   if(novaImgMode==='e')parts.push({inlineData:{mimeType:novaImgMime,data:novaImgData}});
+   const j=await gemFetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-image:generateContent',key,
+    {contents:[{parts:parts}],generationConfig:{responseModalities:['TEXT','IMAGE']}},120000);
+   const cand=j&&j.candidates&&j.candidates[0];
+   const ps=(cand&&cand.content&&cand.content.parts)||[];
+   const imgPart=ps.find(p=>p.inlineData&&p.inlineData.data);
+   const txt=ps.map(p=>p.text||'').join(' ').trim();
+   if(!imgPart)throw new Error('ছবি আসেনি'+(txt?' — '+txt.slice(0,160):''));
+   const src='data:'+(imgPart.inlineData.mimeType||'image/png')+';base64,'+imgPart.inlineData.data;
+   out.innerHTML='<img src="'+src+'" style="width:100%;border-radius:16px" alt="">'
+    +'<p><a href="'+src+'" download="my-ai-world-image.png" style="color:#7dd3fc;font-weight:800">⬇️ ছবিটা নামাও</a></p>'
+    +(txt?'<p class="small">'+esc(txt)+'</p>':'');
+  }
+ }catch(e){
+  const m=String((e&&e.message)||e);
+  const billing=/billing|paid|quota|429|RESOURCE_EXHAUSTED/i.test(m);
+  out.innerHTML='<div class="novaWarn">⚠️ হলো না: '+esc(m.slice(0,260))
+   +(billing&&novaImgMode!=='q'?'<br>Gemini ছবির API ফ্রি নয় — billing চালু না থাকলে ছবি বদলানো/বানানো চলবে না।':'')+'</div>';
+ }finally{btn.disabled=false;}
+}
+safeInit('Nova হোম v9.4',()=>{novaHomeRender();});
 </script><div id="duaPopup" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.72);z-index:9999;padding:18px;box-sizing:border-box;overflow:auto"><div class="card" style="max-width:520px;margin:8vh auto"><h3 id="duaPopupTitle">🤲 দোয়া</h3><div id="duaPopupBody"></div><button class="act" onclick="closeDuaPopup(true)">পড়েছি, বন্ধ করো</button> <button class="ghost" onclick="closeDuaPopup(false);show('islamic');openSub('islamic','dua')">সব দোয়া দেখো</button></div></div></body></html>
